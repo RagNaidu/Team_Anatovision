@@ -1,6 +1,6 @@
 # Removing Dr. Inglis's notes from the GitHub remote
 
-Repo: `RagNaidu/Team_Anatovision`. Status: **Phase A done (dry run only). Nothing has been pushed or changed on GitHub.**
+Repo: `RagNaidu/Team_Anatovision`. Status: **DONE.** The purge was force-pushed to `Rag-Pipeline` (`20e626b` -> `50ed97e`) and `agentic-pipeline` (`bcc9cee` -> `5240a9e`); `ui-scroll-shell-and-voice-input` was not touched (`b288a8e`). A fresh mirror clone shows 0 matching paths on every branch and in all history, and `20e626b` is no longer in it.
 
 ## What is on the remote (checked 2026-11-16)
 Remote branches: `Rag-Pipeline` (default), `agentic-pipeline`, `ui-scroll-shell-and-voice-input`. `origin/main` was already deleted by the owner. No remote tags. (A local-only tag `backup-before-rewrite` exists on one laptop; it is not on GitHub.)
@@ -72,3 +72,13 @@ The repo owner (RagNaidu), or anyone with admin rights. Force-pushing the defaul
 
 ## Residual risk after the purge
 `agentic-pipeline/CLAUDE.md`, `PROGRESS.md`, `README.md` and `tests/` stay on the remote. They mention Dr. Inglis, lecture titles and some short test fixtures, but contain no lecture text found by our checks. Review them before the repo is made public again (it should stay private).
+
+
+## Never push (local refs that still hold the old history)
+On the laptop in `~/Desktop/anatovision` after the cleanup:
+- Local branch `agentic-pipeline` still points at the OLD `bcc9cee` and contains `20e626b`. Never push it. Delete it (`git branch -D agentic-pipeline`) or reset it to `origin/agentic-pipeline`. Its stale worktree entry (`git worktree prune`) is under the Claude scratchpad.
+- Reflog entries and unreachable objects for `20e626b` remain in `.git` until `git reflog expire --expire=now --all && git gc --prune=now`.
+- `~/anatovision-backup-20261116.git` is the full pre-purge mirror. It holds the notes. Never add it as a remote, never push from it, keep it out of cloud sync and GitHub.
+- `/tmp/anatovision-clean.git` and `/tmp/verify-clone` are clean copies (safe), but the clean one has `origin` set for the push; delete both when done.
+- Local `main` was reset to `origin/Rag-Pipeline` (clean). The old local `main` tip is kept as the local tag `backup-before-rewrite` (`e23cbeb`); it does not contain the notes, but never push tags (`git push --tags` is forbidden here).
+- Any teammate clone made before the push also holds the old history (see "What teammates must do afterwards").
