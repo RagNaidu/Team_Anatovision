@@ -132,9 +132,9 @@ def check_message(m):
 
 def test_login_logout_me_and_the_cookie_flags(client):
     assert client.get("/api/auth/me").status_code == 401
-    assert client.get("/api/auth/me").json() == {"error": "Please sign in."}
+    assert client.get("/api/auth/me").json()["error"] == "Please sign in."
     bad = client.post("/api/auth/login", json={"username": "stud", "password": "wrong-wrong-wrong"})
-    assert bad.status_code == 401 and set(bad.json()) == {"error"}
+    assert bad.status_code == 401 and set(bad.json()) - {"request_id"} == {"error"}
     r = client.post("/api/auth/login", json={"username": "stud", "password": PW})
     assert r.json() == {"user": {"id": "stud", "name": "Stu Dent", "role": "student"}}
     cookie = r.headers["set-cookie"].lower()
@@ -194,7 +194,7 @@ def test_a_removed_account_loses_its_session_at_once(world, client):
 
 def test_a_write_from_another_site_is_refused(client):
     r = client.post("/api/auth/login", json={"username": "stud", "password": PW}, headers={"Origin": "https://evil.example"})
-    assert r.status_code == 403 and set(r.json()) == {"error"}
+    assert r.status_code == 403 and set(r.json()) - {"request_id"} == {"error"}
     ok = client.post("/api/auth/login", json={"username": "stud", "password": PW}, headers={"Origin": config.DEV_ORIGIN})
     assert ok.status_code == 200
 
@@ -209,7 +209,7 @@ def test_cors_allows_only_the_vite_dev_server(client):
 def test_errors_are_always_an_error_string(client, stud):
     for r in (client.get("/api/chats/does-not-exist"), client.post("/api/ask", json={"chat_id": "x"}), client.get("/api/nope"),
               client.put("/api/scope"), client.get("/api/admin/stats")):
-        assert r.status_code >= 400 and set(r.json()) == {"error"} and isinstance(r.json()["error"], str)
+        assert r.status_code >= 400 and set(r.json()) - {"request_id"} == {"error"} and isinstance(r.json()["error"], str)
 
 
 def test_every_student_endpoint_needs_a_session(client):
@@ -516,7 +516,7 @@ def test_a_failed_judge_is_a_502_with_a_message(stud, monkeypatch):
         raise service.llm.LLMError("down")
     monkeypatch.setattr(GS, "judge_description", boom)
     r = stud.post(f"/api/guides/class-10/stations/{first_text_station(stud)}/check", json={"description": "carpal bones"})
-    assert r.status_code == 502 and set(r.json()) == {"error"}
+    assert r.status_code == 502 and set(r.json()) - {"request_id"} == {"error"}
 
 
 def test_lecture_notes_stations_have_the_same_shape(stud):
@@ -573,7 +573,7 @@ def test_an_open_quiz_never_carries_the_key_the_explanations_or_the_evidence(stu
     latest = stud.get("/api/quiz/latest")
     assert latest.json() == {"id": qid, "status": "open", "length": 5, "answered": 1} and not any(s in latest.text for s in SECRETS)
     early = stud.get(f"/api/quiz/{qid}/results")
-    assert early.status_code == 409 and set(early.json()) == {"error"} and not any(s in early.text for s in SECRETS)
+    assert early.status_code == 409 and set(early.json()) - {"request_id"} == {"error"} and not any(s in early.text for s in SECRETS)
     assert sv.leaks(body) == []
 
 
@@ -672,7 +672,7 @@ def test_building_a_quiz_runs_as_a_job_with_progress(stud, monkeypatch):
     assert set(mid) == {"done", "have", "requested", "note", "result"} and mid["done"] is False and mid["result"] is None
     assert mid["have"] == 2 and mid["requested"] == 5 and mid["note"] == "Reusing 2 saved questions"
     busy = stud.post("/api/quiz/build", json={"mode": "topic", "topic": "carpal tunnel", "n": 5})
-    assert busy.status_code == 409 and set(busy.json()) == {"error"}              # one build at a time
+    assert busy.status_code == 409 and set(busy.json()) - {"request_id"} == {"error"}              # one build at a time
     gate.set()
     done = wait_for(stud, jid)
     assert done["done"] is True and set(done["result"]) == {"status", "reason", "quiz_id", "have", "requested", "message"}
@@ -749,7 +749,7 @@ def test_students_get_403_on_every_instructor_endpoint(stud):
              ("post", "/api/admin/preview/exit", None))
     for method, path, body in calls:
         r = getattr(stud, method)(path, **({"json": body} if body is not None else {}))
-        assert r.status_code == 403 and set(r.json()) == {"error"}, path
+        assert r.status_code == 403 and set(r.json()) - {"request_id"} == {"error"}, path
 
 
 def test_stats(prof, report):

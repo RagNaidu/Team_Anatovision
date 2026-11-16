@@ -318,3 +318,124 @@ def test_ready_is_503_when_the_gateway_check_fails(system, monkeypatch):
     monkeypatch.setattr(llm, "probe", lambda c, models, timeout=8.0: [{"model": models[0], "ok": False, "seconds": 2.0, "error": "x"}])
     r = client.get("/api/ready")
     assert r.status_code == 503 and r.json()["checks"]["gateway"] is False
+
+
+# ---- 7. request logging -------------------------------------------------------------------------------------------------
+
+@pytest.fixture
+def logged(system, caplog, monkeypatch):
+    client, app, tmp = system
+    monkeypatch.setattr(startup, "configure_logging", lambda: None)
+    logging.getLogger("anatovision").propagate = True
+    caplog.set_level(logging.INFO, logger="anatovision.request")
+
+    def lines():
+        return [json.loads(r.getMessage()) for r in caplog.records if r.name == "anatovision.request"]
+    return client, lines
+
+
+def test_every_response_has_a_request_id_and_it_is_logged(logged):
+    client, lines = logged
+    r = client.get("/api/health")
+    rid = r.headers["x-request-id"]
+    assert len(rid) >= 8 and lines()[-1]["request_id"] == rid
+
+
+def test_the_log_line_has_only_the_allowed_fields_and_a_path_template(logged):
+    client, lines = logged
+    client.get("/api/chats/secretchatid123?q=my+private+question", cookies={"anatovision_session": "sessiontoken-abc"})
+    line = lines()[-1]
+    assert set(line) == {"event", "request_id", "method", "path", "status", "duration_ms", "role"}
+    assert line["path"] == "/api/chats/{chat_id}" and line["method"] == "GET" and line["status"] == 401 and line["role"] == "anonymous"
+    blob = json.dumps(line)
+    for leaked in ("secretchatid123", "private", "sessiontoken", "?"):
+        assert leaked not in blob
+
+
+def test_an_unknown_path_is_logged_as_unmatched_not_as_the_raw_url(logged):
+    client, lines = logged
+    r = client.get("/api/no/such/thing-with-a-user-name-alice")
+    assert r.status_code == 404 and lines()[-1]["path"] == "(unmatched)" and "alice" not in json.dumps(lines()[-1])
+
+
+def test_the_log_records_the_role_not_the_username(logged, monkeypatch, system):
+    client, lines = logged
+    r = client.post("/api/auth/login", json={"username": "p", "password": "a-long-enough-password"})
+    assert r.status_code == 200
+    client.get("/api/auth/me")
+    line = lines()[-1]
+    assert line["role"] == "instructor" and line["path"] == "/api/auth/me"
+    assert '"p"' not in json.dumps(lines()) and "a-long-enough-password" not in json.dumps(lines())
+
+
+def test_error_json_carries_the_same_request_id_as_the_header(logged):
+    client, lines = logged
+    r = client.get("/api/auth/me")
+    assert r.status_code == 401 and r.json()["request_id"] == r.headers["x-request-id"] == lines()[-1]["request_id"]
+
+
+def test_a_good_client_request_id_is_reused_and_a_bad_one_is_replaced(logged):
+    client, lines = logged
+    assert client.get("/api/health", headers={"X-Request-ID": "proxy-id-12345"}).headers["x-request-id"] == "proxy-id-12345"
+    bad = client.get("/api/health", headers={"X-Request-ID": 'x" , "role": "instructor'}).headers["x-request-id"]
+    assert bad != 'x" , "role": "instructor' and len(bad) == 16
+    assert client.get("/api/health", headers={"X-Request-ID": "short"}).headers["x-request-id"] != "short"
+
+
+def test_request_log_can_be_switched_off_and_the_header_stays(logged, monkeypatch):
+    client, lines = logged
+    n = len(lines())
+    monkeypatch.setenv("REQUEST_LOG", "off")
+    r = client.get("/api/health")
+    assert len(lines()) == n and "x-request-id" in r.headers
+
+
+def test_a_500_is_logged_with_its_id_and_the_error_has_no_detail(logged, system):
+    client, app, _ = system
+
+    @app.get("/api/_boom")
+    def boom():
+        raise RuntimeError("secret detail")
+    c = TestClient(app, raise_server_exceptions=False)
+    r = c.get("/api/_boom")
+    assert r.status_code == 500 and "secret" not in r.text and r.json()["request_id"] == r.headers["x-request-id"]
+
+
+def test_the_timing_log_is_off_by_default():
+    import os
+    assert not os.environ.get("API_TIMING_LOG")      # records question text: only for a measured session
+
+
+# ---- 8. proxy readiness -------------------------------------------------------------------------------------------------
+
+def _login_app(monkeypatch, tmp_path, trusted):
+    from uvicorn.middleware.proxy_headers import ProxyHeadersMiddleware
+    from app_api.routers import auth as auth_router
+    monkeypatch.setenv("APP_ENV", "development")
+    monkeypatch.setenv("LOGIN_IP_MAX", "2")
+    monkeypatch.setenv("ANATOVISION_API_SESSIONS_PATH", str(tmp_path / "sessions.db"))
+    monkeypatch.setattr(auth, "USERS_PATH", tmp_path / "users.json")
+    auth.save_users({"p": auth.new_record("P", "professor", "a-long-enough-password")})
+    auth_router._fails.clear()
+    auth._fails.clear()
+    app = create_app(warm_runtime=False)
+    return ProxyHeadersMiddleware(app, trusted_hosts=trusted)
+
+
+def _fail(client, xff, username):
+    return client.post("/api/auth/login", json={"username": username, "password": "wrong-password-x"}, headers={"X-Forwarded-For": xff}).status_code
+
+
+def test_with_proxy_headers_trusted_two_clients_have_separate_login_counters(monkeypatch, tmp_path):
+    """uvicorn --proxy-headers --forwarded-allow-ips=127.0.0.1: the nginx on the same machine is trusted, so request.client.host is the real client."""
+    client = TestClient(_login_app(monkeypatch, tmp_path, "127.0.0.1"), client=("127.0.0.1", 50000))
+    assert [_fail(client, "203.0.113.5", f"u{i}") for i in range(3)] == [401, 401, 429]        # client A is blocked after LOGIN_IP_MAX failures
+    assert _fail(client, "198.51.100.9", "other") == 401                                           # client B has its own counter
+    assert _fail(client, "203.0.113.5", "again") == 429                                            # and A is still blocked
+
+
+def test_without_proxy_headers_all_clients_share_the_proxys_address(monkeypatch, tmp_path):
+    """The reason for the flag: without it every student looks like 127.0.0.1 and ONE bad actor blocks everybody."""
+    client = TestClient(_login_app(monkeypatch, tmp_path, "10.9.9.9"), client=("127.0.0.1", 50000))   # the peer is not trusted: header ignored
+    assert [_fail(client, "203.0.113.5", f"u{i}") for i in range(2)] == [401, 401]
+    assert _fail(client, "198.51.100.9", "other") == 429

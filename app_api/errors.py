@@ -14,7 +14,11 @@ class ApiError(Exception):
         self.status, self.message = status, message
 
 
-def respond(status, message):
+def respond(status, message, request=None):
+    """{"error": message}; with the request, also {"request_id"} and an X-Request-ID header (so a student can quote it to support)."""
+    rid = (request.scope.get("state") or {}).get("request_id", "") if request is not None else ""
+    if rid:
+        return JSONResponse({"error": message, "request_id": rid}, status_code=status, headers={"X-Request-ID": rid})
     return JSONResponse({"error": message}, status_code=status)
 
 
@@ -42,19 +46,19 @@ def validation_message(exc):
 
 def install(app: FastAPI):
     @app.exception_handler(ApiError)
-    async def _api(_: Request, exc: ApiError):
-        return respond(exc.status, exc.message)
+    async def _api(request: Request, exc: ApiError):
+        return respond(exc.status, exc.message, request)
 
     @app.exception_handler(StarletteHTTPException)
-    async def _http(_: Request, exc: StarletteHTTPException):
+    async def _http(request: Request, exc: StarletteHTTPException):
         return respond(exc.status_code, exc.detail if isinstance(exc.detail, str) and exc.status_code not in (404, 405) else
-                       GENERIC.get(exc.status_code, "Something went wrong."))
+                       GENERIC.get(exc.status_code, "Something went wrong."), request)
 
     @app.exception_handler(RequestValidationError)
-    async def _validation(_: Request, exc: RequestValidationError):
-        return respond(422, validation_message(exc))
+    async def _validation(request: Request, exc: RequestValidationError):
+        return respond(422, validation_message(exc), request)
 
     @app.exception_handler(Exception)
-    async def _unexpected(_: Request, exc: Exception):
+    async def _unexpected(request: Request, exc: Exception):
         log.exception("unhandled error")
-        return respond(500, "Something went wrong on our side. Please try again.")
+        return respond(500, "Something went wrong on our side. Please try again.", request)

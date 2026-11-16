@@ -18,7 +18,7 @@ if str(ROOT) not in sys.path:
 from fastapi import FastAPI, Request  # noqa: E402
 from fastapi.middleware.cors import CORSMiddleware  # noqa: E402
 
-from app_api import config, errors, startup  # noqa: E402
+from app_api import config, errors, requestlog, startup  # noqa: E402
 from app_api.routers import admin, ask, auth, bank, chats, guide, guide_admin, notes, quiz, system  # noqa: E402
 
 UNSAFE = ("POST", "PUT", "PATCH", "DELETE")
@@ -99,12 +99,13 @@ def create_app(warm_runtime=True):
         """Writes must come from this site (or the dev server): a browser sends Origin on cross-site requests, and the cookie is SameSite=Lax too."""
         origin = request.headers.get("origin")
         if request.method in UNSAFE and origin and origin not in allowed_origins and urlparse(origin).netloc != request.headers.get("host"):
-            return errors.respond(403, "That request came from another site, so it was not accepted.")
+            return errors.respond(403, "That request came from another site, so it was not accepted.", request)
         response = await call_next(request)
         response.headers.setdefault("Cache-Control", "no-store")
         response.headers.setdefault("X-Content-Type-Options", "nosniff")
         return response
 
+    app.add_middleware(requestlog.RequestLogMiddleware)       # added last = outermost of ours: it times everything and tags every response
     _hook_reload(app)
     for module in (system, auth, chats, ask, guide, quiz, admin, notes, bank, guide_admin):
         app.include_router(module.router, prefix="/api")

@@ -83,6 +83,7 @@ def current(request: Request, store: SessionStore = Depends(sessions)) -> Ctx:
         student = user
     elif preview:
         student = preview_student(preview["profile"])
+    request.state.role = "instructor" if user["role"] == "professor" else "student"      # read by the request log (a role, never a name)
     return Ctx(token, user, student, bool(preview), student["name"] if preview and student else "", store, sess["cost"])
 
 

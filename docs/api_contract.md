@@ -1,7 +1,7 @@
 # AnatoVision API contract (single source of truth for backend and front end)
 
 Base path: /api. JSON everywhere. Auth uses an httpOnly session cookie (12 h), so a reload does NOT sign the user out. In development, Vite proxies /api to http://localhost:8000 (same origin).
-Errors: every non-2xx response is {error: string} where error is a message fit to show the user.
+Errors: every non-2xx response is {error: string, request_id?: string} where error is a message fit to show the user and request_id equals the X-Request-ID response header (every response has one; quote it to support). A client X-Request-ID of 8-64 characters [A-Za-z0-9_-] is reused.
 
 ## System (no sign-in; never a secret)
 - GET /api/health → {"status": "ok"}. The process is up. Touches no database, file or model.
