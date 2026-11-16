@@ -16,6 +16,14 @@ def sessions_path():
     return Path(os.environ.get("ANATOVISION_API_SESSIONS_PATH") or ROOT / "data" / "api_sessions.db")
 
 
+VERSION = "1.0"
+
+
+def production():
+    """APP_ENV=production turns on the startup checks (app_api/startup.py), hides the API docs and stops the Anthropic code paths."""
+    return os.environ.get("APP_ENV", "development").strip().lower() == "production"
+
+
 def development():
     """CORS for the Vite dev server exists only while APP_ENV is 'development' (the default)."""
     return os.environ.get("APP_ENV", "development").strip().lower() == "development"

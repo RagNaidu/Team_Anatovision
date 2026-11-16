@@ -1,0 +1,130 @@
+"""Production startup checks and the one-time, secret-free configuration log.
+
+APP_ENV=production refuses to start (ProductionConfigError) when a setting is unsafe. Nothing here ever prints or logs a key, a
+password or a full URL: secrets are reported only as "set" or "unset", the gateway only as its host name.
+"""
+import json
+import logging
+import os
+import sys
+from pathlib import Path
+from urllib.parse import urlparse
+
+from dotenv import load_dotenv
+
+from app_api import config
+
+ROOT = Path(__file__).resolve().parents[1]
+log = logging.getLogger("anatovision.startup")
+
+
+class ProductionConfigError(RuntimeError):
+    """str(exc) lists every unsafe setting by variable NAME, with what to change. It never contains a value that could be a secret."""
+
+
+def _env(name, default=""):
+    return (os.environ.get(name) or default).strip()
+
+
+def _truthy(name, default="0"):
+    return _env(name, default).lower() in ("1", "true", "yes", "on")
+
+
+def problems():
+    """-> list of plain sentences, empty when the settings are fit for production. Only meaningful when APP_ENV=production."""
+    load_dotenv(ROOT / ".env")
+    found = []
+    if _env("LLM_PROVIDER", "bullsai").lower() != "bullsai":
+        found.append("LLM_PROVIDER must be bullsai (or unset). Only BullsAI is allowed in production.")
+    if _env("QUIZ_LLM_PROVIDER", "bullsai").lower() != "bullsai":
+        found.append("QUIZ_LLM_PROVIDER must be bullsai or unset. Only BullsAI is allowed in production.")
+    if not _truthy("API_COOKIE_SECURE"):
+        found.append("API_COOKIE_SECURE must be 1 (the session cookie must be Secure behind HTTPS).")
+    if _env("ANATOVISION_DEMO", "1").lower() not in ("0", "false", "no", "off"):
+        found.append("ANATOVISION_DEMO must be 0 (it defaults to 1, which shows the demo-login notice).")
+    for name in ("BULLSAI_API_KEY", "BULLSAI_BASE_URL"):
+        if not _env(name):
+            found.append(f"{name} must be set.")
+    if _env("TAVILY_API_KEY") and not _truthy("WEB_FALLBACK_TAVILY_OK"):
+        found.append("TAVILY_API_KEY must be unset (a new outside service). If it is approved, set WEB_FALLBACK_TAVILY_OK=1.")
+    return found
+
+
+def check_production():
+    """Raise ProductionConfigError when APP_ENV=production and a setting is unsafe. Does nothing in development."""
+    if not config.production():
+        return
+    found = problems()
+    if found:
+        raise ProductionConfigError("Refusing to start with APP_ENV=production:\n  - " + "\n  - ".join(found)
+                                    + "\nFix these environment variables (see docs/DEPLOY.md) and start again.")
+
+
+def _host(url):
+    try:
+        return urlparse(url).hostname or "invalid"
+    except ValueError:
+        return "invalid"
+
+
+def effective_config():
+    """The settings in effect, safe to log: names and non-secret values; keys only as "set"/"unset"; the gateway only as its host."""
+    from src import llm
+    load_dotenv(ROOT / ".env")
+    return {
+        "app_env": _env("APP_ENV", "development").lower(),
+        "llm_provider": llm.provider(),
+        "quiz_llm_provider": _env("QUIZ_LLM_PROVIDER", "bullsai").lower(),
+        "model": llm.default_model(),
+        "rewrite_model": llm.rewrite_model(),
+        "verifier_model": _env("BULLSAI_VERIFIER_MODEL", "openai/gpt-oss-120b"),
+        "gateway_host": _host(_env("BULLSAI_BASE_URL")),
+        "bullsai_api_key": "set" if _env("BULLSAI_API_KEY") else "unset",
+        "tavily_api_key": "set" if _env("TAVILY_API_KEY") else "unset",
+        "cookie_secure": _truthy("API_COOKIE_SECURE"),
+        "demo": _env("ANATOVISION_DEMO", "1").lower() not in ("0", "false", "no", "off"),
+        "login_ip_max": config.login_ip_limit(),
+        "chat_retention_days": _env("CHAT_RETENTION_DAYS", "90"),
+        "helper_cache_seconds": _env("HELPER_CACHE_SECONDS", "120"),
+        "rerank": _env("RERANK", "on").lower(),
+        "web_fallback": _env("WEB_FALLBACK", "on").lower(),
+        "web_allow_wikipedia": _env("WEB_ALLOW_WIKIPEDIA", "on").lower(),
+        "ready_check_gateway": _truthy("READY_CHECK_GATEWAY"),
+        "api_timing_log": "on (records question text)" if _env("API_TIMING_LOG") else "off",
+        "request_log": _env("REQUEST_LOG", "on").lower(),
+    }
+
+
+def configure_logging():
+    """JSON lines on stdout for the anatovision.* loggers (once). uvicorn keeps its own access log."""
+    base = logging.getLogger("anatovision")
+    if getattr(base, "_configured", False):
+        return
+    handler = logging.StreamHandler(sys.stdout)
+    handler.setFormatter(logging.Formatter("%(message)s"))
+    base.addHandler(handler)
+    base.setLevel(logging.INFO)
+    base.propagate = False
+    base._configured = True
+
+
+def log_config():
+    """One line at startup with the effective, non-secret configuration."""
+    configure_logging()
+    log.info(json.dumps({"event": "startup_config", **effective_config()}, sort_keys=True))
+
+
+DEMO_USERNAMES = ("inglis", "student1", "student2")
+
+
+def warn_demo_accounts():
+    """Production only: a log WARNING (not a refusal) when the users file still holds the demo usernames. Names only, never a password."""
+    if not config.production():
+        return []
+    from src import auth
+    present = [u for u in DEMO_USERNAMES if u in auth.load_users()]
+    if present:
+        configure_logging()
+        log.warning(json.dumps({"event": "demo_accounts_present", "usernames": present,
+                                "advice": "delete or change the password of these accounts before the launch"}))
+    return present

@@ -59,9 +59,20 @@ class LLMResult:
         return {"input_tokens": self.input_tokens, "output_tokens": self.output_tokens}
 
 
-def provider():
+def production():
+    """APP_ENV=production: BullsAI is the only provider. The Anthropic branches below cannot be reached (they are kept only until the launch is over)."""
+    load_dotenv(ROOT / ".env")
+    return (os.environ.get("APP_ENV") or "development").strip().lower() == "production"
+
+
+def requested_provider():
+    """What LLM_PROVIDER asks for (the startup check in app_api/startup.py compares this with "bullsai")."""
     load_dotenv(ROOT / ".env")
     return (os.environ.get("LLM_PROVIDER") or "bullsai").strip().lower()
+
+
+def provider():
+    return "bullsai" if production() else requested_provider()
 
 
 def default_model():
@@ -320,7 +331,7 @@ def quiz_backend(rt):
     claude-sonnet-5-5) and QUIZ_VERIFIER_MODEL (default claude-opus-5-5): two different models, so the independent check stays independent.
     Anything else keeps the runtime's BullsAI client and models. Keys are read from .env and never printed."""
     load_dotenv(ROOT / ".env")
-    if (os.environ.get("QUIZ_LLM_PROVIDER") or "").strip().lower() == "anthropic":
+    if not production() and (os.environ.get("QUIZ_LLM_PROVIDER") or "").strip().lower() == "anthropic":      # never in production
         global _QUIZ_CLIENT
         if _QUIZ_CLIENT is None:
             import anthropic

@@ -99,10 +99,38 @@ def _say(text):
     print(text, flush=True)
 
 
+class SeedError(RuntimeError):
+    """Production has no users file and no bootstrap account was given. str(exc) says what to set; it never contains a password."""
+
+
+def _production():
+    return (os.environ.get("APP_ENV") or "development").strip().lower() == "production"
+
+
+def _seed_production():
+    """APP_ENV=production never creates demo accounts and never prints a password. The first start needs ONE professor account from the
+    environment: BOOTSTRAP_PROFESSOR_USERNAME and BOOTSTRAP_PROFESSOR_PASSWORD (checked by the password rules). The professor adds students in
+    the app. Remove both variables after the first start."""
+    username = (os.environ.get("BOOTSTRAP_PROFESSOR_USERNAME") or "").strip()
+    password = os.environ.get("BOOTSTRAP_PROFESSOR_PASSWORD") or ""
+    if not username or not password:
+        raise SeedError(f"{USERS_PATH} does not exist and APP_ENV=production creates no demo accounts. Set BOOTSTRAP_PROFESSOR_USERNAME and "
+                        "BOOTSTRAP_PROFESSOR_PASSWORD (at least 10 characters) for the first start, start once, then remove both variables.")
+    try:
+        check_password_rules(password, username=username)
+    except ValueError as exc:                           # name the variable, never echo its value
+        raise SeedError(f"BOOTSTRAP_PROFESSOR_PASSWORD is not usable: {exc}") from None
+    save_users({username: new_record(username, "professor", password)})
+    return True
+
+
 def ensure_seed(announce=_say):
-    """Create the first accounts if data/users.json does not exist. Returns True if it seeded."""
+    """Create the first accounts if data/users.json does not exist. Returns True if it seeded.
+    Development: demo accounts, passwords printed once. Production: one professor from BOOTSTRAP_PROFESSOR_*, nothing printed (see above)."""
     if Path(USERS_PATH).exists():
         return False
+    if _production():
+        return _seed_production()
     given_prof, given_stud = os.environ.get("DEMO_PROFESSOR_PASSWORD"), os.environ.get("DEMO_STUDENT_PASSWORD")
     for var, given in (("DEMO_PROFESSOR_PASSWORD", given_prof), ("DEMO_STUDENT_PASSWORD", given_stud)):
         if given:

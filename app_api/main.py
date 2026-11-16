@@ -2,6 +2,8 @@
 
 The contract is docs/api_contract.md; docs/openapi.json is exported from this app by scripts/export_openapi.py.
 """
+import json
+import logging
 import os
 import sys
 import threading
@@ -16,7 +18,7 @@ if str(ROOT) not in sys.path:
 from fastapi import FastAPI, Request  # noqa: E402
 from fastapi.middleware.cors import CORSMiddleware  # noqa: E402
 
-from app_api import config, errors  # noqa: E402
+from app_api import config, errors, startup  # noqa: E402
 from app_api.routers import admin, ask, auth, bank, chats, guide, guide_admin, notes, quiz  # noqa: E402
 
 UNSAFE = ("POST", "PUT", "PATCH", "DELETE")
@@ -44,13 +46,14 @@ async def lifespan(app: FastAPI):
         ttlcache.configure(int(os.environ.get("HELPER_CACHE_SECONDS", "120")))       # identical rewrite/rerank calls within 2 minutes are not repeated
     except ValueError:
         ttlcache.configure(120)
-    users.ensure_seed()                                    # prints generated demo passwords once, only if data/users.json does not exist
-    try:
-        chat_store.ChatStore().purge()
-        guide_store.GuideStore().purge()
-        quiz_store.QuizStore().purge()
-    except Exception:
-        pass
+    startup.log_config()
+    users.ensure_seed()                                    # development: demo accounts, passwords printed once. production: see src/auth.ensure_seed
+    startup.warn_demo_accounts()
+    for store in (chat_store.ChatStore, guide_store.GuideStore, quiz_store.QuizStore):   # drop what is older than CHAT_RETENTION_DAYS (default 90)
+        try:
+            store().purge()
+        except Exception as exc:
+            logging.getLogger("anatovision.startup").warning(json.dumps({"event": "purge_failed", "store": store.__name__, "error": type(exc).__name__}))
     if getattr(app.state, "warm_runtime", True):
         threading.Thread(target=warm, args=(app,), daemon=True, name="warm-runtime").start()
     yield
@@ -78,7 +81,10 @@ def _hook_reload(app):
 
 
 def create_app(warm_runtime=True):
-    app = FastAPI(title="AnatoVision API", version="1.0", lifespan=lifespan, docs_url="/api/docs", openapi_url="/api/openapi.json",
+    startup.check_production()                             # APP_ENV=production: refuse to start on an unsafe setting (raises with a clear message)
+    hidden = config.production()                           # no /api/docs or /api/openapi.json in production
+    app = FastAPI(title="AnatoVision API", version=config.VERSION, lifespan=lifespan,
+                  docs_url=None if hidden else "/api/docs", openapi_url=None if hidden else "/api/openapi.json",
                   redoc_url=None, description="See docs/api_contract.md. Errors are always {\"error\": string}.")
     app.state.warm_runtime = warm_runtime
     errors.install(app)
