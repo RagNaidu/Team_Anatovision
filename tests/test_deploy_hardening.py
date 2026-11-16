@@ -108,16 +108,20 @@ def test_effective_config_has_no_secret_and_gateway_only_as_host(prod):
     assert cfg["bullsai_api_key"] == "set" and cfg["tavily_api_key"] == "set" and cfg["gateway_host"] == "gateway.example.test"
 
 
-def test_the_config_is_logged_once_at_startup(prod, caplog):
+def test_the_config_is_logged_once_at_startup(prod):
     prod.setenv("BULLSAI_API_KEY", "super-secret-key-123")
     auth.save_users({"dringlis": auth.new_record("Dr", "professor", "a-long-enough-password")})
     app = create_app(warm_runtime=False)
-    prod.setattr(startup, "configure_logging", lambda: None)      # the stdout handler is global; caplog listens on the root logger
-    logging.getLogger("anatovision").propagate = True
-    with caplog.at_level(logging.INFO, logger="anatovision.startup"):
-        with TestClient(app):
-            pass
-    lines = [r.getMessage() for r in caplog.records if '"startup_config"' in r.getMessage()]
+    prod.setattr(startup, "configure_logging", lambda: None)
+
+    class Spy:
+        lines = []
+        info = classmethod(lambda cls, msg: cls.lines.append(msg))
+        warning = classmethod(lambda cls, msg: None)
+    prod.setattr(startup, "log", Spy)
+    with TestClient(app):
+        pass
+    lines = [m for m in Spy.lines if '"startup_config"' in m]
     assert len(lines) == 1 and "super-secret-key-123" not in lines[0]
     assert json.loads(lines[0])["app_env"] == "production"
 
