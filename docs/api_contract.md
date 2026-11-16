@@ -3,6 +3,11 @@
 Base path: /api. JSON everywhere. Auth uses an httpOnly session cookie (12 h), so a reload does NOT sign the user out. In development, Vite proxies /api to http://localhost:8000 (same origin).
 Errors: every non-2xx response is {error: string} where error is a message fit to show the user.
 
+## System (no sign-in; never a secret)
+- GET /api/health → {"status": "ok"}. The process is up. Touches no database, file or model.
+- GET /api/ready → 200 {"ready": true, "checks": {"searcher", "databases", "index", "users": bool}} or 503 {"error": "Not ready: …", "ready": false, "checks": {…}}. With READY_CHECK_GATEWAY=1 the checks also hold "gateway" (2 s, cached 60 s).
+- GET /api/meta → {"ask_status": true, "version": "1.0"}. The front end reads this once (it used to probe /api/openapi.json, which is hidden when APP_ENV=production, as are /api/docs and /api/redoc).
+
 ## Auth
 - POST /api/auth/login {username, password} → {user: {id, name, role: "student" | "instructor"}}. Wrong login → 401 {error}.
 - POST /api/auth/logout → {ok: true}

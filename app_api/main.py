@@ -19,7 +19,7 @@ from fastapi import FastAPI, Request  # noqa: E402
 from fastapi.middleware.cors import CORSMiddleware  # noqa: E402
 
 from app_api import config, errors, startup  # noqa: E402
-from app_api.routers import admin, ask, auth, bank, chats, guide, guide_admin, notes, quiz  # noqa: E402
+from app_api.routers import admin, ask, auth, bank, chats, guide, guide_admin, notes, quiz, system  # noqa: E402
 
 UNSAFE = ("POST", "PUT", "PATCH", "DELETE")
 
@@ -106,7 +106,7 @@ def create_app(warm_runtime=True):
         return response
 
     _hook_reload(app)
-    for module in (auth, chats, ask, guide, quiz, admin, notes, bank, guide_admin):
+    for module in (system, auth, chats, ask, guide, quiz, admin, notes, bank, guide_admin):
         app.include_router(module.router, prefix="/api")
     return app
 

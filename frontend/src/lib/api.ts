@@ -5,6 +5,7 @@ import type {
   AdminStats, AskBody, AskStatus, BodyTip, GuideBodyType, ChatDetail, ChatSummary, GuideHistoryItem, GuideSummary, Me, Message, OpenQuiz, QuestionPage, QuizBuildBody, QuizHistoryItem,
   BankDetail, BankData, BankFilters, BankImportPreview, BankImportResult, BankList, AnnGuide, Explanation, Mark, MarkKind, NoteAudit, NoteChange, NoteDetail, NoteDiff, NoteFilters, NoteList, NoteVersion, QuizJob, QuizLatest, QuizResults, ReviewPage, Scope, Station, StationCheck, Student, User, WebQuizPage,
 } from "./types";
+import { askStatusOffered } from "./meta";
 
 export const USE_MOCK: boolean = String(import.meta.env.VITE_USE_MOCK ?? "true") !== "false";
 const BASE: string = String(import.meta.env.VITE_API_URL ?? "").replace(/\/$/, "");
@@ -75,13 +76,13 @@ async function http<T>(method: string, path: string, body?: unknown, extra?: { h
 const mock = () => import("./mock");
 
 // ---- Ask progress (Step D). The stages shown are the real ones reported by GET /api/ask/status/{request_id}.
-// Whether the backend has the endpoint is read ONCE from its OpenAPI document, so no failing request ever reaches the console.
+// Whether the backend has the endpoint is read ONCE from GET /api/meta (the OpenAPI document is hidden in production), so no failing request ever reaches the console.
 let statusAvailable: Promise<boolean> | null = null;
 export function askStatusAvailable(): Promise<boolean> {
   if (USE_MOCK) return Promise.resolve(true);
-  statusAvailable ??= fetch(`${BASE}/api/openapi.json`, { credentials: "include" })
+  statusAvailable ??= fetch(`${BASE}/api/meta`, { credentials: "include" })
     .then((r) => (r.ok ? r.json() : null))
-    .then((j) => Boolean(j && j.paths && Object.keys(j.paths).some((p) => p.startsWith("/api/ask/status"))))
+    .then((j) => askStatusOffered(j))
     .catch(() => false);
   return statusAvailable;
 }

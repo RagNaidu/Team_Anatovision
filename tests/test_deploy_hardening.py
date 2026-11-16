@@ -205,3 +205,116 @@ def test_startup_purge_uses_chat_retention_days(monkeypatch, tmp_path):
     with TestClient(create_app(warm_runtime=False)):
         pass
     assert [n for n, _ in seen] == ["chat", "guide", "quiz"]      # each store purges, and with days=None they all use retention_days()
+
+
+# ---- 3 and 4. meta, health, ready ---------------------------------------------------------------------------------------
+
+@pytest.fixture
+def system(monkeypatch, tmp_path):
+    """An app whose databases, index and users file are temporary and complete; each test then breaks one thing."""
+    import sqlite3
+    from src import notes_manager
+    from src.retrieval import search
+    monkeypatch.setenv("APP_ENV", "development")
+    monkeypatch.setenv("READY_CHECK_GATEWAY", "")
+    monkeypatch.setenv("ANATOVISION_API_SESSIONS_PATH", str(tmp_path / "sessions.db"))
+    monkeypatch.setattr(notes_manager, "DB_PATH", tmp_path / "notes_manager.db")
+    (tmp_path / "chroma").mkdir()
+    (tmp_path / "chunks.jsonl").write_text("{}\n")
+    monkeypatch.setattr(search, "CHUNKS_PATH", tmp_path / "chunks.jsonl")
+    monkeypatch.setattr(search, "CHROMA_DIR", tmp_path / "chroma")
+    monkeypatch.setattr(auth, "USERS_PATH", tmp_path / "users.json")
+    auth.save_users({"p": auth.new_record("P", "professor", "a-long-enough-password")})
+    sqlite3.connect(tmp_path / "default_chats.db").close()
+    from app_api.routers import system as S
+    S._gateway.update(at=0.0, ok=None)
+
+    class Rt:
+        searcher, client, model = object(), None, "m"
+    app = create_app(warm_runtime=False)
+    app.state.runtime = Rt()
+    return TestClient(app), app, tmp_path
+
+
+def test_meta_has_the_ask_status_flag_and_no_secret(system):
+    client = system[0]
+    body = client.get("/api/meta").json()
+    assert body == {"ask_status": True, "version": config.VERSION}
+
+
+def test_health_needs_no_session_and_touches_nothing(system, monkeypatch):
+    client = system[0]
+    from app_api.routers import system as S
+    monkeypatch.setattr(S, "readiness", lambda app: (_ for _ in ()).throw(AssertionError("health must not check anything")))
+    monkeypatch.setattr(S, "database_paths", lambda: (_ for _ in ()).throw(AssertionError("no database")))
+    r = client.get("/api/health")
+    assert r.status_code == 200 and r.json() == {"status": "ok"}
+
+
+def test_ready_is_200_when_everything_is_there(system):
+    r = system[0].get("/api/ready")
+    assert r.status_code == 200 and r.json()["ready"] is True
+    assert set(r.json()["checks"]) == {"searcher", "databases", "index", "users"}
+
+
+def test_ready_is_503_while_the_searcher_is_not_loaded(system):
+    client, app, _ = system
+    app.state.runtime = None
+    r = client.get("/api/ready")
+    assert r.status_code == 503 and r.json()["checks"]["searcher"] is False and "searcher" in r.json()["error"]
+
+
+def test_ready_is_503_when_the_index_is_missing(system):
+    client, _, tmp = system
+    (tmp / "chunks.jsonl").unlink()
+    r = client.get("/api/ready")
+    assert r.status_code == 503 and r.json()["checks"]["index"] is False
+
+
+def test_ready_is_503_when_a_database_is_not_a_database(system):
+    client, _, tmp = system
+    (tmp / "default_chats.db").write_bytes(b"this is not sqlite" * 50)
+    r = client.get("/api/ready")
+    assert r.status_code == 503 and r.json()["checks"]["databases"] is False
+
+
+def test_ready_is_503_without_the_users_file(system):
+    client, _, tmp = system
+    (tmp / "users.json").unlink()
+    assert client.get("/api/ready").status_code == 503
+
+
+def test_ready_does_not_ask_the_gateway_unless_the_flag_is_on(system, monkeypatch):
+    from app_api.routers import system as S
+    monkeypatch.setattr(S, "gateway_ok", lambda rt, now=None: (_ for _ in ()).throw(AssertionError("gateway asked")))
+    assert system[0].get("/api/ready").status_code == 200
+
+
+def test_ready_gateway_check_is_cached_for_60_seconds(system, monkeypatch):
+    client, app, _ = system
+    monkeypatch.setenv("READY_CHECK_GATEWAY", "1")
+    calls = []
+
+    class Client:
+        def with_options(self, **kw):
+            return self
+
+    app.state.runtime.client = Client()
+    from app_api.routers import system as S
+    monkeypatch.setattr(llm, "probe", lambda c, models, timeout=8.0: calls.append(timeout) or [{"model": models[0], "ok": True, "seconds": 0.0, "error": ""}])
+    r = client.get("/api/ready")
+    assert r.status_code == 200 and r.json()["checks"]["gateway"] is True
+    client.get("/api/ready")
+    assert calls == [S.GATEWAY_TIMEOUT] and S.GATEWAY_TIMEOUT == 2.0          # second call came from the cache
+    S._gateway["at"] -= 61                                                   # the cache expires
+    client.get("/api/ready")
+    assert len(calls) == 2
+
+
+def test_ready_is_503_when_the_gateway_check_fails(system, monkeypatch):
+    client, app, _ = system
+    monkeypatch.setenv("READY_CHECK_GATEWAY", "1")
+    app.state.runtime.client = object()
+    monkeypatch.setattr(llm, "probe", lambda c, models, timeout=8.0: [{"model": models[0], "ok": False, "seconds": 2.0, "error": "x"}])
+    r = client.get("/api/ready")
+    assert r.status_code == 503 and r.json()["checks"]["gateway"] is False
