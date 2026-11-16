@@ -1,0 +1,7 @@
+# Development and tests: everything in production plus the tools below.  pip install -r requirements-dev.txt
+-r requirements.txt
+pytest
+pandas
+streamlit            # the legacy app/ (never deployed)
+anthropic            # only the guarded, non-production paths in src/llm.py
+ocrmac               # macOS only: Apple Vision OCR for the guide-image scripts (src/ocr.py falls back to pytesseract)
