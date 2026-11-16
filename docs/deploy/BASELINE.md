@@ -51,7 +51,7 @@ Playwright not run (not in this step).
 | LLM_EFFORT | src/audit/factcheck.py:581 | medium (CLI only) |
 | ANATOVISION_MARKS_PATH | src/guide_marks.py:20 | data/guide_annotations.db |
 | ANATOVISION_BANK_PATH | src/qbank/store.py:19 | data/question_bank/bank.db |
-Not found by grep but referenced in docs: `.env.example` exists; the exact flag names passed to the web_sources helper (line 49) should be checked at its call sites.
+Completed in Step 2: the `_flag` helper (src/web_sources.py:47) is called with exactly two names, `WEB_FALLBACK` (line 53, default on) and, through `site["env"]` of the single site that has one (line 33), `WEB_ALLOW_WIKIPEDIA` (default on). No other flag goes through it. Added by Step 2: APP_ENV production checks, BOOTSTRAP_PROFESSOR_*, WEB_FALLBACK_TAVILY_OK, READY_CHECK_GATEWAY, REQUEST_LOG (all in docs/DEPLOY.md). Front-end build variables: VITE_USE_MOCK and VITE_API_URL (frontend/src/lib/api.ts:10-11). Also read: NEW_REVISION_FLAGS, FAST_BRIEF_FIX (src/modes/qa.py:280, 522), BULLSAI_RERANK_MODEL.
 
 ### Files the app writes at runtime
 | File | Written by |
