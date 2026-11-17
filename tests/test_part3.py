@@ -4,6 +4,8 @@ import re
 from pathlib import Path
 
 import pytest
+
+from src import verified
 from streamlit.testing.v1 import AppTest
 
 from src import citations as cit
@@ -114,12 +116,12 @@ def test_the_prompt_forbids_meta_language():
 def test_a_report_is_an_open_flag_through_the_existing_flags_function(tmp_path, monkeypatch):
     monkeypatch.setattr(qa, "FLAGS_PATH", tmp_path / "flags.jsonl")
     assert sr.report_error("s1", "walls?", "The walls are six.", ["Lecture 9 > Walls"], sr.REASONS[1], "  not what the notes say  ")
-    (row,) = [json.loads(l) for l in (tmp_path / "flags.jsonl").read_text().splitlines()]
+    (row,) = verified.read_flags()
     assert row["type"] == "student_report" and row["status"] == "open" and row["student"] == "s1"
     assert row["reason"] == sr.REASONS[1] and row["comment"] == "not what the notes say" and row["cites"] == ["Lecture 9 > Walls"]
     with pytest.raises(ValueError):
         sr.report_error("s1", "q", "a", [], "because I said so")
-    assert len((tmp_path / "flags.jsonl").read_text().splitlines()) == 1
+    assert len(verified.read_flags()) == 1
 
 
 def test_student_screens_never_read_the_flags_file():
@@ -147,7 +149,7 @@ def test_reporting_from_the_screen_writes_a_flag_and_says_thanks_without_showing
     at.text_area(key="rc_a1").input("wrong")
     next(b for b in at.button if b.label == "Send report").click().run()
     assert "Thanks, sent to Dr. Inglis." in texts(at) and "SECRET" not in run_student(at)
-    rows = [json.loads(l) for l in qa.FLAGS_PATH.read_text().splitlines()]
+    rows = verified.read_flags()
     mine = [r for r in rows if r["type"] == "student_report" and r["student"] == "s_hand"]
     assert len(mine) == 1 and mine[0]["question"] == "What are the walls?" and mine[0]["reason"] == sr.REASONS[0]
 

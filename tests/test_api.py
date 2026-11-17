@@ -427,12 +427,12 @@ def test_flagging_an_answer_goes_to_the_instructors_queue(world, stud):
     m = ask(stud, "median nerve?", cid).json()
     r = stud.post(f"/api/messages/{m['id']}/flag", json={"reason": "The answer is wrong", "comment": "Check the carpal tunnel."})
     assert r.json() == {"ok": True}
-    flags = verified.read_jsonl(verified.FLAGS_PATH)
+    flags = verified.read_flags()
     assert len(flags) == 1 and flags[0]["type"] == "student_report" and flags[0]["student"] == "stud" and flags[0]["reason"] == "The answer is wrong"
     assert flags[0]["question"] == "median nerve?"
     m2 = ask(stud, "ulnar nerve?", cid).json()
     stud.post(f"/api/messages/{m2['id']}/flag", json={"reason": "Some free text of my own"})
-    second = verified.read_jsonl(verified.FLAGS_PATH)[1]
+    second = verified.read_flags()[1]
     assert second["reason"] == "Something else" and "free text" in second["comment"]
     assert stud.post(f"/api/messages/{cid}:0/flag", json={"reason": "x"}).status_code == 404         # message 0 is the question, not an answer
     assert stud.post("/api/messages/garbage/flag", json={"reason": "x"}).status_code == 404
@@ -880,7 +880,7 @@ def test_preview_acts_as_the_student_and_saves_nothing(world, client, report):
     assert client.get("/api/chats").json() == []
     assert client.post(f"/api/messages/{m.json()['id']}/flag", json={"reason": "The answer is wrong"}).json() == {"ok": True}
     assert chat_store.ChatStore().list_chats("prof") == [] and chat_store.ChatStore().list_chats("other") == []
-    assert verified.read_jsonl(verified.FLAGS_PATH) == []
+    assert verified.read_flags() == []
     kinds = {e["kind"] for e in usage.read_log()}
     assert kinds == {"professor_preview"}                                       # never counted as student usage
     assert usage.summary()["chat"]["questions"] == 0

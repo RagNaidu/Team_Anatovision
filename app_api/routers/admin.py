@@ -121,11 +121,11 @@ def check_item(n, f):
 
 
 def all_checks():
-    return [(n, f) for n, f in enumerate(verified.read_jsonl(verified.FLAGS_PATH), 1) if f.get("type") == "answer_check"]
+    return [(n, f) for n, f in verified.flags_numbered() if f.get("type") == "answer_check"]
 
 
 def all_reports():
-    return [(n, f) for n, f in enumerate(verified.read_jsonl(verified.FLAGS_PATH), 1) if f.get("type") == "student_report"]
+    return [(n, f) for n, f in verified.flags_numbered() if f.get("type") == "student_report"]
 
 
 @router.get("/review", response_model=ReviewList)
@@ -162,23 +162,23 @@ def review_decide(item_id: str, body: ReviewActionIn, ctx: Ctx = Depends(deps.in
         n = int(item_id[3:]) if item_id[3:].isdigit() else 0
         if body.action == "verify":
             raise ApiError(422, "An answer check can only be dismissed (marked as handled). Fix the cause in the notes or the review queue.")
-        flags = verified.read_jsonl(verified.FLAGS_PATH)
-        if not 1 <= n <= len(flags) or flags[n - 1].get("type") != "answer_check":
-            raise ApiError(404, "That item was not found.")
-        if flags[n - 1].get("status") != "open":
+        try:
+            review.close_flag(n, "answer_check")
+        except review.AlreadyHandled:
             raise ApiError(409, "That item was already handled.")
-        review.close_flag(n, "answer_check")
+        except ValueError:
+            raise ApiError(404, "That item was not found.")
         return {"ok": True}
     if item_id.startswith("sr-"):
         n = int(item_id[3:]) if item_id[3:].isdigit() else 0
         if body.action == "verify":
             raise ApiError(422, "A student report can only be dismissed (marked as handled). Fix the cause in the review queue or the notes.")
-        flags = verified.read_jsonl(verified.FLAGS_PATH)
-        if not 1 <= n <= len(flags) or flags[n - 1].get("type") != "student_report":
-            raise ApiError(404, "That report was not found.")
-        if flags[n - 1].get("status") != "open":
+        try:
+            review.close_report(n)
+        except review.AlreadyHandled:
             raise ApiError(409, "That report was already handled.")
-        review.close_report(n)
+        except ValueError:
+            raise ApiError(404, "That report was not found.")
         return {"ok": True}
     item = next((i for i in review.queue() if ident(i["key"]) == item_id), None)
     if item is None:

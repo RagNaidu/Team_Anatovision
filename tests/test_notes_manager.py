@@ -9,6 +9,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
+from tests.state_fakes import seed_fixes
 from src import auth, notes_manager as NM, verified
 from src.ingest import stage as ST
 
@@ -162,12 +163,12 @@ def test_an_existing_live_document_can_be_edited_and_archived_and_the_change_rea
     items = [{"claim_quote": "supplied by the beta artery", "lecture": "Lecture 01 - Alpha", "lecture_id": "L01-alpha", "breadcrumb": "Lecture 01 - Alpha > Alpha > Lobes", "section_path": ["Alpha", "Lobes"],
               "order": 1, "revision": {"status": "unchanged"}}]
     lab["factcheck"].write_text(json.dumps({"issues": items}))
-    verified.write_jsonl(verified.FIXES_PATH, [{"id": "vf-0001", "lecture": "Lecture 01 - Alpha", "breadcrumb": "x", "notes_quote": "supplied by the beta artery", "decision": "confirm_error"}])
+    seed_fixes([{"id": "vf-0001", "lecture": "Lecture 01 - Alpha", "breadcrumb": "x", "notes_quote": "supplied by the beta artery", "decision": "confirm_error"}])
     assert NM.list_documents(q="Alpha")["items"][0]["status"] == "published"
     NM.edit_sections("prof", "L01-alpha", [{"index": 0, "text": "The alpha organ is supplied by the gamma artery."}])
     issue = json.loads(lab["factcheck"].read_text())["issues"][0]
     assert issue["revision"]["status"] == "changed" and "gamma" in issue["revision"]["new_text"]
-    assert verified.read_jsonl(verified.FIXES_PATH)[0]["needs_recheck"] is True
+    assert verified.load_fixes()[0]["needs_recheck"] is True
     NM.archive("prof", "L01-alpha")
     assert not sections_now(lab) and not NM._read_jsonl(lab["index"] / "chunks.jsonl")      # nothing of it is left to be cited
 

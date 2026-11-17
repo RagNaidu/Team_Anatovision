@@ -3,6 +3,7 @@ import json
 
 import pytest
 
+from tests.state_fakes import seed_flags
 from src import verified
 from src.modes import qa
 from src.retrieval.search import Hit, SearchResult
@@ -28,7 +29,7 @@ def flag(lecture, breadcrumb, quote=QUOTE, type_="note_line_under_review", statu
 
 
 def seed(env, flags, sections=()):
-    verified.write_jsonl(verified.FLAGS_PATH, flags)
+    seed_flags(flags)
     verified.write_jsonl(verified.SECTIONS_PATH, [
         {"lecture_title": l, "breadcrumb": b, "text_clean": t} for l, b, t in sections])
 
@@ -40,7 +41,7 @@ def test_resolve_writes_fix_and_closes_flag(env):
     (fix,) = verified.resolve(1, "confirm_error", "Superior border: inguinal ligament", "TEST", today="2026-10-06")
     assert {"id", "lecture", "breadcrumb", "notes_quote", "correction", "decision", "by", "date"} <= set(fix)
     assert fix["date"] == "2026-10-06" and fix["by"] == "TEST" and fix["notes_quote"] == QUOTE
-    f = verified.read_jsonl(verified.FLAGS_PATH)[0]
+    f = verified.read_flags()[0]
     assert f["status"] == "resolved" and f["verified_fix_id"] == fix["id"]
     assert verified.list_open() == []
     assert verified.citation(fix) == "Verified by TEST, 2026-10-06"
@@ -85,7 +86,7 @@ def test_unresolve_removes_fix_and_reopens_flag(env):
     (fix,) = verified.resolve(1, "reword", "Superior border: inguinal ligament", "TEST")
     assert verified.unresolve(fix["id"]) == 1
     assert verified.load_fixes() == []
-    f = verified.read_jsonl(verified.FLAGS_PATH)[0]
+    f = verified.read_flags()[0]
     assert f["status"] == "open" and "verified_fix_id" not in f and "decision" not in f
     with pytest.raises(ValueError):
         verified.unresolve(fix["id"])
@@ -184,24 +185,24 @@ def test_doubtful_use_is_logged_as_note_line_doubtful(env, monkeypatch):
     monkeypatch.setattr(qa, "call_claude", canned(doubtful_used=["D1"]))
     c = ctx(doubtful=[item(QUOTE, verdict="doubtful")])
     out = qa.answer_question(FakeSearcher([chunk(TEXT)]), None, "m", "q", "", c, {})
-    (entry,) = verified.read_jsonl(verified.FLAGS_PATH)
+    (entry,) = verified.read_flags()
     assert entry["type"] == "note_line_doubtful" and entry["status"] == "open" and entry["notes_quote"] == QUOTE
     assert out["flags"][0][0].startswith("doubtful")
     qa.answer_question(FakeSearcher([chunk(TEXT)]), None, "m", "q again", "", c, {})   # no duplicate entry
-    assert len(verified.read_jsonl(verified.FLAGS_PATH)) == 1
+    assert len(verified.read_flags()) == 1
 
 
 def test_doubtful_line_not_used_is_not_logged(env, monkeypatch):
     monkeypatch.setattr(qa, "call_claude", canned())
     qa.answer_question(FakeSearcher([chunk(TEXT)]), None, "m", "q", "", ctx(doubtful=[item(QUOTE, verdict="doubtful")]), {})
-    assert verified.read_jsonl(verified.FLAGS_PATH) == []
+    assert verified.read_flags() == []
 
 
 def test_verified_use_is_reported_and_nothing_is_flagged(env, monkeypatch):
     monkeypatch.setattr(qa, "call_claude", canned(verified_used=["V1"]))
     out = qa.answer_question(FakeSearcher([chunk(TEXT)]), None, "m", "q", "", ctx([item(QUOTE)], fixes=[fix()]), {})
     assert [f["id"] for _, f in out["verified"]] == ["vf-0001"]
-    assert verified.read_jsonl(verified.FLAGS_PATH) == []
+    assert verified.read_flags() == []
 
 
 def test_model_level_decline_is_reported(env, monkeypatch):

@@ -142,11 +142,11 @@ def test_docs_exist_in_development(monkeypatch):
 
 # ---- 5. startup hygiene -------------------------------------------------------------------------------------------------
 
-def test_production_without_users_file_fails_with_instructions_and_creates_nothing(prod, tmp_path, capsys):
+def test_production_without_accounts_fails_with_instructions_and_creates_nothing(prod, tmp_path, capsys):
     with pytest.raises(auth.SeedError) as exc:
         auth.ensure_seed()
     assert "BOOTSTRAP_PROFESSOR_USERNAME" in str(exc.value)
-    assert not (tmp_path / "users.json").exists()
+    assert not auth.has_users()
     assert capsys.readouterr().out == ""
 
 
@@ -334,9 +334,9 @@ def test_ready_is_503_when_a_database_is_not_a_database(system):
     assert r.status_code == 503 and r.json()["checks"]["databases"] is False
 
 
-def test_ready_is_503_without_the_users_file(system):
+def test_ready_is_503_without_any_account(system):
     client, _, tmp = system
-    (tmp / "users.json").unlink()
+    auth.update_users(lambda users: users.clear())                   # no accounts at all
     assert client.get("/api/ready").status_code == 503
 
 

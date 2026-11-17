@@ -6,6 +6,8 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
+from src import verified
+
 from src import service, usage, web_fallback, web_sources
 from src import query as qry
 from src import student_report
@@ -287,7 +289,7 @@ def test_the_flag_button_works_on_a_web_answer(tmp_path):
     urls = [s["source_url"] for s in view["sources"]]
     assert student_report.report_error("student1", "q", view["answer_text"], [c["cite"] for c in view["citations"]],
                                        student_report.REASONS[0], "wrong page", web_urls=urls)
-    flag = json.loads(qa.FLAGS_PATH.read_text().splitlines()[-1])
+    flag = verified.read_flags()[-1]
     assert flag["type"] == "student_report" and flag["web"] is True and flag["web_urls"] == [P1["url"]]
 
 

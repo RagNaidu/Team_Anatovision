@@ -1,7 +1,7 @@
 """Liveness, readiness and a tiny public meta document. None of them needs a session and none returns a secret.
 
 GET /api/health  process is up (no database, no model, no file)
-GET /api/ready   the search is loaded, every SQLite database opens, the index and the users file exist. 503 otherwise.
+GET /api/ready   the search is loaded, every SQLite database opens, the index exists and there is at least one account. 503 otherwise.
                  READY_CHECK_GATEWAY=1 also asks the BullsAI gateway (2 s, result cached 60 s).
 GET /api/meta    {"ask_status": true, "version": "...", "grader_mode": "off|label|block"}: what the front end may rely on (replaces probing /api/openapi.json)
 """
@@ -25,11 +25,12 @@ _gateway_lock = threading.Lock()
 
 def database_paths():
     """The SQLite files the API uses, read from the modules at call time (tests and the Notes manager may point them elsewhere)."""
-    from src import chat_store, guide_marks, guide_store, notes_manager
+    from src import appstate, chat_store, guide_marks, guide_store, notes_manager
     from src.qbank import store as bank
     from src.quiz import store as quiz
     return {"sessions": config.sessions_path(), "chats": chat_store.DB_PATH, "guide_sessions": guide_store.DB_PATH, "quizzes": quiz.DB_PATH,
-            "guide_annotations": guide_marks.DB_PATH, "question_bank": bank.DB_PATH, "notes_manager": notes_manager.DB_PATH}
+            "guide_annotations": guide_marks.DB_PATH, "question_bank": bank.DB_PATH, "notes_manager": notes_manager.DB_PATH,
+            "app_state": appstate.DB_PATH}
 
 
 def _db_ok(path):
@@ -77,7 +78,7 @@ def readiness(app):
     checks = {"searcher": rt is not None and getattr(rt, "searcher", None) is not None,
               "databases": all(_db_ok(p) for p in database_paths().values()),
               "index": Path(search.CHUNKS_PATH).exists() and Path(search.CHROMA_DIR).exists(),
-              "users": Path(auth.USERS_PATH).exists()}
+              "users": auth.has_users()}
     if os.environ.get("READY_CHECK_GATEWAY", "").strip().lower() in ("1", "true", "yes", "on") and checks["searcher"]:
         checks["gateway"] = bool(gateway_ok(rt))
     return checks

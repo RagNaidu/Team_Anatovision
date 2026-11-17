@@ -4,7 +4,12 @@ import pytest
 
 @pytest.fixture(autouse=True)
 def _never_touch_real_runtime_files(tmp_path, monkeypatch):
-    from src import chat_store, guide_store, usage, web_fallback
+    from src import appstate, auth, chat_store, guide_store, usage, web_fallback
+    monkeypatch.setattr(appstate, "DB_PATH", tmp_path / "default_app_state.db")       # accounts, flags, verified fixes, question log, settings: never the real ones
+    monkeypatch.setattr(appstate, "LEGACY_DIR", tmp_path / "default_legacy")           # where the OLD json files would be: an empty temp folder
+    monkeypatch.delenv("ANATOVISION_USERS_PATH", raising=False)
+    appstate.forget_readers()
+    auth._cache.update(key=None, users={})
     from src.quiz import store as quiz_store
     from src.modes import qa
     monkeypatch.setattr(usage, "QUESTION_LOG_PATH", tmp_path / "default_question_log.jsonl")

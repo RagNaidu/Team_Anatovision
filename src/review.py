@@ -11,7 +11,7 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
-from src import reports, verified
+from src import appstate, reports, verified
 from src.audit import factcheck
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -51,7 +51,7 @@ def basis_text(issue):
 def decisions():
     """flag key -> {status, n, decision, by, date, fix_id, student_question} from data/flags.jsonl."""
     out = {}
-    for n, f in enumerate(verified.read_jsonl(verified.FLAGS_PATH), 1):
+    for n, f in verified.flags_numbered():
         out[f.get("key")] = {"n": n, "status": f.get("status", "open"), "decision": f.get("decision"),
                              "by": f.get("resolved_by"), "date": f.get("resolved_date"), "fix_id": f.get("verified_fix_id"),
                              "seen_in_question": bool(f.get("question")) and f.get("question") != "(review queue)"}
@@ -84,12 +84,8 @@ def tab_items(items, tab):
 
 
 def ensure_flag(issue, source="reports/factcheck_all.json (review queue)"):
-    """The 1-based line number of this item's flag in flags.jsonl, creating the flag if it does not exist yet."""
+    """The number of this item's flag, creating the flag if it does not exist yet (one transaction: two professors deciding the same item share one flag)."""
     key = flag_key(issue)
-    flags = verified.read_jsonl(verified.FLAGS_PATH)
-    for n, f in enumerate(flags, 1):
-        if f.get("key") == key:
-            return n
     flag_type = FLAG_TYPE[kind_of(issue)][0]
     entry = {"ts": datetime.now(timezone.utc).isoformat(timespec="seconds"), "key": key, "status": "open",
              "type": flag_type, "question": "(review queue)", "lecture": issue["lecture"], "breadcrumb": issue["breadcrumb"],
@@ -97,9 +93,9 @@ def ensure_flag(issue, source="reports/factcheck_all.json (review queue)"):
              "source": source}
     if issue["type"] == "factual":
         entry["verifier_reason"] = issue.get("verification", {}).get("reason", "")
-    flags.append(entry)
-    verified.write_jsonl(verified.FLAGS_PATH, flags)
-    return len(flags)
+    with appstate.txn() as con:
+        n, _flag = appstate.flag_by_key(con, key)
+        return n if n is not None else appstate.flag_insert(con, entry, key)
 
 
 def decide(issue, decision, correction, by, apply_all=False):
@@ -120,7 +116,7 @@ def same_quote_places(issue):
 
 def open_conflicts():
     """Flags that are not line-level (notes vs OpenStax): they cannot be resolved with a verified fix yet."""
-    return [(n, f) for n, f in enumerate(verified.read_jsonl(verified.FLAGS_PATH), 1)
+    return [(n, f) for n, f in verified.flags_numbered()
             if f.get("type") == "notes_vs_openstax_conflict" and f.get("status") == "open"]
 
 
@@ -139,28 +135,34 @@ def undo(fix_id):
 
 def open_student_reports():
     """[(flag number, flag)] for reports students sent with 'Report an error' that nobody has handled yet."""
-    return [(n, f) for n, f in enumerate(verified.read_jsonl(verified.FLAGS_PATH), 1)
-            if f.get("type") == "student_report" and f.get("status") == "open"]
+    return [(n, f) for n, f in verified.flags_numbered() if f.get("type") == "student_report" and f.get("status") == "open"]
+
+
+class AlreadyHandled(ValueError):
+    pass
+
+
+def close_flag(n, flag_type, handled_status="handled"):
+    """Mark flag #n of the given type (for example "answer_check") as handled; it stays in the table and leaves the open list. One transaction."""
+    with appstate.txn() as con:
+        flag = appstate.flag_get(con, n)
+        if flag is None or flag.get("type") != flag_type:
+            raise ValueError(f"flag #{n} is not a {flag_type}")
+        if flag.get("status") != "open":
+            raise AlreadyHandled(f"flag #{n} was already handled")
+        flag["status"] = handled_status
+        flag["handled_ts"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        appstate.flag_save(con, n, flag)
 
 
 def close_report(n):
-    """Mark student report #n as handled (it stays in the file; it just leaves the open list)."""
-    flags = verified.read_jsonl(verified.FLAGS_PATH)
-    if not 1 <= n <= len(flags) or flags[n - 1].get("type") != "student_report":
-        raise ValueError(f"flag #{n} is not a student report")
-    flags[n - 1]["status"] = "handled"
-    flags[n - 1]["handled_ts"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
-    verified.write_jsonl(verified.FLAGS_PATH, flags)
-
-
-def close_flag(n, flag_type):
-    """Mark flag #n of the given type (for example "answer_check") as handled; it stays in the file and leaves the open list."""
-    flags = verified.read_jsonl(verified.FLAGS_PATH)
-    if not 1 <= n <= len(flags) or flags[n - 1].get("type") != flag_type:
-        raise ValueError(f"flag #{n} is not a {flag_type}")
-    flags[n - 1]["status"] = "handled"
-    flags[n - 1]["handled_ts"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
-    verified.write_jsonl(verified.FLAGS_PATH, flags)
+    """Mark student report #n as handled (it stays in the table; it just leaves the open list)."""
+    try:
+        close_flag(n, "student_report")
+    except AlreadyHandled:
+        raise
+    except ValueError:
+        raise ValueError(f"flag #{n} is not a student report") from None
 
 
 def bulk_typo_items(items, lecture):

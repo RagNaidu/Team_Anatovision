@@ -34,7 +34,7 @@ def ask(gw, question="walls?", **kw):
 
 
 def flags():
-    return [f for f in verified.read_jsonl(qa.FLAGS_PATH) if f.get("type") == "answer_check"]
+    return [f for f in verified.read_flags() if f.get("type") == "answer_check"]
 
 
 def gateway(*grades, answers=(reply(ANSWER),)):

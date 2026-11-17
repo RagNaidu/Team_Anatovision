@@ -7,6 +7,8 @@ import time
 
 import pytest
 
+from tests.state_fakes import seed_fixes
+
 from src import sqlite_util
 
 
@@ -549,7 +551,7 @@ def ask(gw, question="walls?", **kw):
 
 
 def flags():
-    return [f for f in verified.read_jsonl(qa.FLAGS_PATH) if f.get("type") == "answer_check"]
+    return [f for f in verified.read_flags() if f.get("type") == "answer_check"]
 
 
 def test_no_grading_call_starts_when_the_question_has_no_time_left(graded, monkeypatch):
@@ -905,35 +907,16 @@ def test_the_memo_is_safe_under_threads_and_loads_once_after_a_change(tmp_path):
     assert set(out) == {"333"} and len(loads) == 2
 
 
-def test_the_user_file_is_parsed_only_when_it_changes(tmp_path, monkeypatch):
-    from src import auth
-    monkeypatch.setattr(auth, "USERS_PATH", tmp_path / "users.json")
-    auth.save_users({"a": auth.new_record("A", "student", "long-enough-pw", ["L1"])})
-    parsed = []
-    real = auth.load_users
-    monkeypatch.setattr(auth, "_USERS", auth.mtimecache.Memo(lambda: (parsed.append(1), real())[1]))
-    for _ in range(25):
-        assert auth.get_user("a")["allowed_lectures"] == ["L1"]
-    assert len(parsed) == 1
-    auth.set_allowed_lectures("a", ["L1", "L2"])                                        # a grant changes: seen at the next request
-    assert auth.get_user("a")["allowed_lectures"] == ["L1", "L2"] and len(parsed) == 2
-    users = auth.load_users()
-    users.pop("a")
-    auth.save_users(users)
-    assert auth.get_user("a") is None
-
-
 def test_the_qa_context_is_read_once_and_again_after_a_fix_or_a_report_changes(tmp_path, monkeypatch):
     from src import verified
-    monkeypatch.setattr(verified, "FIXES_PATH", tmp_path / "fixes.jsonl")
     monkeypatch.setattr(qa, "FACTCHECK_PATH", tmp_path / "report.json")
     loads = []
     monkeypatch.setattr(qa, "_CONTEXT", qa.mtimecache.Memo(lambda: (loads.append(1), {"confirmed": [], "doubtful": [], "fixes": verified.load_fixes()})[1]))
     for _ in range(10):
         qa.load_context()
     assert len(loads) == 1
-    (tmp_path / "fixes.jsonl").write_text(json.dumps({"id": "f1", "decision": "reword", "lecture": "L", "breadcrumb": "B"}) + "\n")
-    assert qa.load_context()["fixes"][0]["id"] == "f1" and len(loads) == 2               # Dr. Inglis's decision shows at the very next question
+    seed_fixes([{"id": "vf-0001", "decision": "reword", "lecture": "L", "breadcrumb": "B", "notes_quote": "q", "correction": "c", "by": "x", "date": "d"}])
+    assert qa.load_context()["fixes"][0]["id"] == "vf-0001" and len(loads) == 2          # Dr. Inglis's decision shows at the very next question
     (tmp_path / "report.json").write_text("{}")
     qa.load_context()
     assert len(loads) == 3

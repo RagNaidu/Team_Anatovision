@@ -3,6 +3,8 @@ import json
 
 import pytest
 
+from src import verified
+
 from src.modes import qa
 from src.retrieval import index as idx
 from src.retrieval.search import MIN_COSINE, TOP_K, Searcher
@@ -140,4 +142,4 @@ def test_flags_are_deduplicated(tmp_path, monkeypatch):
     assert qa.append_flag({"type": "x"}, key="k1") is True
     assert qa.append_flag({"type": "x"}, key="k1") is False
     assert qa.append_flag({"type": "x"}, key="k2") is True
-    assert len((tmp_path / "flags.jsonl").read_text().splitlines()) == 2
+    assert len(verified.read_flags()) == 2

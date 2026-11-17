@@ -77,7 +77,7 @@ def live():
     from src.ingest import parse as P
     from src.retrieval import index as IDX
     return {"sections": Path(P.OUT_PATH), "slides": Path(G.SLIDES_PATH), "gchunks": Path(G.CHUNKS_PATH), "map": Path(G.MAP_PATH), "index": Path(IDX.INDEX_DIR),
-            "factcheck": Path(review.FACTCHECK_PATH), "openstax": Path(IDX.REFS_PATH), "users": Path(auth.USERS_PATH)}
+            "factcheck": Path(review.FACTCHECK_PATH), "openstax": Path(IDX.REFS_PATH)}
 
 
 def _read_jsonl(path):
@@ -928,6 +928,7 @@ def retrieval_check(stage, doc_id, payload):
 
 def _swap(doc_id, payload, version, title, flags=None):
     """payload None = remove the document from the live data (archive). Returns {"backup", "index", ...}. The only function that writes live data files."""
+    from src import auth
     with _LOCK:
         L = live()
         stage, S = _stage_copy(doc_id)
@@ -941,9 +942,10 @@ def _swap(doc_id, payload, version, title, flags=None):
                 info["check"] = retrieval_check(stage, doc_id, payload)
             bdir = BACKUP_DIR / f"{slug(doc_id)}-{int(time.time() * 1000)}"
             bdir.mkdir(parents=True, exist_ok=True)
-            for key in ("sections", "slides", "gchunks", "map", "factcheck", "users"):
+            for key in ("sections", "slides", "gchunks", "map", "factcheck"):
                 if Path(L[key]).exists():
                     shutil.copy2(L[key], bdir / Path(L[key]).name)
+            auth.dump_users(bdir / "users.json")                      # the accounts are in the database now: the backup holds an export of them
             if Path(L["index"]).exists():
                 shutil.copytree(L["index"], bdir / "index")
             for key in ("sections", "slides", "gchunks", "map", "factcheck"):
@@ -1006,25 +1008,25 @@ def _norm(t):
 def _recheck_fixes(title, payload):
     """Verified fixes of this lecture whose quoted line is no longer in the notes get needs_recheck (they stay in force until the instructor decides)."""
     from src import verified
-    if payload is None or payload["kind"] != "note" or not Path(verified.FIXES_PATH).exists():
+    if payload is None or payload["kind"] != "note":
         return 0
     text = _norm("\n".join(r["text_clean"] + "\n" + r["text"] for r in payload["records"]))
-    fixes = verified.read_jsonl(verified.FIXES_PATH)
-    n = 0
-    for f in fixes:
-        if f.get("lecture") != title:
-            continue
-        gone = _norm(f.get("notes_quote", "")) not in text
-        if gone and not f.get("needs_recheck"):
-            f["needs_recheck"] = True
-            f["recheck_reason"] = "The notes were changed: the line this decision is about is no longer in them."
-            n += 1
-        elif not gone and f.get("needs_recheck"):
-            f.pop("needs_recheck", None)
-            f.pop("recheck_reason", None)
-    if n or any(not f.get("needs_recheck") and "recheck_reason" in f for f in fixes):
-        verified.write_jsonl(verified.FIXES_PATH, fixes)
-    return n
+    count = [0]
+
+    def mark(fixes):
+        for f in fixes:
+            if f.get("lecture") != title:
+                continue
+            gone = _norm(f.get("notes_quote", "")) not in text
+            if gone and not f.get("needs_recheck"):
+                f["needs_recheck"] = True
+                f["recheck_reason"] = "The notes were changed: the line this decision is about is no longer in them."
+                count[0] += 1
+            elif not gone and f.get("needs_recheck"):
+                f.pop("needs_recheck", None)
+                f.pop("recheck_reason", None)
+    verified.update_fixes(mark)                         # one transaction: only the fixes that changed are written
+    return count[0]
 
 
 def _guide_progress(old_payload, new_payload, doc_id):
@@ -1088,26 +1090,22 @@ def _grant(label, mode, usernames, copy_from=None):
         chosen = [u for u, r in auth.students() if copy_from in r.get("allowed_lectures", [])]
     else:
         chosen = []
-    users = auth.load_users()
-    for u in chosen:
-        cur = set(users[u].get("allowed_lectures", []))
-        cur.add(label)
-        users[u]["allowed_lectures"] = sorted(cur)
+    def add(users):
+        for u in chosen:
+            if u in users:
+                users[u]["allowed_lectures"] = sorted(set(users[u].get("allowed_lectures", [])) | {label})
     if chosen:
-        auth.save_users(users)
+        auth.update_users(add)                      # one transaction: a grant made at the same moment by someone else is not lost
     return chosen
 
 
 def _ungrant(label):
     from src import auth
-    users = auth.load_users()
-    changed = False
-    for u, r in users.items():
-        if r.get("role") == "student" and label in r.get("allowed_lectures", []):
-            r["allowed_lectures"] = [x for x in r["allowed_lectures"] if x != label]
-            changed = True
-    if changed:
-        auth.save_users(users)
+    def remove(users):
+        for u, r in users.items():
+            if r.get("role") == "student" and label in r.get("allowed_lectures", []):
+                r["allowed_lectures"] = [x for x in r["allowed_lectures"] if x != label]
+    auth.update_users(remove)
 
 
 # ---------------------------------------------------------------- the actions

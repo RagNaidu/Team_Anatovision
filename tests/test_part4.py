@@ -8,6 +8,7 @@ from streamlit.testing.v1 import AppTest
 
 from app import theme
 from app.views import professor
+from tests.state_fakes import seed_fixes
 from src import auth, review, usage, verified
 from src.modes import qa
 from tests.test_app import HAND, app, labels, texts, world  # noqa: F401  (fixtures)
@@ -130,7 +131,7 @@ def test_bulk_action_asks_first_and_never_offers_confirm_error(world, items):
 # ---- ledger ----------------------------------------------------------------------------------------------------------------
 
 def add_fix():
-    verified.write_jsonl(verified.FIXES_PATH, [{"id": "vf-0001", "lecture": "Lecture 99", "breadcrumb": "Lecture 99 > A", "notes_quote": "Original line",
+    seed_fixes([{"id": "vf-0001", "lecture": "Lecture 99", "breadcrumb": "Lecture 99 > A", "notes_quote": "Original line",
                                                   "correction": "Corrected line", "decision": "confirm_error", "by": "Dr. Inglis", "date": "2026-10-07"}])
 
 
@@ -161,7 +162,7 @@ def test_student_reports_are_listed_and_can_be_marked_handled(world):
     assert "Student reports (1)" in [t.label for t in at.tabs]
     next(b for b in at.button if b.label == "Mark as handled").click().run()
     assert review.open_student_reports() == [] and "Nothing reported yet." in texts(at)
-    row = json.loads(qa.FLAGS_PATH.read_text().splitlines()[0])
+    row = verified.read_flags()[0]
     assert row["status"] == "handled" and row["comment"] == "it is five"                           # kept, just no longer open
 
 

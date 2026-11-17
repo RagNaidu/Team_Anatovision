@@ -43,9 +43,9 @@ def test_a_flag_is_created_once_and_typed_by_kind(items):
         item = first(items, kind)
         n = review.ensure_flag(item)
         assert review.ensure_flag(item) == n
-        flag = verified.read_jsonl(verified.FLAGS_PATH)[n - 1]
+        flag = verified.read_flags()[n - 1]
         assert flag["type"] == flag_type and flag["status"] == "open" and flag["notes_quote"] == item["claim_quote"]
-    assert len(verified.read_jsonl(verified.FLAGS_PATH)) == 4
+    assert len(verified.read_flags()) == 4
 
 
 def test_deciding_uses_verified_resolve(items, monkeypatch):
@@ -56,7 +56,7 @@ def test_deciding_uses_verified_resolve(items, monkeypatch):
     (fix,) = review.decide(item, "confirm_error", "The popliteal artery continues the femoral artery.", "Dr. Inglis")
     assert len(calls) == 1 and calls[0][0][1:4] == ("confirm_error", "The popliteal artery continues the femoral artery.", "Dr. Inglis")
     assert fix["by"] == "Dr. Inglis" and fix["lecture"] == item["lecture"] and fix["notes_quote"] == item["claim_quote"]
-    (flag,) = verified.read_jsonl(verified.FLAGS_PATH)
+    (flag,) = verified.read_flags()
     assert flag["status"] == "resolved" and flag["verified_fix_id"] == fix["id"]
 
 
@@ -92,7 +92,7 @@ def test_undo_reopens_the_flag(items):
     (fix,) = review.decide(item, "reword", "Better wording.", "Dr. Inglis")
     assert [f["id"] for f in review.ledger()] == [fix["id"]]
     assert review.undo(fix["id"]) == 1
-    assert review.ledger() == [] and verified.read_jsonl(verified.FLAGS_PATH)[0]["status"] == "open"
+    assert review.ledger() == [] and verified.read_flags()[0]["status"] == "open"
 
 
 def test_apply_to_all_same_quote(items):

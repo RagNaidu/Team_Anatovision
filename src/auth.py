@@ -1,9 +1,9 @@
 """Demo-grade accounts: roles (professor, student), salted scrypt password hashes, per-student lecture grants.
 
-NOT production security. Accounts live in one local file (data/users.json, git-ignored) and the web app trusts the
-Python process it runs in. A real deployment needs UB single sign-on. What this does do properly:
+NOT production security. Accounts live in the `users` table of data/app_state.db (src/appstate.py; they used to be in data/users.json, which is now only
+read by scripts/migrate_to_sqlite.py) and the web app trusts the Python process it runs in. A real deployment needs UB single sign-on. What this does do properly:
   * passwords are never stored: only a random salt and an scrypt hash (hashlib.scrypt), compared in constant time;
-  * a student's lecture grants are read from the file on every request, so a change by the professor applies at once;
+  * a student's lecture grants are re-read whenever the table's change counter moves (in every worker), so a change by the professor applies at once;
   * the grants are enforced in the search layer (Searcher.search(allowed_lectures=...)), not only in the UI.
 
 First run: seeds one professor and two sample students. The professor's password comes from DEMO_PROFESSOR_PASSWORD, or a
@@ -16,13 +16,14 @@ import hmac
 import json
 import os
 import secrets
+import threading
 import time
 from pathlib import Path
 
-from src import mtimecache
+from src import appstate
 
 ROOT = Path(__file__).resolve().parents[1]
-USERS_PATH = Path(os.environ.get("ANATOVISION_USERS_PATH") or ROOT / "data" / "users.json")
+USERS_PATH = Path(os.environ.get("ANATOVISION_USERS_PATH") or ROOT / "data" / "users.json")      # the OLD accounts file: only scripts/migrate_to_sqlite.py reads it
 SCRYPT = {"n": 2 ** 14, "r": 8, "p": 1, "dklen": 32}
 MIN_PASSWORD = 10
 PASSWORD_RULES = (f"At least {MIN_PASSWORD} characters.", "Not the same as the username.",
@@ -63,19 +64,42 @@ def check_password(password, salt_hex, hash_hex):
 
 
 def load_users():
-    try:
-        return json.loads(Path(USERS_PATH).read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        return {}
+    """{username: record} of every account, a fresh copy (callers may edit it). Prefer update_users() for a change: it is one transaction."""
+    with appstate.read() as con:
+        return appstate.users_all(con)
 
 
 def save_users(users):
-    path = Path(USERS_PATH)
+    """Make the accounts equal to `users` (a dict), in one transaction. Used by the seeding code and by tests; a change to one account uses
+    update_users() or the specific functions below, which never overwrite other accounts."""
+    with appstate.txn() as con:
+        appstate.users_replace(con, users)
+
+
+def update_users(mutator):
+    """mutator(users dict) edits the accounts in place (it may add, change or remove); only what changed is written, in ONE write transaction, so a change made
+    at the same moment by someone else is not lost. -> the usernames that were added, changed or removed."""
+    with appstate.txn() as con:
+        users = appstate.users_all(con)
+        before = {u: json.dumps(r, sort_keys=True) for u, r in users.items()}
+        mutator(users)
+        touched = []
+        for u in [u for u in before if u not in users]:
+            appstate.user_delete(con, u)
+            touched.append(u)
+        for u, r in users.items():
+            if u not in before or json.dumps(r, sort_keys=True) != before[u]:
+                appstate.user_put(con, u, r)
+                touched.append(u)
+        return touched
+
+
+def dump_users(path):
+    """Write the accounts to a JSON file (a backup copy; mode 0600)."""
+    path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(".tmp")
-    tmp.write_text(json.dumps(users, indent=2), encoding="utf-8")
-    os.chmod(tmp, 0o600)
-    tmp.replace(path)
+    path.write_text(json.dumps(load_users(), indent=2), encoding="utf-8")
+    os.chmod(path, 0o600)
 
 
 def new_record(name, role, password, allowed_lectures=()):
@@ -93,13 +117,24 @@ def public(username, record):
             "allowed_lectures": list(record.get("allowed_lectures", []))}
 
 
-_USERS = mtimecache.Memo(lambda: load_users())
+_cache = {"key": None, "users": {}}
+_cache_lock = threading.Lock()
+
+
+def _users_snapshot():
+    """Every account, from memory. Reloaded only when the users table's change counter moved (a password change, a grant, a new or removed account made by
+    anyone, in any worker): one tiny indexed read per request instead of a parse. Read-only: do not change what it returns."""
+    key = (str(appstate.DB_PATH), appstate.counter("users"))
+    with _cache_lock:
+        if _cache["key"] != key:
+            _cache["users"] = load_users()
+            _cache["key"] = key
+        return _cache["users"]
 
 
 def get_user(username):
-    """The public form of one account. Called on every authenticated request (including the progress polls), so the users file is parsed only when it
-    changed (mtime and size): a grant or a removed account still applies at the next request."""
-    record = _USERS.get([USERS_PATH]).get(username)
+    """The public form of one account. Called on every authenticated request (including the progress polls)."""
+    record = _users_snapshot().get(username)
     return public(username, record) if record else None
 
 
@@ -108,7 +143,7 @@ def _say(text):
 
 
 class SeedError(RuntimeError):
-    """Production has no users file and no bootstrap account was given. str(exc) says what to set; it never contains a password."""
+    """Production has no accounts and no bootstrap account was given. str(exc) says what to set; it never contains a password."""
 
 
 def _production():
@@ -122,20 +157,33 @@ def _seed_production():
     username = (os.environ.get("BOOTSTRAP_PROFESSOR_USERNAME") or "").strip()
     password = os.environ.get("BOOTSTRAP_PROFESSOR_PASSWORD") or ""
     if not username or not password:
-        raise SeedError(f"{USERS_PATH} does not exist and APP_ENV=production creates no demo accounts. Set BOOTSTRAP_PROFESSOR_USERNAME and "
+        raise SeedError("There are no accounts yet and APP_ENV=production creates no demo accounts. Set BOOTSTRAP_PROFESSOR_USERNAME and "
                         "BOOTSTRAP_PROFESSOR_PASSWORD (at least 10 characters) for the first start, start once, then remove both variables.")
     try:
         check_password_rules(password, username=username)
     except ValueError as exc:                           # name the variable, never echo its value
         raise SeedError(f"BOOTSTRAP_PROFESSOR_PASSWORD is not usable: {exc}") from None
-    save_users({username: new_record(username, "professor", password)})
+    with appstate.txn() as con:
+        if con.execute("SELECT 1 FROM users LIMIT 1").fetchone():              # another worker seeded at the same moment
+            return False
+        appstate.user_put(con, username, new_record(username, "professor", password))
     return True
 
 
+def has_users():
+    with appstate.read() as con:
+        return bool(con.execute("SELECT 1 FROM users LIMIT 1").fetchone())
+
+
 def ensure_seed(announce=_say):
-    """Create the first accounts if data/users.json does not exist. Returns True if it seeded.
-    Development: demo accounts, passwords printed once. Production: one professor from BOOTSTRAP_PROFESSOR_*, nothing printed (see above)."""
-    if Path(USERS_PATH).exists():
+    """Create the first accounts if there are none. Returns True if it seeded.
+    Development: demo accounts, passwords printed once. Production: one professor from BOOTSTRAP_PROFESSOR_*, nothing printed (see above).
+    If the accounts still sit in the OLD data/users.json (not migrated yet) nothing is seeded: the operator must run scripts/migrate_to_sqlite.py."""
+    if has_users():
+        return False
+    if appstate.legacy_problem() and any(n == "users" for n, _p in appstate.legacy_files()):
+        import logging
+        logging.getLogger("anatovision.startup").warning('{"event": "legacy_users_not_migrated", "advice": "run scripts/migrate_to_sqlite.py"}')
         return False
     if _production():
         return _seed_production()
@@ -151,8 +199,11 @@ def ensure_seed(announce=_say):
     users = {"inglis": new_record("Dr. Inglis", "professor", prof_pw),
              "student1": new_record("Student One", "student", stud_pw),
              "student2": new_record("Student Two", "student", stud_pw)}
-    save_users(users)
-    lines = ["", "AnatoVision: first run, demo accounts created in " + str(USERS_PATH)]
+    with appstate.txn() as con:
+        if con.execute("SELECT 1 FROM users LIMIT 1").fetchone():
+            return False
+        appstate.users_replace(con, users)
+    lines = ["", "AnatoVision: first run, demo accounts created in " + str(appstate.DB_PATH)]
     lines.append("  professor  inglis     password: " + ("(from DEMO_PROFESSOR_PASSWORD)" if given_prof else prof_pw))
     lines.append("  students   student1, student2   password: " + ("(from DEMO_STUDENT_PASSWORD)" if given_stud else stud_pw))
     lines += ["  Shown once. Not stored anywhere else. Demo login only, not production security.", ""]
@@ -172,7 +223,8 @@ def authenticate(username, password, now=None):
     username = (username or "").strip()
     if locked(username, now):
         return None
-    record = load_users().get(username)
+    with appstate.read() as con:
+        record = appstate.user_get(con, username)
     if record is None:
         check_password(password or "", "00" * 16, "00" * 32)       # equal work for unknown names
         ok = False
@@ -190,59 +242,62 @@ def students():
 
 
 def set_allowed_lectures(username, lectures):
-    users = load_users()
-    if username not in users or users[username]["role"] != "student":
-        raise ValueError(f"{username} is not a student account")
-    users[username]["allowed_lectures"] = sorted(set(lectures))
-    save_users(users)
+    with appstate.txn() as con:
+        rec = appstate.user_get(con, username)
+        if rec is None or rec["role"] != "student":
+            raise ValueError(f"{username} is not a student account")
+        rec["allowed_lectures"] = sorted(set(lectures))
+        appstate.user_put(con, username, rec)
 
 
 def add_student(username, name, password, confirm=None):
-    users = load_users()
     username = username.strip()
     if not username or not username.replace("_", "").replace("-", "").replace(".", "").isalnum():
         raise ValueError("the username may use letters, digits, '-', '_' and '.' only")
-    if username in users:
-        raise ValueError(f"{username} already exists")
     check_password_rules(password, confirm, username)
-    users[username] = new_record(name.strip() or username, "student", password)
-    save_users(users)
+    record = new_record(name.strip() or username, "student", password)
+    with appstate.txn() as con:
+        if appstate.user_get(con, username) is not None:
+            raise ValueError(f"{username} already exists")
+        appstate.user_put(con, username, record)
 
 
 def set_password(username, password, confirm=None):
-    users = load_users()
-    if username not in users:
-        raise ValueError(f"no account {username}")
-    check_password_rules(password, confirm, username)
-    users[username]["salt"], users[username]["hash"] = hash_password(password)
-    save_users(users)
+    with appstate.txn() as con:
+        rec = appstate.user_get(con, username)
+        if rec is None:
+            raise ValueError(f"no account {username}")
+        check_password_rules(password, confirm, username)
+        rec["salt"], rec["hash"] = hash_password(password)
+        appstate.user_put(con, username, rec)
 
 
 # ---- command line: python -m src.auth remove-demo | create-professor <username> --password-env VAR ----------------------------------------
 def remove_demo():
-    """Delete the demo accounts (DEMO_USERNAMES) from the users file. -> the usernames removed. Refuses to leave the file without any professor."""
-    users = load_users()
-    gone = [u for u in DEMO_USERNAMES if u in users]
-    left = {u: r for u, r in users.items() if u not in gone}
-    if gone and not any(r.get("role") == "professor" for r in left.values()):
-        raise ValueError("That would leave no professor account. Create the real professor first: "
-                         "python -m src.auth create-professor <username> --password-env <VAR>")
-    if gone:
-        save_users(left)
+    """Delete the demo accounts (DEMO_USERNAMES). -> the usernames removed. Refuses to leave the table without any professor. One transaction."""
+    with appstate.txn() as con:
+        users = appstate.users_all(con)
+        gone = [u for u in DEMO_USERNAMES if u in users]
+        left = {u: r for u, r in users.items() if u not in gone}
+        if gone and not any(r.get("role") == "professor" for r in left.values()):
+            raise ValueError("That would leave no professor account. Create the real professor first: "
+                             "python -m src.auth create-professor <username> --password-env <VAR>")
+        for u in gone:
+            appstate.user_delete(con, u)
     return gone
 
 
 def create_professor(username, password, name=""):
     """Add a professor account. The password is checked by the password rules; an existing username is refused (no silent overwrite)."""
-    users = load_users()
     username = (username or "").strip()
     if not username or not username.replace("_", "").replace("-", "").replace(".", "").isalnum():
         raise ValueError("the username may use letters, digits, '-', '_' and '.' only")
-    if username in users:
-        raise ValueError(f"{username} already exists")
     check_password_rules(password, username=username)
-    users[username] = new_record((name or username).strip(), "professor", password)
-    save_users(users)
+    record = new_record((name or username).strip(), "professor", password)
+    with appstate.txn() as con:
+        if appstate.user_get(con, username) is not None:
+            raise ValueError(f"{username} already exists")
+        appstate.user_put(con, username, record)
 
 
 def main(argv=None):

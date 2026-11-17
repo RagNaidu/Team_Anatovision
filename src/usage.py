@@ -9,58 +9,62 @@
                              factcheck         a paid fact-check run by the professor
                            Preview and fact-check lines are never counted as student usage.
                            Questions the notes could not answer (answered_from_notes == false) show the gaps in the notes.
-Both are plain local files. Student questions are stored here: see README for the privacy note.
+Both are in the database data/app_state.db (src/appstate.py); the old JSON files are only read by scripts/migrate_to_sqlite.py. Student questions are stored here
+(pruned after QUESTION_LOG_RETENTION_DAYS): see README for the privacy note.
 """
 import json
 from collections import Counter
-from datetime import datetime, timezone
+
+from src import appstate
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SETTINGS_PATH = ROOT / "data" / "settings.json"
+SETTINGS_PATH = ROOT / "data" / "settings.json"                # the OLD files: only scripts/migrate_to_sqlite.py reads them
 QUESTION_LOG_PATH = ROOT / "data" / "question_log.jsonl"
 DEFAULT_SETTINGS = {"spending_cap_usd": 2.0, "default_brief": True}
 
 
 def load_settings():
-    try:
-        saved = json.loads(Path(SETTINGS_PATH).read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        saved = {}
+    with appstate.read() as con:
+        saved = appstate.settings_all(con)
     return {**DEFAULT_SETTINGS, **{k: v for k, v in saved.items() if k in DEFAULT_SETTINGS}}
 
 
 def save_settings(**changes):
-    settings = {**load_settings(), **{k: v for k, v in changes.items() if k in DEFAULT_SETTINGS}}
-    if not (isinstance(settings["spending_cap_usd"], (int, float)) and settings["spending_cap_usd"] >= 0):
-        raise ValueError("the spending cap must be a number of dollars, 0 or more")
-    Path(SETTINGS_PATH).parent.mkdir(parents=True, exist_ok=True)
-    Path(SETTINGS_PATH).write_text(json.dumps(settings, indent=2), encoding="utf-8")
+    with appstate.txn() as con:                       # read-modify-write in one transaction: two professors saving different settings keep both
+        saved = appstate.settings_all(con)
+        settings = {**DEFAULT_SETTINGS, **{k: v for k, v in saved.items() if k in DEFAULT_SETTINGS}, **{k: v for k, v in changes.items() if k in DEFAULT_SETTINGS}}
+        if not (isinstance(settings["spending_cap_usd"], (int, float)) and settings["spending_cap_usd"] >= 0):
+            raise ValueError("the spending cap must be a number of dollars, 0 or more")
+        for k in DEFAULT_SETTINGS:
+            appstate.settings_put(con, k, settings[k])
     return settings
 
 
 def log_event(entry):
-    """Append one line to the question log (never raises: logging must not break an answer)."""
+    """Append one row to the question log (never raises: logging must not break an answer)."""
     entry = {"ts": datetime.now(timezone.utc).isoformat(timespec="seconds"), **entry}
     try:
-        Path(QUESTION_LOG_PATH).parent.mkdir(parents=True, exist_ok=True)
-        with Path(QUESTION_LOG_PATH).open("a", encoding="utf-8") as f:
-            f.write(json.dumps(entry, ensure_ascii=False) + "\n")
-    except OSError:
+        with appstate.txn() as con:
+            appstate.log_insert(con, entry)
+    except Exception:
         pass
 
 
-def read_log():
-    path = Path(QUESTION_LOG_PATH)
-    if not path.exists():
-        return []
-    out = []
-    for line in path.read_text(encoding="utf-8").splitlines():
-        try:
-            out.append(json.loads(line))
-        except ValueError:
-            pass
-    return out
+def read_log(since=None):
+    """Every logged entry, oldest first (`since`: an ISO timestamp, only entries from then on)."""
+    with appstate.read() as con:
+        return appstate.log_all(con, since)
+
+
+def prune_log(days, now=None):
+    """Delete log rows older than `days` days. -> how many were deleted. days <= 0 keeps everything."""
+    if not days or days <= 0:
+        return 0
+    cutoff = ((now or datetime.now(timezone.utc)) - timedelta(days=days)).isoformat(timespec="seconds")
+    with appstate.txn() as con:
+        return con.execute("DELETE FROM question_log WHERE ts < ?", (cutoff,)).rowcount
 
 
 KINDS = ("chat_answer", "guide_step", "guide_peek", "professor_preview", "factcheck")

@@ -36,12 +36,13 @@ def test_generated_password_is_shown_once_and_works(users_file, monkeypatch):
 
 
 def test_passwords_are_never_stored_in_plain_text(users_file):
+    from src import appstate
     auth.save_users({"p": auth.new_record("P", "professor", "correct horse battery")})
-    raw = users_file.read_text()
-    assert "correct horse" not in raw
-    rec = json.loads(raw)["p"]
+    raw = b"".join(f.read_bytes() for f in appstate.DB_PATH.parent.glob(appstate.DB_PATH.name + "*"))       # the database file and its WAL
+    assert b"correct horse" not in raw
+    rec = auth.load_users()["p"]
     assert len(rec["salt"]) == 32 and len(rec["hash"]) == 64 and set(rec) >= {"salt", "hash", "role", "name"}
-    assert oct(users_file.stat().st_mode & 0o777) == "0o600"
+    assert oct(appstate.DB_PATH.stat().st_mode & 0o777) == "0o600"             # only the owner can read the accounts database
 
 
 def test_same_password_gets_a_different_salt_and_hash():

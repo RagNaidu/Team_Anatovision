@@ -1,9 +1,8 @@
 """Verified fixes: Dr. Inglis's replies to flagged lines of his notes. The notes files are NEVER edited.
 
-Files:
-  data/flags.jsonl           flags written by Q&A mode (status "open" -> "resolved")
-  data/verified_fixes.jsonl  one record per verified decision:
-                             {id, lecture, breadcrumb, notes_quote, correction, decision, by, date, ...}
+Storage: data/app_state.db (src/appstate.py), tables `flags` (written by Q&A mode, status "open" -> "resolved") and `verified_fixes` (one record per verified decision:
+{id, lecture, breadcrumb, notes_quote, correction, decision, by, date, ...}). The old data/flags.jsonl and data/verified_fixes.jsonl are only read by
+scripts/migrate_to_sqlite.py. FLAGS_PATH and FIXES_PATH below name those OLD files.
 
 Decisions:
   confirm_error  the line in the notes is wrong; `correction` is the right statement
@@ -18,7 +17,7 @@ CLI (repo root):
   .venv/bin/python -m src.verified resolve <n> --decision confirm_error|notes_correct|reword \\
         --correction "text" --by "Dr. Inglis" [--apply-all-same-quote]
   .venv/bin/python -m src.verified unresolve <fix-id>      remove a fix and reopen its flag(s)
-<n> is the line number of the flag in data/flags.jsonl (as shown by `list`; it stays the same).
+<n> is the flag number (as shown by `list`; it stays the same).
 """
 import argparse
 import json
@@ -26,6 +25,8 @@ import re
 import sys
 from datetime import date
 from pathlib import Path
+
+from src import appstate
 
 ROOT = Path(__file__).resolve().parents[1]
 FLAGS_PATH = ROOT / "data" / "flags.jsonl"
@@ -56,7 +57,11 @@ def write_jsonl(path, records):
 
 
 def load_fixes(path=None):
-    return read_jsonl(path or FIXES_PATH)
+    """Every verified fix, in the order they were made. `path` reads an OLD jsonl file instead (the migration script and old tools); the default is the database."""
+    if path is not None:
+        return read_jsonl(path)
+    with appstate.read() as con:
+        return appstate.fixes_all(con)
 
 
 def citation(fix):
@@ -73,78 +78,115 @@ def find_same_quote(quote, sections_path=None):
     return list(dict.fromkeys(found))
 
 
+# ---- flags: the flag number "#n" is the row id; it never changes and is never reused ------------------------------------------------------
+def flags_numbered():
+    """[(n, flag dict)] of every flag, oldest first."""
+    with appstate.read() as con:
+        return appstate.flags_all(con)
+
+
+def read_flags():
+    """Every flag as a list of dicts, oldest first (flag #n is the n-th row only while nothing was ever removed: use flags_numbered for numbers)."""
+    return [f for _n, f in flags_numbered()]
+
+
+def get_flag(n):
+    with appstate.read() as con:
+        return appstate.flag_get(con, n)
+
+
 def list_open(flags=None):
-    flags = read_jsonl(FLAGS_PATH) if flags is None else flags
-    return [(n, f) for n, f in enumerate(flags, 1) if f.get("status") == "open"]
+    """[(n, flag)] of the open flags. `flags` (a list of dicts, numbered from 1) is only for callers that already hold one."""
+    if flags is not None:
+        return [(n, f) for n, f in enumerate(flags, 1) if f.get("status") == "open"]
+    return [(n, f) for n, f in flags_numbered() if f.get("status") == "open"]
 
 
 def resolve(n, decision, correction, by, apply_all=False, today=None):
-    """Create verified fix(es) for flag #n and mark the matching flag(s) resolved. Returns the new fixes."""
-    flags = read_jsonl(FLAGS_PATH)
-    if not 1 <= n <= len(flags):
-        raise ValueError(f"no flag #{n} (data/flags.jsonl has {len(flags)} lines)")
-    flag = flags[n - 1]
-    if flag.get("status") != "open":
-        raise ValueError(f"flag #{n} is already {flag.get('status')}")
-    if flag["type"] not in RESOLVABLE_TYPES:
-        raise ValueError(f"flag #{n} is a '{flag['type']}' flag; only {', '.join(RESOLVABLE_TYPES)} can be "
-                         "resolved with a verified fix (notes-vs-OpenStax conflicts are not supported yet)")
-    if decision not in DECISIONS:
-        raise ValueError(f"decision must be one of {', '.join(DECISIONS)}")
-    if decision != "notes_correct" and not norm(correction or ""):
-        raise ValueError(f"--correction is required for {decision}")
+    """Create verified fix(es) for flag #n and mark the matching flag(s) resolved. Returns the new fixes.
+    ONE transaction across flags and verified_fixes (BEGIN IMMEDIATE): two simultaneous decisions take turns, and a failure leaves nothing half applied."""
+    with appstate.txn() as con:
+        flag = appstate.flag_get(con, n)
+        if flag is None:
+            raise ValueError(f"no flag #{n}")
+        if flag.get("status") != "open":
+            raise ValueError(f"flag #{n} is already {flag.get('status')}")
+        if flag["type"] not in RESOLVABLE_TYPES:
+            raise ValueError(f"flag #{n} is a '{flag['type']}' flag; only {', '.join(RESOLVABLE_TYPES)} can be "
+                             "resolved with a verified fix (notes-vs-OpenStax conflicts are not supported yet)")
+        if decision not in DECISIONS:
+            raise ValueError(f"decision must be one of {', '.join(DECISIONS)}")
+        if decision != "notes_correct" and not norm(correction or ""):
+            raise ValueError(f"--correction is required for {decision}")
 
-    quote = flag["notes_quote"]
-    targets = [(flag["lecture"], flag["breadcrumb"])]
-    if apply_all:
-        targets += [t for t in find_same_quote(quote) if t not in targets]
+        quote = flag["notes_quote"]
+        targets = [(flag["lecture"], flag["breadcrumb"])]
+        if apply_all:
+            targets += [t for t in find_same_quote(quote) if t not in targets]
 
-    fixes = read_jsonl(FIXES_PATH)
-    next_id = max([int(f["id"].split("-")[1]) for f in fixes] + [0]) + 1
-    new = []
-    for lecture, breadcrumb in targets:
-        if any(f["lecture"] == lecture and f["breadcrumb"] == breadcrumb and norm(f["notes_quote"]) == norm(quote)
-               for f in fixes):
-            continue  # already decided for this exact line
-        rec = {"id": f"vf-{next_id:04d}", "lecture": lecture, "breadcrumb": breadcrumb, "notes_quote": quote,
-               "correction": norm(correction or ""), "decision": decision, "by": by,
-               "date": today or date.today().isoformat()}
-        next_id += 1
-        fixes.append(rec)
-        new.append(rec)
-    id_for = {(f["lecture"], f["breadcrumb"]): f["id"] for f in fixes if norm(f["notes_quote"]) == norm(quote)}
-    for f in flags:  # every open flag for those exact lines
-        key = (f.get("lecture"), f.get("breadcrumb"))
-        if f.get("status") == "open" and f.get("type") in RESOLVABLE_TYPES and key in id_for \
-                and norm(f.get("notes_quote", "")) == norm(quote):
-            f.update(status="resolved", decision=decision, resolved_by=by,
-                     resolved_date=today or date.today().isoformat(), verified_fix_id=id_for[key])
-    write_jsonl(FIXES_PATH, fixes)
-    write_jsonl(FLAGS_PATH, flags)
+        fixes = appstate.fixes_all(con)
+        next_id = max([int(f["id"].split("-")[1]) for f in fixes] + [0]) + 1
+        new = []
+        for lecture, breadcrumb in targets:
+            if any(f["lecture"] == lecture and f["breadcrumb"] == breadcrumb and norm(f["notes_quote"]) == norm(quote) for f in fixes):
+                continue  # already decided for this exact line
+            rec = {"id": f"vf-{next_id:04d}", "lecture": lecture, "breadcrumb": breadcrumb, "notes_quote": quote,
+                   "correction": norm(correction or ""), "decision": decision, "by": by,
+                   "date": today or date.today().isoformat()}
+            next_id += 1
+            appstate.fix_insert(con, rec)
+            fixes.append(rec)
+            new.append(rec)
+        id_for = {(f["lecture"], f["breadcrumb"]): f["id"] for f in fixes if norm(f["notes_quote"]) == norm(quote)}
+        for fn, f in appstate.flags_all(con, "WHERE status = ?", ("open",)):         # every open flag for those exact lines
+            key = (f.get("lecture"), f.get("breadcrumb"))
+            if f.get("type") in RESOLVABLE_TYPES and key in id_for and norm(f.get("notes_quote", "")) == norm(quote):
+                f.update(status="resolved", decision=decision, resolved_by=by,
+                         resolved_date=today or date.today().isoformat(), verified_fix_id=id_for[key])
+                appstate.flag_save(con, fn, f)
+        appstate.bump(con, "fixes")
     return new
 
 
 def unresolve(fix_id):
-    """Remove a verified fix and reopen the flag(s) it resolved. Returns the number of flags reopened."""
-    fixes = read_jsonl(FIXES_PATH)
-    if not any(f["id"] == fix_id for f in fixes):
-        raise ValueError(f"no verified fix {fix_id}")
-    write_jsonl(FIXES_PATH, [f for f in fixes if f["id"] != fix_id])
-    flags, reopened = read_jsonl(FLAGS_PATH), 0
-    for f in flags:
-        if f.get("verified_fix_id") == fix_id:
-            for k in ("decision", "resolved_by", "resolved_date", "verified_fix_id"):
-                f.pop(k, None)
-            f["status"] = "open"
-            reopened += 1
-    write_jsonl(FLAGS_PATH, flags)
+    """Remove a verified fix and reopen the flag(s) it resolved (one transaction). Returns the number of flags reopened."""
+    with appstate.txn() as con:
+        if not any(f["id"] == fix_id for f in appstate.fixes_all(con)):
+            raise ValueError(f"no verified fix {fix_id}")
+        appstate.fix_delete(con, fix_id)
+        reopened = 0
+        for fn, f in appstate.flags_all(con, "WHERE status = ?", ("resolved",)):
+            if f.get("verified_fix_id") == fix_id:
+                for k in ("decision", "resolved_by", "resolved_date", "verified_fix_id"):
+                    f.pop(k, None)
+                f["status"] = "open"
+                appstate.flag_save(con, fn, f)
+                reopened += 1
+        appstate.bump(con, "fixes")
     return reopened
 
 
+def update_fixes(mutator):
+    """Change verified fixes in ONE transaction: mutator(list of fix dicts) edits them in place; only the ones that changed are written. -> how many changed."""
+    with appstate.txn() as con:
+        fixes = appstate.fixes_all(con)
+        before = [json.dumps(f, sort_keys=True) for f in fixes]
+        mutator(fixes)
+        n = 0
+        for old, f in zip(before, fixes):
+            if json.dumps(f, sort_keys=True) != old:
+                appstate.fix_save(con, f)
+                n += 1
+        if n:
+            appstate.bump(con, "fixes")
+    return n
+
+
 def cmd_list():
-    flags = read_jsonl(FLAGS_PATH)
-    open_items = list_open(flags)
-    print(f"{len(open_items)} open of {len(flags)} flags in {FLAGS_PATH.relative_to(ROOT)}\n")
+    numbered = flags_numbered()
+    flags = [f for _n, f in numbered]
+    open_items = list_open()
+    print(f"{len(open_items)} open of {len(flags)} flags in {appstate.DB_PATH}\n")
     for n, f in open_items:
         kind = {"note_line_under_review": "CONFIRMED-ERROR?", "note_line_doubtful": "doubtful",
                 "note_line_wording": "wording", "note_line_typo": "typo",
@@ -157,7 +199,7 @@ def cmd_list():
             print(f'      topic: {f.get("topic")} | notes: {f.get("notes_say", "")[:100]} | OpenStax: {f.get("openstax_say", "")[:100]}')
     resolved = [f for f in flags if f.get("status") == "resolved"]
     if resolved:
-        print(f"\n{len(resolved)} resolved (see data/verified_fixes.jsonl)")
+        print(f"\n{len(resolved)} resolved (the decisions are in the verified_fixes table)")
 
 
 def main(argv=None):

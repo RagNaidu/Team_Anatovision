@@ -29,7 +29,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-from src import answer_cache, mtimecache
+from src import answer_cache, appstate, mtimecache
 from src import body_type as body_mod
 from src import citations as cit
 from src import llm, reports, verified
@@ -338,9 +338,10 @@ _CONTEXT = mtimecache.Memo(lambda: {"confirmed": load_review_items(), "doubtful"
 
 
 def context_files():
-    """The files load_context() is made from: the fact-check report, the per-file reports of uploaded lectures, the upload manifest, the verified fixes."""
+    """The files load_context() is made from: the fact-check report, the per-file reports of uploaded lectures, the upload manifest. (The verified fixes are in the
+    database: their change counter is part of the cache key in load_context.)"""
     from src import notes_upload
-    files = [FACTCHECK_PATH, verified.FIXES_PATH, notes_upload.manifest_path()]
+    files = [FACTCHECK_PATH, notes_upload.manifest_path()]
     files += sorted(Path(reports.REPORT_DIR).glob("factcheck_*.json"))
     return files
 
@@ -349,7 +350,7 @@ def load_context():
     """Everything Q&A knows about lines of the notes: confirmed items, doubtful items, verified fixes.
     Read from the files only when one of them changed (mtime and size), not on every question: a fix Dr. Inglis resolves still shows up at the next question.
     The lists are shared between threads: do not change them."""
-    return dict(_CONTEXT.get(context_files(), extra=(show_new_revision_flags(),)))
+    return dict(_CONTEXT.get(context_files(), extra=(show_new_revision_flags(), appstate.counter("fixes"))))
 
 
 def tag_quote(text, quote, marker):
@@ -653,25 +654,15 @@ def fix_verbatim(client, model, answer, hits):
 
 
 # ----------------------------------------------------------------------------
-# flags.jsonl (append-only; the notes are never edited)
+# flags (app_state.db, append-only here; the notes are never edited)
 # ----------------------------------------------------------------------------
 
 def append_flag(entry, key):
-    """Append one flag unless the same key is already logged. Returns True if written."""
-    FLAGS_PATH.parent.mkdir(parents=True, exist_ok=True)
-    seen = set()
-    if FLAGS_PATH.exists():
-        for line in FLAGS_PATH.read_text(encoding="utf-8").splitlines():
-            try:
-                seen.add(json.loads(line).get("key"))
-            except ValueError:
-                pass
-    if key in seen:
-        return False
+    """Append one flag unless the same key is already logged. Returns True if written. The dedupe is the table's UNIQUE key inside one write transaction,
+    so two requests that log the same key at the same moment write it once, and a read of the whole table is never needed."""
     entry = {"ts": datetime.now(timezone.utc).isoformat(timespec="seconds"), "key": key, "status": "open", **entry}
-    with FLAGS_PATH.open("a", encoding="utf-8") as f:
-        f.write(json.dumps(entry, ensure_ascii=False) + "\n")
-    return True
+    with appstate.txn() as con:
+        return appstate.flag_insert(con, entry, key) is not None
 
 
 # ----------------------------------------------------------------------------
