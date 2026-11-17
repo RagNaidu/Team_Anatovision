@@ -171,13 +171,16 @@ def strict_schema(node):
     return node
 
 
-def complete(client, system, messages, max_tokens, model=None, schema=None):
+def complete(client, system, messages, max_tokens, model=None, schema=None, temperature=None):
     """One model call. `schema` (optional) asks for JSON: native structured output where the client supports it,
-    otherwise the schema is added to the system prompt. Raises LLMError on any failure."""
+    otherwise the schema is added to the system prompt. `temperature` is sent only when given (the grader uses 0).
+    Raises LLMError on any failure."""
     model = model or default_model()
     try:
         if hasattr(client, "messages"):                   # Anthropic-shaped client
             kw = dict(model=model, max_tokens=max_tokens, system=system, messages=messages)
+            if temperature is not None:
+                kw["temperature"] = temperature
             if schema is not None:
                 kw["output_config"] = {"effort": "medium", "format": {"type": "json_schema", "schema": strict_schema(schema)}}
             resp = client.messages.create(**kw)
@@ -190,6 +193,8 @@ def complete(client, system, messages, max_tokens, model=None, schema=None):
         effort = (os.environ.get("BULLSAI_REASONING_EFFORT") or "").strip().lower()      # off unless set (low|medium|high)
         if effort:
             extra["reasoning_effort"] = effort
+        if temperature is not None:
+            extra["temperature"] = temperature
         resp = client.chat.completions.create(
             model=model, max_tokens=max_tokens,
             messages=[{"role": "system", "content": sys_text}, *messages], **extra)
@@ -210,13 +215,13 @@ def complete(client, system, messages, max_tokens, model=None, schema=None):
         raise LLMError(msg, fatal=fatal) from None
 
 
-def complete_json(client, system, messages, max_tokens, schema, model=None):
+def complete_json(client, system, messages, max_tokens, schema, model=None, temperature=None):
     """-> (data, usage). A reply that is not valid JSON is retried once; then LLMError (never a crash)."""
     total = {"input_tokens": 0, "output_tokens": 0}
     last, empty = None, False
     for _ in range(2):
         try:
-            res = complete(client, system, messages, max_tokens, model, schema)
+            res = complete(client, system, messages, max_tokens, model, schema, temperature)
         except EmptyAnswer as exc:                        # an empty reply is retried once like a bad one
             last, empty = str(exc), True
             continue

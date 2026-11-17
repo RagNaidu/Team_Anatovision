@@ -37,6 +37,23 @@ def demo_accounts():
     return [u for u in auth.DEMO_USERNAMES if u in users]
 
 
+def grader_problems():
+    """The grading settings (src/grader.py): a model name must be a BullsAI model, and the mode words must be spelled right (a typo must not
+    quietly switch grading off)."""
+    from src import grader
+    found = []
+    for name, value in (("BULLSAI_GRADER_MODEL", grader.model()), ("BULLSAI_VERIFIER_MODEL", _env("BULLSAI_VERIFIER_MODEL", grader.DEFAULT_MODEL)),
+                        ("GUIDE_JUDGE_MODEL", grader.guide_judge_model())):
+        why = grader.model_problem(value)
+        if why:
+            found.append(f"{name} {why}. Only BullsAI models are allowed in production (no OpenAI, Anthropic or other API hosts).")
+    for name, allowed in (("GRADER_MODE", grader.MODES), ("GRADER_ON_ERROR", grader.ON_ERRORS)):
+        value = _env(name)
+        if value and value.lower() not in allowed:
+            found.append(f"{name} must be one of: {', '.join(allowed)} (or unset).")
+    return found
+
+
 def problems():
     """-> list of plain sentences, empty when the settings are fit for production. Only meaningful when APP_ENV=production."""
     load_dotenv(ROOT / ".env")
@@ -54,6 +71,7 @@ def problems():
             found.append(f"{name} must be set.")
     if _env("TAVILY_API_KEY") and not _truthy("WEB_FALLBACK_TAVILY_OK"):
         found.append("TAVILY_API_KEY must be unset (a new outside service). If it is approved, set WEB_FALLBACK_TAVILY_OK=1.")
+    found += grader_problems()
     demo = demo_accounts()
     if demo:
         found.append(f"data/users.json still has the demo account(s): {', '.join(demo)}. Create the real professor first "
@@ -81,7 +99,7 @@ def _host(url):
 
 def effective_config():
     """The settings in effect, safe to log: names and non-secret values; keys only as "set"/"unset"; the gateway only as its host."""
-    from src import llm, web_sources
+    from src import grader, llm, web_sources
     load_dotenv(ROOT / ".env")
     return {
         "app_env": _env("APP_ENV", "development").lower(),
@@ -90,6 +108,13 @@ def effective_config():
         "model": llm.default_model(),
         "rewrite_model": llm.rewrite_model(),
         "verifier_model": _env("BULLSAI_VERIFIER_MODEL", "openai/gpt-oss-120b"),
+        "grader_mode": grader.mode(),
+        "grader_model": grader.model(),
+        "grader_on_error": grader.on_error(),
+        "grader_timeout_s": grader.timeout_s(),
+        "grader_max_regen": grader.max_regen(),
+        "grader_prompt_version": grader.prompt_version(),
+        "guide_judge_model": grader.guide_judge_model(),
         "gateway_host": _host(_env("BULLSAI_BASE_URL")),
         "bullsai_api_key": "set" if _env("BULLSAI_API_KEY") else "unset",
         "tavily_api_key": "set" if _env("TAVILY_API_KEY") else "unset",

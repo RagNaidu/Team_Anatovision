@@ -3,7 +3,7 @@
 GET /api/health  process is up (no database, no model, no file)
 GET /api/ready   the search is loaded, every SQLite database opens, the index and the users file exist. 503 otherwise.
                  READY_CHECK_GATEWAY=1 also asks the BullsAI gateway (2 s, result cached 60 s).
-GET /api/meta    {"ask_status": true, "version": "..."}: what the front end may rely on (replaces probing /api/openapi.json)
+GET /api/meta    {"ask_status": true, "version": "...", "grader_mode": "off|label|block"}: what the front end may rely on (replaces probing /api/openapi.json)
 """
 import os
 import sqlite3
@@ -100,4 +100,5 @@ def ready(request: Request):
 
 @router.get("/meta")
 async def meta():
-    return {"ask_status": True, "version": config.VERSION}
+    from src import grader
+    return {"ask_status": True, "version": config.VERSION, "grader_mode": grader.mode()}

@@ -63,6 +63,15 @@ Prod = the value to use in production. "-" = no production value needed. Secrets
 | BULLSAI_MODEL | google/gemma-4-31B-it | default | main model |
 | BULLSAI_REWRITE_MODEL | = BULLSAI_MODEL | default | helper model (follow-up rewrite, off-topic check) |
 | BULLSAI_VERIFIER_MODEL | openai/gpt-oss-120b | default | quiz verifier and audit |
+| BULLSAI_GRADER_MODEL | = BULLSAI_VERIFIER_MODEL, else openai/gpt-oss-120b | default | model that grades every Ask answer. Production refuses a name that is not a BullsAI model (a URL, `claude-...`, `gpt-4o`, `o3`, or a name without `vendor/model`) |
+| GRADER_MODE | label | label or block | `off` no grading; `label` grade, badge, queue non-passes, always show the answer; `block` replace an answer that fails. A typo is refused in production |
+| GRADER_ON_ERROR | show_unverified | show_unverified | what a grader timeout or error does **in block mode** (`block` replaces the answer). Label mode always shows the answer marked "could not be checked" |
+| GRADER_TIMEOUT_S | 20 | 20 | seconds one grader call may take |
+| GRADER_MAX_REGEN | 1 | 1 | rewrites of an answer that has an unsupported sentence (0 = never) |
+| GRADER_PROMPT_VERSION | g1 | g1 | change when `src/grader.py` PROMPT changes; in the cache key and the logs |
+| GRADER_CACHE_DAYS | 7 | 7 | how long an identical grade is reused (`data/grader_cache.db`) |
+| GUIDE_JUDGE_MODEL | = the grader model | default | model for the Guide station judge |
+| BULLSAI_ALLOWED_MODELS | unset | optional | comma-separated allowlist; production also requires the grader, judge and verifier models to be in it |
 | JUDGE_MODEL | openai/gpt-oss-120b | - | guide-to-lecture mapping script only |
 | BULLSAI_THINKING | default | default | `off` sends thinking disabled |
 | BULLSAI_REASONING_EFFORT | unset | unset | low / medium / high |

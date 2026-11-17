@@ -295,7 +295,7 @@ def system(monkeypatch, tmp_path):
 def test_meta_has_the_ask_status_flag_and_no_secret(system):
     client = system[0]
     body = client.get("/api/meta").json()
-    assert body == {"ask_status": True, "version": config.VERSION}
+    assert body == {"ask_status": True, "version": config.VERSION, "grader_mode": "off"}
 
 
 def test_health_needs_no_session_and_touches_nothing(system, monkeypatch):
@@ -495,3 +495,71 @@ def test_without_proxy_headers_all_clients_share_the_proxys_address(monkeypatch,
     client = TestClient(_login_app(monkeypatch, tmp_path, "10.9.9.9"), client=("127.0.0.1", 50000))   # the peer is not trusted: header ignored
     assert [_fail(client, "203.0.113.5", f"u{i}") for i in range(2)] == [401, 401]
     assert _fail(client, "198.51.100.9", "other") == 429
+
+
+# ---- Step 3, item 1: grading settings -----------------------------------------------------------------------------------------
+
+@pytest.mark.parametrize("name", ["claude-sonnet-5-5", "gpt-4o", "anthropic/claude-opus-5", "https://api.openai.com/v1/gpt", "api.openai.com/gpt-4", "gemma", "o3-mini"])
+def test_production_refuses_a_grader_model_that_is_not_a_bullsai_model(prod, name):
+    prod.setenv("BULLSAI_GRADER_MODEL", name)
+    with pytest.raises(startup.ProductionConfigError) as exc:
+        startup.check_production()
+    assert "BULLSAI_GRADER_MODEL" in str(exc.value) and "BullsAI" in str(exc.value)
+
+
+@pytest.mark.parametrize("name", ["openai/gpt-oss-120b", "google/gemma-4-31B-it", "Qwen/Qwen2.5-72B"])
+def test_production_accepts_bullsai_model_names(prod, name):
+    prod.setenv("BULLSAI_GRADER_MODEL", name)
+    startup.check_production()
+
+
+def test_the_grader_model_defaults_to_the_verifier_model_then_to_gpt_oss(monkeypatch):
+    from src import grader
+    monkeypatch.setenv("BULLSAI_GRADER_MODEL", "")
+    monkeypatch.setenv("BULLSAI_VERIFIER_MODEL", "")
+    assert grader.model() == "openai/gpt-oss-120b"
+    monkeypatch.setenv("BULLSAI_VERIFIER_MODEL", "vendor/verifier-1")
+    assert grader.model() == "vendor/verifier-1"
+    monkeypatch.setenv("BULLSAI_GRADER_MODEL", "vendor/grader-2")
+    assert grader.model() == "vendor/grader-2"
+
+
+def test_the_allowlist_narrows_the_accepted_models(prod):
+    prod.setenv("BULLSAI_ALLOWED_MODELS", "openai/gpt-oss-120b,google/gemma-4-31B-it")
+    prod.setenv("BULLSAI_GRADER_MODEL", "vendor/other-model")
+    with pytest.raises(startup.ProductionConfigError) as exc:
+        startup.check_production()
+    assert "BULLSAI_ALLOWED_MODELS" in str(exc.value)
+
+
+def test_production_refuses_a_misspelled_grader_mode_or_error_policy(prod):
+    prod.setenv("GRADER_MODE", "blok")
+    prod.setenv("GRADER_ON_ERROR", "ignore")
+    with pytest.raises(startup.ProductionConfigError) as exc:
+        startup.check_production()
+    assert "GRADER_MODE" in str(exc.value) and "GRADER_ON_ERROR" in str(exc.value)
+
+
+def test_grader_settings_have_safe_defaults_and_bad_numbers_fall_back(monkeypatch):
+    from src import grader
+    for k in ("GRADER_MODE", "GRADER_ON_ERROR", "GRADER_TIMEOUT_S", "GRADER_MAX_REGEN", "GRADER_PROMPT_VERSION"):
+        monkeypatch.setenv(k, "")
+    assert (grader.mode(), grader.on_error(), grader.timeout_s(), grader.max_regen(), grader.prompt_version()) == ("label", "show_unverified", 20.0, 1, "g1")
+    monkeypatch.setenv("GRADER_TIMEOUT_S", "banana")
+    monkeypatch.setenv("GRADER_MAX_REGEN", "-3")
+    assert grader.timeout_s() == 20.0 and grader.max_regen() == 1
+    monkeypatch.setenv("GRADER_MAX_REGEN", "0")
+    assert grader.max_regen() == 0
+
+
+def test_meta_reports_the_grader_mode(system, monkeypatch):
+    client = system[0]
+    for mode in ("off", "label", "block"):
+        monkeypatch.setenv("GRADER_MODE", mode)
+        assert client.get("/api/meta").json()["grader_mode"] == mode
+
+
+def test_the_startup_config_names_the_grader_settings_without_a_key(prod):
+    cfg = startup.effective_config()
+    assert {"grader_mode", "grader_model", "grader_on_error", "grader_prompt_version"} <= set(cfg)
+    assert "test-key" not in json.dumps(cfg)
