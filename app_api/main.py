@@ -48,7 +48,6 @@ async def lifespan(app: FastAPI):
         ttlcache.configure(120)
     startup.log_config()
     users.ensure_seed()                                    # development: demo accounts, passwords printed once. production: see src/auth.ensure_seed
-    startup.warn_demo_accounts()
     for store in (chat_store.ChatStore, guide_store.GuideStore, quiz_store.QuizStore):   # drop what is older than CHAT_RETENTION_DAYS (default 90)
         try:
             store().purge()

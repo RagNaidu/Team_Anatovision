@@ -184,13 +184,65 @@ def test_development_seed_is_unchanged(monkeypatch, tmp_path):
     assert {"inglis", "student1", "student2"} == set(auth.load_users()) and said
 
 
-def test_demo_accounts_in_an_existing_production_users_file_are_warned_about(prod, tmp_path, caplog):
-    auth.save_users({"inglis": auth.new_record("Dr. Inglis", "professor", "a-long-enough-password")})
-    prod.setattr(startup, "configure_logging", lambda: None)
-    logging.getLogger("anatovision").propagate = True
-    with caplog.at_level(logging.WARNING, logger="anatovision.startup"):
-        assert startup.warn_demo_accounts() == ["inglis"]
-    assert any("demo_accounts_present" in r.getMessage() and "a-long-enough" not in r.getMessage() for r in caplog.records)
+def test_production_refuses_to_start_while_the_demo_accounts_exist(prod):
+    auth.save_users({"inglis": auth.new_record("Dr. Inglis", "professor", "a-long-enough-password"),
+                     "student2": auth.new_record("S2", "student", "a-long-enough-password"),
+                     "drreal": auth.new_record("Real", "professor", "a-long-enough-password")})
+    with pytest.raises(startup.ProductionConfigError) as exc:
+        startup.check_production()
+    msg = str(exc.value)
+    assert "inglis" in msg and "student2" in msg and "student1" not in msg and "drreal" not in msg
+    assert "remove-demo" in msg and "a-long-enough" not in msg
+
+
+def test_production_starts_with_real_accounts_only(prod):
+    auth.save_users({"drreal": auth.new_record("Real", "professor", "a-long-enough-password")})
+    startup.check_production()
+
+
+def test_remove_demo_deletes_only_the_demo_accounts(prod, capsys):
+    users = {u: auth.new_record(u, "student", "a-long-enough-password") for u in auth.DEMO_USERNAMES}
+    users["drreal"] = auth.new_record("Real", "professor", "a-long-enough-password")
+    users["alice"] = auth.new_record("Alice", "student", "a-long-enough-password")
+    auth.save_users(users)
+    assert auth.main(["remove-demo"]) == 0
+    assert set(auth.load_users()) == {"drreal", "alice"}
+    assert "Removed" in capsys.readouterr().out
+    assert auth.main(["remove-demo"]) == 0 and "No demo accounts" in capsys.readouterr().out
+
+
+def test_remove_demo_will_not_leave_the_file_without_a_professor(prod, capsys):
+    auth.save_users({"inglis": auth.new_record("Dr. Inglis", "professor", "a-long-enough-password"),
+                     "alice": auth.new_record("Alice", "student", "a-long-enough-password")})
+    assert auth.main(["remove-demo"]) == 1
+    assert set(auth.load_users()) == {"inglis", "alice"} and "no professor" in capsys.readouterr().out
+
+
+def test_create_professor_reads_the_password_from_an_env_var_and_never_prints_it(prod, capsys):
+    prod.setenv("NEW_PW", "correct-horse-battery")
+    assert auth.main(["create-professor", "drreal", "--password-env", "NEW_PW", "--name", "Dr Real"]) == 0
+    out = capsys.readouterr().out
+    assert "correct-horse" not in out and "drreal" in out
+    rec = auth.load_users()["drreal"]
+    assert rec["role"] == "professor" and auth.authenticate("drreal", "correct-horse-battery")["role"] == "professor"
+    assert auth.main(["create-professor", "drreal", "--password-env", "NEW_PW"]) == 1           # no silent overwrite
+    prod.setenv("NEW_PW", "abc12")
+    assert auth.main(["create-professor", "other", "--password-env", "NEW_PW"]) == 1
+    assert "abc12" not in capsys.readouterr().out
+    prod.delenv("NEW_PW")
+    assert auth.main(["create-professor", "other", "--password-env", "NEW_PW"]) == 1
+
+
+def test_web_fallback_defaults_off_in_production_and_on_in_development(monkeypatch):
+    from src import web_sources
+    monkeypatch.setenv("WEB_FALLBACK", "")             # empty = unset (a real .env must not decide this test)
+    monkeypatch.setenv("APP_ENV", "production")
+    assert web_sources.web_fallback_on() is False
+    monkeypatch.setenv("WEB_FALLBACK", "on")
+    assert web_sources.web_fallback_on() is True              # a deliberate choice still works
+    monkeypatch.setenv("WEB_FALLBACK", "")
+    monkeypatch.setenv("APP_ENV", "development")
+    assert web_sources.web_fallback_on() is True
 
 
 def test_startup_purge_uses_chat_retention_days(monkeypatch, tmp_path):

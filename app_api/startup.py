@@ -30,6 +30,13 @@ def _truthy(name, default="0"):
     return _env(name, default).lower() in ("1", "true", "yes", "on")
 
 
+def demo_accounts():
+    """The demo usernames (src/auth.DEMO_USERNAMES) that data/users.json still holds. Names only."""
+    from src import auth
+    users = auth.load_users()
+    return [u for u in auth.DEMO_USERNAMES if u in users]
+
+
 def problems():
     """-> list of plain sentences, empty when the settings are fit for production. Only meaningful when APP_ENV=production."""
     load_dotenv(ROOT / ".env")
@@ -47,6 +54,11 @@ def problems():
             found.append(f"{name} must be set.")
     if _env("TAVILY_API_KEY") and not _truthy("WEB_FALLBACK_TAVILY_OK"):
         found.append("TAVILY_API_KEY must be unset (a new outside service). If it is approved, set WEB_FALLBACK_TAVILY_OK=1.")
+    demo = demo_accounts()
+    if demo:
+        found.append(f"data/users.json still has the demo account(s): {', '.join(demo)}. Create the real professor first "
+                     "(`NEW_PW=... python -m src.auth create-professor <username> --password-env NEW_PW`), then run "
+                     "`python -m src.auth remove-demo` (see docs/DEPLOY.md).")
     return found
 
 
@@ -69,7 +81,7 @@ def _host(url):
 
 def effective_config():
     """The settings in effect, safe to log: names and non-secret values; keys only as "set"/"unset"; the gateway only as its host."""
-    from src import llm
+    from src import llm, web_sources
     load_dotenv(ROOT / ".env")
     return {
         "app_env": _env("APP_ENV", "development").lower(),
@@ -87,7 +99,7 @@ def effective_config():
         "chat_retention_days": _env("CHAT_RETENTION_DAYS", "90"),
         "helper_cache_seconds": _env("HELPER_CACHE_SECONDS", "120"),
         "rerank": _env("RERANK", "on").lower(),
-        "web_fallback": _env("WEB_FALLBACK", "on").lower(),
+        "web_fallback": "on" if web_sources.web_fallback_on() else "off",
         "web_allow_wikipedia": _env("WEB_ALLOW_WIKIPEDIA", "on").lower(),
         "ready_check_gateway": _truthy("READY_CHECK_GATEWAY"),
         "api_timing_log": "on (records question text)" if _env("API_TIMING_LOG") else "off",
@@ -112,19 +124,3 @@ def log_config():
     """One line at startup with the effective, non-secret configuration."""
     configure_logging()
     log.info(json.dumps({"event": "startup_config", **effective_config()}, sort_keys=True))
-
-
-DEMO_USERNAMES = ("inglis", "student1", "student2")
-
-
-def warn_demo_accounts():
-    """Production only: a log WARNING (not a refusal) when the users file still holds the demo usernames. Names only, never a password."""
-    if not config.production():
-        return []
-    from src import auth
-    present = [u for u in DEMO_USERNAMES if u in auth.load_users()]
-    if present:
-        configure_logging()
-        log.warning(json.dumps({"event": "demo_accounts_present", "usernames": present,
-                                "advice": "delete or change the password of these accounts before the launch"}))
-    return present

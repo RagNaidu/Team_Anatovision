@@ -49,8 +49,15 @@ def _flag(name, default):
     return (os.environ.get(name) or default).strip().lower() in ("on", "1", "true", "yes")
 
 
+def _production():
+    load_dotenv(os.path.join(os.path.dirname(__file__), "..", ".env"))
+    return (os.environ.get("APP_ENV") or "development").strip().lower() == "production"
+
+
 def web_fallback_on():
-    return _flag("WEB_FALLBACK", "on")
+    """WEB_FALLBACK=on|off. Default on in development, OFF when APP_ENV=production (the web tier sends question keywords to outside sites;
+    a production deployment turns it on deliberately with WEB_FALLBACK=on)."""
+    return _flag("WEB_FALLBACK", "off" if _production() else "on")
 
 
 def site_enabled(site):

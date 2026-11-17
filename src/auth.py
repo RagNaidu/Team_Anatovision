@@ -26,6 +26,7 @@ MIN_PASSWORD = 10
 PASSWORD_RULES = (f"At least {MIN_PASSWORD} characters.", "Not the same as the username.",
                   "Not only spaces. Type it twice to confirm.")
 ROLES = ("professor", "student")
+DEMO_USERNAMES = ("inglis", "student1", "student2")        # the accounts ensure_seed creates in development; never in production
 MAX_FAILS, LOCK_SECONDS = 5, 300
 _fails = {}          # username -> [timestamps of recent failures] (in memory: demo-grade throttling)
 
@@ -208,3 +209,60 @@ def set_password(username, password, confirm=None):
     check_password_rules(password, confirm, username)
     users[username]["salt"], users[username]["hash"] = hash_password(password)
     save_users(users)
+
+
+# ---- command line: python -m src.auth remove-demo | create-professor <username> --password-env VAR ----------------------------------------
+def remove_demo():
+    """Delete the demo accounts (DEMO_USERNAMES) from the users file. -> the usernames removed. Refuses to leave the file without any professor."""
+    users = load_users()
+    gone = [u for u in DEMO_USERNAMES if u in users]
+    left = {u: r for u, r in users.items() if u not in gone}
+    if gone and not any(r.get("role") == "professor" for r in left.values()):
+        raise ValueError("That would leave no professor account. Create the real professor first: "
+                         "python -m src.auth create-professor <username> --password-env <VAR>")
+    if gone:
+        save_users(left)
+    return gone
+
+
+def create_professor(username, password, name=""):
+    """Add a professor account. The password is checked by the password rules; an existing username is refused (no silent overwrite)."""
+    users = load_users()
+    username = (username or "").strip()
+    if not username or not username.replace("_", "").replace("-", "").replace(".", "").isalnum():
+        raise ValueError("the username may use letters, digits, '-', '_' and '.' only")
+    if username in users:
+        raise ValueError(f"{username} already exists")
+    check_password_rules(password, username=username)
+    users[username] = new_record((name or username).strip(), "professor", password)
+    save_users(users)
+
+
+def main(argv=None):
+    import argparse
+    ap = argparse.ArgumentParser(prog="python -m src.auth", description="Account maintenance. Passwords are read from an environment variable and never printed.")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("remove-demo", help="delete the demo accounts " + ", ".join(DEMO_USERNAMES))
+    cp = sub.add_parser("create-professor", help="create a professor account")
+    cp.add_argument("username")
+    cp.add_argument("--password-env", required=True, metavar="VAR", help="name of the environment variable that holds the password")
+    cp.add_argument("--name", default="", help="display name (default: the username)")
+    args = ap.parse_args(argv)
+    try:
+        if args.cmd == "remove-demo":
+            gone = remove_demo()
+            _say("Removed: " + ", ".join(gone) if gone else "No demo accounts found.")
+        else:
+            password = os.environ.get(args.password_env) or ""
+            if not password:
+                raise ValueError(f"the environment variable {args.password_env} is not set")
+            create_professor(args.username, password, args.name)
+            _say(f"Created professor account {args.username.strip()}.")
+    except ValueError as exc:
+        _say(f"Error: {exc}")
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

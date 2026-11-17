@@ -24,7 +24,7 @@ APP_ENV=production .venv/bin/uvicorn app_api.main:app --host 127.0.0.1 --port 80
    `BULLSAI_API_KEY` and `BULLSAI_BASE_URL` are set; `TAVILY_API_KEY` is unset (or `WEB_FALLBACK_TAVILY_OK=1`).
 2. `/api/docs`, `/api/redoc` and `/api/openapi.json` return 404.
 3. One log line `startup_config` with the effective, non-secret settings (keys only as `set`/`unset`, the gateway only as its host name).
-4. Accounts: `data/users.json` is used if it exists. If it does not, production creates **no demo accounts and prints no password**: it needs `BOOTSTRAP_PROFESSOR_USERNAME` and `BOOTSTRAP_PROFESSOR_PASSWORD` (at least 10 characters) for the first start, creates that ONE professor, and then both variables must be removed. The professor adds students in the app. If `users.json` still holds `inglis`, `student1` or `student2`, a `demo_accounts_present` warning is logged (usernames only): delete them or change their passwords before launch.
+4. Accounts: `data/users.json` is used if it exists. If it does not, production creates **no demo accounts and prints no password**: it needs `BOOTSTRAP_PROFESSOR_USERNAME` and `BOOTSTRAP_PROFESSOR_PASSWORD` (at least 10 characters) for the first start, creates that ONE professor, and then both variables must be removed. The professor adds students in the app. If `users.json` still holds `inglis`, `student1` or `student2`, **production refuses to start** and names them. Create the real professor with `NEW_PW='...' python -m src.auth create-professor <username> --password-env NEW_PW`, then run `python -m src.auth remove-demo` (it refuses to leave the file without a professor). Passwords are read from the environment variable and never printed.
 5. The chat, guide-session and quiz stores are purged of everything not touched for `CHAT_RETENTION_DAYS` (default 90, minimum 1). All three use the same setting (`chat_store.retention_days()`). A failed purge is logged as `purge_failed` (store name and error type), not swallowed.
 6. The search index and embedding model load in the background. `/api/ready` stays 503 until they are loaded.
 
@@ -68,7 +68,7 @@ Prod = the value to use in production. "-" = no production value needed. Secrets
 | BULLSAI_REASONING_EFFORT | unset | unset | low / medium / high |
 | BULLSAI_RERANK_MODEL | BAAI/bge-reranker-v2-m3 | default | local reranker name |
 | RERANK | on | on | rerank the top passages |
-| WEB_FALLBACK | on | decide (see below) | trusted-web fallback when nothing is found |
+| WEB_FALLBACK | on (development) / **off when APP_ENV=production** | off unless you decide otherwise | trusted-web fallback when nothing is found; set `WEB_FALLBACK=on` to turn it on in production on purpose |
 | WEB_ALLOW_WIKIPEDIA | on | on | Wikipedia as a web source (the only site flag; `src/web_sources.py:33`, helper `_flag` at :47) |
 | TAVILY_API_KEY | unset | **unset** | outside search service; production refuses it unless `WEB_FALLBACK_TAVILY_OK=1` |
 | WEB_FALLBACK_TAVILY_OK | unset | unset | explicit approval for Tavily |
@@ -84,12 +84,12 @@ Prod = the value to use in production. "-" = no production value needed. Secrets
 ## Production checklist
 - [ ] `APP_ENV=production`, `API_COOKIE_SECURE=1`, `ANATOVISION_DEMO=0`, HTTPS in front, one uvicorn worker with `--proxy-headers --forwarded-allow-ips=127.0.0.1`.
 - [ ] `BULLSAI_API_KEY` and `BULLSAI_BASE_URL` set; no `TAVILY_API_KEY`; no `ANTHROPIC_API_KEY` in the server's environment or `.env`.
-- [ ] `data/users.json` has real accounts (or bootstrap variables set once, then removed); `inglis`, `student1`, `student2` removed or re-passworded.
+- [ ] `data/users.json` has real accounts (or bootstrap variables set once, then removed); `inglis`, `student1`, `student2` removed (`python -m src.auth remove-demo`); production will not start while they exist.
 - [ ] `data/` copied to the server by hand (index, processed notes, users); never from git.
 - [ ] `/api/ready` returns 200; `/api/docs` returns 404; a request shows `X-Request-ID`.
 - [ ] `API_TIMING_LOG` unset; the log is shipped or rotated.
 - [ ] Front end built with `VITE_USE_MOCK=false`.
-- [ ] Decide `WEB_FALLBACK` (it sends only anatomy keywords to Wikipedia / NCBI, never student names; set `off` if no outside traffic is wanted).
+- [ ] `WEB_FALLBACK` is off by default in production. Turn it on only deliberately (it sends only anatomy keywords to Wikipedia / NCBI, never student names; set `off` if no outside traffic is wanted).
 
 ## To remove after launch (guarded now, not deleted)
 These are unreachable when `APP_ENV=production` (`src/llm.py`: `production()`, `provider()`):
