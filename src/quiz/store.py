@@ -11,6 +11,8 @@ option ids. Items are never edited after they are saved; only their review colum
 import json
 import os
 import sqlite3
+
+from src import sqlite_util
 import time
 import uuid
 from contextlib import contextmanager
@@ -44,12 +46,11 @@ class QuizStore:
         self.path = Path(path) if path else DB_PATH
         self.path.parent.mkdir(parents=True, exist_ok=True)
         with self._db() as db:
-            db.executescript(SCHEMA)
+            sqlite_util.ensure_schema(db, self.path, SCHEMA)
 
     @contextmanager
     def _db(self):
-        db = sqlite3.connect(self.path)
-        db.row_factory = sqlite3.Row
+        db = sqlite_util.connect(self.path, row_factory=sqlite3.Row)
         try:
             yield db
             db.commit()

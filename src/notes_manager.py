@@ -14,6 +14,8 @@ import json
 import re
 import shutil
 import sqlite3
+
+from src import sqlite_util
 import threading
 import time
 import uuid
@@ -59,9 +61,8 @@ class ManagerError(Exception):
 @contextmanager
 def db():
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
-    con = sqlite3.connect(DB_PATH)
-    con.row_factory = sqlite3.Row
-    con.executescript(SCHEMA)
+    con = sqlite_util.connect(DB_PATH, row_factory=sqlite3.Row)
+    sqlite_util.ensure_schema(con, DB_PATH, SCHEMA)          # once per process (and for a new file), not on every connection
     try:
         yield con
         con.commit()
@@ -1027,7 +1028,7 @@ def _guide_progress(old_payload, new_payload, doc_id):
     try:
         gs = guide_store.GuideStore()
         import sqlite3
-        with sqlite3.connect(gs.path) as con:
+        with sqlite_util.connect(gs.path) as con:
             hist = con.execute("SELECT user, item, ref, station, count FROM guide_history WHERE kind = 'guide'").fetchall()
     except Exception:
         return 0

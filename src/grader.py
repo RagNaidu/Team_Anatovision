@@ -25,6 +25,8 @@ import json
 import os
 import re
 import sqlite3
+
+from src import sqlite_util
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -252,11 +254,8 @@ def cache_key(question, answer, passages, model_name, version, variant=""):
 def _db():
     path = Path(DB_PATH)
     path.parent.mkdir(parents=True, exist_ok=True)
-    con = sqlite3.connect(path, timeout=5.0)
-    con.execute("PRAGMA busy_timeout=5000")
-    con.execute("PRAGMA journal_mode=WAL")
-    con.execute("PRAGMA synchronous=NORMAL")
-    con.execute("CREATE TABLE IF NOT EXISTS grades (key TEXT PRIMARY KEY, created REAL NOT NULL, result TEXT NOT NULL)")
+    con = sqlite_util.connect(path)
+    sqlite_util.ensure_schema(con, path, "CREATE TABLE IF NOT EXISTS grades (key TEXT PRIMARY KEY, created REAL NOT NULL, result TEXT NOT NULL);")
     return con
 
 

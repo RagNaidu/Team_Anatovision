@@ -11,6 +11,8 @@ Store: data/guide_annotations.db (git-ignored with the rest of data/).
 import json
 import os
 import sqlite3
+
+from src import sqlite_util
 import time
 import uuid
 from contextlib import contextmanager
@@ -99,7 +101,7 @@ class MarkStore:
 
     @contextmanager
     def _db(self):
-        db = sqlite3.connect(self.path)
+        db = sqlite_util.connect(self.path)
         db.row_factory = sqlite3.Row
         try:
             yield db

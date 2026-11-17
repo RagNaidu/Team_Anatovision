@@ -15,6 +15,8 @@ encryption at rest); a professor previewing as a student saves nothing; a sessio
 import json
 import os
 import sqlite3
+
+from src import sqlite_util
 import time
 from contextlib import contextmanager
 from pathlib import Path
@@ -54,7 +56,7 @@ class GuideStore:
 
     @contextmanager
     def _db(self):
-        db = sqlite3.connect(self.path)
+        db = sqlite_util.connect(self.path)
         try:
             yield db
             db.commit()

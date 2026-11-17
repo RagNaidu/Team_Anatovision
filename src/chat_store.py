@@ -20,6 +20,8 @@ import json
 import os
 import re
 import sqlite3
+
+from src import sqlite_util
 import time
 import uuid
 from contextlib import contextmanager
@@ -88,10 +90,9 @@ class ChatStore:
     @contextmanager
     def _db(self):
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        db = sqlite3.connect(self.path, timeout=10)
+        db = sqlite_util.connect(self.path, timeout=10)
         try:
-            db.execute("PRAGMA foreign_keys = ON")
-            db.executescript(SCHEMA)
+            sqlite_util.ensure_schema(db, self.path, SCHEMA)
             yield db
             db.commit()
         except Exception:

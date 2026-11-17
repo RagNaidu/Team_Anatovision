@@ -2,6 +2,7 @@
 
 The contract is docs/api_contract.md; docs/openapi.json is exported from this app by scripts/export_openapi.py.
 """
+import asyncio
 import json
 import logging
 import os
@@ -53,10 +54,35 @@ async def lifespan(app: FastAPI):
             store().purge()
         except Exception as exc:
             logging.getLogger("anatovision.startup").warning(json.dumps({"event": "purge_failed", "store": store.__name__, "error": type(exc).__name__}))
+    try:
+        from src import notes_manager
+        with notes_manager.db():                           # the notes manager's schema is created here once, not on every connection
+            pass
+    except Exception as exc:
+        logging.getLogger("anatovision.startup").warning(json.dumps({"event": "notes_schema_failed", "error": type(exc).__name__}))
+    cleaner = asyncio.create_task(_session_cleanup(app))   # expired sessions are deleted at startup and then once an hour, not on every login
     if getattr(app.state, "warm_runtime", True):
         threading.Thread(target=warm, args=(app,), daemon=True, name="warm-runtime").start()
     yield
+    cleaner.cancel()
     ttlcache.configure(0)
+
+
+SESSION_CLEANUP_SECONDS = 3600
+
+
+async def _session_cleanup(app):
+    from app_api import deps
+    from starlette.concurrency import run_in_threadpool
+    while True:
+        try:
+            store = getattr(app.state, "sessions", None)
+            if store is None:
+                store = app.state.sessions = deps.SessionStore()
+            await run_in_threadpool(store.purge_expired)
+        except Exception as exc:
+            logging.getLogger("anatovision.startup").warning(json.dumps({"event": "session_cleanup_failed", "error": type(exc).__name__}))
+        await asyncio.sleep(SESSION_CLEANUP_SECONDS)
 
 
 def _hook_reload(app):

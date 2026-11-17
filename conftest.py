@@ -18,7 +18,8 @@ def _never_touch_real_runtime_files(tmp_path, monkeypatch):
     monkeypatch.setattr(guide_marks, "DB_PATH", tmp_path / "default_marks.db")
     from src.qbank import store as qbank_db
     monkeypatch.setattr(qbank_db, "DB_PATH", tmp_path / "default_bank" / "bank.db")
-    from src import grader
+    from src import grader, notes_manager
+    monkeypatch.setattr(notes_manager, "DB_PATH", tmp_path / "default_notes_manager.db")
     monkeypatch.setattr(grader, "DB_PATH", tmp_path / "default_grader_cache.db")
     monkeypatch.setenv("GRADER_MODE", "off")     # grading calls a second model: only the tests that fake that model turn it on
     monkeypatch.setenv("QUIZ_LLM_PROVIDER", "bullsai")   # tests never build the real Claude client
