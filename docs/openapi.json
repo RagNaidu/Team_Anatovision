@@ -355,7 +355,7 @@
           "ask"
         ],
         "summary": "Ask",
-        "description": "async on purpose: waiting for a place costs no worker thread (see app_api/admission.py). Order: refuse cheaply (a short thread hop), wait on the event\nloop for one of ASK_MAX_CONCURRENT places (503 busy after GATEWAY_QUEUE_TIMEOUT_S), then run the synchronous pipeline in a worker thread.",
+        "description": "async on purpose: waiting for a place costs no worker thread (see app_api/admission.py). Order: refuse cheaply (a short thread hop), wait on the event\nloop for one of ASK_MAX_CONCURRENT places (503 busy after GATEWAY_QUEUE_TIMEOUT_S), then run the synchronous pipeline in a worker thread.\nThe WHOLE request is capped by ASK_HARD_DEADLINE_S (503 busy, \"taking longer than usual\"). A thread cannot be killed, so after that cap its work is\nmarked abandoned (it saves nothing) and its place in the gate is given back only when it has really finished.",
         "operationId": "ask_api_ask_post",
         "requestBody": {
           "content": {
