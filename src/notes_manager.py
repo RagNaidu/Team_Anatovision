@@ -540,16 +540,16 @@ def _fact_check(payload, indexes):
 
 def default_fact_check(recs):
     from concurrent.futures import ThreadPoolExecutor
-    from src import grader, llm
+    from src import gateway, grader, llm
     from src.audit import factcheck as FC
     model, effort = llm.default_model(), "medium"
     verify_model = grader.notes_verify_model(model)         # the VERIFY pass runs on a different model (BULLSAI_VERIFIER_MODEL) than the check pass
     client = llm.make_client()
     retriever = FC.Retriever(FC.load_jsonl(live()["openstax"]))
     with ThreadPoolExecutor(max_workers=4) as pool:
-        res = list(pool.map(lambda s: FC.check_section(client, retriever, model, effort, s, False), recs))
+        res = list(pool.map(gateway.in_kind("notes", lambda s: FC.check_section(client, retriever, model, effort, s, False)), recs))
         jobs = [(i, r["note"]) for r in res for i in r["issues"] if i["type"] == "factual"]
-        list(pool.map(lambda j: FC.verify_issue(client, verify_model, effort, j[0], j[1], False), jobs))
+        list(pool.map(gateway.in_kind("notes", lambda j: FC.verify_issue(client, verify_model, effort, j[0], j[1], False)), jobs))
     out = []
     for r in res:
         for i in r["issues"]:

@@ -25,6 +25,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 from src import citations as cit
+from src import gateway
 from src import grader
 from src import llm
 from src import query as qry
@@ -155,9 +156,15 @@ def is_term_question(dec):
     return dec.use in ("term", "term_if_missing")
 
 
-def ask(question, body_type="", brief=True, allowed_lectures=None, *, runtime, ctx=None, audience="student",
-        session_cost=0.0, cap=None, user="", log=True, history=None, instructor_detail=False, kind="chat_answer",
-        as_user="", request_id=""):
+def ask(question, body_type="", brief=True, allowed_lectures=None, *, user="", **kw):
+    """The question clock (ASK_TOTAL_DEADLINE_S) starts here, and every gateway call below is counted for `user`. See _ask for the arguments."""
+    with gateway.question_deadline(), gateway.use_user(user):
+        return _ask(question, body_type, brief, allowed_lectures, user=user, **kw)
+
+
+def _ask(question, body_type="", brief=True, allowed_lectures=None, *, runtime, ctx=None, audience="student",
+         session_cost=0.0, cap=None, user="", log=True, history=None, instructor_detail=False, kind="chat_answer",
+         as_user="", request_id=""):
     """The full result. audience picks the model's wording ("student": no fact-check detail in the answer text) and, with
     "professor" or instructor_detail=True, keeps the fact-check detail in flags_hit.
     history: earlier turns [{"question", "answer"}] (see src/query.py), used to understand follow-ups, never as a source.
@@ -265,6 +272,8 @@ def ask(question, body_type="", brief=True, allowed_lectures=None, *, runtime, c
                                   history=history or None, k=k, list_mode=list_mode, audience=audience, **extra_kw)
 
     def failed(exc):
+        if isinstance(exc, llm.QuotaExceeded):
+            raise exc                                    # the API answers 503 {"error": "quota"}; it is not "could not answer just now"
         events.add("error", "The model call failed", error=type(exc).__name__)
         if isinstance(exc, llm.EmptyAnswer):
             return _empty(question, "error", llm.EMPTY_MESSAGE, events, reason="empty_answer")

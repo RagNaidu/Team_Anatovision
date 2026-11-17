@@ -4,6 +4,7 @@ Stations are the same ones the Streamlit Guide uses (guide_slides.build_stations
 minus 1. Every word a student is shown comes from the slides; the judge compares the student's description with the station text only.
 Lecture-notes sample mode lists the stations of one lecture (guide.build_stations) with the notes lines, fact-check handling applied.
 """
+import functools
 import re
 
 from fastapi import APIRouter, Depends, Request
@@ -16,7 +17,7 @@ from app_api.schemas import BodyTipOut, CheckIn, CheckOut, ExplainIn, ExplainOut
 from src import body_type as body_mod
 from src import guide_images as GI
 from src import guide_marks as GM
-from src import guide_store
+from src import gateway, guide_store, ratelimit
 from src import student_view as sv
 from src import usage
 from src.modes import guide, guide_slides as GS, qa
@@ -113,10 +114,27 @@ def serve_crop(ctx, guide_id, n, k, thumb):
     return FileResponse(path, media_type="image/webp", headers=IMAGE_HEADERS)
 
 
+def guided(fn):
+    """A Guide endpoint that calls the model: its gateway requests are "guide" priority and counted for the user, and a STUDENT is held to
+    RATE_GUIDE_PER_MIN (429 with Retry-After). Instructors are exempt."""
+    @functools.wraps(fn)
+    def inner(*args, **kw):
+        ctx = kw["ctx"]
+        if not ctx.is_instructor:
+            try:
+                ratelimit.hit(ctx.real["username"], "guide")
+            except ratelimit.RateLimited as exc:
+                raise ApiError(429, exc.message, retry_after=exc.retry_after)
+        with gateway.use_kind("guide"), gateway.use_user(ctx.log_user):
+            return fn(*args, **kw)
+    return inner
+
+
 _explained = {}
 
 
 @router.post("/guides/{guide_id}/stations/{index}/explain", response_model=ExplainOut)
+@guided
 def explain_station(guide_id: str, index: int, body: ExplainIn, request: Request, ctx: Ctx = Depends(deps.student_ctx), rt=Depends(deps.runtime)):
     """\"Explain simply\": a short AI explanation under the station's steps, from the guide and the lecture notes the student may open only. Labelled as AI."""
     from src import guide_explain as GE
@@ -156,6 +174,7 @@ def guide_source(g, station):
 
 
 @router.post("/guides/{guide_id}/stations/{index}/check", response_model=CheckOut)
+@guided
 def check_station(guide_id: str, index: int, body: CheckIn, ctx: Ctx = Depends(deps.student_ctx), rt=Depends(deps.runtime)):
     g = need_guide(ctx, guide_id)
     stations = stations_of(g)
@@ -188,6 +207,7 @@ _tips = {}                       # (guide file, station, body type) -> lines; a 
 
 
 @router.get("/guides/{guide_id}/stations/{index}/body-tip", response_model=BodyTipOut)
+@guided
 def body_tip(guide_id: str, index: int, body_type: str, ctx: Ctx = Depends(deps.student_ctx), rt=Depends(deps.runtime)):
     """A short note for this station and the cadaver's body type: a line grounded in the slide text when it mentions fat, fascia, muscle or depth,
     and up to two lines labelled "General tip, not from your notes". Empty for a picture-only station or a body type with nothing to adapt to."""

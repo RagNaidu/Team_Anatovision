@@ -89,17 +89,19 @@ def make_draft(pid, text, mode):
 
 
 def install(monkeypatch, beh, where=("src.quiz.generate.llm.complete_json",)):
-    def fake(client, system, messages, max_tokens, schema, model=None):
-        with beh.lock:
-            beh.cur += 1
-            beh.max_cur = max(beh.max_cur, beh.cur)
-        try:
-            if beh.delay:
-                time.sleep(beh.delay)
-            return fake_inner(client, system, messages, max_tokens, schema, model)
-        finally:
+    def fake(client, system, messages, max_tokens, schema, model=None, temperature=None):
+        from src import gateway
+        with gateway.slot():                      # the real llm.complete_json would hold a gateway slot for each request
             with beh.lock:
-                beh.cur -= 1
+                beh.cur += 1
+                beh.max_cur = max(beh.max_cur, beh.cur)
+            try:
+                if beh.delay:
+                    time.sleep(beh.delay)
+                return fake_inner(client, system, messages, max_tokens, schema, model)
+            finally:
+                with beh.lock:
+                    beh.cur -= 1
 
     def fake_inner(client, system, messages, max_tokens, schema, model=None):
         with beh.lock:

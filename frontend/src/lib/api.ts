@@ -1,6 +1,7 @@
 // The ONLY place that talks to the backend. One typed function per endpoint of docs/api_contract.md.
 // VITE_USE_MOCK !== "false" (the default) -> realistic mock data from ./mock with a 600 to 1,200 ms delay.
 // VITE_USE_MOCK === "false"               -> fetch(`${VITE_API_URL ?? ""}/api/...`, { credentials: "include" }).
+import { messageFromBody } from "./apiBody";
 import type {
   AdminStats, AskBody, AskStatus, BodyTip, GuideBodyType, ChatDetail, ChatSummary, GuideHistoryItem, GuideSummary, Me, Message, OpenQuiz, QuestionPage, QuizBuildBody, QuizHistoryItem,
   BankDetail, BankData, BankFilters, BankImportPreview, BankImportResult, BankList, AnnGuide, Explanation, Mark, MarkKind, NoteAudit, NoteChange, NoteDetail, NoteDiff, NoteFilters, NoteList, NoteVersion, QuizJob, QuizLatest, QuizResults, ReviewPage, Scope, Station, StationCheck, Student, User, WebQuizPage,
@@ -65,8 +66,7 @@ async function http<T>(method: string, path: string, body?: unknown, extra?: { h
     try { data = JSON.parse(text); } catch { data = null; }
   }
   if (!res.ok) {
-    const msg = data && typeof data === "object" && "error" in data && typeof (data as { error: unknown }).error === "string"
-      ? (data as { error: string }).error : "";
+    const msg = messageFromBody(data);
     if (res.status === 401 && !path.startsWith("/auth/login") && !path.startsWith("/auth/me")) window.dispatchEvent(new Event("av:unauthorized"));
     throw new ApiError(msg || GENERIC_BY_STATUS[res.status] || "Something went wrong. Please try again.", res.status);
   }

@@ -11,14 +11,19 @@ BULLSAI_REASONING_EFFORT (optional: low|medium|high, for models that support it;
 BULLSAI_THINKING ("default" = leave the gateway's setting, the default; "off" = send thinking disabled, which the gateway ignored on long prompts). Only for provider "anthropic": ANTHROPIC_API_KEY, LLM_MODEL.
 """
 import json
+import logging
 import os
+import random
 import re
+import time
 from dataclasses import dataclass
 from pathlib import Path
 
 from dotenv import load_dotenv
 
-from src import ttlcache
+from src import gateway, ttlcache
+
+log = logging.getLogger("anatovision.gateway")
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -29,6 +34,11 @@ PRICES = {"claude-sonnet-5-5": (2.0, 10.0), "claude-sonnet-5": (2.0, 10.0), "cla
           "claude-fable-5-1": (10.0, 50.0)}
 DEFAULT_BULLSAI_MODEL = "google/gemma-4-31B-it"      # chosen 2026-10-19: fastest and accurate on the 8-question check
 CONNECT_TIMEOUT = 10.0
+DEFAULT_READ_TIMEOUT = 60.0         # LLM_READ_TIMEOUT_S: how long one gateway reply may take (it was 90)
+MAX_ATTEMPTS = 2                    # HTTP attempts per model call; the ONLY place that retries (the SDK's own retries are off)
+RETRY_STATUS = (429, 502, 503, 504)
+RETRY_BASE_S = 0.5                  # backoff before attempt 2: about 0.5 s, jittered (0.5x to 1x), at least the server's Retry-After; LLM_RETRY_BASE_S overrides
+MAX_BACKOFF_S = 10.0
 NOT_TRACKED = "course key, cost not tracked"
 
 
@@ -38,6 +48,13 @@ class LLMError(RuntimeError):
     def __init__(self, message, fatal=False):
         super().__init__(message)
         self.fatal = fatal
+
+
+class QuotaExceeded(LLMError):
+    """The gateway's budget for the course key is used up. Fatal: the API answers 503 {"error": "quota"} (it is never retried)."""
+
+    def __init__(self, message="the budget of the course's BullsAI key is used up"):
+        super().__init__(message, fatal=True)
 
 
 class EmptyAnswer(LLMError):
@@ -89,6 +106,16 @@ def rewrite_model():
     return os.environ.get("BULLSAI_REWRITE_MODEL") or default_model()
 
 
+def read_timeout():
+    """LLM_READ_TIMEOUT_S (default 60)."""
+    load_dotenv(ROOT / ".env")
+    try:
+        v = float(os.environ.get("LLM_READ_TIMEOUT_S") or DEFAULT_READ_TIMEOUT)
+        return v if v > 0 else DEFAULT_READ_TIMEOUT
+    except ValueError:
+        return DEFAULT_READ_TIMEOUT
+
+
 def thinking_off():
     """BULLSAI_THINKING=off sends thinking disabled; anything else (default: "default") leaves the gateway's setting."""
     load_dotenv(ROOT / ".env")
@@ -105,8 +132,12 @@ def make_client():
         raise LLMError("BULLSAI_API_KEY and BULLSAI_BASE_URL must be set in .env", fatal=True)
     from openai import OpenAI
     import httpx
-    # connecting must fail fast (an unreachable gateway used to hold every call for 90 s, twice); a slow answer may still take up to 90 s
-    return OpenAI(api_key=key, base_url=url, timeout=httpx.Timeout(90.0, connect=CONNECT_TIMEOUT), max_retries=1)
+    # ONE client per process (service.build_runtime): its connection pool holds at least as many connections as the gateway limiter lets through, plus 4.
+    # Connecting fails fast; a slow answer may take up to LLM_READ_TIMEOUT_S. The SDK does NOT retry (max_retries=0): _send below is the one place.
+    timeout = httpx.Timeout(read_timeout(), connect=CONNECT_TIMEOUT, write=30.0, pool=gateway.queue_timeout())
+    pool = gateway.max_inflight() + 4
+    http = httpx.Client(timeout=timeout, limits=httpx.Limits(max_connections=pool, max_keepalive_connections=pool))
+    return OpenAI(api_key=key, base_url=url, timeout=timeout, max_retries=0, http_client=http)
 
 
 def _plain_error(exc):
@@ -171,6 +202,74 @@ def strict_schema(node):
     return node
 
 
+# ---- the one place that sends a request and retries ----------------------------------------------------------------------------
+def _status_of(exc):
+    st = getattr(exc, "status_code", None)
+    if st is None:
+        st = getattr(getattr(exc, "response", None), "status_code", None)
+    return st if isinstance(st, int) else None
+
+
+def _is_quota(exc):
+    low = str(exc).lower()
+    return "budget" in low and "exceeded" in low or "credit balance" in low
+
+
+def retryable(exc):
+    """Only a 429 / 502 / 503 / 504 answer, a refused or failed connection, or a connect timeout. Never a bad request, a rejected key, a quota
+    answer or a READ timeout (the gateway was already slow: asking again only adds load)."""
+    if _is_quota(exc):
+        return False
+    if _status_of(exc) in RETRY_STATUS:
+        return True
+    name = type(exc).__name__
+    if "Timeout" in name:
+        cause = type(getattr(exc, "__cause__", None)).__name__
+        return "ConnectTimeout" in cause
+    return "Connection" in name or isinstance(exc, ConnectionError)
+
+
+def _retry_after(exc):
+    try:
+        v = float(getattr(getattr(exc, "response", None), "headers", {}).get("retry-after", 0) or 0)
+    except (ValueError, TypeError, AttributeError):
+        return 0.0
+    return max(0.0, v)
+
+
+def _backoff(exc, attempt):
+    try:
+        base = float(os.environ.get("LLM_RETRY_BASE_S") or RETRY_BASE_S)
+    except ValueError:
+        base = RETRY_BASE_S
+    jittered = base * (2 ** (attempt - 1)) * random.uniform(0.5, 1.0)
+    return min(MAX_BACKOFF_S, max(jittered, _retry_after(exc)))
+
+
+def _send(client, make_call):
+    """Send ONE model request: take a gateway slot for the duration of each HTTP attempt (not while backing off), and try again at most once, only
+    for a retryable error. make_call(client) -> the SDK response. GatewayBusy (no slot in time) and the deadline are raised as they are."""
+    for attempt in range(1, MAX_ATTEMPTS + 1):
+        c = client
+        if gateway.is_enforced():
+            left = gateway.remaining()
+            if left is not None and left <= 0.5:
+                raise LLMError("the question's time limit was reached")
+            if left is not None and hasattr(client, "with_options"):
+                c = client.with_options(timeout=min(read_timeout(), left))
+        try:
+            with gateway.slot():
+                return make_call(c)
+        except Exception as exc:
+            if isinstance(exc, gateway.GatewayBusy) or attempt >= MAX_ATTEMPTS or not retryable(exc):
+                raise
+            wait = _backoff(exc, attempt)
+            left = gateway.remaining() if gateway.is_enforced() else None
+            if left is not None and left <= wait + 0.5:
+                raise
+            time.sleep(wait)
+
+
 def complete(client, system, messages, max_tokens, model=None, schema=None, temperature=None):
     """One model call. `schema` (optional) asks for JSON: native structured output where the client supports it,
     otherwise the schema is added to the system prompt. `temperature` is sent only when given (the grader uses 0).
@@ -183,7 +282,7 @@ def complete(client, system, messages, max_tokens, model=None, schema=None, temp
                 kw["temperature"] = temperature
             if schema is not None:
                 kw["output_config"] = {"effort": "medium", "format": {"type": "json_schema", "schema": strict_schema(schema)}}
-            resp = client.messages.create(**kw)
+            resp = _send(client, lambda c: c.messages.create(**kw))
             if resp.stop_reason not in ("end_turn", "stop_sequence"):
                 raise LLMError(f"model stopped with stop_reason={resp.stop_reason}")
             text = "".join(b.text for b in resp.content if getattr(b, "type", "") == "text")
@@ -195,9 +294,9 @@ def complete(client, system, messages, max_tokens, model=None, schema=None, temp
             extra["reasoning_effort"] = effort
         if temperature is not None:
             extra["temperature"] = temperature
-        resp = client.chat.completions.create(
+        resp = _send(client, lambda c: c.chat.completions.create(
             model=model, max_tokens=max_tokens,
-            messages=[{"role": "system", "content": sys_text}, *messages], **extra)
+            messages=[{"role": "system", "content": sys_text}, *messages], **extra))
         choice = resp.choices[0]
         if choice.finish_reason == "length":
             if not clean_text(choice.message.content or ""):
@@ -208,10 +307,13 @@ def complete(client, system, messages, max_tokens, model=None, schema=None, temp
         u = getattr(resp, "usage", None)
         return LLMResult(choice.message.content or "", getattr(u, "prompt_tokens", 0) or 0,
                          getattr(u, "completion_tokens", 0) or 0, getattr(resp, "model", None) or model)
-    except LLMError:
+    except (LLMError, gateway.GatewayBusy):
         raise
     except Exception as exc:                              # provider errors: wrapped, key never included
         msg, fatal = _plain_error(exc)
+        if _is_quota(exc) and "budget" in msg:
+            log.error('{"event": "gateway_quota_exceeded", "detail": "the BullsAI budget of the course key is used up (HTTP 429: budget exceeded)"}')
+            raise QuotaExceeded() from None
         raise LLMError(msg, fatal=fatal) from None
 
 
@@ -275,13 +377,14 @@ def rerank(query, documents, timeout=3.0, model=None):
     if cached is not None:
         return list(cached)
     try:
-        r = _session().post(url.rstrip("/") + "/rerank", timeout=timeout, headers={"Authorization": f"Bearer {key}"},
-                            json={"model": model_name, "query": query, "documents": list(documents)})
+        with gateway.slot():                                   # the rerank request counts against the same gateway limit
+            r = _session().post(url.rstrip("/") + "/rerank", timeout=timeout, headers={"Authorization": f"Bearer {key}"},
+                                json={"model": model_name, "query": query, "documents": list(documents)})
         r.raise_for_status()
         scores = [None] * len(documents)
         for item in r.json()["results"]:
             scores[item["index"]] = float(item["relevance_score"])
-    except Exception as exc:
+    except Exception as exc:                                   # includes GatewayBusy: the search then keeps its own order
         raise LLMError(f"rerank failed ({type(exc).__name__})") from None
     if any(s is None for s in scores):
         raise LLMError("rerank returned too few scores")

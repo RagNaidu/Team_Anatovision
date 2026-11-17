@@ -7,19 +7,19 @@ import time
 import uuid
 
 from fastapi import APIRouter, Depends, Request
+from starlette.concurrency import run_in_threadpool
 
-from app_api import catalog, config, convert, deps
+from app_api import admission, catalog, config, convert, deps
 from app_api.deps import Ctx
 from app_api.errors import ApiError
 from app_api.routers import chats
 from app_api.schemas import AskIn, AskStatus, FlagIn, Message, Ok
-from src import chat_store, service, student_report, usage
+from src import chat_store, ratelimit, service, student_report, usage
 from src import stagetime
 from src import query as qry
 
 router = APIRouter(tags=["ask"])
 BODY_TYPE = re.compile(r"^(more|average|less) fat, (more|average|less) muscle, (large|average|small) build$")
-_slots = threading.BoundedSemaphore(4)          # at most four questions are being answered at once
 
 
 def scope_titles(ctx, lecture_ids):
@@ -92,8 +92,18 @@ def history_of(chat):
     return qry.recent_turns(msgs)
 
 
-@router.post("/ask", response_model=Message)
-def ask(body: AskIn, request: Request, ctx: Ctx = Depends(deps.student_ctx), rt=Depends(deps.runtime), progress: Progress = Depends(progress_of)):
+def rate_check(ctx, key):
+    """429 with Retry-After when this STUDENT is over a per-user limit (src/ratelimit.py). Professors, and a professor's preview, are exempt."""
+    if ctx.is_instructor:
+        return
+    try:
+        ratelimit.check(ctx.real["username"], key)
+    except ratelimit.RateLimited as exc:
+        raise ApiError(429, exc.message, retry_after=exc.retry_after)
+
+
+def prepare(body, request, ctx):
+    """Everything that can be refused cheaply, before the request waits for a place: the question, the body type, the chat, the per-user limit."""
     question = body.question.strip()
     if not question:
         raise ApiError(422, "Type a question first.")
@@ -103,26 +113,44 @@ def ask(body: AskIn, request: Request, ctx: Ctx = Depends(deps.student_ctx), rt=
     if body_type and not BODY_TYPE.match(body_type):
         raise ApiError(422, "The body type is not one of the choices.")
     chat = chats.need_chat(request, ctx, body.chat_id)
-    user = ctx.real["username"]
-    if not ctx.preview and not chats.store().can_add_turn(user, body.chat_id):
+    if not ctx.preview and not chats.store().can_add_turn(ctx.real["username"], body.chat_id):
         raise ApiError(409, chat_store.CHAT_FULL)
+    rate_check(ctx, "ask")
+    return question, body_type, chat
+
+
+@router.post("/ask", response_model=Message)
+async def ask(body: AskIn, request: Request, ctx: Ctx = Depends(deps.student_ctx), rt=Depends(deps.runtime), progress: Progress = Depends(progress_of)):
+    """async on purpose: waiting for a place costs no worker thread (see app_api/admission.py). Order: refuse cheaply (a short thread hop), wait on the event
+    loop for one of ASK_MAX_CONCURRENT places (503 busy after GATEWAY_QUEUE_TIMEOUT_S), then run the synchronous pipeline in a worker thread."""
+    question, body_type, chat = await run_in_threadpool(prepare, body, request, ctx)
+    rid = body.request_id
+    if rid:
+        progress.start(rid, ctx.owner)
+    try:
+        async with admission.gate(request.app).admit():
+            return await run_in_threadpool(answer, body, request, ctx, rt, progress, question, body_type, chat)
+    finally:
+        if rid:
+            progress.move(rid, "done")
+
+
+def answer(body, request, ctx, rt, progress, question, body_type, chat):
+    """The synchronous pipeline (retrieval, the model calls, the grader, saving the turn). Runs in a worker thread, after admission."""
+    user = ctx.real["username"]
+    if not ctx.is_instructor:
+        ratelimit.record(user, "ask")
     allowed = scope_titles(ctx, body.lecture_ids)
     brief = body.length != "detailed"
     t0 = time.perf_counter()
     rid = body.request_id
-    if rid:
-        progress.start(rid, ctx.owner)
     rec = stagetime.Recorder(on_phase=(lambda phase: progress.move(rid, phase)) if rid else None)
-    try:
-        with _slots, stagetime.use(rec):
-            reply = service.ask_for_student(
-                question, body_type, brief, allowed, runtime=rt, session_cost=ctx.cost, cap=usage.load_settings()["spending_cap_usd"],
-                history=history_of(chat), user=user, as_user=ctx.student["username"] if ctx.preview else "",
-                kind="professor_preview" if ctx.preview else "chat_answer",
-                request_id=rid or getattr(request.state, "request_id", ""))
-    finally:
-        if rid:
-            progress.move(rid, "done")
+    with stagetime.use(rec):
+        reply = service.ask_for_student(
+            question, body_type, brief, allowed, runtime=rt, session_cost=ctx.cost, cap=usage.load_settings()["spending_cap_usd"],
+            history=history_of(chat), user=user, as_user=ctx.student["username"] if ctx.preview else "",
+            kind="professor_preview" if ctx.preview else "chat_answer",
+            request_id=rid or getattr(request.state, "request_id", ""))
     request.state.grade_meta = reply.get("grade_meta")           # numbers only: the request log adds grade, regens, grader ms, cache hit (never text)
     log_timing(question, brief, rec, time.perf_counter() - t0, reply["tokens"])
     ctx.sessions.add_cost(ctx.token, reply["cost"])

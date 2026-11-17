@@ -1,5 +1,6 @@
 """Notes manager (instructor only; 403 for students through the router dependency). All the work is in src/notes_manager.py."""
 from fastapi import APIRouter, Depends, File, Form, UploadFile
+from starlette.concurrency import run_in_threadpool
 
 from app_api import catalog, convert, deps
 from app_api.errors import ApiError
@@ -53,7 +54,7 @@ def list_notes(kind: str = "", region: str = "", status: str = "", q: str = ""):
 @router.post("", response_model=NoteCreated)
 async def upload(file: UploadFile = File(...), kind: str = Form(""), replaces: str = Form(""), ctx=Depends(deps.instructor_ctx)):
     name, data = await read_upload(file)
-    return guarded(NM.create_upload, ctx.log_user, name, data, kind=kind or None, replaces=replaces or None)
+    return await run_in_threadpool(guarded, NM.create_upload, ctx.log_user, name, data, kind=kind or None, replaces=replaces or None)       # parsing and SQLite: not on the event loop
 
 
 @router.get("/{doc_id}", response_model=NoteDetail)
@@ -70,8 +71,8 @@ def mapping(doc_id: str, body: NoteMappingIn, ctx=Depends(deps.instructor_ctx)):
 @router.post("/{doc_id}/replace", response_model=NoteCreated)
 async def replace_file(doc_id: str, file: UploadFile = File(...), ctx=Depends(deps.instructor_ctx)):
     name, data = await read_upload(file)
-    guarded(NM.ensure_managed_if_live, doc_id)
-    return guarded(NM.create_upload, ctx.log_user, name, data, doc_id=doc_id)
+    await run_in_threadpool(guarded, NM.ensure_managed_if_live, doc_id)
+    return await run_in_threadpool(guarded, NM.create_upload, ctx.log_user, name, data, doc_id=doc_id)
 
 
 @router.post("/{doc_id}/publish", response_model=NoteChange)

@@ -2,6 +2,7 @@
 approved + practice questions through src/qbank/integrate.py."""
 from fastapi import APIRouter, Depends, File, Form, Query, Request, UploadFile
 from fastapi.responses import Response
+from starlette.concurrency import run_in_threadpool
 
 from app_api import convert, deps
 from app_api.errors import ApiError
@@ -70,7 +71,7 @@ async def import_preview(file: UploadFile = File(None), import_id: str = Form(""
     except ValueError:
         raise ApiError(422, "The mapping was not understood.")
     data = await file.read(importer.MAX_BYTES + 1) if file is not None else b""
-    return guarded(service.preview_import, bank(), (file.filename if file else "") or "", data, m, import_id or None)
+    return await run_in_threadpool(guarded, service.preview_import, bank(), (file.filename if file else "") or "", data, m, import_id or None)
 
 
 @router.post("/import/commit", response_model=BankImportOut)

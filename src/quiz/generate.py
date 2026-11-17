@@ -11,12 +11,13 @@ Per candidate (a testing point plus a small bundle of related passages for the a
                   and that all four options answer the lead-in on one comparable dimension (no mixing of structures, spaces, bony sites ...).
 A failed call, a disagreement or an unsupported claim REJECTS the candidate; there is no retry loop (one repair call for structure only).
 
-Scheduling: ONE global limit on model calls in flight (LLM_SLOTS). Candidates run in a small pool and are processed the moment each finishes;
+Scheduling: model calls in flight are limited by the process-wide gateway limiter (src/gateway.py): quiz work is the lowest priority and may hold at most QUIZ_MAX_INFLIGHT slots. Candidates run in a small pool and are processed the moment each finishes;
 there are no waves. A new candidate is started only while accepted + in-flight can still fill the quiz, and none once the quiz is full. A
 passage whose questions were rejected twice is not tried again. The batch never pads: it returns only items that passed.
 These checks are model agreement, NOT proof of correctness and NOT instructor approval; items are labelled accordingly.
 """
 import os
+import contextvars
 import random
 import threading
 import time
@@ -24,18 +25,16 @@ from collections import Counter
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from dataclasses import dataclass, field
 
-from src import llm
+from src import gateway, llm
 from src.quiz import items, question_format
 
 VERIFIER_MODEL = os.environ.get("BULLSAI_VERIFIER_MODEL") or "openai/gpt-oss-120b"
 LABEL_UNREVIEWED = "AI-checked (two models agreed and sources were checked). Not reviewed by Dr. Inglis."
 MAX_ERRORS = 3                  # gateway failures in one batch before it stops
-CALL_SLOTS = 4                  # model calls in flight at once, across everything (the single global limit)
 MAX_CANDIDATES = 6              # candidate pipelines in flight at once (they mostly wait for a call slot)
 DRAFTS_PER_QUESTION = 3         # the bounded budget: drafts tried per question still missing
 MAX_PRIMARY_FAILS = 2
 SECURE_SIMILARITY = 0.5         # a generated question this close to a secure exam question is thrown away and replaced
-LLM_SLOTS = threading.BoundedSemaphore(CALL_SLOTS)
 
 SPAN = {"type": "object", "properties": {"source_id": {"type": "string"}, "span": {"type": "string"}}, "required": ["source_id", "span"]}
 DRAFT_SCHEMA = {"type": "object", "properties": {
@@ -139,20 +138,25 @@ class Budget:
 def call(client, system, user, schema, model, budget, max_tokens=2500):
     if budget.stopped:
         raise llm.LLMError("batch stopped")
-    with LLM_SLOTS:                                           # the one global limit on calls in flight
-        if budget.stopped:
-            raise llm.LLMError("batch stopped")
-        budget.tick()
-        try:
+    budget.tick()
+    try:
+        with gateway.use_kind("quiz"):                        # the gateway limiter takes a slot per HTTP request (lowest priority, QUIZ_MAX_INFLIGHT at most)
             data, usage = llm.complete_json(client, system, [{"role": "user", "content": user}], max_tokens, schema, model)
-            with budget.lock:
-                t = budget.tokens.setdefault(model, {"input_tokens": 0, "output_tokens": 0})
-                t["input_tokens"] += usage.get("input_tokens", 0)
-                t["output_tokens"] += usage.get("output_tokens", 0)
-            return data
-        except llm.LLMError:
-            budget.fail()
-            raise
+        with budget.lock:
+            t = budget.tokens.setdefault(model, {"input_tokens": 0, "output_tokens": 0})
+            t["input_tokens"] += usage.get("input_tokens", 0)
+            t["output_tokens"] += usage.get("output_tokens", 0)
+        return data
+    except gateway.DailyLimit:
+        budget.stop.set()                                     # the daily hard cap: this batch ends (a quiz stops before Ask does)
+        budget.fail()
+        raise llm.LLMError("the daily call limit for quiz building is reached")
+    except gateway.GatewayBusy:
+        budget.fail()
+        raise llm.LLMError("the gateway is busy")
+    except llm.LLMError:
+        budget.fail()
+        raise
 
 
 def jaccard(a, b):
@@ -171,8 +175,8 @@ def verify(draft, passages, evidence, pid, client, gen_model, ver_model, budget,
     ids = {o["id"] for o in item["options"]}
     view = f"{item_xml(item)}\n<evidence>\n{passages_xml(passages)}\n</evidence>"
     with ThreadPoolExecutor(max_workers=2) as pair:          # the two blinded solves are independent: run them together
-        fg = pair.submit(call, client, SOLVE_SYSTEM, view, SOLVE_SCHEMA, gen_model, budget, 1500)
-        fv = pair.submit(call, client, SOLVE_SYSTEM, view, SOLVE_SCHEMA, ver_model, budget, 3000)
+        fg = pair.submit(contextvars.copy_context().run, call, client, SOLVE_SYSTEM, view, SOLVE_SCHEMA, gen_model, budget, 1500)
+        fv = pair.submit(contextvars.copy_context().run, call, client, SOLVE_SYSTEM, view, SOLVE_SCHEMA, ver_model, budget, 3000)
         errors, g, v = [], None, None
         for name, f in (("g", fg), ("v", fv)):
             try:
@@ -273,7 +277,7 @@ def build_batch(pool, missing, client, gen_model, ver_model=None, rng=None, scop
             cand = queue.pop(0)
             if fails[cand["primary"]] >= MAX_PRIMARY_FAILS:          # a passage that keeps failing is not sampled again
                 continue
-            running[ex.submit(make_item, cand, list(avoid), client, gen_model, ver_model, budget, rng, scope, style)] = cand
+            running[ex.submit(contextvars.copy_context().run, make_item, cand, list(avoid), client, gen_model, ver_model, budget, rng, scope, style)] = cand
 
     top_up()
     while running and len(res.items) < missing and not budget.stopped:

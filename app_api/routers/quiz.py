@@ -13,6 +13,7 @@ from app_api import catalog, config, convert, deps
 from app_api.deps import Ctx
 from app_api.errors import ApiError
 from app_api.schemas import (AnswerIn, AnsweredOut, BuildIn, CurrentIn, HistoryItem, JobOut, JobStatus, LatestQuiz, Ok, OpenQuiz, Results)
+from src import gateway, ratelimit
 from src.quiz import service as qs
 from src.quiz.store import QuizError, QuizStore
 
@@ -62,7 +63,8 @@ class Jobs:
         def progress(have, wanted, note=""):
             job.update(have=have, requested=wanted, note=note or job["note"])
         try:
-            out = work(progress)
+            with gateway.use_kind("quiz"), gateway.use_user(job["owner"]):          # lowest priority at the gateway; counted for this user
+                out = work(progress)
         except QuizError as exc:
             out = {"status": "failed", "reason": "", "message": str(exc), "quiz_id": None, "have": 0, "requested": job["requested"]}
         except Exception:
@@ -122,17 +124,28 @@ def build(body: BuildIn, request: Request, ctx: Ctx = Depends(deps.student_ctx),
         if len(req["topic"]) > config.MAX_TOPIC:
             raise ApiError(422, f"The topic can be up to {config.MAX_TOPIC} characters.")
     owner, allowed = ctx.owner, list(ctx.allowed)
+    if gateway.hard_cap_reached():                        # the daily hard cap (off by default): quiz building stops first, Ask keeps working
+        raise gateway.DailyLimit()
     store = QuizStore()
     if body.continue_quiz_id:                         # "Continue preparing" after a 5-question offer: drop the offer, look for the rest
         q = store.get_quiz(owner, body.continue_quiz_id)
         if q is None or q["status"] != "offer":
             raise ApiError(404, "That quiz is not waiting for a choice.")
 
+    if not ctx.is_instructor:                             # per user and hour (RATE_QUIZ_PER_HOUR); only a build that really starts is counted
+        try:
+            ratelimit.check(ctx.real["username"], "quiz")
+        except ratelimit.RateLimited as exc:
+            raise ApiError(429, exc.message, retry_after=exc.retry_after)
+
     def work(progress):
         if body.continue_quiz_id:
             qs.decline_offer(owner, body.continue_quiz_id)
         return qs.new_quiz(owner, allowed, req, rt, progress=progress)
-    return {"job_id": j.start(owner, req, work)}
+    job_id = j.start(owner, req, work)                    # 409 when this user already has a build running (at most one at a time)
+    if not ctx.is_instructor:
+        ratelimit.record(ctx.real["username"], "quiz")
+    return {"job_id": job_id}
 
 
 @router.get("/jobs/{job_id}", response_model=JobStatus)

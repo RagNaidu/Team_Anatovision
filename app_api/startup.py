@@ -173,3 +173,20 @@ def log_config():
     """One line at startup with the effective, non-secret configuration."""
     configure_logging()
     log.info(json.dumps({"event": "startup_config", **effective_config()}, sort_keys=True))
+
+
+def warn_workers():
+    """ONE uvicorn worker only: the ask progress, quiz jobs, login throttles, the gateway limiter and the index reload hook live in process memory.
+    Log a WARNING when WEB_CONCURRENCY (or UVICORN_WORKERS) asks for more. Returns the number asked for."""
+    n = 1
+    for name in ("WEB_CONCURRENCY", "UVICORN_WORKERS"):
+        try:
+            n = max(n, int(_env(name) or 1))
+        except ValueError:
+            pass
+    if n > 1:
+        configure_logging()
+        log.warning(json.dumps({"event": "multiple_workers", "workers": n,
+                                "advice": "run ONE worker: ask progress, quiz jobs, login throttles, the gateway limiter and the notes reload hook are per process "
+                                          "(the per-user rate limits, sessions and daily counters are in SQLite and do survive)."}))
+    return n

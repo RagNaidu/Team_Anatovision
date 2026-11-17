@@ -536,7 +536,8 @@ def test_model_calls_are_limited_globally_and_run_concurrently(beh):
     beh.delay = 0.02
     out = build(5)
     assert out["status"] == "ready"
-    assert 1 < beh.max_cur <= generate.CALL_SLOTS
+    from src import gateway
+    assert 1 < beh.max_cur <= gateway.quiz_max_inflight()         # the shared limiter caps what quiz work may hold (default 2)
 
 
 def test_no_candidate_is_started_once_the_quiz_is_full_and_the_budget_is_bounded(beh):

@@ -33,7 +33,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-from src import llm
+from src import gateway, llm
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_MODEL = "openai/gpt-oss-120b"
@@ -43,6 +43,8 @@ DEFAULT_TIMEOUT_S = 20.0
 DEFAULT_MAX_REGEN = 1
 DEFAULT_PROMPT_VERSION = "g1"
 MAX_TOKENS = 3000                       # a reasoning model spends part of this thinking; the JSON itself is a few hundred tokens
+GRADE_MIN_S = 3.0                       # less than this left of the question's deadline: no grading call is started
+REGEN_MIN_S = 20.0                      # less than this left: no rewrite is started (a rewrite is one answer call plus a second grade)
 PASSAGE_CHARS = 4000                    # one passage is cut here for the grader (a chunk is normally far shorter)
 CACHE_DAYS = 7
 DB_PATH = ROOT / "data" / "grader_cache.db"
@@ -192,7 +194,7 @@ class GradeResult:
     out_of_scope_or_unsafe: bool = False
     guide_step_order_ok: object = None
     feedback_for_regen: str = ""
-    error: str = ""                     # "" or a short reason: timeout | llm_error | malformed
+    error: str = ""                     # "" or a short reason: timeout | llm_error | malformed | busy | deadline
     model: str = ""
     prompt_version: str = ""
     latency_ms: int = 0                 # time spent in the model call(s); 0 on a cache hit
@@ -347,15 +349,26 @@ def grade(question, answer, cited_passages, mode="qa", extra=None, *, client, mo
             return GradeResult(model=name, prompt_version=version, cache_hit=True, **body)
         except (ValueError, TypeError):
             pass
+    left = gateway.remaining()
+    if left is not None and left < GRADE_MIN_S:                   # not enough of the question's time left to start a check
+        out.error = "deadline"
+        return out
+    timeout = timeout_s() if left is None else min(timeout_s(), left)
     t0 = time.perf_counter()
     try:
-        data, usage = call_model(client, PROMPT, user_message(question, answer, cited_passages, extra), name, timeout_s())
+        with gateway.enforced():                                  # the grader may not run past the question's deadline
+            data, usage = call_model(client, PROMPT, user_message(question, answer, cited_passages, extra), name, timeout)
         out.usage = usage
         body = normalise(data, ids)
+    except gateway.GatewayBusy:
+        out.latency_ms = int((time.perf_counter() - t0) * 1000)
+        out.error = "busy"
+        return out
     except llm.LLMError as exc:
         out.latency_ms = int((time.perf_counter() - t0) * 1000)
         text = str(exc)
-        out.error = ("timeout" if "reach the server" in text or "timed out" in text.lower()
+        out.error = ("deadline" if "time limit" in text
+                     else "timeout" if "reach the server" in text or "timed out" in text.lower()
                      else "malformed" if "valid JSON" in text else "llm_error")
         return out
     except (ValueError, TypeError, KeyError, AttributeError):
@@ -395,6 +408,14 @@ def _finish(o, grade, action="show"):
     return o
 
 
+def _deadline(o, mode_):
+    """The question's time ran out on the grading or rewrite path: fall back like a grader error (GRADER_ON_ERROR), never "checked"."""
+    o.queue, o.queue_reason = True, "deadline"
+    if mode_ == "block" and on_error() == "block":
+        return _finish(o, "unverified", "replace")
+    return _finish(o, "unverified")
+
+
 def check(question, state, *, client, mode_, prepare, regen, kind="qa", extra=None):
     """Grade `state`, apply the fail policy and say what to show. mode_ is "label" or "block" (never "off": the caller skips grading then).
       prepare(state) -> (answer_text, passages)     what to grade, for either the first answer or a regenerated one
@@ -416,8 +437,14 @@ def check(question, state, *, client, mode_, prepare, regen, kind="qa", extra=No
     last = first
     if first.overall == "fix" and max_regen() > 0:
         for _ in range(max_regen()):
-            new = regen(last.feedback_for_regen)
+            left = gateway.remaining()
+            if left is not None and left < REGEN_MIN_S:           # a rewrite and a second grade would not fit in the question's time
+                return _deadline(o, mode_)
+            with gateway.enforced():
+                new = regen(last.feedback_for_regen)
             if new is None:
+                if gateway.remaining() is not None and gateway.remaining() <= 0.5:
+                    return _deadline(o, mode_)
                 break
             o.regens += 1
             o.queue_reason = "regenerated"          # whatever the re-grade says, the professor sees that this answer needed a rewrite
