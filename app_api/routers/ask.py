@@ -83,7 +83,7 @@ def log_timing(question, brief, rec, total, tokens=None):
     path = os.environ.get("API_TIMING_LOG")
     if path:
         with open(path, "a", encoding="utf-8") as f:
-            f.write(json.dumps({"question": question, "brief": brief, "total": round(total, 3), "tokens": tokens, "stages": rec.rows}) + "\n")
+            f.write(json.dumps({"ts": time.time(), "question": question, "brief": brief, "total": round(total, 3), "tokens": tokens, "stages": rec.rows}) + "\n")
 
 
 def history_of(chat):

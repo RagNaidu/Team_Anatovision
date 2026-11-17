@@ -7,6 +7,7 @@ every connection (the notes manager used to run its script on each one).
 """
 import sqlite3
 import threading
+import time
 from pathlib import Path
 
 BUSY_TIMEOUT_MS = 5000
@@ -14,11 +15,24 @@ _ready = set()
 _lock = threading.Lock()
 
 
+def _wal(con):
+    """PRAGMA journal_mode=WAL on every connection (as before). Switching a brand-new file needs an exclusive moment that the busy timeout does not cover, so when many
+    connections open a new file at once the statement is retried a few times if (and only if) SQLite says the database is locked."""
+    for attempt in range(20):
+        try:
+            con.execute("PRAGMA journal_mode=WAL")
+            return
+        except sqlite3.OperationalError as exc:
+            if "locked" not in str(exc).lower() or attempt == 19:
+                raise
+            time.sleep(0.05)
+
+
 def connect(path, timeout=None, row_factory=None, **kw):
     """A connection with the four pragmas. timeout is the sqlite3 timeout in seconds (default: the busy timeout)."""
     con = sqlite3.connect(path, timeout=(BUSY_TIMEOUT_MS / 1000) if timeout is None else timeout, **kw)
     con.execute(f"PRAGMA busy_timeout={BUSY_TIMEOUT_MS}")
-    con.execute("PRAGMA journal_mode=WAL")                 # persistent in the file; a filesystem that cannot do WAL keeps its old mode
+    _wal(con)                                              # persistent in the file; a filesystem that cannot do WAL keeps its old mode
     con.execute("PRAGMA synchronous=NORMAL")
     con.execute("PRAGMA foreign_keys=ON")
     if row_factory is not None:

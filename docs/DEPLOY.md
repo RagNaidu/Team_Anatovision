@@ -24,7 +24,7 @@ APP_ENV=production .venv/bin/uvicorn app_api.main:app --host 127.0.0.1 --port 80
    `BULLSAI_API_KEY` and `BULLSAI_BASE_URL` are set; `TAVILY_API_KEY` is unset (or `WEB_FALLBACK_TAVILY_OK=1`).
 2. `/api/docs`, `/api/redoc` and `/api/openapi.json` return 404.
 3. One log line `startup_config` with the effective, non-secret settings (keys only as `set`/`unset`, the gateway only as its host name).
-4. Accounts: `data/users.json` is used if it exists. If it does not, production creates **no demo accounts and prints no password**: it needs `BOOTSTRAP_PROFESSOR_USERNAME` and `BOOTSTRAP_PROFESSOR_PASSWORD` (at least 10 characters) for the first start, creates that ONE professor, and then both variables must be removed. The professor adds students in the app. If `users.json` still holds `inglis`, `student1` or `student2`, **production refuses to start** and names them. Create the real professor with `NEW_PW='...' python -m src.auth create-professor <username> --password-env NEW_PW`, then run `python -m src.auth remove-demo` (it refuses to leave the file without a professor). Passwords are read from the environment variable and never printed.
+4. Accounts: they are in `data/app_state.db`. If there are none, production creates **no demo accounts and prints no password**: it needs `BOOTSTRAP_PROFESSOR_USERNAME` and `BOOTSTRAP_PROFESSOR_PASSWORD` (at least 10 characters) for the first start, creates that ONE professor, and then both variables must be removed. The professor adds students in the app. If the accounts still include `inglis`, `student1` or `student2`, **production refuses to start** and names them. Create the real professor with `NEW_PW='...' python -m src.auth create-professor <username> --password-env NEW_PW`, then run `python -m src.auth remove-demo` (it refuses to leave the table without a professor). Passwords are read from the environment variable and never printed.
 5. The chat, guide-session and quiz stores are purged of everything not touched for `CHAT_RETENTION_DAYS` (default 90, minimum 1). All three use the same setting (`chat_store.retention_days()`). A failed purge is logged as `purge_failed` (store name and error type), not swallowed.
 6. The search index and embedding model load in the background. `/api/ready` stays 503 until they are loaded.
 
@@ -67,6 +67,14 @@ A second model checks every Ask answer against the passages it cites, before the
 - Logical model calls, worst case: follow-up rewrite 1 + scope/coverage check 1 + answer up to 3 (first try, the copyright or format retry, the verbatim fix) + grade 1 + rewrite up to 3 + re-grade 1 = **10** (+ 1 rerank request) = 11 requests when nothing fails. Every call can add retries (at most 4 requests per logical call), so the absolute ceiling is 41; a healthy gateway never gets near it.
 - The answer path itself has no whole-question deadline: each request waits at most `GATEWAY_QUEUE_TIMEOUT_S` for a slot and `LLM_READ_TIMEOUT_S` for a reply, plus one retry.
 
+## Application state database (Step 5A)
+Accounts, flags (the review queue), verified fixes, the question log and the settings are in **`data/app_state.db`** (`ANATOVISION_APP_STATE_PATH`, mode 0600, WAL). They used to be five JSON files (`users.json`, `flags.jsonl`, `verified_fixes.jsonl`, `question_log.jsonl`, `settings.json`) updated without locking. Full inventory and design: `docs/deploy/STATE_MIGRATION.md`.
+- **Migration is explicit.** Back up `data/`, then `.venv/bin/python scripts/migrate_to_sqlite.py --dry-run`, check the old-vs-new counts and checksums, then run it without `--dry-run` (idempotent; copies the originals to `data/archive/pre_sqlite_<date>/` first and never edits or deletes them; writes a marker row in `schema_version`). **Startup never migrates**: in production the app refuses to start while an old file exists and the marker is missing; in development it only logs a warning and does not seed demo accounts over your old `users.json`.
+- The CLI tools work as before: `python -m src.verified list | resolve | unresolve`, `python -m src.auth remove-demo | create-professor`.
+- The legacy Streamlit app in `app/` is never deployed. It has no direct file reads and calls the same functions, so it uses the database too; nothing in it needs the old files.
+- **Retention** runs at startup and every 24 hours (`src/maintenance.py`): `CHAT_RETENTION_DAYS` (chats, saved Guide sessions, quizzes; 90), `QUESTION_LOG_RETENTION_DAYS` (the question log; 90, 0 = keep), `WEB_CACHE_DAYS` (files of `data/web_cache/` and lines of the `API_TIMING_LOG` file; 30). Dr. Inglis mentioned 60 to 90 days for chats: set `CHAT_RETENTION_DAYS` to his choice.
+- **Evaluation export:** `EVAL_EXPORT_SALT=<secret> .venv/bin/python scripts/export_eval_log.py --out reports/eval_log.jsonl` writes only a salted-hash user, the timestamp, the question text, the mode and the grade. Real usernames, costs, lectures, URLs and professor previews are dropped. The salt is never printed or written.
+
 ## Accuracy evaluation runs
 Any run that measures answer accuracy (the planned `scripts/eval_run.py`, `scripts/live_eval.py`, a manual spot check) must set **`ANSWER_CACHE=off`**: a cached checked answer would be replayed instead of a fresh model answer and would hide a regression. Also set `GRADER_MODE` explicitly and keep the run on a throw-away data folder.
 
@@ -79,9 +87,13 @@ Prod = the value to use in production. "-" = no production value needed. Secrets
 | API_COOKIE_SECURE | 0 | **1** | `Secure` flag on the session cookie |
 | ANATOVISION_DEMO | 1 | **0** | 1 shows the "demo login" notice |
 | LOGIN_IP_MAX | 20 | 20 | failed logins per client address in 5 minutes |
-| BOOTSTRAP_PROFESSOR_USERNAME / _PASSWORD | unset | first start only | creates the first professor when users.json is missing; remove afterwards |
+| BOOTSTRAP_PROFESSOR_USERNAME / _PASSWORD | unset | first start only | creates the first professor when there are no accounts; remove afterwards |
 | DEMO_PROFESSOR_PASSWORD, DEMO_STUDENT_PASSWORD | unset | unset | development seeding only |
-| ANATOVISION_USERS_PATH | data/users.json | data/users.json | accounts file |
+| ANATOVISION_APP_STATE_PATH | data/app_state.db | same | accounts, flags, verified fixes, question log, settings (WAL) |
+| ANATOVISION_USERS_PATH | data/users.json | unset | the OLD accounts file: read only by `scripts/migrate_to_sqlite.py` |
+| QUESTION_LOG_RETENTION_DAYS | 90 | 90 | question log rows older than this are deleted daily (0 = keep) |
+| WEB_CACHE_DAYS | 30 | 30 | `data/web_cache/` files and `API_TIMING_LOG` lines older than this are deleted daily |
+| EVAL_EXPORT_SALT | unset | secret, only when exporting | salt for `scripts/export_eval_log.py` (at least 8 characters) |
 | ANATOVISION_API_SESSIONS_PATH | data/api_sessions.db | same | login sessions |
 | ANATOVISION_CHATS_PATH | data/chats.db | same | chat history |
 | ANATOVISION_GUIDE_SESSIONS_PATH | data/guide_sessions.db | same | guide conversations |
@@ -148,7 +160,7 @@ Prod = the value to use in production. "-" = no production value needed. Secrets
 ## Production checklist
 - [ ] `APP_ENV=production`, `API_COOKIE_SECURE=1`, `ANATOVISION_DEMO=0`, HTTPS in front, one uvicorn worker with `--proxy-headers --forwarded-allow-ips=127.0.0.1`.
 - [ ] `BULLSAI_API_KEY` and `BULLSAI_BASE_URL` set; no `TAVILY_API_KEY`; no `ANTHROPIC_API_KEY` in the server's environment or `.env`.
-- [ ] `data/users.json` has real accounts (or bootstrap variables set once, then removed); `inglis`, `student1`, `student2` removed (`python -m src.auth remove-demo`); production will not start while they exist.
+- [ ] The accounts (`data/app_state.db`) are real (or bootstrap variables set once, then removed); the old JSON state files are migrated (`scripts/migrate_to_sqlite.py`, marker present); `inglis`, `student1`, `student2` removed (`python -m src.auth remove-demo`); production will not start while they exist.
 - [ ] `data/` copied to the server by hand (index, processed notes, users); never from git.
 - [ ] `/api/ready` returns 200; `/api/docs` returns 404; a request shows `X-Request-ID`.
 - [ ] `API_TIMING_LOG` unset; the log is shipped or rotated.

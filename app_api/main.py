@@ -53,28 +53,39 @@ async def lifespan(app: FastAPI):
     from app_api import admission
     app.state.thread_tokens = admission.configure_threads()      # ASK_MAX_CONCURRENT + 32 worker threads: light endpoints always have threads
     users.ensure_seed()                                    # development: demo accounts, passwords printed once. production: see src/auth.ensure_seed
-    for store in (chat_store.ChatStore, guide_store.GuideStore, quiz_store.QuizStore):   # drop what is older than CHAT_RETENTION_DAYS (default 90)
-        try:
-            store().purge()
-        except Exception as exc:
-            logging.getLogger("anatovision.startup").warning(json.dumps({"event": "purge_failed", "store": store.__name__, "error": type(exc).__name__}))
     try:
         from src import notes_manager
         with notes_manager.db():                           # the notes manager's schema is created here once, not on every connection
             pass
     except Exception as exc:
         logging.getLogger("anatovision.startup").warning(json.dumps({"event": "notes_schema_failed", "error": type(exc).__name__}))
-    cleaner = asyncio.create_task(_session_cleanup(app))   # expired sessions are deleted at startup and then once an hour, not on every login
+    cleaner = asyncio.create_task(_session_cleanup(app))
+    from src import maintenance
+    from starlette.concurrency import run_in_threadpool
+    await run_in_threadpool(maintenance.run_cleanup)       # chats, guide sessions, quizzes, question log, web cache, timing log: once now ...
+    daily = asyncio.create_task(_daily_cleanup())          # ... and then every 24 hours   # expired sessions are deleted at startup and then once an hour, not on every login
     if getattr(app.state, "warm_runtime", True):
         threading.Thread(target=warm, args=(app,), daemon=True, name="warm-runtime").start()
     yield
     cleaner.cancel()
+    daily.cancel()
     from src import gateway
     gateway.flush()                                        # the daily call counter's last few seconds
     ttlcache.configure(0)
 
 
 SESSION_CLEANUP_SECONDS = 3600
+
+
+DAILY_CLEANUP_SECONDS = 24 * 3600
+
+
+async def _daily_cleanup():
+    from src import maintenance
+    from starlette.concurrency import run_in_threadpool
+    while True:
+        await asyncio.sleep(DAILY_CLEANUP_SECONDS)
+        await run_in_threadpool(maintenance.run_cleanup)
 
 
 async def _session_cleanup(app):
