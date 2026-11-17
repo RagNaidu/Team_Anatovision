@@ -50,7 +50,7 @@ async def lifespan(app: FastAPI):
     startup.log_config()
     startup.warn_workers()
     from app_api import admission
-    admission.configure_threads()                          # ASK_MAX_CONCURRENT + 32 worker threads: light endpoints always have threads
+    app.state.thread_tokens = admission.configure_threads()      # ASK_MAX_CONCURRENT + 32 worker threads: light endpoints always have threads
     users.ensure_seed()                                    # development: demo accounts, passwords printed once. production: see src/auth.ensure_seed
     for store in (chat_store.ChatStore, guide_store.GuideStore, quiz_store.QuizStore):   # drop what is older than CHAT_RETENTION_DAYS (default 90)
         try:
@@ -68,6 +68,8 @@ async def lifespan(app: FastAPI):
         threading.Thread(target=warm, args=(app,), daemon=True, name="warm-runtime").start()
     yield
     cleaner.cancel()
+    from src import gateway
+    gateway.flush()                                        # the daily call counter's last few seconds
     ttlcache.configure(0)
 
 

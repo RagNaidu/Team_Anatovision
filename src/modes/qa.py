@@ -18,6 +18,7 @@ Options:          --body-type "more fat, less muscle"   skip the start-of-sessio
 Env:              LLM_PROVIDER (default bullsai), BULLSAI_API_KEY / BULLSAI_BASE_URL / BULLSAI_MODEL (in .env, never printed)
 """
 import argparse
+import copy
 import json
 import os
 import re
@@ -28,6 +29,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
+from src import answer_cache, mtimecache
 from src import body_type as body_mod
 from src import citations as cit
 from src import llm, reports, verified
@@ -332,9 +334,22 @@ def load_doubtful_items(path=None):
             and (i["verification"]["verdict"] == "doubtful" or (show and i.get("tier") == "likely_factual" and _revision_status(i) == "new_in_revision"))]
 
 
+_CONTEXT = mtimecache.Memo(lambda: {"confirmed": load_review_items(), "doubtful": load_doubtful_items(), "fixes": verified.load_fixes()})
+
+
+def context_files():
+    """The files load_context() is made from: the fact-check report, the per-file reports of uploaded lectures, the upload manifest, the verified fixes."""
+    from src import notes_upload
+    files = [FACTCHECK_PATH, verified.FIXES_PATH, notes_upload.manifest_path()]
+    files += sorted(Path(reports.REPORT_DIR).glob("factcheck_*.json"))
+    return files
+
+
 def load_context():
-    """Everything Q&A knows about lines of the notes: confirmed items, doubtful items, verified fixes."""
-    return {"confirmed": load_review_items(), "doubtful": load_doubtful_items(), "fixes": verified.load_fixes()}
+    """Everything Q&A knows about lines of the notes: confirmed items, doubtful items, verified fixes.
+    Read from the files only when one of them changed (mtime and size), not on every question: a fix Dr. Inglis resolves still shows up at the next question.
+    The lists are shared between threads: do not change them."""
+    return dict(_CONTEXT.get(context_files(), extra=(show_new_revision_flags(),)))
 
 
 def tag_quote(text, quote, marker):
@@ -687,10 +702,14 @@ class EventLog(list):
                      "label": label, "detail": detail})
 
 
+def body_rule_active(call, body_type):
+    return bool(call.get("body_rule")) and bool(body_type)
+
+
 def answer_question(searcher, client, model, question, body_type, ctx, next_of, brief=True, events=None,
                     allowed_lectures=None, search_query=None, history=None, k=None, list_mode=False,
                     audience="professor", forced_hits=None, mode="normal", procedural=False, pre_answer=None, explain=False,
-                    feedback=None, gaps_in=None):
+                    feedback=None, gaps_in=None, use_cache=False, grader_info=("", "")):
     """Returns a dict with the result; prints nothing.
 
     events: optional EventLog that receives the real pipeline events. allowed_lectures: None = all notes, else the
@@ -701,6 +720,8 @@ def answer_question(searcher, client, model, question, body_type, ctx, next_of, 
     be incomplete). audience: "student" gives a withheld line one neutral sentence and no replacement statement.
     forced_hits / mode: the passages are given instead of searched. mode "term" = a term lookup (places a word appears, one
     per section); mode "web" = passages fetched from the trusted-web allowlist (the model may use only those).
+    use_cache: the caller allows the exact-match answer cache (src/answer_cache.py) for this question; grader_info = (grader model, grader prompt version)
+    for its key. out["cache"] = {"key": str|None, "hit": bool, "raw": the model's reply before the app's repairs}.
     """
     events = events if events is not None else EventLog()
     if mode in ("term", "web") or procedural:
@@ -768,10 +789,24 @@ def answer_question(searcher, client, model, question, body_type, ctx, next_of, 
     if body_rule:
         call["body_rule"] = True
     max_lines = TERM_MODEL_LINES if mode == "term" else PROC_MODEL_LINES + (BODY_EXTRA_LINES if body_rule else 0) if procedural else LIST_MODEL_LINES if list_mode else BRIEF_MAX_LINES
-    with stg.stage("answer", "writing"):
-        data, usage = call_claude(client, model, user_message, **call)
-    events.add("model_call", f"Answer written by {model}", model=model, input_tokens=usage["input_tokens"],
-               output_tokens=usage["output_tokens"], seconds=round(time.perf_counter() - t_call, 1))
+    cache_key, cached = None, None
+    if use_cache and answer_cache.enabled() and mode in ("normal", "term") and not gaps and not history and feedback is None \
+            and not any(h.chunk["source_type"] == "web" for h in result.hits):
+        sys_text = system_prompt(call.get("brief", False), call.get("audience", "professor"), call.get("history", False), call.get("list_mode", False),
+                                 call.get("mode", "normal"), call.get("procedural", False), call.get("explain", False), call.get("body_rule", False))
+        cache_key = answer_cache.make_key(
+            mode=mode, question=question, scope=allowed_lectures, passages=[(h.chunk["id"], out["source_texts"].get(f"S{n}", h.chunk["text"])) for n, h in enumerate(result.hits, 1)],
+            marks=[(k, mid, obj) for k, mid, sid, obj in marks], body_type=body_type if body_rule_active(call, body_type) else "",
+            options={k: v for k, v in call.items() if k != "history"}, model=model, grader_model=grader_info[0], grader_prompt_version=grader_info[1], system_prompt=sys_text)
+        cached = answer_cache.get(cache_key)
+    if cached is not None:
+        data, usage = cached, {"input_tokens": 0, "output_tokens": 0}
+        events.add("answer_cache", "A checked answer to this exact question and these exact passages was reused: no model call", hit=True)
+    else:
+        with stg.stage("answer", "writing"):
+            data, usage = call_claude(client, model, user_message, **call)
+        events.add("model_call", f"Answer written by {model}", model=model, input_tokens=usage["input_tokens"],
+                   output_tokens=usage["output_tokens"], seconds=round(time.perf_counter() - t_call, 1))
     ok, spans = copyright_ok(data["answer"], result.hits)
     fmt = brief_problems(data["answer"], max_lines, closing) if brief and data["covered"] else []
     events.add("guard_check", "Output guards: OpenStax quoting limit and brief format", copyright_ok=ok,
@@ -811,6 +846,7 @@ def answer_question(searcher, client, model, question, body_type, ctx, next_of, 
             events.add("verbatim_fix", "Copied OpenStax sentences paraphrased or removed", copyright_ok=ok, verbatim_runs=spans)
             if not ok:
                 out["notes"].append(f"WARNING: still {len(spans)} verbatim OpenStax run(s) {spans}; check before sharing")
+    out["cache"] = {"key": cache_key, "hit": cached is not None, "raw": copy.deepcopy(data)}      # the reply as the guards left it, before the repairs below
     if data["covered"]:
         chunk_views = [{"cite": cite_for(h.chunk), "breadcrumb": plain(h.chunk["breadcrumb"]),
                         "source_type": h.chunk["source_type"]} for h in result.hits]

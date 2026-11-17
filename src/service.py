@@ -24,6 +24,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
+from src import answer_cache
 from src import citations as cit
 from src import gateway
 from src import grader
@@ -262,6 +263,9 @@ def _ask(question, body_type="", brief=True, allowed_lectures=None, *, runtime, 
             extra_kw = {"forced_hits": forced, "mode": mode, "feedback": feedback, "gaps_in": gaps}
         elif mode == "normal" and not procedural and not is_term_question(dec):
             extra_kw["pre_answer"] = pre_answer
+        if grader.mode() != "off" and feedback is None:   # only a CHECKED answer is ever stored, so the cache is used only while grading is on
+            extra_kw["use_cache"] = True
+            extra_kw["grader_info"] = (grader.model(), grader.prompt_version())
         if procedural:
             extra_kw["procedural"] = True
         if explain:
@@ -430,6 +434,11 @@ def _ask(question, body_type="", brief=True, allowed_lectures=None, *, runtime, 
                    model=grader.model(), prompt_version=grader.prompt_version(), cache_hit=outcome.cache_hit, ms=outcome.latency_ms, mode=gmode)
         if outcome.queue:
             _queue_for_professor(question, request_id, outcome, prep, runtime.model)
+        if outcome.grade == "checked":
+            asked = prep["out"].get("cache") or {}        # the key of the question as asked; the answer stored is the one that was checked (a rewrite too)
+            shown = outcome.state["out"].get("cache") or {}
+            if asked.get("key") and not asked.get("hit") and shown.get("raw"):
+                answer_cache.put(asked["key"], shown["raw"])
         prep = outcome.state
         out = prep["out"]
     tokens = _add_usage(main_usage_of(out), extra)

@@ -771,7 +771,9 @@ def embedder():
     if "m" not in _REAL:
         from sentence_transformers import SentenceTransformer
         from src.retrieval.index import EMBED_MODEL
-        _REAL["m"] = SentenceTransformer(EMBED_MODEL)
+        from src.retrieval import search as _search
+        _search.configure_torch()
+        _REAL["m"] = SentenceTransformer(EMBED_MODEL, device=_search.embed_device())
     return _REAL["m"]
 
 
@@ -965,6 +967,11 @@ def _swap(doc_id, payload, version, title, flags=None):
 
 def _after_swap():
     _fresh_chroma()
+    try:                                          # cached answers rested on the old notes (they would miss anyway: the key has the passage text hash)
+        from src import answer_cache
+        answer_cache.clear()
+    except Exception:
+        pass
     try:                                          # questions that cite a section that changed or went away get "needs re-check"
         from src.qbank import integrate
         integrate.recheck_after_swap(_read_jsonl(Path(live()["index"]) / "chunks.jsonl"))

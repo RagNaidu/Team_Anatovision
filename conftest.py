@@ -20,7 +20,8 @@ def _never_touch_real_runtime_files(tmp_path, monkeypatch):
     monkeypatch.setattr(qbank_db, "DB_PATH", tmp_path / "default_bank" / "bank.db")
     from src import gateway, grader, notes_manager
     monkeypatch.setattr(gateway, "DB_PATH", tmp_path / "default_gateway_usage.db")
-    from src import ratelimit
+    from src import answer_cache, ratelimit
+    monkeypatch.setattr(answer_cache, "DB_PATH", tmp_path / "default_answer_cache.db")
     monkeypatch.setattr(ratelimit, "DB_PATH", tmp_path / "default_ratelimit.db")
     gateway.reset()                              # a fresh limiter and daily counter for every test
     monkeypatch.setattr(notes_manager, "DB_PATH", tmp_path / "default_notes_manager.db")

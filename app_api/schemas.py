@@ -388,6 +388,7 @@ class StatsOut(Model):
     web_answers_7d: int
     review_counts: ReviewCounts
     bank_counts: Optional[Dict[str, int]] = None       # additive: {total, draft, approved, retired, exam_secure, flagged, needs_recheck}
+    gateway: Optional[Dict[str, int]] = None           # additive: {calls_today, soft_cap, hard_cap, inflight, waiting} of the BullsAI gateway (a cap of 0 = not set)
     grade_counts_7d: Optional[Dict[str, int]] = None   # additive: answers of the last 7 days by grade {checked, not_supported, unverified, off}
 
 

@@ -19,6 +19,8 @@ import secrets
 import time
 from pathlib import Path
 
+from src import mtimecache
+
 ROOT = Path(__file__).resolve().parents[1]
 USERS_PATH = Path(os.environ.get("ANATOVISION_USERS_PATH") or ROOT / "data" / "users.json")
 SCRYPT = {"n": 2 ** 14, "r": 8, "p": 1, "dklen": 32}
@@ -91,8 +93,13 @@ def public(username, record):
             "allowed_lectures": list(record.get("allowed_lectures", []))}
 
 
+_USERS = mtimecache.Memo(lambda: load_users())
+
+
 def get_user(username):
-    record = load_users().get(username)
+    """The public form of one account. Called on every authenticated request (including the progress polls), so the users file is parsed only when it
+    changed (mtime and size): a grant or a removed account still applies at the next request."""
+    record = _USERS.get([USERS_PATH]).get(username)
     return public(username, record) if record else None
 
 

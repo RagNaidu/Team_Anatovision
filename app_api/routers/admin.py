@@ -48,7 +48,14 @@ def stats():
     counts = {k: sum(1 for i in items if KIND_NAME[i["kind"]] == k) for k in ("confirmed_factual", "doubtful", "wording", "typo")}
     return {"questions_7d": len(chat), "flagged_open": len(verified.list_open()), "web_answers_7d": sum(1 for e in chat if e.get("web")),
             "review_counts": {**counts, "start_here": len([i for i in review.start_here(items)])}, "bank_counts": bank_counts(),
-            "grade_counts_7d": grade_counts(chat)}
+            "grade_counts_7d": grade_counts(chat), "gateway": gateway_stats()}
+
+
+def gateway_stats():
+    """Today's BullsAI calls against the soft and hard cap, and how busy the limiter is right now. (The old spending cap does nothing on BullsAI:
+    its models are not priced, so a cost of 0 is counted; this call counter is what shows the load.)"""
+    from src import gateway
+    return {**gateway.usage_summary(), **{k: v for k, v in gateway.limiter().stats().items() if k in ("inflight", "waiting")}}
 
 
 def grade_counts(entries):

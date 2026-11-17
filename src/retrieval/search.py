@@ -11,6 +11,7 @@
 Run a quick query:  .venv/bin/python -m src.retrieval.search "walls of the middle ear"
 """
 import json
+import os
 import sys
 import time
 from dataclasses import dataclass, field
@@ -106,6 +107,28 @@ def embeddings_by_id(col, ids):
     return {i: np.asarray(e) for i, e in zip(got["ids"], got["embeddings"])}
 
 
+def embed_device():
+    """EMBED_DEVICE (default "cpu"). bge-small is tiny; on a server with a GPU or Apple "mps" the default would grab it and contend with other work."""
+    return (os.environ.get("EMBED_DEVICE") or "cpu").strip()
+
+
+def embed_threads():
+    """EMBED_THREADS (default 2): torch's CPU threads for embedding, so one question cannot take every core."""
+    try:
+        v = int(os.environ.get("EMBED_THREADS") or 2)
+        return v if v > 0 else 2
+    except ValueError:
+        return 2
+
+
+def configure_torch():
+    try:
+        import torch
+        torch.set_num_threads(embed_threads())
+    except Exception:
+        pass
+
+
 class Searcher:
     def __init__(self):
         import chromadb
@@ -121,7 +144,8 @@ class Searcher:
     def model(self):
         if self._model is None:
             from sentence_transformers import SentenceTransformer
-            self._model = SentenceTransformer(EMBED_MODEL)
+            configure_torch()
+            self._model = SentenceTransformer(EMBED_MODEL, device=embed_device())
         return self._model
 
     @property
