@@ -1,4 +1,5 @@
 """POST /api/ask and the "report an error" flag. Both wrap existing code: service.ask_for_student and student_report.report_error."""
+import asyncio
 import json
 import os
 import re
@@ -14,7 +15,7 @@ from app_api.deps import Ctx
 from app_api.errors import ApiError
 from app_api.routers import chats
 from app_api.schemas import AskIn, AskStatus, FlagIn, Message, Ok
-from src import chat_store, ratelimit, service, student_report, usage
+from src import chat_store, gateway, ratelimit, service, student_report, usage
 from src import stagetime
 from src import query as qry
 
@@ -122,20 +123,42 @@ def prepare(body, request, ctx):
 @router.post("/ask", response_model=Message)
 async def ask(body: AskIn, request: Request, ctx: Ctx = Depends(deps.student_ctx), rt=Depends(deps.runtime), progress: Progress = Depends(progress_of)):
     """async on purpose: waiting for a place costs no worker thread (see app_api/admission.py). Order: refuse cheaply (a short thread hop), wait on the event
-    loop for one of ASK_MAX_CONCURRENT places (503 busy after GATEWAY_QUEUE_TIMEOUT_S), then run the synchronous pipeline in a worker thread."""
-    question, body_type, chat = await run_in_threadpool(prepare, body, request, ctx)
+    loop for one of ASK_MAX_CONCURRENT places (503 busy after GATEWAY_QUEUE_TIMEOUT_S), then run the synchronous pipeline in a worker thread.
+    The WHOLE request is capped by ASK_HARD_DEADLINE_S (503 busy, "taking longer than usual"). A thread cannot be killed, so after that cap its work is
+    marked abandoned (it saves nothing) and its place in the gate is given back only when it has really finished."""
+    loop = asyncio.get_running_loop()
+    end = loop.time() + gateway.ask_hard_deadline()
+
+    def left():
+        r = end - loop.time()
+        if r <= 0:
+            raise gateway.HardDeadline()
+        return r
     rid = body.request_id
-    if rid:
-        progress.start(rid, ctx.owner)
+    abandoned = threading.Event()
     try:
-        async with admission.gate(request.app).admit():
-            return await run_in_threadpool(answer, body, request, ctx, rt, progress, question, body_type, chat)
+        try:
+            question, body_type, chat = await asyncio.wait_for(run_in_threadpool(prepare, body, request, ctx), left())
+        except asyncio.TimeoutError:
+            raise gateway.HardDeadline() from None
+        if rid:
+            progress.start(rid, ctx.owner)
+        gate = admission.gate(request.app)
+        sem = await gate.acquire(min(gateway.queue_timeout(), left()))
+        fut = asyncio.ensure_future(run_in_threadpool(answer, body, request, ctx, rt, progress, question, body_type, chat, abandoned))
+        fut.add_done_callback(lambda _f: admission.release(sem))       # the place is free when the work has ended, not when the client stopped waiting
+        try:
+            return await asyncio.wait_for(asyncio.shield(fut), left())
+        except asyncio.TimeoutError:
+            abandoned.set()
+            fut.add_done_callback(lambda f: f.exception() if not f.cancelled() else None)   # nobody awaits it any more: do not log "never retrieved"
+            raise gateway.HardDeadline() from None
     finally:
         if rid:
             progress.move(rid, "done")
 
 
-def answer(body, request, ctx, rt, progress, question, body_type, chat):
+def answer(body, request, ctx, rt, progress, question, body_type, chat, abandoned=None):
     """The synchronous pipeline (retrieval, the model calls, the grader, saving the turn). Runs in a worker thread, after admission."""
     user = ctx.real["username"]
     if not ctx.is_instructor:
@@ -155,6 +178,8 @@ def answer(body, request, ctx, rt, progress, question, body_type, chat):
     log_timing(question, brief, rec, time.perf_counter() - t0, reply["tokens"])
     ctx.sessions.add_cost(ctx.token, reply["cost"])
     timing = int((time.perf_counter() - t0) * 1000)
+    if abandoned is not None and abandoned.is_set():             # the client was already told "taking longer than usual": save nothing under their name
+        raise ApiError(503, "abandoned")
     view, now, n = reply["view"], time.time(), len(chat["messages"])
     if ctx.preview:
         mid = f"{body.chat_id}:{n + 1}"

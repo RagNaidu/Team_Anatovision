@@ -54,6 +54,18 @@ class AskGate:
             self._loop, self._sem = loop, asyncio.Semaphore(self.places)
         return self._sem
 
+    async def acquire(self, timeout=None):
+        """Take a place (see admit). The caller MUST call release() exactly once, when the work that the place pays for has really ended."""
+        sem = self._semaphore()
+        self.waiting += 1
+        try:
+            await asyncio.wait_for(sem.acquire(), gateway.queue_timeout() if timeout is None else timeout)
+        except asyncio.TimeoutError:
+            raise gateway.GatewayBusy() from None
+        finally:
+            self.waiting -= 1
+        return sem
+
     @asynccontextmanager
     async def admit(self, timeout=None):
         """Wait for a place without holding a thread. GatewayBusy (-> 503 busy) after `timeout` (default GATEWAY_QUEUE_TIMEOUT_S)."""
@@ -69,6 +81,10 @@ class AskGate:
             yield
         finally:
             sem.release()
+
+
+def release(sem):
+    sem.release()
 
 
 def gate(app):

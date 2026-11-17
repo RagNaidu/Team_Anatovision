@@ -67,6 +67,9 @@ A second model checks every Ask answer against the passages it cites, before the
 - Logical model calls, worst case: follow-up rewrite 1 + scope/coverage check 1 + answer up to 3 (first try, the copyright or format retry, the verbatim fix) + grade 1 + rewrite up to 3 + re-grade 1 = **10** (+ 1 rerank request) = 11 requests when nothing fails. Every call can add retries (at most 4 requests per logical call), so the absolute ceiling is 41; a healthy gateway never gets near it.
 - The answer path itself has no whole-question deadline: each request waits at most `GATEWAY_QUEUE_TIMEOUT_S` for a slot and `LLM_READ_TIMEOUT_S` for a reply, plus one retry.
 
+## Accuracy evaluation runs
+Any run that measures answer accuracy (the planned `scripts/eval_run.py`, `scripts/live_eval.py`, a manual spot check) must set **`ANSWER_CACHE=off`**: a cached checked answer would be replayed instead of a fresh model answer and would hide a regression. Also set `GRADER_MODE` explicitly and keep the run on a throw-away data folder.
+
 ## Environment variables
 Prod = the value to use in production. "-" = no production value needed. Secrets are set in the server's environment or `.env` (never committed, never logged).
 
@@ -110,6 +113,7 @@ Prod = the value to use in production. "-" = no production value needed. Secrets
 | GATEWAY_QUEUE_TIMEOUT_S | 15 | 15 | how long one request may wait for a gateway slot or for an ask place; then 503 `busy` |
 | ASK_MAX_CONCURRENT | 8 | 8 | questions being answered at once (the async gate in front of the worker threads). The worker thread pool is this + 32 |
 | ASK_TOTAL_DEADLINE_S | 45 | 45 | the clock of one question for its OPTIONAL steps: no grading call starts with less than 3 s left, no rewrite with less than 20 s left, and a started call is cut to what is left; then the answer is shown "unverified" per `GRADER_ON_ERROR` |
+| ASK_HARD_DEADLINE_S | 75 | 75 | a hard cap on the WHOLE ask request, answer path included. On expiry: 503 `{"error": "busy", "message": "This is taking longer than usual. Please try again."}` with `Retry-After: 10` and `request_id`. The worker thread cannot be killed: it is marked abandoned, saves nothing and gives its ask place back when it really ends. **nginx's read timeout for `/api/ask` must be higher (90 s) and the front end's abort lower (about 85 s)** so the 503 JSON, not a proxy 504, reaches the student (set in Steps 9 and 6) |
 | LLM_READ_TIMEOUT_S | 60 | 60 | how long one gateway reply may take (connect timeout stays 10 s) |
 | LLM_RETRY_BASE_S | 0.5 | 0.5 | base of the jittered backoff before the one retry |
 | GATEWAY_DAILY_CALL_SOFT_CAP | unset | optional | a WARNING is logged once a day when the day's gateway calls reach it; shown in the professor stats |

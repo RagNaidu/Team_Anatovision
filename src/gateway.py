@@ -9,7 +9,7 @@ Priority when the gateway is full: ask (and its grader) first, then guide, then 
 QUIZ_MAX_INFLIGHT slots, so a quiz build can never fill the gateway. A call that cannot get a slot within GATEWAY_QUEUE_TIMEOUT_S raises
 GatewayBusy (the API turns it into 503 busy). It works from plain threads: the pipeline is synchronous.
 
-Env: GATEWAY_MAX_INFLIGHT (8), QUIZ_MAX_INFLIGHT (2), GATEWAY_QUEUE_TIMEOUT_S (15), ASK_TOTAL_DEADLINE_S (45),
+Env: GATEWAY_MAX_INFLIGHT (8), QUIZ_MAX_INFLIGHT (2), GATEWAY_QUEUE_TIMEOUT_S (15), ASK_TOTAL_DEADLINE_S (45), ASK_HARD_DEADLINE_S (75),
 GATEWAY_DAILY_CALL_SOFT_CAP (unset: no warning), GATEWAY_DAILY_CALL_HARD_CAP (unset: off; when reached, quiz and notes calls stop, ask and guide keep working).
 """
 import contextvars
@@ -45,6 +45,11 @@ class GatewayBusy(Exception):
     message = BUSY_MESSAGE
 
 
+class HardDeadline(GatewayBusy):
+    """The whole ask request (the answer path included) ran past ASK_HARD_DEADLINE_S. Same 503 "busy" shape, different words."""
+    message = "This is taking longer than usual. Please try again."
+
+
 class DailyLimit(GatewayBusy):
     """GATEWAY_DAILY_CALL_HARD_CAP is reached: quiz and notes calls stop for today (ask and guide keep working)."""
     code = "daily_limit"
@@ -78,6 +83,11 @@ def queue_timeout():
 
 def total_deadline_seconds():
     return _num("ASK_TOTAL_DEADLINE_S", 45.0)
+
+
+def ask_hard_deadline():
+    """ASK_HARD_DEADLINE_S (default 75): the cap on the WHOLE ask request. nginx's read timeout must be higher (90 s), the front end's abort lower (about 85 s)."""
+    return _num("ASK_HARD_DEADLINE_S", 75.0)
 
 
 def _cap(name):

@@ -132,7 +132,8 @@ def build(body: BuildIn, request: Request, ctx: Ctx = Depends(deps.student_ctx),
         if q is None or q["status"] != "offer":
             raise ApiError(404, "That quiz is not waiting for a choice.")
 
-    if not ctx.is_instructor:                             # per user and hour (RATE_QUIZ_PER_HOUR); only a build that really starts is counted
+    counted = not ctx.is_instructor and not body.continue_quiz_id      # "Continue preparing" finishes the same quiz: only a brand-new build counts
+    if counted:                                           # per user and hour (RATE_QUIZ_PER_HOUR); only a build that really starts is counted
         try:
             ratelimit.check(ctx.real["username"], "quiz")
         except ratelimit.RateLimited as exc:
@@ -143,7 +144,7 @@ def build(body: BuildIn, request: Request, ctx: Ctx = Depends(deps.student_ctx),
             qs.decline_offer(owner, body.continue_quiz_id)
         return qs.new_quiz(owner, allowed, req, rt, progress=progress)
     job_id = j.start(owner, req, work)                    # 409 when this user already has a build running (at most one at a time)
-    if not ctx.is_instructor:
+    if counted:
         ratelimit.record(ctx.real["username"], "quiz")
     return {"job_id": job_id}
 

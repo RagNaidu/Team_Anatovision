@@ -1130,3 +1130,70 @@ def test_the_search_runs_in_a_worker_thread_not_on_the_event_loop():
         for chunk_ in text.split("\nasync def ")[1:]:
             body = chunk_.split("\n@router")[0]
             assert "searcher" not in body and "complete_json" not in body, p.name
+
+
+# ---- Step 5A carry-over: the hard deadline of the whole ask request, "Continue preparing" is not a new build ---------------------
+def test_the_whole_ask_request_is_capped_and_the_late_answer_is_not_saved(world, stud, monkeypatch):
+    monkeypatch.setenv("ASK_HARD_DEADLINE_S", "0.4")
+    monkeypatch.setenv("GRADER_MODE", "off")
+
+    class Slow(Gateway):
+        def create(self, **kw):
+            time.sleep(1.2)
+            return super().create(**kw)
+    use_gateway(world, Slow(answers=[HAND_ANSWER]))
+    cid = stud.post("/api/chats").json()["id"]
+    t0 = time.monotonic()
+    r = stud.post("/api/ask", json={"chat_id": cid, "question": "carpal tunnel?", "length": "brief", "request_id": "hard-deadline-1"})
+    assert time.monotonic() - t0 < 1.0
+    assert r.status_code == 503 and r.headers["Retry-After"] == "10"
+    body = r.json()
+    assert body["error"] == "busy" and body["message"] == "This is taking longer than usual. Please try again." and body["request_id"]
+    time.sleep(1.6)                                                              # the worker thread finishes in the background ...
+    assert stud.get(f"/api/chats/{cid}").json()["messages"] == []                # ... and saves nothing under the student's name
+    assert stud.get("/api/ask/status/hard-deadline-1").json()["stage"] == "done"
+
+
+def test_the_ask_gate_place_is_given_back_only_when_the_abandoned_work_has_ended(world, stud, monkeypatch):
+    monkeypatch.setenv("ASK_HARD_DEADLINE_S", "0.3")
+    monkeypatch.setenv("ASK_MAX_CONCURRENT", "1")
+    monkeypatch.setenv("GATEWAY_QUEUE_TIMEOUT_S", "0.2")
+    monkeypatch.setenv("GRADER_MODE", "off")
+
+    class Slow(Gateway):
+        def create(self, **kw):
+            time.sleep(1.0)
+            return super().create(**kw)
+    use_gateway(world, Slow(answers=[HAND_ANSWER]))
+    cid = stud.post("/api/chats").json()["id"]
+    assert stud.post("/api/ask", json={"chat_id": cid, "question": "carpal tunnel?", "length": "brief"}).json()["message"].startswith("This is taking")
+    second = stud.post("/api/ask", json={"chat_id": cid, "question": "carpal tunnel two?", "length": "brief"})
+    assert second.status_code == 503 and second.json()["message"].startswith("Lots of students")     # the first thread still holds the one place
+
+
+def test_the_hard_deadline_default_is_75_and_it_is_documented_with_the_proxy_and_front_end_timeouts(monkeypatch):
+    monkeypatch.setenv("ASK_HARD_DEADLINE_S", "")
+    assert gateway.ask_hard_deadline() == 75.0
+    text = open("docs/DEPLOY.md", encoding="utf-8").read()
+    assert "ASK_HARD_DEADLINE_S" in text and "90 s" in text and "85 s" in text and "ANSWER_CACHE=off" in text
+
+
+def test_continue_preparing_does_not_count_against_the_hourly_quiz_limit(world, stud, monkeypatch):
+    from app_api.routers import quiz as quiz_router
+    from src import ratelimit
+    use_gateway(world)
+    monkeypatch.setenv("RATE_QUIZ_PER_HOUR", "1")
+    monkeypatch.setattr(quiz_router.Jobs, "_run", lambda self, job, work: job.update(done=True))
+    monkeypatch.setattr(quiz_router.QuizStore, "get_quiz", lambda self, owner, qid: {"status": "offer"})
+    build = {"mode": "topic", "topic": "carpal tunnel", "n": 5}
+    assert stud.post("/api/quiz/build", json=build).status_code == 200                       # a brand-new build: counted (1 of 1)
+    assert stud.post("/api/quiz/build", json=build).status_code == 429                       # a second new one is over the limit
+    for _ in range(3):
+        r = stud.post("/api/quiz/build", json={**build, "continue_quiz_id": "q-offer"})       # continuing the same quiz: never counted
+        assert r.status_code == 200, r.text
+    import sqlite3
+    con = sqlite3.connect(ratelimit.DB_PATH)
+    try:
+        assert con.execute("SELECT count(*) FROM uses WHERE key = 'quiz'").fetchone()[0] == 1
+    finally:
+        con.close()
