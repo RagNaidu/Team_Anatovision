@@ -760,7 +760,8 @@ def test_stats(prof, report):
     assert body == {"questions_7d": 2, "flagged_open": 0, "web_answers_7d": 1,
                     "review_counts": {"confirmed_factual": 1, "doubtful": 1, "wording": 1, "typo": 1, "start_here": 1},
                     "bank_counts": {"total": 0, "draft": 0, "approved": 0, "retired": 0, "exam_secure": 0, "flagged": 0, "needs_recheck": 0},
-                    "grade_counts_7d": {"checked": 0, "not_supported": 0, "unverified": 0, "off": 2}}
+                    "grade_counts_7d": {"checked": 0, "not_supported": 0, "unverified": 0, "off": 2},
+                    "gateway": {"calls_today": 0, "soft_cap": 0, "hard_cap": 0, "inflight": 0, "waiting": 0}}
 
 
 def test_review_list_filters_and_shape(prof, report):

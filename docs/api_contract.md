@@ -65,6 +65,14 @@ Message rules (as built):
 - POST /api/messages/{id}/flag {reason, comment?} → {ok: true}. Goes to the professor's queue (type student_report). `reason` may be free text (max 500); one of the five standard reasons is stored as is, anything else is stored as "Something else" with the text as the comment.
 - "Explain simpler" in the UI is just POST /api/ask with question "Explain this more simply: <snippet>" and length "brief" (no new endpoint).
 
+### Capacity errors (additive)
+`POST /api/ask` (and the quiz build, Guide and Notes calls that use the model) can answer:
+- **503** `{"error": "busy", "message": "Lots of students are asking right now. Trying again in a few seconds.", "request_id"}` with `Retry-After: 10`: no place at the gateway within 15 s. Nothing was saved; ask again.
+- **503** `{"error": "quota", "message": "The AI service limit was reached. Tell your instructor.", "request_id"}`: the course key's budget is used up.
+- **503** `{"error": "daily_limit", "message": "Quiz building is paused for today. Questions and the Guide still work."}` for a quiz build after `GATEWAY_DAILY_CALL_HARD_CAP`.
+- **429** `{"error": "rate_limited", "message": "<friendly text>", "request_id"}` with `Retry-After` (seconds): per-user limits on `/ask`, `/quiz/build` and the Guide calls. Professors are exempt.
+The front end shows `message` (see `frontend/src/lib/apiBody.ts`); older errors are still `{"error": "<text>"}`. `GET /api/admin/stats` adds `gateway: {calls_today, soft_cap, hard_cap, inflight, waiting}`.
+
 ### Answer grading (additive)
 Every answer is checked by a second model (`BULLSAI_GRADER_MODEL`, default `openai/gpt-oss-120b`) against the exact passages it cites, before the student sees it. `GRADER_MODE` (also in `GET /api/meta` as `grader_mode`): `off` | `label` (default) | `block`.
 - `grade: "checked"`: the check ran and passed (an answer that needed one rewrite and then passed is also "checked"). `"not_supported"`: the check found a claim the cited passages do not state (label mode shows the answer with a note; block mode replaces it by the usual "I couldn't find this" message, `kind: "not_covered"`, with the closest passages as `sources`). `"unverified"`: the check could not run (timeout, error, bad output). `"off"`: no check (grading off, or a refusal / not-found message). Nothing is ever "checked" when no check ran.

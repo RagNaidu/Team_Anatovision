@@ -8277,6 +8277,20 @@
             ],
             "title": "Bank Counts"
           },
+          "gateway": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "integer"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gateway"
+          },
           "grade_counts_7d": {
             "anyOf": [
               {

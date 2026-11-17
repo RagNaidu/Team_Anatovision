@@ -15,7 +15,7 @@ APP_ENV=production .venv/bin/uvicorn app_api.main:app --host 127.0.0.1 --port 80
     --proxy-headers --forwarded-allow-ips=127.0.0.1
 ```
 - `--proxy-headers --forwarded-allow-ips=127.0.0.1` is required. The login limiter (`LOGIN_IP_MAX` failures per client address in 5 minutes) uses the client address; without these flags every student looks like the proxy (127.0.0.1) and a few wrong passwords lock EVERYONE out. The proxy (nginx) must send `X-Forwarded-For` (set, not appended from the client) and may send `X-Request-ID`. Never put an address you do not control in `--forwarded-allow-ips`.
-- Use exactly ONE uvicorn worker. Login lockouts, ask progress and quiz jobs live in the memory of that process (documented in `docs/deploy/BASELINE.md`). A second worker splits them.
+- Use exactly ONE uvicorn worker (a WARNING is logged if `WEB_CONCURRENCY` or `UVICORN_WORKERS` is above 1). Login lockouts, ask progress and quiz jobs live in the memory of that process (documented in `docs/deploy/BASELINE.md`). A second worker splits them.
 - Install with `pip install -r requirements.lock` (exact versions, made on macOS: check torch for Linux) or `pip install -r requirements.txt`.
 
 ## What happens at start
@@ -46,6 +46,26 @@ A second model checks every Ask answer against the passages it cites, before the
 - Logs: the request line of `POST /api/ask` carries `grade`, `grade_regens`, `grader_ms`, `grader_cache_hit` (never text). `GET /api/admin/stats` has the grade counts of the last 7 days.
 - Other checks no longer let the main model mark its own work: the Guide station judge (`GUIDE_JUDGE_MODEL`, default the grader model), the notes manager's fact-check verify pass (`NOTES_VERIFY_MODEL`, default `BULLSAI_VERIFIER_MODEL`), and the Guide "Explain simply" text (graded in label mode only: a badge and a queue entry, never blocked, step order checked). The Quiz already uses two blind solves plus a `gpt-oss-120b` audit and is unchanged; in production it cannot use Anthropic (`llm.quiz_backend` ignores `QUIZ_LLM_PROVIDER=anthropic` there and startup refuses it).
 - Turn it off with `GRADER_MODE=off`. Start with `label`; use `block` only after the instructor has looked at the queue.
+
+## Capacity: gateway limiter, ask gate, retries, limits (Step 4)
+
+- **One limiter for every BullsAI request** (`src/gateway.py`): `GATEWAY_MAX_INFLIGHT` slots for the whole process. A slot is held only while one HTTP request is in flight (not while backing off). Priority when full: Ask and its grader, then Guide, then Quiz and notes fact-check; those last two together hold at most `QUIZ_MAX_INFLIGHT`. No slot within `GATEWAY_QUEUE_TIMEOUT_S` -> `GatewayBusy` -> HTTP 503 `{"error": "busy", "message": "Lots of students are asking right now. Trying again in a few seconds."}` with `Retry-After: 10` (and `request_id`). The grader, the rewrite and rerank degrade instead of failing the question: an unchecked answer is shown "unverified", rerank keeps the search's own order.
+- **The ask endpoint is `async def` with an admission gate** (`app_api/admission.py`). The old design (a `BoundedSemaphore(4)` inside a synchronous endpoint) parked one of the ~40 worker threads for every waiting asker, and those threads are the same ones `/auth/me`, the status polls, chats and health use, so a burst of questions stalled the whole site (measured: `/auth/me` up to 6 s with 50 asks). Now a request waits on the event loop (free), takes a worker thread only after it is admitted (`ASK_MAX_CONCURRENT`, default 8), and the pool is `ASK_MAX_CONCURRENT + 32` threads, so 32 are always free for everything else. Waiting is bounded by `GATEWAY_QUEUE_TIMEOUT_S` (503 busy). The notes upload, notes replace and bank import-preview endpoints (`async def`) run their blocking work in the thread pool.
+- **One retry policy** (`src/llm.py`): the SDK's own retries are OFF (`max_retries=0`); `_send` retries only a 429/502/503/504, a failed connection or a connect timeout, at most 2 attempts per request, after a jittered backoff (about 0.5 s) or the server's `Retry-After` (capped at 10 s). Never retried: other statuses, a read timeout, a quota answer. `complete_json` still retries a reply that is not valid JSON once. **Worst case per logical call: 2 reply attempts x 2 HTTP attempts = 4 HTTP requests.** One shared client per process (`service.build_runtime`), httpx pool `GATEWAY_MAX_INFLIGHT + 4`, read timeout `LLM_READ_TIMEOUT_S` (60), connect 10 s.
+- **"budget exceeded"** (HTTP 429 from the gateway) is fatal and not retried: 503 `{"error": "quota", "message": "The AI service limit was reached. Tell your instructor."}`, logged at ERROR (`gateway_quota_exceeded`, no key).
+- **Daily call counter** (`data/gateway_usage.db`, per day and per user). `GATEWAY_DAILY_CALL_SOFT_CAP` logs one WARNING per day; both caps and today's count are in the professor stats (`gateway`). The old per-session spending cap does nothing on BullsAI (its models are not priced, so every cost is 0); this counter is the load measure.
+- **Per-user rate limits** (`src/ratelimit.py`, `data/ratelimit.db`): keyed on the user id, kept in SQLite so a restart does not reset them. 429 with `Retry-After` and a friendly message. Professors are exempt.
+- **SQLite**: every database is opened by `src/sqlite_util.py` with WAL, `synchronous=NORMAL`, `busy_timeout=5000`, `foreign_keys=ON`. The notes manager's schema script runs once at startup; a session lookup writes nothing (`last_seen` is refreshed at most every 5 minutes) and expired sessions are deleted at startup and then hourly.
+- **Hot-path caches** reload when the file's mtime or size changes, not on a timer: the fact-check context and verified fixes (`qa.load_context`) and the users file (`auth.get_user`).
+- **Answer cache** (`src/answer_cache.py`): exact match only, 7 days, only answers the grader marked "checked", never a follow-up that used the chat history or a rewrite; its key includes the text of every passage as the model saw it, so a notes publish (or a new verified fix or "under review" flag) simply misses, and publishing also empties it.
+- **CPU**: the embedding model is built with `device="cpu"` (`EMBED_DEVICE`) and torch uses `EMBED_THREADS` threads. Embedding, Chroma and BM25 run inside the synchronous pipeline, which runs in a worker thread, never on the event loop.
+- **One uvicorn worker.** A WARNING is logged at start when `WEB_CONCURRENCY` or `UVICORN_WORKERS` is above 1: ask progress, quiz jobs, login throttles, the gateway limiter and the index reload hook are per process (Step 5 moves that state).
+
+### Time and calls per question
+- Typical: 1 answer call + 1 grader call (the grade is cached for a repeated answer; a cached checked answer needs none).
+- With grading on, the optional part is bounded: nothing new starts after `ASK_TOTAL_DEADLINE_S` (45 s) from the start of the question (a grade needs 3 s left, a rewrite 20 s), and a call in flight is cut to the time left. So **grading and rewriting can never keep a question open past 45 s**; if the answer itself took longer, the answer is shown "unverified".
+- Logical model calls, worst case: follow-up rewrite 1 + scope/coverage check 1 + answer up to 3 (first try, the copyright or format retry, the verbatim fix) + grade 1 + rewrite up to 3 + re-grade 1 = **10** (+ 1 rerank request) = 11 requests when nothing fails. Every call can add retries (at most 4 requests per logical call), so the absolute ceiling is 41; a healthy gateway never gets near it.
+- The answer path itself has no whole-question deadline: each request waits at most `GATEWAY_QUEUE_TIMEOUT_S` for a slot and `LLM_READ_TIMEOUT_S` for a reply, plus one retry.
 
 ## Environment variables
 Prod = the value to use in production. "-" = no production value needed. Secrets are set in the server's environment or `.env` (never committed, never logged).
@@ -85,6 +105,24 @@ Prod = the value to use in production. "-" = no production value needed. Secrets
 | GUIDE_JUDGE_MODEL | = the grader model | default | model for the Guide station judge (`main` = the main answering model, as before) |
 | NOTES_VERIFY_MODEL | = BULLSAI_VERIFIER_MODEL | default | model for the notes manager's fact-check VERIFY pass; the check pass stays on the main model (`main` = as before) |
 | BULLSAI_ALLOWED_MODELS | unset | optional | comma-separated allowlist; production also requires the grader, judge and verifier models to be in it |
+| GATEWAY_MAX_INFLIGHT | 8 | from BullsAI | model requests in flight to the gateway, for the whole process (ask, grader, rerank, guide, quiz, notes). The real value comes from BullsAI |
+| QUIZ_MAX_INFLIGHT | 2 | 2 | the most that quiz builds and the notes fact-check may hold together, so they can never fill the gateway |
+| GATEWAY_QUEUE_TIMEOUT_S | 15 | 15 | how long one request may wait for a gateway slot or for an ask place; then 503 `busy` |
+| ASK_MAX_CONCURRENT | 8 | 8 | questions being answered at once (the async gate in front of the worker threads). The worker thread pool is this + 32 |
+| ASK_TOTAL_DEADLINE_S | 45 | 45 | the clock of one question for its OPTIONAL steps: no grading call starts with less than 3 s left, no rewrite with less than 20 s left, and a started call is cut to what is left; then the answer is shown "unverified" per `GRADER_ON_ERROR` |
+| LLM_READ_TIMEOUT_S | 60 | 60 | how long one gateway reply may take (connect timeout stays 10 s) |
+| LLM_RETRY_BASE_S | 0.5 | 0.5 | base of the jittered backoff before the one retry |
+| GATEWAY_DAILY_CALL_SOFT_CAP | unset | optional | a WARNING is logged once a day when the day's gateway calls reach it; shown in the professor stats |
+| GATEWAY_DAILY_CALL_HARD_CAP | unset (off) | optional | when reached, quiz builds and the notes fact-check stop (503 `daily_limit`); Ask and Guide keep working |
+| RATE_ASK_PER_MIN / RATE_ASK_PER_HOUR | 6 / 120 | 6 / 120 | per USER (not address) limits on `/ask`; 0 turns one off; professors exempt; 429 with Retry-After |
+| RATE_QUIZ_PER_HOUR | 6 | 6 | per user quiz builds per hour (and at most one running build per user) |
+| RATE_GUIDE_PER_MIN | 10 | 10 | per user Guide check / explain / body-tip calls per minute |
+| ANSWER_CACHE | on | on | exact-match cache of CHECKED answers (`data/answer_cache.db`); `off` disables it |
+| ANSWER_CACHE_DAYS | 7 | 7 | how long a cached answer is reused |
+| EMBED_DEVICE | cpu | cpu | device of the bge-small embedding model |
+| EMBED_THREADS | 2 | 2 | torch CPU threads for embedding |
+| WEB_CONCURRENCY, UVICORN_WORKERS | unset | unset / 1 | only read to log a WARNING when more than one worker is asked for |
+| ANATOVISION_GATEWAY_USAGE_PATH, ANATOVISION_RATELIMIT_PATH, ANATOVISION_ANSWER_CACHE_PATH | data/gateway_usage.db, data/ratelimit.db, data/answer_cache.db | same | the new SQLite files (all WAL) |
 | JUDGE_MODEL | openai/gpt-oss-120b | - | guide-to-lecture mapping script only |
 | BULLSAI_THINKING | default | default | `off` sends thinking disabled |
 | BULLSAI_REASONING_EFFORT | unset | unset | low / medium / high |
