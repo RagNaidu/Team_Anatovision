@@ -117,7 +117,7 @@ _explained = {}
 
 
 @router.post("/guides/{guide_id}/stations/{index}/explain", response_model=ExplainOut)
-def explain_station(guide_id: str, index: int, body: ExplainIn, ctx: Ctx = Depends(deps.student_ctx), rt=Depends(deps.runtime)):
+def explain_station(guide_id: str, index: int, body: ExplainIn, request: Request, ctx: Ctx = Depends(deps.student_ctx), rt=Depends(deps.runtime)):
     """\"Explain simply\": a short AI explanation under the station's steps, from the guide and the lecture notes the student may open only. Labelled as AI."""
     from src import guide_explain as GE
     g = need_guide(ctx, guide_id)
@@ -141,7 +141,9 @@ def explain_station(guide_id: str, index: int, body: ExplainIn, ctx: Ctx = Depen
             raise ApiError(502, "The explanation could not be written safely just now. Please read the steps above.")
         srcs = [guide_source(g, station)] + [{"n": i + 2, "type": "notes", "title": "Lecture notes", "subtitle": n["breadcrumb"].split(" > ", 1)[-1], "lecture_id": convert._lecture_id(n["lecture"]),
                                               "url": None, "snippet": n["text"][:300], "retrieved_at": None, "license": None} for i, n in enumerate(notes)]
-        _explained[key] = {"text": sv.scrub_text(out["text"])[0], "label": GE.LABEL, "sources": srcs}
+        text = sv.scrub_text(out["text"])[0]
+        checked = GE.grade_explanation(rt.client, station, notes, text, getattr(request.state, "request_id", ""), rt.model)       # label only: never blocks
+        _explained[key] = {"text": text, "label": GE.LABEL, "sources": srcs, **checked}
         usage.log_event({"mode": "guide", "kind": "professor_preview" if ctx.preview else "guide_explain", "user": ctx.log_user, "lecture": g["entry"]["display_name"], "station": index + 1})
     return _explained[key]
 

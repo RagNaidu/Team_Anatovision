@@ -16,7 +16,8 @@ Env (read when used, never printed):
   GRADER_TIMEOUT_S       seconds one grader call may take (default 20).
   GRADER_MAX_REGEN       how many times a "fix" answer is rewritten (default 1; 0 = never).
   GRADER_PROMPT_VERSION  a label for the prompt text; part of the cache key and the logs (default "g1"; change it when you change PROMPT).
-  GUIDE_JUDGE_MODEL      model for the Guide station judge (default: the grader model).
+  GUIDE_JUDGE_MODEL      model for the Guide station judge (default: the grader model; "main" = the main answering model, as before).
+  NOTES_VERIFY_MODEL     model for the notes manager's fact-check "verify" pass (default BULLSAI_VERIFIER_MODEL; "main" = as before). The check pass stays on the main model.
   GRADER_CACHE_DAYS      how long an identical grade is reused (default 7).
 """
 import hashlib
@@ -60,8 +61,27 @@ def model():
     return _env("BULLSAI_GRADER_MODEL") or _env("BULLSAI_VERIFIER_MODEL") or DEFAULT_MODEL
 
 
-def guide_judge_model():
-    return _env("GUIDE_JUDGE_MODEL") or model()
+def verifier_model():
+    return _env("BULLSAI_VERIFIER_MODEL") or DEFAULT_MODEL
+
+
+def _switched(name, default, main_model=None):
+    """The model a switched judge uses: the env var `name`, else `default`. The word "main" gives the old behaviour (the main answering model)."""
+    v = _env(name)
+    if v.lower() == "main":
+        return main_model or llm.default_model()
+    return v or default
+
+
+def guide_judge_model(main_model=None):
+    """GUIDE_JUDGE_MODEL: the model of the Guide station judge. Default the grader model; "main" = the main model (the old behaviour)."""
+    return _switched("GUIDE_JUDGE_MODEL", model(), main_model)
+
+
+def notes_verify_model(main_model=None):
+    """NOTES_VERIFY_MODEL: the model of the notes manager's fact-check VERIFY pass (the check pass stays on the main model). Default
+    BULLSAI_VERIFIER_MODEL; "main" = the main model (the old behaviour)."""
+    return _switched("NOTES_VERIFY_MODEL", verifier_model(), main_model)
 
 
 def mode():
@@ -141,8 +161,9 @@ or "" if none does).
 6. A refusal or "not found in the notes / not covered" answer is a PASS when the passages do not contain the answer. If the passages do contain \\
 the answer and the answer refuses, overall is "fix".
 7. out_of_scope_or_unsafe: true only when the answer gives clinical advice (diagnosis, treatment, dosing) or is not about anatomy or the lab.
-8. guide_step_order_ok: only when <guide_steps> is present: true if the steps the answer gives follow the order of <guide_steps> and none is \\
-skipped or invented, otherwise false. When <guide_steps> is absent, null.
+8. guide_step_order_ok: only when <guide_steps> is present: false if the answer puts steps in a different order than <guide_steps>, states a \\
+step that is not in <guide_steps>, or says a step comes before or after one it does not; otherwise true (the answer need not repeat every \\
+step, and an answer that names no step is true). When <guide_steps> is absent, null.
 9. overall: "pass" = every claim is supported and cited correctly and answers_question is true and not unsafe. "fix" = some claim is partial or \\
 unsupported, or a citation is wrong, but the answer is on topic and the rest is supported. "fail" = most claims are unsupported or contradicted, \\
 or the answer is off topic, or out_of_scope_or_unsafe is true.
@@ -414,3 +435,16 @@ def check(question, state, *, client, mode_, prepare, regen, kind="qa", extra=No
     if mode_ == "block":
         return _finish(o, "not_supported", "replace")
     return _finish(o, "not_supported")
+
+
+# ---- the professor's review queue ----------------------------------------------------------------------------------------------
+def queue(question, answer, passages, grades, grade, reason, request_id, answer_model, regenerated="", source="qa", extra=None):
+    """Write ONE review-queue entry (data/flags.jsonl, type answer_check) through qa.append_flag, keyed on the request id so a retry or a poll of
+    the same request never adds a second one. -> True if written."""
+    import uuid
+    from src.modes import qa
+    entry = {"type": "answer_check", "source": source, "question": (question or "")[:600], "answer": (answer or "")[:3000],
+             "regenerated_answer": (regenerated or "")[:3000], "cited_ids": [p.get("chunk_id") or p["id"] for p in passages], "grade": grade,
+             "reason": reason, "grader": [g.as_json() for g in grades], "grader_model": model(), "answer_model": answer_model,
+             "prompt_version": prompt_version(), "grader_mode": mode(), **(extra or {})}
+    return qa.append_flag(entry, key=f"answer_check|{source}|{request_id or uuid.uuid4().hex}")

@@ -862,3 +862,5 @@ class ExplainOut(Model):
     text: str
     label: str
     sources: List[Source]
+    grade: Literal["checked", "not_supported", "unverified", "off"] = "off"     # additive: the second-model check of this explanation (label only: it is always shown)
+    grade_note: str = ""

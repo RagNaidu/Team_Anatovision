@@ -218,4 +218,4 @@ export interface BankDetail { id: string; version: number; created_at: string; u
 export interface BankImportPreview { import_id: string; filename: string; headers: string[]; rows: string[][]; n_rows: number; mapping: Record<string, string>; fields: { field: string; label: string }[]; questions: { row: string; lead_in: string; options: string; answer: string; duplicate: string }[]; problems: { row: string; problem: string }[]; duplicates: number; ready: number }
 export interface BankImportResult { created: number; skipped_duplicates: number; problems: { row: string; problem: string }[]; flagged: number }
 
-export interface Explanation { text: string; label: string; sources: Source[] }
+export interface Explanation { text: string; label: string; sources: Source[]; grade?: "checked" | "not_supported" | "unverified" | "off"; grade_note?: string }

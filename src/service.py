@@ -19,7 +19,6 @@ user may not use never reach this function's caller or the model. audience="stud
 import functools
 import os
 import time
-import uuid
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -484,17 +483,12 @@ def _grade_meta(outcome):
 
 
 def _queue_for_professor(question, request_id, outcome, prep, answer_model):
-    """A non-pass, a rewrite or a grader error goes to the professor's review queue (data/flags.jsonl through qa.append_flag). One entry per
-    request id, so a retry or a poll of the same request never adds a second one."""
+    """A non-pass, a rewrite or a grader error goes to the professor's review queue (grader.queue): one entry per request id."""
     first_prep = outcome.original if outcome.original is not None else prep
     _, passages = _grade_inputs(first_prep)
-    rewritten = outcome.regenerated
-    entry = {"type": "answer_check", "question": question[:600], "answer": first_prep["out"]["answer"][:3000],
-             "regenerated_answer": rewritten["out"]["answer"][:3000] if rewritten else "",
-             "cited_ids": [p["chunk_id"] for p in passages], "grade": outcome.grade, "reason": outcome.queue_reason,
-             "grader": [g.as_json() for g in outcome.grades], "grader_model": grader.model(), "answer_model": answer_model,
-             "prompt_version": grader.prompt_version(), "grader_mode": grader.mode()}
-    qa.append_flag(entry, key=f"answer_check|{request_id or uuid.uuid4().hex}")
+    rewritten = outcome.regenerated["out"]["answer"] if outcome.regenerated else ""
+    grader.queue(question, first_prep["out"]["answer"], passages, outcome.grades, outcome.grade, outcome.queue_reason, request_id, answer_model,
+                 regenerated=rewritten)
 
 
 def ask_for_student(question, body_type="", brief=True, allowed_lectures=None, *, runtime, keep_instructor=False, **kw):

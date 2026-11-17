@@ -6,6 +6,7 @@ is applied only where the sources discuss it. At most 4 sentences and 90 words, 
 import re
 
 from src import body_type as body_mod
+from src import grader
 from src import llm
 from src.modes import qa
 
@@ -71,3 +72,26 @@ def explain(client, model, station, notes, body_type=None):
         if valid(text, source) is None:
             return {"text": text, "notes": [n["label"] for n in notes]}, total
     return None, total
+
+
+GRADE_QUESTION = "Explain this dissection-guide station simply."
+
+
+def grade_explanation(client, station, notes, text, request_id="", answer_model=""):
+    """Check an explanation against the station text and the notes passages it was written from. LABEL ONLY: the explanation is always shown
+    (never blocked, never rewritten); a problem adds a badge and a review-queue entry. Also asks the grader whether the steps keep the guide's
+    order. Never raises. -> {"grade": checked | not_supported | unverified | off, "grade_note"}."""
+    if grader.mode() == "off":
+        return {"grade": "off", "grade_note": ""}
+    passages = [{"id": "G1", "chunk_id": station["cite"], "cite": station["cite"], "text": "\n".join(f"{i + 1}. {s}" for i, s in enumerate(station["steps"]))}]
+    passages += [{"id": f"N{i + 1}", "chunk_id": n["breadcrumb"], "cite": n["label"], "text": n["text"]} for i, n in enumerate(notes)]
+    g = grader.grade(GRADE_QUESTION, text, passages, "guide", {"steps": station["steps"]}, client=client)
+    if not g.ok:
+        grade, reason = "unverified", "error"
+    elif g.overall == "pass" and g.guide_step_order_ok is not False:
+        return {"grade": "checked", "grade_note": grader.NOTES["checked"]}
+    else:
+        grade = "not_supported"
+        reason = "step_order" if g.overall == "pass" else ("unsafe" if g.out_of_scope_or_unsafe else g.overall)
+    grader.queue(f"{GRADE_QUESTION} ({station['title']})", text, passages, [g], grade, reason, request_id, answer_model, source="guide_explain")
+    return {"grade": grade, "grade_note": grader.NOTES[grade]}

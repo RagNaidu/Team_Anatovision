@@ -19,7 +19,7 @@ from pathlib import Path
 
 from src import body_type as body_mod
 from src import citations as cit
-from src import llm
+from src import grader, llm
 from src.ingest import guides as G
 from src.modes import qa
 
@@ -189,13 +189,16 @@ class SlideGuideSession:
     body_type: str = ""                   # the cadaver's body type for this guide session (see src/body_type.py); "" = none
 
     @classmethod
-    def open(cls, client, model, entry, slides=None):
+    def open(cls, client, model, entry, slides=None, judge_model=None):
+        """judge_model: the model that compares a description with the station text. Default grader.guide_judge_model() (GUIDE_JUDGE_MODEL, else the
+        grader model: a different model from the one that writes answers); GUIDE_JUDGE_MODEL=main keeps `model`."""
         slides = slides if slides is not None else slides_of(entry["file"])
         s = cls(entry=entry, stations=build_stations(slides, entry["class_label"]), client=client, model=model)
+        jm = judge_model or grader.guide_judge_model(model)
 
         def judge(station, description):
-            v = judge_description(client, model, station, description, body_type=s.body_type) if body_mod.is_active(s.body_type) \
-                else judge_description(client, model, station, description)
+            v = judge_description(client, jm, station, description, body_type=s.body_type) if body_mod.is_active(s.body_type) \
+                else judge_description(client, jm, station, description)
             u = v.pop("usage")
             for k in s.usage:
                 s.usage[k] += u[k]

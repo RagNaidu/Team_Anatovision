@@ -44,6 +44,7 @@ A second model checks every Ask answer against the passages it cites, before the
 - Cost per answer, worst case: 1 grader call (2 if the model returns bad JSON once) + 1 rewrite (up to 3 calls inside it) + 1 re-grade (2). Typical: 1 grader call. A cache (`data/grader_cache.db`, WAL, 7 days) answers a repeated identical request without a call; it is keyed on the question, the cited passages with a hash of their text, the answer, the grader model and `GRADER_PROMPT_VERSION`, so publishing a change to a note invalidates the old grades by itself.
 - A grader call is `grader.call_model` (one function, 20 s timeout, temperature 0, no client retry): the shared gateway limiter of the next step wraps that function.
 - Logs: the request line of `POST /api/ask` carries `grade`, `grade_regens`, `grader_ms`, `grader_cache_hit` (never text). `GET /api/admin/stats` has the grade counts of the last 7 days.
+- Other checks no longer let the main model mark its own work: the Guide station judge (`GUIDE_JUDGE_MODEL`, default the grader model), the notes manager's fact-check verify pass (`NOTES_VERIFY_MODEL`, default `BULLSAI_VERIFIER_MODEL`), and the Guide "Explain simply" text (graded in label mode only: a badge and a queue entry, never blocked, step order checked). The Quiz already uses two blind solves plus a `gpt-oss-120b` audit and is unchanged; in production it cannot use Anthropic (`llm.quiz_backend` ignores `QUIZ_LLM_PROVIDER=anthropic` there and startup refuses it).
 - Turn it off with `GRADER_MODE=off`. Start with `label`; use `block` only after the instructor has looked at the queue.
 
 ## Environment variables
@@ -80,7 +81,8 @@ Prod = the value to use in production. "-" = no production value needed. Secrets
 | GRADER_MAX_REGEN | 1 | 1 | rewrites of an answer that has an unsupported sentence (0 = never) |
 | GRADER_PROMPT_VERSION | g1 | g1 | change when `src/grader.py` PROMPT changes; in the cache key and the logs |
 | GRADER_CACHE_DAYS | 7 | 7 | how long an identical grade is reused (`data/grader_cache.db`) |
-| GUIDE_JUDGE_MODEL | = the grader model | default | model for the Guide station judge |
+| GUIDE_JUDGE_MODEL | = the grader model | default | model for the Guide station judge (`main` = the main answering model, as before) |
+| NOTES_VERIFY_MODEL | = BULLSAI_VERIFIER_MODEL | default | model for the notes manager's fact-check VERIFY pass; the check pass stays on the main model (`main` = as before) |
 | BULLSAI_ALLOWED_MODELS | unset | optional | comma-separated allowlist; production also requires the grader, judge and verifier models to be in it |
 | JUDGE_MODEL | openai/gpt-oss-120b | - | guide-to-lecture mapping script only |
 | BULLSAI_THINKING | default | default | `off` sends thinking disabled |

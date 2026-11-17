@@ -5859,6 +5859,22 @@
             },
             "type": "array",
             "title": "Sources"
+          },
+          "grade": {
+            "type": "string",
+            "enum": [
+              "checked",
+              "not_supported",
+              "unverified",
+              "off"
+            ],
+            "title": "Grade",
+            "default": "off"
+          },
+          "grade_note": {
+            "type": "string",
+            "title": "Grade Note",
+            "default": ""
           }
         },
         "type": "object",

@@ -545,3 +545,169 @@ def test_the_chat_history_keeps_the_grade_of_a_stored_answer(world, stud):
     stud.post("/api/ask", json={"chat_id": cid, "question": "carpal tunnel?", "length": "brief"})
     msgs = stud.get(f"/api/chats/{cid}").json()["messages"]
     assert msgs[-1]["grade"] == "checked" and msgs[-1]["grade_note"]
+
+
+# ---- item 7: the other judges --------------------------------------------------------------------------------------------------
+from src.modes import guide_slides as GS                                                    # noqa: E402
+from tests.test_slide_guide import deck                                                      # noqa: E402
+
+ENTRY = {"file": "x.pptx", "class_label": "Class 17", "display_name": "Class 17"}
+JUDGE_REPLY = {"match": "yes", "feedback": "You found it."}
+
+
+def judge_session(gw, main_model="main-model", **kw):
+    s = GS.SlideGuideSession.open(gw, main_model, ENTRY, slides=deck(), **kw)
+    s.goto(1)
+    return s
+
+
+def test_the_guide_judge_uses_the_grader_model_by_default():
+    gw = Gateway(grades=[JUDGE_REPLY])
+    judge_session(gw).assess("I opened the capsule and saw the ligaments.")
+    assert [c["model"] for c in gw.of("grader")] == [GRADER_MODEL] and gw.of("answer") == []
+
+
+def test_guide_judge_model_overrides_and_main_keeps_the_old_model(monkeypatch):
+    monkeypatch.setenv("GUIDE_JUDGE_MODEL", "other/judge-2")
+    gw = Gateway(answers=[JUDGE_REPLY], grades=[JUDGE_REPLY])
+    judge_session(gw).assess("I opened the capsule.")
+    assert gw.calls[0]["model"] == "other/judge-2"
+    monkeypatch.setenv("GUIDE_JUDGE_MODEL", "main")
+    gw = Gateway(answers=[JUDGE_REPLY], grades=[JUDGE_REPLY])
+    judge_session(gw, main_model=ANSWER_MODEL).assess("I opened the capsule.")
+    assert gw.calls[0]["model"] == ANSWER_MODEL
+
+
+def test_the_guide_judge_still_judges_only_against_the_station_text():
+    gw = Gateway(grades=[JUDGE_REPLY])
+    judge_session(gw).assess("I opened the capsule.")
+    user = gw.calls[0]["messages"][1]["content"]
+    assert "<station_text>" in user and "posterior wall of the joint capsule" in user
+
+
+def test_production_refuses_a_guide_judge_that_is_not_a_bullsai_model(monkeypatch):
+    from app_api import startup
+    monkeypatch.setenv("GUIDE_JUDGE_MODEL", "claude-sonnet-5-5")
+    assert any("GUIDE_JUDGE_MODEL" in p for p in startup.grader_problems())
+    monkeypatch.setenv("GUIDE_JUDGE_MODEL", "main")
+    assert startup.grader_problems() == []
+
+
+def run_default_fact_check(monkeypatch, models_seen):
+    from src import notes_manager as NM
+    from src.audit import factcheck as FC
+    issue = {"type": "factual", "verification": {"verdict": "confirmed"}, "severity": "high", "claim_quote": "q"}
+    monkeypatch.setattr(NM, "live", lambda: {"openstax": "x"})
+    monkeypatch.setattr(llm, "make_client", lambda: object())
+    monkeypatch.setattr(llm, "default_model", lambda: "main-model")
+    monkeypatch.setattr(FC, "load_jsonl", lambda p: [])
+    monkeypatch.setattr(FC, "Retriever", lambda rows: None)
+    monkeypatch.setattr(FC, "check_section", lambda client, r, model, effort, s, refresh: (models_seen.append(("check", model)), {"issues": [dict(issue)], "note": s})[1])
+    monkeypatch.setattr(FC, "verify_issue", lambda client, model, effort, i, note, refresh: models_seen.append(("verify", model)))
+    monkeypatch.setattr(FC, "apply_severity_rules", lambda i: None)
+    monkeypatch.setattr(FC, "tier", lambda i: "likely_factual")
+    return NM.default_fact_check([{"text_clean": "x" * 60}])
+
+
+def test_the_notes_fact_check_verifies_on_the_verifier_model_and_checks_on_the_main_model(monkeypatch):
+    monkeypatch.setenv("BULLSAI_VERIFIER_MODEL", "vendor/verifier-9")
+    monkeypatch.setenv("NOTES_VERIFY_MODEL", "")
+    seen = []
+    assert len(run_default_fact_check(monkeypatch, seen)) == 1
+    assert ("check", "main-model") in seen and ("verify", "vendor/verifier-9") in seen
+
+
+def test_the_verify_pass_defaults_to_gpt_oss_and_main_restores_the_old_behaviour(monkeypatch):
+    monkeypatch.setenv("BULLSAI_VERIFIER_MODEL", "")
+    monkeypatch.setenv("NOTES_VERIFY_MODEL", "")
+    seen = []
+    run_default_fact_check(monkeypatch, seen)
+    assert ("verify", "openai/gpt-oss-120b") in seen
+    monkeypatch.setenv("NOTES_VERIFY_MODEL", "main")
+    seen = []
+    run_default_fact_check(monkeypatch, seen)
+    assert ("verify", "main-model") in seen
+
+
+STATION = {"title": "The capsule", "cite": "Dissection Guide, Class 17, slide 2", "steps": ["Open the capsule.", "Identify the ligaments."]}
+NOTES = [{"label": "Notes · Lecture 5", "text": "The capsule holds the ligaments.", "breadcrumb": "Lecture 5 > Capsule", "lecture": "Lecture 5"}]
+
+
+def explain_grade(gw, text="You open the capsule, then find the ligaments."):
+    from src import guide_explain as GE
+    return GE.grade_explanation(gw, STATION, NOTES, text, "req-explain-1", "m")
+
+
+def test_a_guide_explanation_that_passes_is_checked_and_asks_about_step_order():
+    gw = gateway(verdict("pass", guide_step_order_ok=True))
+    out = explain_grade(gw)
+    assert out["grade"] == "checked" and flags() == []
+    user = gw.of("grader")[0]["messages"][1]["content"]
+    assert "<guide_steps>" in user and "1. Open the capsule." in user and 'id="G1"' in user and 'id="N1"' in user
+
+
+def test_a_guide_explanation_with_the_steps_in_the_wrong_order_is_labelled_and_queued_never_blocked(monkeypatch):
+    monkeypatch.setenv("GRADER_MODE", "block")                           # still label only
+    out = explain_grade(gateway(verdict("pass", guide_step_order_ok=False)))
+    assert out["grade"] == "not_supported" and out["grade_note"]
+    [f] = flags()
+    assert f["reason"] == "step_order" and f["source"] == "guide_explain" and f["grader"][0]["guide_step_order_ok"] is False
+
+
+def test_a_failed_guide_explanation_is_labelled_and_queued_once_per_request():
+    gw = gateway(verdict("fail", claims=BAD_CLAIM))
+    assert explain_grade(gw)["grade"] == "not_supported"
+    explain_grade(gw, "A different explanation.")                         # same request id: no second entry
+    assert len(flags()) == 1
+
+
+def test_a_guide_explanation_the_grader_cannot_check_is_unverified():
+    out = explain_grade(gateway(APITimeoutError("Request timed out.")))
+    assert out["grade"] == "unverified" and flags()[0]["reason"] == "error"
+
+
+def test_guide_explanations_are_not_graded_when_grading_is_off(monkeypatch):
+    monkeypatch.setenv("GRADER_MODE", "off")
+    gw = gateway(verdict())
+    assert explain_grade(gw) == {"grade": "off", "grade_note": ""} and gw.calls == []
+
+
+from tests.test_guide_images import G17, api, imgs, login as guide_login, stations as guide_stations          # noqa: E402,F401  (fixtures)
+
+
+def test_the_explain_endpoint_returns_the_grade_and_queues_a_problem(api, monkeypatch):
+    from src import guide_explain as GE
+    from tests.test_service import FakeClient
+
+    class Searcher:
+        chunks = []
+
+        def search(self, query, k=5, allowed_lectures=None, rerank=True):
+            from src.retrieval.search import SearchResult
+            return SearchResult(query, False, [], 0.0, "")
+    replies = {GRADER_MODEL: verdict("fail", claims=BAD_CLAIM)}
+    monkeypatch.setattr(llm, "complete_json", lambda client, system, messages, max_tokens, schema, model=None, temperature=None:
+                        (replies.get(model, {"explanation": "You open the area so you can see the structures."}), {"input_tokens": 1, "output_tokens": 1}))
+    api.app.state.runtime = service.Runtime(searcher=Searcher(), next_of={}, client=FakeClient(""), model="m")
+    st = next(s for s in guide_stations(G17) if s["steps"] and not s["image_only"])
+    guide_login(api, "s17")
+    r = api.post(f"/api/guides/{G17}/stations/{st['n'] - 1}/explain", json={})
+    assert r.status_code == 200 and r.json()["text"].startswith("You open") and r.json()["grade"] == "not_supported" and r.json()["grade_note"]
+    assert [f["source"] for f in flags()] == ["guide_explain"] and flags()[0]["reason"] == "fail"
+    assert "gpt-oss" not in json.dumps(r.json()) and "claims" not in r.json()
+    from app_api.schemas import ExplainOut
+    assert ExplainOut(text="t", label="l", sources=[]).grade == "off"
+
+
+def test_the_quiz_cannot_fall_back_to_anthropic_in_production(monkeypatch):
+    monkeypatch.setenv("APP_ENV", "production")
+    monkeypatch.setenv("QUIZ_LLM_PROVIDER", "anthropic")
+    sentinel = object()
+    rt = type("RT", (), {"client": sentinel, "model": "m"})()
+    client, gen, ver, label = llm.quiz_backend(rt)
+    assert client is sentinel and label == "BullsAI" and "claude" not in (gen + ver).lower()
+    from app_api import startup
+    monkeypatch.setenv("LLM_PROVIDER", "bullsai")
+    monkeypatch.setenv("API_COOKIE_SECURE", "1")
+    monkeypatch.setenv("ANATOVISION_DEMO", "0")
+    assert any("QUIZ_LLM_PROVIDER" in p for p in startup.problems())      # and production refuses to start with it

@@ -70,6 +70,7 @@ Every answer is checked by a second model (`BULLSAI_GRADER_MODEL`, default `open
 - `grade: "checked"`: the check ran and passed (an answer that needed one rewrite and then passed is also "checked"). `"not_supported"`: the check found a claim the cited passages do not state (label mode shows the answer with a note; block mode replaces it by the usual "I couldn't find this" message, `kind: "not_covered"`, with the closest passages as `sources`). `"unverified"`: the check could not run (timeout, error, bad output). `"off"`: no check (grading off, or a refusal / not-found message). Nothing is ever "checked" when no check ran.
 - The student gets only `grade` and `grade_note`. The grader's JSON, models and prompt version are never in a student response; the instructor sees them in the review queue (`type: "answer_check"` on `GET /api/admin/review`, field `grader`; dismiss with the existing `POST /api/admin/review/{id}` and `{action: "dismiss"}`, the id being `ac-<n>`).
 - One review item per request: the same `request_id` (the client's, else the server's `X-Request-ID`) never creates a second one.
+- `POST /api/guides/{id}/stations/{index}/explain` also returns `grade` and `grade_note`. A Guide explanation is graded in label mode only: it is always shown, never blocked or rewritten, and a problem (including steps out of the guide's order) adds the note and a review-queue entry.
 - `GET /api/admin/stats` adds `grade_counts_7d: {checked, not_supported, unverified, off}`.
 
 ## Guide (dissection guides)
