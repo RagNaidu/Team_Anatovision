@@ -37,6 +37,28 @@ def demo_accounts():
     return [u for u in auth.DEMO_USERNAMES if u in users]
 
 
+def gateway_host_problems():
+    """BULLSAI_BASE_URL must be https and its host must be listed EXACTLY in BULLSAI_ALLOWED_HOSTS (comma separated host names, no scheme, no
+    path). Nothing else is ever a gateway: a wrong URL in .env cannot send student questions to another server."""
+    allowed = [h.strip().lower() for h in _env("BULLSAI_ALLOWED_HOSTS").split(",") if h.strip()]
+    url = _env("BULLSAI_BASE_URL")
+    if not allowed:
+        return ["BULLSAI_ALLOWED_HOSTS must be set (comma-separated host names of the BullsAI gateway, for example gateway.example.edu)."]
+    if not url:
+        return []                                         # reported as "must be set" above
+    try:
+        parsed = urlparse(url)
+        host = (parsed.hostname or "").lower()
+    except ValueError:
+        return ["BULLSAI_BASE_URL is not a valid URL."]
+    found = []
+    if parsed.scheme != "https":
+        found.append("BULLSAI_BASE_URL must use https.")
+    if host not in allowed:
+        found.append(f"The host of BULLSAI_BASE_URL ({host or 'none'}) is not in BULLSAI_ALLOWED_HOSTS (exact host match).")
+    return found
+
+
 def grader_problems():
     """The grading settings (src/grader.py): a model name must be a BullsAI model, and the mode words must be spelled right (a typo must not
     quietly switch grading off)."""
@@ -69,6 +91,7 @@ def problems():
     for name in ("BULLSAI_API_KEY", "BULLSAI_BASE_URL"):
         if not _env(name):
             found.append(f"{name} must be set.")
+    found += gateway_host_problems()
     if _env("TAVILY_API_KEY") and not _truthy("WEB_FALLBACK_TAVILY_OK"):
         found.append("TAVILY_API_KEY must be unset (a new outside service). If it is approved, set WEB_FALLBACK_TAVILY_OK=1.")
     found += grader_problems()
@@ -116,6 +139,7 @@ def effective_config():
         "grader_prompt_version": grader.prompt_version(),
         "guide_judge_model": grader.guide_judge_model(),
         "gateway_host": _host(_env("BULLSAI_BASE_URL")),
+        "gateway_allowed_hosts": [h.strip().lower() for h in _env("BULLSAI_ALLOWED_HOSTS").split(",") if h.strip()],
         "bullsai_api_key": "set" if _env("BULLSAI_API_KEY") else "unset",
         "tavily_api_key": "set" if _env("TAVILY_API_KEY") else "unset",
         "cookie_secure": _truthy("API_COOKIE_SECURE"),

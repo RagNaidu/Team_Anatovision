@@ -70,7 +70,8 @@ Prod = the value to use in production. "-" = no production value needed. Secrets
 | LLM_PROVIDER | bullsai | **bullsai** | anything else stops production from starting |
 | QUIZ_LLM_PROVIDER | unset | unset or bullsai | `anthropic` stops production from starting |
 | BULLSAI_API_KEY | unset | **set** | gateway key (secret) |
-| BULLSAI_BASE_URL | unset | **set** | gateway URL |
+| BULLSAI_BASE_URL | unset | **set, https** | gateway URL |
+| BULLSAI_ALLOWED_HOSTS | unset | **set** | comma-separated host names; production refuses to start unless the host of `BULLSAI_BASE_URL` is listed exactly (no wildcard, no parent-domain match) and the URL is https |
 | BULLSAI_MODEL | google/gemma-4-31B-it | default | main model |
 | BULLSAI_REWRITE_MODEL | = BULLSAI_MODEL | default | helper model (follow-up rewrite, off-topic check) |
 | BULLSAI_VERIFIER_MODEL | openai/gpt-oss-120b | default | quiz verifier and audit |

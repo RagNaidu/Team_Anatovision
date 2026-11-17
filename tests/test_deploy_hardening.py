@@ -12,7 +12,7 @@ from app_api.main import create_app
 from src import auth, llm
 
 GOOD = {"APP_ENV": "production", "LLM_PROVIDER": "bullsai", "QUIZ_LLM_PROVIDER": "", "API_COOKIE_SECURE": "1", "ANATOVISION_DEMO": "0",
-        "BULLSAI_API_KEY": "test-key-not-real", "BULLSAI_BASE_URL": "https://gateway.example.test/v1", "TAVILY_API_KEY": "",
+        "BULLSAI_API_KEY": "test-key-not-real", "BULLSAI_BASE_URL": "https://gateway.example.test/v1", "BULLSAI_ALLOWED_HOSTS": "gateway.example.test", "TAVILY_API_KEY": "",
         "WEB_FALLBACK_TAVILY_OK": ""}
 
 
@@ -563,3 +563,39 @@ def test_the_startup_config_names_the_grader_settings_without_a_key(prod):
     cfg = startup.effective_config()
     assert {"grader_mode", "grader_model", "grader_on_error", "grader_prompt_version"} <= set(cfg)
     assert "test-key" not in json.dumps(cfg)
+
+
+# ---- Step 4, item 0: the gateway host is pinned -------------------------------------------------------------------------------
+
+def test_production_requires_bullsai_allowed_hosts(prod):
+    prod.setenv("BULLSAI_ALLOWED_HOSTS", "")
+    with pytest.raises(startup.ProductionConfigError) as exc:
+        startup.check_production()
+    assert "BULLSAI_ALLOWED_HOSTS must be set" in str(exc.value)
+
+
+@pytest.mark.parametrize("url,allowed,why", [
+    ("https://other.example.test/v1", "gateway.example.test", "not in BULLSAI_ALLOWED_HOSTS"),
+    ("https://gateway.example.test.evil.com/v1", "gateway.example.test", "not in BULLSAI_ALLOWED_HOSTS"),     # exact match, not a prefix
+    ("https://sub.gateway.example.test/v1", "gateway.example.test", "not in BULLSAI_ALLOWED_HOSTS"),          # not a parent-domain match
+    ("http://gateway.example.test/v1", "gateway.example.test", "must use https"),
+    ("https://evil.test/v1", "gateway.example.test,api.other.test", "not in BULLSAI_ALLOWED_HOSTS"),
+])
+def test_production_refuses_a_gateway_url_that_is_not_pinned(prod, url, allowed, why):
+    prod.setenv("BULLSAI_BASE_URL", url)
+    prod.setenv("BULLSAI_ALLOWED_HOSTS", allowed)
+    with pytest.raises(startup.ProductionConfigError) as exc:
+        startup.check_production()
+    assert why in str(exc.value) and "test-key" not in str(exc.value)
+
+
+def test_production_accepts_a_pinned_https_gateway_in_any_case_and_among_several(prod):
+    prod.setenv("BULLSAI_BASE_URL", "https://Gateway.Example.Test:8443/v1")
+    prod.setenv("BULLSAI_ALLOWED_HOSTS", " other.test , GATEWAY.example.test ")
+    startup.check_production()
+
+
+def test_development_does_not_need_allowed_hosts(monkeypatch):
+    monkeypatch.setenv("APP_ENV", "development")
+    monkeypatch.setenv("BULLSAI_ALLOWED_HOSTS", "")
+    startup.check_production()                  # does nothing outside production
