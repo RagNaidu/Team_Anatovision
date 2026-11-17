@@ -11,7 +11,7 @@ import { typeLabel } from "@/lib/citations";
 import { AdminFrame, ErrorLine, Pager } from "./shared";
 
 const TYPE_LABEL: Record<ReviewType, string> = {
-  start_here: "Start here", confirmed_factual: "Confirmed factual", doubtful: "Doubtful", wording: "Wording", typo: "Typo", student_report: "Student report",
+  start_here: "Start here", confirmed_factual: "Confirmed factual", doubtful: "Doubtful", wording: "Wording", typo: "Typo", student_report: "Student report", answer_check: "Answer check",
 };
 
 function Detail({ item, onDecided, onClose }: { item: ReviewItem; onDecided: () => void; onClose?: () => void }) {
@@ -19,7 +19,7 @@ function Detail({ item, onDecided, onClose }: { item: ReviewItem; onDecided: () 
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState<string | null>(null);
-  const report = item.type === "student_report";
+  const report = item.type === "student_report" || item.type === "answer_check";
   const decided = item.status !== "open" || done;
   const changed = item.status === "changed";
   useEffect(() => { setFix(""); setError(null); setDone(null); }, [item.id]);
@@ -54,6 +54,12 @@ function Detail({ item, onDecided, onClose }: { item: ReviewItem; onDecided: () 
         <h3 className="serif-label mb-1 !font-sans !not-italic !text-[13px]">{report ? "Report" : "The AI's note"}</h3>
         <p className="whitespace-pre-wrap text-[14px] leading-relaxed text-body-2">{item.ai_note}</p>
       </section>
+      {item.grader && (
+        <details className="text-[13px] text-muted">
+          <summary className="cursor-pointer">Grader JSON, models and prompt version</summary>
+          <pre className="mt-2 max-h-80 overflow-auto whitespace-pre-wrap rounded-md bg-surface-2 p-3 text-[12px]">{JSON.stringify(item.grader, null, 2)}</pre>
+        </details>
+      )}
       {item.sources.length > 0 && (
         <section>
           <h3 className="serif-label mb-1 !font-sans !not-italic !text-[13px]">Sources</h3>

@@ -19,12 +19,14 @@ user may not use never reach this function's caller or the model. audience="stud
 import functools
 import os
 import time
+import uuid
 from dataclasses import dataclass
 from pathlib import Path
 
 from dotenv import load_dotenv
 
 from src import citations as cit
+from src import grader
 from src import llm
 from src import query as qry
 from src import sources as src_kinds
@@ -96,7 +98,7 @@ def _empty(question, status, text, events, **extra):
     return {"question": question, "status": status, "answer_text": text, "units": [], "citations": [],
             "n_unmatched": 0, "retrieved_chunks": [], "events": list(events),
             "tokens": {"input": 0, "output": 0}, "cost": 0.0, "flags_hit": [], "verified_fix_used": [],
-            "basis": "not_covered", "notes": [], "access_limited": False, **extra}
+            "basis": "not_covered", "notes": [], "access_limited": False, "grade": "off", "grade_note": "", **extra}
 
 
 def _chunk_view(h, sid, marks, hit_texts):
@@ -156,11 +158,12 @@ def is_term_question(dec):
 
 def ask(question, body_type="", brief=True, allowed_lectures=None, *, runtime, ctx=None, audience="student",
         session_cost=0.0, cap=None, user="", log=True, history=None, instructor_detail=False, kind="chat_answer",
-        as_user=""):
+        as_user="", request_id=""):
     """The full result. audience picks the model's wording ("student": no fact-check detail in the answer text) and, with
     "professor" or instructor_detail=True, keeps the fact-check detail in flags_hit.
     history: earlier turns [{"question", "answer"}] (see src/query.py), used to understand follow-ups, never as a source.
     kind / as_user: how the question is logged (chat_answer | professor_preview; as_user = the student being previewed).
+    request_id: the id of this request (the client's, else the server's): a grading problem is queued for the professor once per id.
 
     Source order: verified fix > notes + dissection guides > OpenStax > trusted web. A bare term ("apex") gets a TERM LOOKUP
     (the places it appears) instead of the 0.68 rule; the web is asked ONLY when every other source found nothing and the
@@ -247,9 +250,11 @@ def ask(question, body_type="", brief=True, allowed_lectures=None, *, runtime, c
                 "keep each source's own citation, and if neither source states a part, say so in one plain sentence."]
         return None, [f"No source I can use answers: {parts}. Say so in one plain sentence inside the answer and do not state those parts."]
 
-    def call(mode="normal", forced=None):
+    def call(mode="normal", forced=None, feedback=None, gaps=None):
         extra_kw = {} if mode == "normal" else {"forced_hits": forced, "mode": mode}
-        if mode == "normal" and not procedural and not is_term_question(dec):
+        if feedback is not None:                         # the one rewrite after the grader: the same passages and mode, no new search
+            extra_kw = {"forced_hits": forced, "mode": mode, "feedback": feedback, "gaps_in": gaps}
+        elif mode == "normal" and not procedural and not is_term_question(dec):
             extra_kw["pre_answer"] = pre_answer
         if procedural:
             extra_kw["procedural"] = True
@@ -375,16 +380,64 @@ def ask(question, body_type="", brief=True, allowed_lectures=None, *, runtime, c
         _log(log, user, question, res, [], kind, as_user)
         return res
 
-    marks, sources = out["marks"], {f"S{n}": h for n, h in enumerate(result.hits, 1)}
-    chunks = [_chunk_view(h, sid, marks, out["source_texts"]) for sid, h in sources.items()]
-    fixes = [_fix_view(fix, mid) for mid, fix in out["verified"]]
-    verified_marks = [_fix_view(obj, mid) for k_, mid, sid, obj in marks if k_ == "verified"]
-    with stg.stage("citations", "checking"):
-        parsed = cit.parse_answer(out["answer"], chunks, fixes)
-    events.add("citation_check", "Citations checked against the retrieved passages",
-               n_citations=len(parsed["citations"]), n_matched=len(parsed["citations"]) - parsed["n_unmatched"],
-               not_found=[c["cite"] for c in parsed["citations"] if not c["matched"]])
-    cited = [chunks[c["chunk"]] for c in parsed["citations"] if c["chunk"] is not None]
+    def prepare(o, rewritten=False):
+        """The citation step for one candidate answer `o`: the first answer, or the one rewritten after the grader."""
+        marks_, sources_ = o["marks"], {f"S{n}": h for n, h in enumerate(o["result"].hits, 1)}
+        chunks_ = [_chunk_view(h, sid, marks_, o["source_texts"]) for sid, h in sources_.items()]
+        fixes_ = [_fix_view(fix, mid) for mid, fix in o["verified"]]
+        vmarks_ = [_fix_view(obj, mid) for k_, mid, sid, obj in marks_ if k_ == "verified"]
+        with stg.stage("citations", "checking"):
+            parsed_ = cit.parse_answer(o["answer"], chunks_, fixes_)
+        events.add("citation_check", ("Citations of the rewritten answer " if rewritten else "Citations ") + "checked against the retrieved passages",
+                   n_citations=len(parsed_["citations"]), n_matched=len(parsed_["citations"]) - parsed_["n_unmatched"],
+                   not_found=[c["cite"] for c in parsed_["citations"] if not c["matched"]])
+        cited_ = [chunks_[c["chunk"]] for c in parsed_["citations"] if c["chunk"] is not None]
+        return {"out": o, "marks": marks_, "chunks": chunks_, "fixes": fixes_, "verified_marks": vmarks_, "parsed": parsed_, "cited": cited_}
+
+    prep = prepare(out)
+    outcome = None
+    gmode = grader.mode()
+    if gmode != "off":
+        def regen(feedback):
+            """One rewrite with the grader's feedback. None when the model failed or the rewrite gave up (it is then not an answer to show)."""
+            nonlocal extra
+            try:
+                o2 = call(mode, prep["out"]["result"].hits, feedback=feedback, gaps=prep["out"].get("gaps"))
+            except (llm.LLMError, RuntimeError) as exc:
+                events.add("grader_regen", "The answer could not be rewritten after the grader's feedback", error=type(exc).__name__)
+                return None
+            extra = _add_usage(extra, o2["usage"] or _zero())
+            if not o2["result"].found or o2["basis"] == "not_covered" or not o2.get("answer"):
+                events.add("grader_regen", "The rewrite gave up (not covered): the first answer stays", rewritten=False)
+                return None
+            events.add("grader_regen", "Answer rewritten once with the grader's feedback", rewritten=True)
+            return prepare(o2, rewritten=True)
+
+        with stg.stage("grader", "verifying"):
+            outcome = grader.check(question, prep, client=runtime.client, mode_=gmode, prepare=_grade_inputs, regen=regen)
+        for g in outcome.grades:
+            extra = _add_usage(extra, g.usage)
+        events.add("grader_check", "Answer checked against the passages it cites by a second model",
+                   grade=outcome.grade, overall=[g.overall or g.error for g in outcome.grades], regens=outcome.regens, action=outcome.action,
+                   model=grader.model(), prompt_version=grader.prompt_version(), cache_hit=outcome.cache_hit, ms=outcome.latency_ms, mode=gmode)
+        if outcome.queue:
+            _queue_for_professor(question, request_id, outcome, prep, runtime.model)
+        prep = outcome.state
+        out = prep["out"]
+    tokens = _add_usage(main_usage_of(out), extra)
+    base["tokens"] = {"input": tokens["input_tokens"], "output": tokens["output_tokens"]}
+    base["cost"] = cost_for(out["usage"], runtime.model) + cost_for(extra, rewrite_model)
+    meta = _grade_meta(outcome)
+    if outcome is not None and outcome.action == "replace":
+        # block mode: the answer is not shown. The usual "couldn't find this" text, and the closest passages as links.
+        res = {**_empty(question, "not_found", NOT_FOUND_MSG, events), **base, "reason": "not_verified", "basis": "not_covered",
+               "retrieved_chunks": prep["chunks"][:CLOSEST_PASSAGES], "notes": [], "grade": outcome.grade, "grade_note": outcome.note,
+               "grade_meta": meta, "grader": [g.as_json() for g in outcome.grades]}
+        res["events"] = list(events)
+        _log(log, user, question, res, [], kind, as_user)
+        return res
+
+    parsed, chunks, fixes, cited = prep["parsed"], prep["chunks"], prep["fixes"], prep["cited"]
     if mode == "web":                                   # the label names the site the cited text came from
         base["web_label"] = WIKI_LABEL if any(c.get("site") == "Wikipedia" for c in cited) else WEB_LABEL
     base["tier"] = ("verified" if fixes else "term" if mode == "term" else src_kinds.tier_of(cited))
@@ -393,10 +446,55 @@ def ask(question, body_type="", brief=True, allowed_lectures=None, *, runtime, c
            "units": parsed["units"], "citations": parsed["citations"], "n_unmatched": parsed["n_unmatched"],
            "retrieved_chunks": chunks, "events": list(events),
            "flags_hit": _flag_views(out, "professor" if instructor_detail else audience), "verified_fix_used": fixes,
-           "verified_marks": verified_marks}
+           "verified_marks": prep["verified_marks"], "grade": outcome.grade if outcome else "off",
+           "grade_note": outcome.note if outcome else "", "grade_meta": meta,
+           "grader": [g.as_json() for g in outcome.grades] if outcome else []}
     _log(log, user, question, res, [c["lecture"] for c in chunks if c["source_type"] in src_kinds.COURSE_TYPES and c["lecture"]],
          kind, as_user)
     return res
+
+
+CLOSEST_PASSAGES = 3
+
+
+def main_usage_of(out):
+    return out["usage"] or _zero()
+
+
+def _grade_inputs(prep):
+    """What the grader sees for one candidate answer: its text, and ONLY the passages it cites (a verified correction counts as a passage),
+    in retrieval order. -> (answer text, [{"id", "chunk_id", "cite", "text"}])."""
+    chunks, fixes = prep["chunks"], prep["fixes"]
+    by_chunk, by_fix = {}, {}
+    for c in prep["parsed"]["citations"]:
+        if c["kind"] == "verified" and c["fix"] is not None:
+            by_fix.setdefault(c["fix"], c["cite"])
+        elif c["chunk"] is not None:
+            by_chunk.setdefault(c["chunk"], c["cite"])
+    passages = [{"id": chunks[i]["sid"], "chunk_id": chunks[i]["id"], "cite": cite, "text": chunks[i]["text"]} for i, cite in sorted(by_chunk.items())]
+    passages += [{"id": f"F{i + 1}", "chunk_id": fixes[i]["id"], "cite": cite, "text": fixes[i]["correction"]} for i, cite in sorted(by_fix.items())]
+    return prep["out"]["answer"], passages
+
+
+def _grade_meta(outcome):
+    """Numbers only (never text): what the request log and the usage log record about the grading of one answer."""
+    if outcome is None:
+        return {"grade": "off", "regens": 0, "latency_ms": 0, "cache_hit": False, "calls": 0}
+    return {"grade": outcome.grade, "regens": outcome.regens, "latency_ms": outcome.latency_ms, "cache_hit": outcome.cache_hit, "calls": outcome.calls}
+
+
+def _queue_for_professor(question, request_id, outcome, prep, answer_model):
+    """A non-pass, a rewrite or a grader error goes to the professor's review queue (data/flags.jsonl through qa.append_flag). One entry per
+    request id, so a retry or a poll of the same request never adds a second one."""
+    first_prep = outcome.original if outcome.original is not None else prep
+    _, passages = _grade_inputs(first_prep)
+    rewritten = outcome.regenerated
+    entry = {"type": "answer_check", "question": question[:600], "answer": first_prep["out"]["answer"][:3000],
+             "regenerated_answer": rewritten["out"]["answer"][:3000] if rewritten else "",
+             "cited_ids": [p["chunk_id"] for p in passages], "grade": outcome.grade, "reason": outcome.queue_reason,
+             "grader": [g.as_json() for g in outcome.grades], "grader_model": grader.model(), "answer_model": answer_model,
+             "prompt_version": grader.prompt_version(), "grader_mode": grader.mode()}
+    qa.append_flag(entry, key=f"answer_check|{request_id or uuid.uuid4().hex}")
 
 
 def ask_for_student(question, body_type="", brief=True, allowed_lectures=None, *, runtime, keep_instructor=False, **kw):
@@ -408,7 +506,7 @@ def ask_for_student(question, body_type="", brief=True, allowed_lectures=None, *
               instructor_detail=keep_instructor, **kw)
     with stg.stage("safe_layer", "checking"):
         view = student_view.build(raw)
-    return {"view": view, "cost": raw["cost"], "tokens": raw["tokens"],
+    return {"view": view, "cost": raw["cost"], "tokens": raw["tokens"], "grade_meta": raw.get("grade_meta") or _grade_meta(None),
             "instructor": raw if keep_instructor else None}
 
 
@@ -422,6 +520,9 @@ def _log(log, user, question, res, lectures, kind="chat_answer", as_user=""):
              "answer_mode": res.get("mode", "normal"), "tier": res.get("tier", "none")}
     if res.get("web"):
         entry.update(web=True, web_urls=list(res.get("web_urls", [])))
+    gm = res.get("grade_meta")
+    if gm and res.get("grade") != "off":
+        entry.update(grade=gm["grade"], grader_regens=gm["regens"], grader_ms=gm["latency_ms"], grader_cache_hit=gm["cache_hit"])
     if as_user:
         entry["as_user"] = as_user
     usage_log.log_event(entry)

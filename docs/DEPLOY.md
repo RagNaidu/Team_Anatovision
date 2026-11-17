@@ -36,6 +36,16 @@ APP_ENV=production .venv/bin/uvicorn app_api.main:app --host 127.0.0.1 --port 80
 - `API_TIMING_LOG` stays unset in production. When set it appends **the text of each question** to that file (`app_api/routers/ask.py`), so it is a privacy risk; use it only for a short measured session and delete the file.
 - `data/question_log.jsonl` (instructor usage page) stores student questions with usernames by design; it is not part of the request log.
 
+## Answer grading
+
+A second model checks every Ask answer against the passages it cites, before the student sees it (`src/grader.py`; nothing ever edits the notes). Only BullsAI is called (`BULLSAI_GRADER_MODEL`, default `openai/gpt-oss-120b`); production refuses any grader, judge or verifier model that is not a BullsAI model name.
+- **pass** → shown, `grade: checked`. **fix** (an unsupported sentence or a wrong citation) → the answer is rewritten ONCE with the grader's feedback and graded again; a pass is shown, anything else is treated as a fail. **fail** or unsafe → `label` mode shows the answer marked `not_supported`; `block` mode replaces it with "I couldn't find this in the course notes" and links to the closest passages. **Grader timeout or error** → the answer is shown `unverified` (in `block` mode `GRADER_ON_ERROR=block` replaces it instead). It is never labelled "checked" when no check ran.
+- Every non-pass, rewrite or grader error goes to the instructor's review queue (`Answer check`), once per request id, with the question, the first and rewritten answers, the cited passage ids, the grader JSON, the model ids and the prompt version.
+- Cost per answer, worst case: 1 grader call (2 if the model returns bad JSON once) + 1 rewrite (up to 3 calls inside it) + 1 re-grade (2). Typical: 1 grader call. A cache (`data/grader_cache.db`, WAL, 7 days) answers a repeated identical request without a call; it is keyed on the question, the cited passages with a hash of their text, the answer, the grader model and `GRADER_PROMPT_VERSION`, so publishing a change to a note invalidates the old grades by itself.
+- A grader call is `grader.call_model` (one function, 20 s timeout, temperature 0, no client retry): the shared gateway limiter of the next step wraps that function.
+- Logs: the request line of `POST /api/ask` carries `grade`, `grade_regens`, `grader_ms`, `grader_cache_hit` (never text). `GET /api/admin/stats` has the grade counts of the last 7 days.
+- Turn it off with `GRADER_MODE=off`. Start with `label`; use `block` only after the instructor has looked at the queue.
+
 ## Environment variables
 Prod = the value to use in production. "-" = no production value needed. Secrets are set in the server's environment or `.env` (never committed, never logged).
 

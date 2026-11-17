@@ -4295,6 +4295,7 @@
               "reading",
               "writing",
               "checking",
+              "verifying",
               "done"
             ],
             "title": "Stage"
@@ -6558,6 +6559,22 @@
             "type": "integer",
             "title": "Timing Ms"
           },
+          "grade": {
+            "type": "string",
+            "enum": [
+              "checked",
+              "not_supported",
+              "unverified",
+              "off"
+            ],
+            "title": "Grade",
+            "default": "off"
+          },
+          "grade_note": {
+            "type": "string",
+            "title": "Grade Note",
+            "default": ""
+          },
           "images": {
             "items": {
               "$ref": "#/components/schemas/ChatImage"
@@ -7919,6 +7936,18 @@
             },
             "type": "array",
             "title": "Sources"
+          },
+          "grader": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Grader"
           }
         },
         "type": "object",
@@ -8230,6 +8259,20 @@
               }
             ],
             "title": "Bank Counts"
+          },
+          "grade_counts_7d": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "integer"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Grade Counts 7D"
           }
         },
         "type": "object",

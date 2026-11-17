@@ -118,10 +118,12 @@ def ask(body: AskIn, request: Request, ctx: Ctx = Depends(deps.student_ctx), rt=
             reply = service.ask_for_student(
                 question, body_type, brief, allowed, runtime=rt, session_cost=ctx.cost, cap=usage.load_settings()["spending_cap_usd"],
                 history=history_of(chat), user=user, as_user=ctx.student["username"] if ctx.preview else "",
-                kind="professor_preview" if ctx.preview else "chat_answer")
+                kind="professor_preview" if ctx.preview else "chat_answer",
+                request_id=rid or getattr(request.state, "request_id", ""))
     finally:
         if rid:
             progress.move(rid, "done")
+    request.state.grade_meta = reply.get("grade_meta")           # numbers only: the request log adds grade, regens, grader ms, cache hit (never text)
     log_timing(question, brief, rec, time.perf_counter() - t0, reply["tokens"])
     ctx.sessions.add_cost(ctx.token, reply["cost"])
     timing = int((time.perf_counter() - t0) * 1000)

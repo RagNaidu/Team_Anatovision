@@ -37,6 +37,9 @@ export interface Message {
   sources: Source[];
   footer: Footer | null;
   timing_ms: number;
+  /** the second-model check of this answer: "checked" | "not_supported" | "unverified" | "off" (absent in older stored answers = off) */
+  grade?: "checked" | "not_supported" | "unverified" | "off";
+  grade_note?: string;
   /** slide image cards of the guide steps this answer used (only guides the student may open) */
   images?: SlideImage[];
 }
@@ -137,7 +140,7 @@ export interface WebQuizItem {
 export interface WebQuizPage { items: WebQuizItem[]; total: number }
 
 // ---- Instructor
-export type ReviewType = "confirmed_factual" | "doubtful" | "wording" | "typo" | "start_here" | "student_report";
+export type ReviewType = "confirmed_factual" | "doubtful" | "wording" | "typo" | "start_here" | "student_report" | "answer_check";
 export type ReviewStatus = "open" | "verified" | "dismissed" | "changed" | "decided";
 export interface AdminStats {
   questions_7d: number;
@@ -155,6 +158,8 @@ export interface ReviewItem {
   original_text: string;
   ai_note: string;
   sources: Source[];
+  /** type "answer_check" only: question, both answers, cited ids, the full grader JSON, model ids, prompt version */
+  grader?: Record<string, unknown> | null;
 }
 export interface ReviewPage { items: ReviewItem[]; total: number }
 export interface QuestionRow {
@@ -171,7 +176,7 @@ export interface QuestionPage { items: QuestionRow[]; total: number }
 export interface Student { id: string; name: string; username: string; lecture_ids: string[]; guide_ids: string[] }
 
 /** GET /api/ask/status/{request_id}: only the stage word; 404 until the POST registered the id (treat as "searching"). */
-export type AskStageKey = "searching" | "reading" | "writing" | "checking";
+export type AskStageKey = "searching" | "reading" | "writing" | "checking" | "verifying";
 export interface AskStatus { stage: AskStageKey | "done" }
 
 // ---- Notes manager (instructor only)

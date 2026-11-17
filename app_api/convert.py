@@ -161,8 +161,11 @@ def assistant_message(view, *, id, created, timing_ms=0, current=None, allowed=_
     """The student view of an answer -> Message. allowed: the student's grants (list) or None; when given, guide slide images the student may open are attached."""
     kind = kind_of(view)
     has_text = kind in ("answer", "term_lookup")
-    sources = sources_of(view, current) if has_text else []
+    closest = view.get("reason") == "not_verified" and bool(view.get("sources_list"))      # block mode: no answer, the closest passages as links
+    sources = sources_of(view, current) if has_text or closest else []
     markdown = markdown_of(view, {s["n"] for s in sources}) if has_text else view["answer_text"]
+    if closest and sources:
+        markdown += "\n\nThe closest passages in the course material: " + " ".join(f"[{s['n']}]" for s in sources)
     images = []
     if has_text and allowed is not _NO_IMAGES:
         from app_api import guide_media
@@ -171,7 +174,9 @@ def assistant_message(view, *, id, created, timing_ms=0, current=None, allowed=_
         except Exception:                              # an image card is never worth failing an answer
             images = []
     return {"id": id, "role": "assistant", "created_at": iso(created), "kind": kind, "markdown": markdown, "sources": sources,
-            "footer": footer_of(view) if kind in ("answer", "term_lookup", "not_covered") else None, "timing_ms": int(timing_ms or 0), "images": images}
+            "footer": footer_of(view) if kind in ("answer", "term_lookup", "not_covered") else None, "timing_ms": int(timing_ms or 0), "images": images,
+            "grade": view.get("grade", "off") if kind in ("answer", "term_lookup", "not_covered") else "off",
+            "grade_note": view.get("grade_note", "") if kind in ("answer", "term_lookup", "not_covered") else ""}
 
 
 def user_message(text, *, id, created):

@@ -153,6 +153,16 @@ def close_report(n):
     verified.write_jsonl(verified.FLAGS_PATH, flags)
 
 
+def close_flag(n, flag_type):
+    """Mark flag #n of the given type (for example "answer_check") as handled; it stays in the file and leaves the open list."""
+    flags = verified.read_jsonl(verified.FLAGS_PATH)
+    if not 1 <= n <= len(flags) or flags[n - 1].get("type") != flag_type:
+        raise ValueError(f"flag #{n} is not a {flag_type}")
+    flags[n - 1]["status"] = "handled"
+    flags[n - 1]["handled_ts"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    verified.write_jsonl(verified.FLAGS_PATH, flags)
+
+
 def bulk_typo_items(items, lecture):
     """The open typo items of one lecture: the only thing a bulk action may touch (never a factual item)."""
     return [i for i in items if i["kind"] == "typo" and i["lecture"] == lecture and i["decision"]["status"] != "resolved"]

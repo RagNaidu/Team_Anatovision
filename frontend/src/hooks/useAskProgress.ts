@@ -6,8 +6,9 @@ export const STAGE_LABELS: Record<string, string> = {
   reading: "Checking sources",
   writing: "Writing answer",
   checking: "Checking answer",
+  verifying: "Checking against the course notes...",
 };
-const ORDER = ["searching", "reading", "writing", "checking"];
+const ORDER = ["searching", "reading", "writing", "checking", "verifying"];
 
 export interface StageView { key: string; label: string; state: "done" | "current"; seconds: number | null }
 

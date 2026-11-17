@@ -334,7 +334,9 @@ def grade(question, answer, cited_passages, mode="qa", extra=None, *, client, mo
         body = normalise(data, ids)
     except llm.LLMError as exc:
         out.latency_ms = int((time.perf_counter() - t0) * 1000)
-        out.error = "timeout" if "reach the server" in str(exc) or "timed out" in str(exc).lower() else "llm_error"
+        text = str(exc)
+        out.error = ("timeout" if "reach the server" in text or "timed out" in text.lower()
+                     else "malformed" if "valid JSON" in text else "llm_error")
         return out
     except (ValueError, TypeError, KeyError, AttributeError):
         out.latency_ms = int((time.perf_counter() - t0) * 1000)
@@ -351,6 +353,7 @@ def grade(question, answer, cited_passages, mode="qa", extra=None, *, client, mo
 @dataclass
 class Outcome:
     state: object = None                # the answer state to show (the original, or the regenerated one that passed)
+    original: object = None             # the first answer's state (kept for the review queue)
     grade: str = "off"                  # checked | not_supported | unverified | off
     note: str = ""
     action: str = "show"                # show | replace (block mode: use the "couldn't find this" response)
@@ -378,7 +381,7 @@ def check(question, state, *, client, mode_, prepare, regen, kind="qa", extra=No
       regen(feedback) -> a new state, or None       one rewrite with the grader's feedback (not called when GRADER_MAX_REGEN=0)
     pass -> checked.  fix -> regenerate once, grade again; pass -> checked, otherwise a fail.  fail or unsafe -> label: show it, not_supported;
     block: replace it. A grader timeout or error: block mode with GRADER_ON_ERROR=block replaces the answer, otherwise it is shown "unverified"."""
-    o = Outcome(state=state)
+    o = Outcome(state=state, original=state)
     answer, passages = prepare(state)
     first = grade(question, answer, passages, kind, extra, client=client)
     o.grades.append(first)
@@ -397,6 +400,7 @@ def check(question, state, *, client, mode_, prepare, regen, kind="qa", extra=No
             if new is None:
                 break
             o.regens += 1
+            o.queue_reason = "regenerated"          # whatever the re-grade says, the professor sees that this answer needed a rewrite
             o.regenerated = new
             ans2, passages2 = prepare(new)
             last = grade(question, ans2, passages2, kind, extra, client=client)
@@ -406,8 +410,6 @@ def check(question, state, *, client, mode_, prepare, regen, kind="qa", extra=No
                 return _finish(o, "checked")
             if not last.ok:
                 break
-        if o.regens:
-            o.queue_reason = "regenerated"
     # still not a pass: a fail (also a "fix" that the rewrite did not repair), or the re-grade itself failed
     if mode_ == "block":
         return _finish(o, "not_supported", "replace")

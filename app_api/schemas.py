@@ -123,6 +123,8 @@ class Message(Model):
     sources: List[Source]
     footer: Optional[Footer] = None
     timing_ms: int
+    grade: Literal["checked", "not_supported", "unverified", "off"] = "off"     # additive: the second-model check of this answer (see "Answer grading")
+    grade_note: str = ""                                                         # additive: one short sentence for the student; "" when grade is "off"
     images: List["ChatImage"] = []              # additive: slide image cards of the guide steps this answer used (only guides the student may open)
 
 
@@ -158,7 +160,7 @@ class AskIn(Model):
 
 
 class AskStatus(Model):
-    stage: Literal["searching", "reading", "writing", "checking", "done"]
+    stage: Literal["searching", "reading", "writing", "checking", "verifying", "done"]
 
 
 class FlagIn(Model):
@@ -386,6 +388,7 @@ class StatsOut(Model):
     web_answers_7d: int
     review_counts: ReviewCounts
     bank_counts: Optional[Dict[str, int]] = None       # additive: {total, draft, approved, retired, exam_secure, flagged, needs_recheck}
+    grade_counts_7d: Optional[Dict[str, int]] = None   # additive: answers of the last 7 days by grade {checked, not_supported, unverified, off}
 
 
 class ReviewItem(Model):
@@ -397,6 +400,7 @@ class ReviewItem(Model):
     original_text: str
     ai_note: str
     sources: List[Source]
+    grader: Optional[Dict[str, Any]] = None        # additive, type "answer_check" only: question, both answers, cited ids, the full grader JSON, model ids, prompt version
 
 
 class ReviewList(Model):

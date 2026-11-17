@@ -1,7 +1,7 @@
 """One JSON line per request, and an X-Request-ID on every response.
 
 Logged: request_id, method, path TEMPLATE (the route pattern such as /api/chats/{chat_id}, never the raw URL), status, duration_ms, role
-("anonymous" | "student" | "instructor"). NEVER logged: question text, usernames, cookies, headers, query strings, bodies.
+("anonymous" | "student" | "instructor"); for POST /api/ask also grade, grade_regens, grader_ms, grader_cache_hit (the answer grader, numbers only). NEVER logged: question text, usernames, cookies, headers, query strings, bodies.
 REQUEST_LOG=off turns the lines off (the header stays). A client-sent X-Request-ID is kept only if it is 8-64 characters of [A-Za-z0-9_-]
 (so a proxy's id is reused, and nothing can inject a log line); otherwise a new one is made.
 """
@@ -45,6 +45,14 @@ def template_of(scope):
     return "/" + "/".join(raw[:raw.index(tail[0])] + tail)
 
 
+def grade_fields(meta):
+    """What the answer grader did for this request: the grade word and three numbers. Never a question, an answer or a passage."""
+    if not isinstance(meta, dict) or meta.get("grade") not in ("checked", "not_supported", "unverified", "off"):
+        return {}
+    return {"grade": meta["grade"], "grade_regens": int(meta.get("regens", 0)), "grader_ms": int(meta.get("latency_ms", 0)),
+            "grader_cache_hit": bool(meta.get("cache_hit", False))}
+
+
 class RequestLogMiddleware:
     """Pure ASGI (no BaseHTTPMiddleware): it adds no thread hop and sees the route the router chose."""
 
@@ -70,6 +78,8 @@ class RequestLogMiddleware:
             await self.app(scope, receive, send_with_id)
         finally:
             if enabled():
-                log.info(json.dumps({"event": "request", "request_id": rid, "method": scope.get("method", ""), "path": template_of(scope),
-                                     "status": seen["status"], "duration_ms": round((time.perf_counter() - t0) * 1000, 1),
-                                     "role": (scope.get("state") or {}).get("role", "anonymous")}))
+                line = {"event": "request", "request_id": rid, "method": scope.get("method", ""), "path": template_of(scope),
+                        "status": seen["status"], "duration_ms": round((time.perf_counter() - t0) * 1000, 1),
+                        "role": (scope.get("state") or {}).get("role", "anonymous")}
+                line.update(grade_fields((scope.get("state") or {}).get("grade_meta")))
+                log.info(json.dumps(line))

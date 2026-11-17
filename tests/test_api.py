@@ -110,7 +110,7 @@ def ask(c, question, chat_id=None, **kw):
     return c.post("/api/ask", json={"chat_id": chat_id or new_chat(c), "question": question, "length": "brief", **kw})
 
 
-MESSAGE_KEYS = {"id", "role", "created_at", "kind", "markdown", "sources", "footer", "timing_ms", "images"}
+MESSAGE_KEYS = {"id", "role", "created_at", "kind", "markdown", "sources", "footer", "timing_ms", "images", "grade", "grade_note"}
 SOURCE_KEYS = {"n", "type", "title", "subtitle", "lecture_id", "url", "snippet", "retrieved_at", "license", "revision"}
 
 
@@ -759,14 +759,15 @@ def test_stats(prof, report):
     body = prof.get("/api/admin/stats").json()
     assert body == {"questions_7d": 2, "flagged_open": 0, "web_answers_7d": 1,
                     "review_counts": {"confirmed_factual": 1, "doubtful": 1, "wording": 1, "typo": 1, "start_here": 1},
-                    "bank_counts": {"total": 0, "draft": 0, "approved": 0, "retired": 0, "exam_secure": 0, "flagged": 0, "needs_recheck": 0}}
+                    "bank_counts": {"total": 0, "draft": 0, "approved": 0, "retired": 0, "exam_secure": 0, "flagged": 0, "needs_recheck": 0},
+                    "grade_counts_7d": {"checked": 0, "not_supported": 0, "unverified": 0, "off": 2}}
 
 
 def test_review_list_filters_and_shape(prof, report):
     body = prof.get("/api/admin/review").json()
     assert set(body) == {"items", "total"} and body["total"] == 4
     for it in body["items"]:
-        assert set(it) == {"id", "type", "status", "lecture", "section", "original_text", "ai_note", "sources"} and it["status"] == "open"
+        assert set(it) == {"id", "type", "status", "lecture", "section", "original_text", "ai_note", "sources", "grader"} and it["status"] == "open"
         assert all(set(s) == SOURCE_KEYS for s in it["sources"])
     first = next(i for i in body["items"] if i["type"] == "confirmed_factual")
     assert first["original_text"] == "Median nerve is a branch of the radial" and first["section"] == "Nerves › Median"

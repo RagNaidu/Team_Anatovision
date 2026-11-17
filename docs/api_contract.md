@@ -28,7 +28,7 @@ Errors: every non-2xx response is {error: string, request_id?: string} where err
 POST /api/ask {chat_id, question (max 600 characters), length: "brief" | "detailed", lecture_ids?: [], body_type?: string, request_id?: string} → Message
 `body_type` (added, optional) is the cadaver body type the lab asks for first, exactly "<more|average|less> fat, <more|average|less> muscle, <large|average|small> build"; anything else → 422. `lecture_ids` only narrows the student's own grants, it never widens them. The body type is used in LAB answers only (the ordered-steps answer for a how-to question): they may add one "For this body type:" line tied to a step that a source mentions fat, fascia, muscle or depth for, and up to two lines starting "General tip, not from your notes:" (no citation, general anatomy knowledge). A concept answer ignores it, and "average fat, average muscle, average build" changes nothing.
 
-- Progress (added, optional): send a client-made `request_id` ([A-Za-z0-9_-], max 64) with POST /api/ask and poll `GET /api/ask/status/{request_id}` → {stage: "searching" | "reading" | "writing" | "checking" | "done"} about once a second. Only the stage word is returned (it never goes backwards, and no answer text is ever streamed): the answer arrives whole in the POST response, after the student-safe layer. The status is 404 until the POST has registered the id (show "searching"), for another user's id, and two minutes after the answer. POST /api/ask without `request_id` works exactly as before.
+- Progress (added, optional): send a client-made `request_id` ([A-Za-z0-9_-], max 64) with POST /api/ask and poll `GET /api/ask/status/{request_id}` → {stage: "searching" | "reading" | "writing" | "checking" | "verifying" | "done"} about once a second. `verifying` ("Checking against the course notes...") is added while the second-model check runs; it only appears when grading is on. Only the stage word is returned (it never goes backwards, and no answer text is ever streamed): the answer arrives whole in the POST response, after the student-safe layer. The status is 404 until the POST has registered the id (show "searching"), for another user's id, and two minutes after the answer. POST /api/ask without `request_id` works exactly as before.
 
 Message:
 ```
@@ -38,7 +38,9 @@ Message:
   markdown,                       // answer text; citation markers look like [1], [2]
   sources: [Source],
   footer: { basis_line, access_note } | null,
-  timing_ms
+  timing_ms,
+  grade: "checked" | "not_supported" | "unverified" | "off",   // additive: see "Answer grading"; "off" on user messages and older stored answers
+  grade_note: string                                           // additive: one short sentence for the student, "" when grade is "off"
 }
 Source = {
   n,                              // the number used in the [n] markers
@@ -62,6 +64,13 @@ Message rules (as built):
 - footer.basis_line is "Based on OpenStax and Wikipedia, not Dr. Inglis's notes." when no notes/guide/verified text was used; footer.access_note is the short "notes for this are in Lecture 08, which you don't have yet" line. footer is null when both are empty.
 - POST /api/messages/{id}/flag {reason, comment?} → {ok: true}. Goes to the professor's queue (type student_report). `reason` may be free text (max 500); one of the five standard reasons is stored as is, anything else is stored as "Something else" with the text as the comment.
 - "Explain simpler" in the UI is just POST /api/ask with question "Explain this more simply: <snippet>" and length "brief" (no new endpoint).
+
+### Answer grading (additive)
+Every answer is checked by a second model (`BULLSAI_GRADER_MODEL`, default `openai/gpt-oss-120b`) against the exact passages it cites, before the student sees it. `GRADER_MODE` (also in `GET /api/meta` as `grader_mode`): `off` | `label` (default) | `block`.
+- `grade: "checked"`: the check ran and passed (an answer that needed one rewrite and then passed is also "checked"). `"not_supported"`: the check found a claim the cited passages do not state (label mode shows the answer with a note; block mode replaces it by the usual "I couldn't find this" message, `kind: "not_covered"`, with the closest passages as `sources`). `"unverified"`: the check could not run (timeout, error, bad output). `"off"`: no check (grading off, or a refusal / not-found message). Nothing is ever "checked" when no check ran.
+- The student gets only `grade` and `grade_note`. The grader's JSON, models and prompt version are never in a student response; the instructor sees them in the review queue (`type: "answer_check"` on `GET /api/admin/review`, field `grader`; dismiss with the existing `POST /api/admin/review/{id}` and `{action: "dismiss"}`, the id being `ac-<n>`).
+- One review item per request: the same `request_id` (the client's, else the server's `X-Request-ID`) never creates a second one.
+- `GET /api/admin/stats` adds `grade_counts_7d: {checked, not_supported, unverified, off}`.
 
 ## Guide (dissection guides)
 Station `index` is 0-based (the Streamlit Guide numbers the same stations from 1).

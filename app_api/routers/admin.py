@@ -19,7 +19,7 @@ from src.quiz.store import QuizStore
 
 router = APIRouter(prefix="/admin", tags=["admin"], dependencies=[Depends(deps.instructor_ctx)])
 KIND_NAME = {"likely_factual": "confirmed_factual", "doubtful": "doubtful", "wording": "wording", "typo": "typo"}
-TYPES = ("confirmed_factual", "doubtful", "wording", "typo", "start_here", "student_report")
+TYPES = ("confirmed_factual", "doubtful", "wording", "typo", "start_here", "student_report", "answer_check")
 STATUS_OF = {"confirm_error": "verified", "reword": "verified", "notes_correct": "dismissed"}
 
 
@@ -47,7 +47,18 @@ def stats():
     items = [i for i in review.queue() if i["decision"]["status"] != "resolved" and (i.get("revision") or {}).get("status") != "changed"]
     counts = {k: sum(1 for i in items if KIND_NAME[i["kind"]] == k) for k in ("confirmed_factual", "doubtful", "wording", "typo")}
     return {"questions_7d": len(chat), "flagged_open": len(verified.list_open()), "web_answers_7d": sum(1 for e in chat if e.get("web")),
-            "review_counts": {**counts, "start_here": len([i for i in review.start_here(items)])}, "bank_counts": bank_counts()}
+            "review_counts": {**counts, "start_here": len([i for i in review.start_here(items)])}, "bank_counts": bank_counts(),
+            "grade_counts_7d": grade_counts(chat)}
+
+
+def grade_counts(entries):
+    """Answers by grade (checked | not_supported | unverified | off). An answer logged before grading existed, or with grading off, counts as off.
+    Refusals and errors are not answers and are not counted."""
+    counts = {"checked": 0, "not_supported": 0, "unverified": 0, "off": 0}
+    for e in entries:
+        if e.get("status") in ("answered", "access_limited") or e.get("grade"):
+            counts[e["grade"] if e.get("grade") in counts else "off"] += 1
+    return counts
 
 
 # ---- review queue ----
@@ -88,6 +99,24 @@ def report_item(n, f):
             "original_text": f.get("answer", ""), "ai_note": note, "sources": sources}
 
 
+def check_item(n, f):
+    """A flag the answer grader wrote (type answer_check): the answer, why it was queued, and the full grader JSON. Instructors only."""
+    why = {"fix": "an unsupported sentence or a wrong citation", "fail": "most of the answer is not in the cited passages",
+           "unsafe": "out of scope or unsafe", "error": "the grader could not check it", "regenerated": "it was rewritten once and still not a pass"
+           }.get(f.get("reason"), f.get("reason") or "")
+    note = f"Answer check: {why}. Shown to the student as: {f.get('grade', '')}.\nQuestion: {f.get('question', '')}"
+    if f.get("regenerated_answer"):
+        note += f"\nRewritten answer: {f['regenerated_answer']}"
+    return {"id": f"ac-{n}", "type": "answer_check", "status": "open" if f.get("status") == "open" else "dismissed", "lecture": "", "section": "",
+            "original_text": f.get("answer", ""), "ai_note": note, "sources": [],
+            "grader": {k: f.get(k) for k in ("question", "answer", "regenerated_answer", "cited_ids", "grade", "reason", "grader", "grader_model",
+                                              "answer_model", "prompt_version", "grader_mode")}}
+
+
+def all_checks():
+    return [(n, f) for n, f in enumerate(verified.read_jsonl(verified.FLAGS_PATH), 1) if f.get("type") == "answer_check"]
+
+
 def all_reports():
     return [(n, f) for n, f in enumerate(verified.read_jsonl(verified.FLAGS_PATH), 1) if f.get("type") == "student_report"]
 
@@ -101,7 +130,9 @@ def review_list(type: str = "", status: str = "", lecture: str = "", page: int =
     rows = []
     if type in ("", "student_report"):
         rows += [report_item(n, f) for n, f in reversed(all_reports())]
-    if type != "student_report":
+    if type in ("", "answer_check"):
+        rows += [check_item(n, f) for n, f in reversed(all_checks())]
+    if type not in ("student_report", "answer_check"):
         queue = review.queue()
         pool = review.start_here(queue) if type == "start_here" else [i for i in queue if not type or KIND_NAME[i["kind"]] == type]
         rows += [review_item(i) for i in pool]
@@ -120,6 +151,17 @@ def review_decide(item_id: str, body: ReviewActionIn, ctx: Ctx = Depends(deps.in
     dismiss = the notes are correct as written. Both go through review.decide -> verified.resolve, like the dashboard. A student report
     can only be dismissed (marked handled)."""
     by = ctx.real["name"]
+    if item_id.startswith("ac-"):
+        n = int(item_id[3:]) if item_id[3:].isdigit() else 0
+        if body.action == "verify":
+            raise ApiError(422, "An answer check can only be dismissed (marked as handled). Fix the cause in the notes or the review queue.")
+        flags = verified.read_jsonl(verified.FLAGS_PATH)
+        if not 1 <= n <= len(flags) or flags[n - 1].get("type") != "answer_check":
+            raise ApiError(404, "That item was not found.")
+        if flags[n - 1].get("status") != "open":
+            raise ApiError(409, "That item was already handled.")
+        review.close_flag(n, "answer_check")
+        return {"ok": True}
     if item_id.startswith("sr-"):
         n = int(item_id[3:]) if item_id[3:].isdigit() else 0
         if body.action == "verify":

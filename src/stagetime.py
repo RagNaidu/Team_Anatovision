@@ -5,8 +5,8 @@
         service.ask(...)            # the stages record themselves: rewrite, term_check, search, rerank, coverage_check, web_lookup, answer, ...
     rec.rows                        # [{"name", "start", "seconds"}], start = seconds since the recorder was made (overlaps show parallel work)
 
-A stage may name a `phase` ("searching" | "reading" | "writing" | "checking"): the recorder passes it to on_phase when the stage starts. Only these
-four words ever leave the server as progress; no text of an answer does. Threads started for parallel work must run inside
+A stage may name a `phase` ("searching" | "reading" | "writing" | "checking" | "verifying"): the recorder passes it to on_phase when the stage starts. Only these
+five words ever leave the server as progress; no text of an answer does. Threads started for parallel work must run inside
 `stagetime.in_context(fn)` so they report to the same recorder.
 """
 import contextvars
@@ -15,7 +15,7 @@ import time
 from contextlib import contextmanager
 
 _current = contextvars.ContextVar("stage_recorder", default=None)
-PHASES = ("searching", "reading", "writing", "checking")
+PHASES = ("searching", "reading", "writing", "checking", "verifying")
 
 
 class Recorder:

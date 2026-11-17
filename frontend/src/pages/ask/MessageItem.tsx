@@ -58,6 +58,9 @@ export function AssistantMessage({
           {message.footer.access_note && <p>{message.footer.access_note}</p>}
         </div>
       )}
+      {!calm && !isError && message.grade && message.grade !== "off" && message.grade_note && (
+        <p className={"mt-3 text-[13px] " + (message.grade === "checked" ? "text-muted" : "text-body-2")} data-grade={message.grade}>{message.grade_note}</p>
+      )}
       {!calm && !isError && (
         <div className="mt-2 flex items-center gap-1 text-[13px] text-muted">
           <button type="button" onClick={() => void copy()} className="-ml-2 inline-flex items-center gap-1.5 rounded-md px-2 py-1 hover:bg-surface-2 hover:text-body-2">

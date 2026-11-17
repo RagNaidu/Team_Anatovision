@@ -449,7 +449,12 @@ def conversation_block(history):
     return f"<conversation>\n{turns}\n</conversation>"
 
 
-def build_user_message(question, hits, body_type, ctx, next_of, texts_out=None, history=None, audience="professor", gaps=None):
+GRADER_FEEDBACK = ("A checker compared your previous answer with the sources and found this problem: {feedback}\n"
+                   "Write the answer again. State only what the cited sources say, cite the source that states each point, remove or reword the "
+                   "point the checker named, and do not add anything the sources do not say. If the sources do not answer the question, say so.")
+
+
+def build_user_message(question, hits, body_type, ctx, next_of, texts_out=None, history=None, audience="professor", gaps=None, feedback=None):
     """texts_out (optional dict) receives {source id: the text exactly as the model sees it}."""
     parts = [f"<session>cadaver body type: {(body_mod.describe(body_type) or body_type) if body_type in body_mod.GUIDE_CHOICES else body_type or 'not given'}</session>"]
     if history:
@@ -484,6 +489,8 @@ def build_user_message(question, hits, body_type, ctx, next_of, texts_out=None, 
                          "</under_review>")
     if gaps:
         parts.append("<coverage_gaps>\n" + "\n".join(f"- {g}" for g in gaps) + "\n</coverage_gaps>")
+    if feedback:
+        parts.append("<checker_feedback>\n" + GRADER_FEEDBACK.format(feedback=feedback) + "\n</checker_feedback>")
     parts.append("\nAnswer the question using the sources, in the required format.")
     return "\n".join(parts), marks
 
@@ -682,7 +689,8 @@ class EventLog(list):
 
 def answer_question(searcher, client, model, question, body_type, ctx, next_of, brief=True, events=None,
                     allowed_lectures=None, search_query=None, history=None, k=None, list_mode=False,
-                    audience="professor", forced_hits=None, mode="normal", procedural=False, pre_answer=None, explain=False):
+                    audience="professor", forced_hits=None, mode="normal", procedural=False, pre_answer=None, explain=False,
+                    feedback=None, gaps_in=None):
     """Returns a dict with the result; prints nothing.
 
     events: optional EventLog that receives the real pipeline events. allowed_lectures: None = all notes, else the
@@ -725,14 +733,14 @@ def answer_question(searcher, client, model, question, body_type, ctx, next_of, 
         out["notes"].append(f"no model call made ({result.reason})")
         return out
 
-    gaps = []
+    gaps = list(gaps_in or [])                   # a rewrite after the grader keeps the coverage gaps of the first attempt
     if pre_answer is not None:                   # e.g. the coverage check: may add Wikipedia passages and name parts nothing answers
         extra_hits, gaps = pre_answer(result)
         if extra_hits:
             result.hits = list(extra_hits)
     out["gaps"] = list(gaps)
     user_message, marks = build_user_message(question, result.hits, body_type, ctx, next_of, out["source_texts"],
-                                             history=history, audience=audience, gaps=gaps)
+                                             history=history, audience=audience, gaps=gaps, feedback=feedback)
     out["marks"] = marks
     events.add("factcheck", "Fact-check lookup on the retrieved course-note passages",
                withheld=[{"id": mid, "breadcrumb": obj["breadcrumb"]} for k, mid, sid, obj in marks if k == "review"],

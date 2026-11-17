@@ -349,6 +349,10 @@ def build(raw):
         answer_text, _ = scrub_text(raw.get("answer_text", ""))
 
     blocks = _blocks(units) if units else []
+    if status == "not_found" and raw.get("reason") == "not_verified":     # block mode: the closest passages are offered as links, no answer
+        raw_sources_list = [{"n": i + 1, "chunk": i, "fix": None, **source_entry(src)} for i, src in enumerate(sources)]
+    else:
+        raw_sources_list = None
     used = []
     for c in citations:
         if c["chunk"] is not None and c["chunk"] not in used:
@@ -394,10 +398,13 @@ def build(raw):
     if earlier and not footer and status in ("answered", "access_limited"):
         footer = (f"Part of this comes from an earlier version of the notes ({lecture_label(earlier[0]).replace('Notes · ', '')}) that is not in the revised notes."
                   if len(earlier) == 1 else "Part of this comes from earlier versions of the notes that are not in the revised notes.")
+    if raw_sources_list is not None:
+        sources_list = raw_sources_list
     return {"status": status, "reason": raw.get("reason", ""), "notice": raw.get("access_notice", ""),
+            "grade": raw.get("grade", "off"), "grade_note": raw.get("grade_note", ""),
             "blocks": blocks, "sources_list": sources_list, "cite_unit": cite_unit, "footer": footer,
             "answer_text": answer_text, "units": units, "citations": citations, "n_unmatched": n_unmatched,
-            "sources": sources if status == "answered" or status == "access_limited" else [], "fixes": fixes, "built": built,
+            "sources": sources if status in ("answered", "access_limited") or raw_sources_list is not None else [], "fixes": fixes, "built": built,
             "reviewing": review_hit or any(u["reviewing"] for u in units),
             "check_before_relying": doubtful_hit or any(u["check_before_relying"] for u in units),
             "corrected": bool(cited_fix), "access_lectures": list(raw.get("access_lectures", [])),
