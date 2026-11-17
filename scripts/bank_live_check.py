@@ -13,7 +13,7 @@ from src.quiz import service as qs
 from src.quiz.store import QuizStore
 
 LEC = "Lecture 08 - Anterior and Medial Thigh"
-LIVE = ["data/users.json", "data/quizzes.db", "data/processed/sections.jsonl", "data/index/chunks.jsonl", "reports/factcheck_all.json"]
+LIVE = ["data/app_state.db", "data/quizzes.db", "data/processed/sections.jsonl", "data/index/chunks.jsonl", "reports/factcheck_all.json"]
 md5 = lambda: {p: hashlib.md5((ROOT / p).read_bytes()).hexdigest() if (ROOT / p).exists() else None for p in LIVE}
 before = md5()
 tmp = Path(tempfile.mkdtemp(prefix="bank_live_"))

@@ -21,10 +21,9 @@ def sandbox():
     from src import usage, verified
     from src.modes import qa
     tmp = Path(tempfile.mkdtemp(prefix="anato_live_"))
-    qa.FLAGS_PATH = tmp / "flags.jsonl"
-    verified.FLAGS_PATH = tmp / "flags.jsonl"
-    usage.QUESTION_LOG_PATH = tmp / "qlog.jsonl"
-    usage.SETTINGS_PATH = tmp / "settings.json"
+    from src import appstate
+    appstate.DB_PATH = tmp / "app_state.db"          # flags, question log, settings and fixes of this run live in the throw-away folder
+    appstate.LEGACY_DIR = tmp
     return tmp
 
 

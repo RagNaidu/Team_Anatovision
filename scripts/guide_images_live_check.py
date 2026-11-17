@@ -16,22 +16,21 @@ from PIL import Image
 from fastapi.testclient import TestClient
 
 tmp = Path(tempfile.mkdtemp(prefix="gi_live_"))
-users = json.loads((ROOT / "data" / "users.json").read_text(encoding="utf-8"))
+from src import appstate as _appstate
+users = __import__("src.auth", fromlist=["auth"]).load_users()          # the real accounts are only READ (before the database is redirected below)
 from app_api import catalog as _cat
 _g14 = _cat.guide_by_id("class-14")["entry"]
 _drop = {"Dissection Guide, Class 14", _g14.get("matched_lecture"), _g14.get("also_lecture")}
 users["student1"]["allowed_lectures"] = [t for t in users["student1"]["allowed_lectures"] if t not in _drop]          # student1's COPY loses Class 14 and the lecture it follows
-(tmp / "users.json").write_text(json.dumps(users))
 shutil.copy(ROOT / "data" / "guide_annotations.db", tmp / "marks.db")
 from src import auth, chat_store, guide_marks, guide_store, usage, web_fallback
 from src.modes import qa
-auth.USERS_PATH = tmp / "users.json"
+_appstate.DB_PATH = tmp / "app_state.db"
+_appstate.LEGACY_DIR = tmp
+auth.save_users(users)
 guide_marks.DB_PATH = tmp / "marks.db"
 chat_store.DB_PATH = tmp / "chats.db"
 guide_store.DB_PATH = tmp / "guides.db"
-usage.QUESTION_LOG_PATH = tmp / "q.jsonl"
-usage.SETTINGS_PATH = tmp / "settings.json"
-qa.FLAGS_PATH = tmp / "flags.jsonl"
 web_fallback.CACHE_DIR = tmp / "web"
 import os
 os.environ["ANATOVISION_API_SESSIONS_PATH"] = str(tmp / "sessions.db")
@@ -107,13 +106,13 @@ with TestClient(app) as c:
         # real retrieval from the live index for the same question, then the real card builder on the guide steps it found (the model's wording is the only thing missing)
         from app_api import guide_media
         rt = app.state.runtime
-        res = rt.searcher.search(q["question"], k=8, allowed_lectures=json.loads((tmp / "users.json").read_text())["student1"]["allowed_lectures"], rerank=False)
+        res = rt.searcher.search(q["question"], k=8, allowed_lectures=auth.load_users()["student1"]["allowed_lectures"], rerank=False)
         guide_hits = [h.chunk for h in res.hits if h.chunk["source_type"] == "dissection_guide"]
         say(f"retrieval found {len(res.hits)} passages, {len(guide_hits)} from dissection guides: " + "; ".join(qa.cite_for(h) for h in guide_hits[:5]))
         view = {"sources": [{"source_type": "dissection_guide", "cite": qa.cite_for(h), "crumb": qa.cite_for(h)} for h in guide_hits], "sources_list": [{"n": i + 1, "chunk": i} for i in range(len(guide_hits))],
                 "cite_unit": {}, "units": []}
         md = "\n".join(f"{i + 1}. Step from the guide. [{i + 1}]" for i in range(len(guide_hits)))
-        cards = guide_media.chat_images(view, md, json.loads((tmp / "users.json").read_text())["student1"]["allowed_lectures"])
+        cards = guide_media.chat_images(view, md, auth.load_users()["student1"]["allowed_lectures"])
     say(f"image cards: {len(cards)}")
     for im in cards:
         rr = c.get(im["url"])

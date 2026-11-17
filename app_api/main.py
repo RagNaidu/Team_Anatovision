@@ -49,6 +49,7 @@ async def lifespan(app: FastAPI):
         ttlcache.configure(120)
     startup.log_config()
     startup.warn_workers()
+    startup.warn_legacy()
     from app_api import admission
     app.state.thread_tokens = admission.configure_threads()      # ASK_MAX_CONCURRENT + 32 worker threads: light endpoints always have threads
     users.ensure_seed()                                    # development: demo accounts, passwords printed once. production: see src/auth.ensure_seed

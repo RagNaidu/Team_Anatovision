@@ -30,6 +30,21 @@ def _truthy(name, default="0"):
     return _env(name, default).lower() in ("1", "true", "yes", "on")
 
 
+def legacy_problem():
+    """The old JSON state files exist and scripts/migrate_to_sqlite.py has not been run (marker missing). Startup never migrates by itself."""
+    from src import appstate
+    return appstate.legacy_problem()
+
+
+def warn_legacy():
+    """Development: a log WARNING (not a refusal) for the same condition. -> the sentence or None."""
+    problem = legacy_problem()
+    if problem and not config.production():
+        configure_logging()
+        log.warning(json.dumps({"event": "legacy_state_not_migrated", "detail": problem}))
+    return problem
+
+
 def demo_accounts():
     """The demo usernames (src/auth.DEMO_USERNAMES) that data/users.json still holds. Names only."""
     from src import auth
@@ -95,9 +110,12 @@ def problems():
     if _env("TAVILY_API_KEY") and not _truthy("WEB_FALLBACK_TAVILY_OK"):
         found.append("TAVILY_API_KEY must be unset (a new outside service). If it is approved, set WEB_FALLBACK_TAVILY_OK=1.")
     found += grader_problems()
+    legacy = legacy_problem()
+    if legacy:
+        found.append(legacy)
     demo = demo_accounts()
     if demo:
-        found.append(f"data/users.json still has the demo account(s): {', '.join(demo)}. Create the real professor first "
+        found.append(f"the accounts still include the demo account(s): {', '.join(demo)}. Create the real professor first "
                      "(`NEW_PW=... python -m src.auth create-professor <username> --password-env NEW_PW`), then run "
                      "`python -m src.auth remove-demo` (see docs/DEPLOY.md).")
     return found

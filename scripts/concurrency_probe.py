@@ -43,10 +43,11 @@ def main():
 
     class NotesSearcher(FakeSearcher):
         note_lectures = frozenset({HAND})
-    auth.USERS_PATH = tmp / "users.json"
+    from src import answer_cache, appstate, gateway, grader, ratelimit
+    appstate.DB_PATH, appstate.LEGACY_DIR = tmp / "app_state.db", tmp
+    gateway.DB_PATH, ratelimit.DB_PATH = tmp / "gateway_usage.db", tmp / "ratelimit.db"            # nothing of this probe is written to the real data/ folder
+    answer_cache.DB_PATH, grader.DB_PATH = tmp / "answer_cache.db", tmp / "grader_cache.db"
     chat_store.DB_PATH, guide_store.DB_PATH, quiz_store.DB_PATH = tmp / "chats.db", tmp / "g.db", tmp / "q.db"
-    usage.QUESTION_LOG_PATH, usage.SETTINGS_PATH = tmp / "q.jsonl", tmp / "s.json"
-    qa.FLAGS_PATH = tmp / "flags.jsonl"
     qa.load_context = lambda: {"confirmed": [], "doubtful": [], "fixes": []}
     pw = "correct-horse-battery"
     auth.save_users({f"s{i}": auth.new_record(f"S{i}", "student", pw, [HAND]) for i in range(args.n)})

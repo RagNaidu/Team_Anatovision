@@ -29,7 +29,7 @@ from src.quiz import evidence, items, service as quiz  # noqa: E402
 from src.quiz.store import QuizStore  # noqa: E402
 
 REPORT = ROOT / "reports" / "quiz_all_lectures_2026-10-20"
-PROTECTED = ["flags.jsonl", "question_log.jsonl", "chats.db", "users.json",
+PROTECTED = ["app_state.db", "flags.jsonl", "question_log.jsonl", "chats.db", "users.json",
              "guide_sessions.db", "verified_fixes.jsonl", "quizzes.db"]
 MODELS = ["google/gemma-4-31B-it", "openai/gpt-oss-120b"]
 

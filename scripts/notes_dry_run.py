@@ -8,7 +8,7 @@ from dotenv import load_dotenv
 load_dotenv(ROOT / ".env")
 from src import notes_manager as NM
 
-LIVE = ["data/users.json", "data/flags.jsonl", "data/question_log.jsonl", "data/verified_fixes.jsonl", "data/processed/sections.jsonl", "data/index/chunks.jsonl",
+LIVE = ["data/app_state.db", "data/users.json", "data/flags.jsonl", "data/question_log.jsonl", "data/verified_fixes.jsonl", "data/processed/sections.jsonl", "data/index/chunks.jsonl",
         "data/dissection_guides_map.json", "reports/factcheck_all.json", "data/processed/guide_slides.jsonl"]
 md5 = lambda: {p: hashlib.md5((ROOT / p).read_bytes()).hexdigest() if (ROOT / p).exists() else None for p in LIVE}
 

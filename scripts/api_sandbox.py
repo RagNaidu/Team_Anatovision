@@ -35,14 +35,15 @@ chat_store.DB_PATH = Path(os.environ["ANATOVISION_CHATS_PATH"])
 guide_store.DB_PATH = Path(os.environ["ANATOVISION_GUIDE_SESSIONS_PATH"])
 quiz_store.DB_PATH = Path(os.environ["ANATOVISION_QUIZ_PATH"])
 usage.QUESTION_LOG_PATH, usage.SETTINGS_PATH = box / "qlog.jsonl", box / "settings.json"
-qa.FLAGS_PATH = verified.FLAGS_PATH = box / "flags.jsonl"
-verified.FIXES_PATH = box / "fixes.jsonl"
+from src import appstate  # noqa: E402
+appstate.DB_PATH = box / "app_state.db"            # accounts, flags, fixes, question log, settings: all in the sandbox
+appstate.LEGACY_DIR = box
 web_fallback.CACHE_DIR = box / "web_cache"
 
 from src import llm  # noqa: E402
 assert llm.provider() == "bullsai" and llm.default_model() == "google/gemma-4-31B-it", "the sandbox must run on BullsAI only"
 
-if not auth.USERS_PATH.exists():
+if not auth.has_users():
     pw = secrets.token_urlsafe(12)
     everything = catalog.all_lecture_titles() + [g["label"] for g in catalog.guides()]
     auth.save_users({"student": auth.new_record("Sandbox Student", "student", pw, everything),

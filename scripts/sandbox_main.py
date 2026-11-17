@@ -28,7 +28,8 @@ guide_store.DB_PATH = Path(os.environ["ANATOVISION_GUIDE_SESSIONS_PATH"])
 from src.quiz import store as quiz_store  # noqa: E402
 quiz_store.DB_PATH = Path(os.environ["ANATOVISION_QUIZ_PATH"])
 usage.QUESTION_LOG_PATH, usage.SETTINGS_PATH = box / "qlog.jsonl", box / "settings.json"
-qa.FLAGS_PATH = verified.FLAGS_PATH = box / "flags.jsonl"
-verified.FIXES_PATH = box / "fixes.jsonl"
+from src import appstate  # noqa: E402
+appstate.DB_PATH = box / "app_state.db"            # accounts, flags, fixes, question log, settings: all in the sandbox
+appstate.LEGACY_DIR = box
 web_fallback.CACHE_DIR = box / "web_cache"
 runpy.run_path(str(ROOT / "app" / "main.py"), run_name="__main__")

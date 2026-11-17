@@ -28,7 +28,7 @@ STAGE = ROOT / "data" / "staging_v2"
 ARCHIVE = ROOT / "data" / "archive" / f"v1_{date.today().isoformat()}"
 REPLACED = [("data/processed/sections.jsonl", "sections"), ("data/processed/guide_slides.jsonl", "slides"), ("data/processed/guide_chunks.jsonl", "gchunks"),
             ("data/processed/guide_map_cache.json", "gcache"), ("data/dissection_guides_map.json", "map"), ("reports/factcheck_all.json", "factcheck")]
-IN_PLACE = ["data/users.json", "data/guide_sessions.db"]
+IN_PLACE = ["data/app_state.db", "data/guide_sessions.db"]
 STATION_MATCH = 0.5          # a student's station is carried to the revised guide when the best revised station is at least this similar
 
 
@@ -132,7 +132,7 @@ def plan_progress(m):
 def cmd_plan():
     m = rmap()
     hist, sessions = plan_progress(m)
-    users = json.loads((ROOT / "data" / "users.json").read_text(encoding="utf-8"))
+    users = auth.load_users()
     print("guide_history:", [(h[0], h[1], h[2], "->", h[3] if h[0] == "drop" else h[2], h[6] if h[0] == "put" and h[3] == "guide" else "", h[9] if h[0] == "put" else "") for h in hist])
     print("guide_sessions:", [(s[0], s[1], s[2]) for s in sessions])
     with ST.use(STAGE):
