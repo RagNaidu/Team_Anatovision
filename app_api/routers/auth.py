@@ -1,7 +1,5 @@
 """Sign in / out, who am I, and what may this student use."""
-import threading
 import time
-from collections import defaultdict
 
 from fastapi import APIRouter, Depends, Request, Response
 
@@ -12,8 +10,7 @@ from app_api.schemas import LoginIn, MeOut, Ok, ScopeOut, UserOut
 from src import auth
 
 router = APIRouter()
-_fails = defaultdict(list)           # client address -> timestamps of recent failed logins (in memory)
-_lock = threading.Lock()
+_fails = auth._FailsView("ip:")      # client address -> recent failed logins: rows in app_state.db (shared by every worker, kept over a restart)
 WINDOW = 300
 
 
@@ -22,10 +19,7 @@ def _client(request):
 
 
 def _ip_blocked(ip, now):
-    with _lock:
-        recent = [t for t in _fails[ip] if now - t < WINDOW]
-        _fails[ip] = recent
-        return len(recent) >= config.login_ip_limit()
+    return auth.fail_count("ip:" + ip, now, WINDOW) >= config.login_ip_limit()
 
 
 @router.post("/auth/login", response_model=UserOut, tags=["auth"])
@@ -36,8 +30,7 @@ def login(body: LoginIn, request: Request, response: Response, store=Depends(dep
         raise ApiError(429, "Too many sign-in attempts. Wait a few minutes and try again.")
     user = auth.authenticate(username, body.password, now)
     if user is None:
-        with _lock:
-            _fails[ip].append(now)
+        auth.record_fail("ip:" + ip, now)
         raise ApiError(401, "Wrong username or password.")
     token = store.create(user["username"], now)
     response.set_cookie(config.COOKIE_NAME, token, max_age=config.SESSION_HOURS * 3600, httponly=True, samesite="lax",

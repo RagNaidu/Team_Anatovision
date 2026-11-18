@@ -59,6 +59,11 @@ async def lifespan(app: FastAPI):
             pass
     except Exception as exc:
         logging.getLogger("anatovision.startup").warning(json.dumps({"event": "notes_schema_failed", "error": type(exc).__name__}))
+    try:                                                   # a quiz build that a restart cut off is marked failed (with a clear message), not left "running"
+        from app_api.routers import quiz as quiz_router
+        quiz_router.Jobs().fail_interrupted()
+    except Exception as exc:
+        logging.getLogger("anatovision.startup").warning(json.dumps({"event": "quiz_jobs_cleanup_failed", "error": type(exc).__name__}))
     cleaner = asyncio.create_task(_session_cleanup(app))
     from src import maintenance
     from starlette.concurrency import run_in_threadpool

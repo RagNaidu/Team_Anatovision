@@ -15,7 +15,7 @@ from app_api.deps import Ctx
 from app_api.errors import ApiError
 from app_api.routers import chats
 from app_api.schemas import AskIn, AskStatus, FlagIn, Message, Ok
-from src import chat_store, gateway, ratelimit, service, student_report, usage
+from src import appstate, chat_store, gateway, ratelimit, service, student_report, usage
 from src import stagetime
 from src import query as qry
 
@@ -39,42 +39,43 @@ def scope_titles(ctx, lecture_ids):
 
 
 class Progress:
-    """Which of four stage words each running question has reached: searching -> reading -> writing -> checking -> done. Nothing else is kept,
-    so nothing of an answer (and nothing the safe layer has not seen) can leave through it. A word never goes backwards; entries live 2 minutes
-    after the answer is sent, and belong to the user who asked."""
+    """Which of five stage words each running question has reached: searching -> reading -> writing -> checking -> verifying -> done. Nothing else is kept,
+    so nothing of an answer (and nothing the safe layer has not seen) can leave through it. A word never goes backwards; an entry is dropped 2 minutes after
+    its last change, and belongs to the user who asked. The rows are in app_state.db (table ask_progress), so a poll can be answered by any worker and a
+    restart does not lose a running question's stage."""
     ORDER = stagetime.PHASES + ("done",)
     KEEP = 120
 
-    def __init__(self):
-        self.lock, self.items = threading.Lock(), {}
-
     def start(self, rid, owner):
-        with self.lock:
-            now = time.time()
-            for k in [k for k, v in self.items.items() if now - v["t"] > self.KEEP]:
-                del self.items[k]
-            if rid in self.items and self.items[rid]["owner"] != owner:
+        now = time.time()
+        with appstate.txn() as con:
+            con.execute("DELETE FROM ask_progress WHERE updated < ?", (now - self.KEEP,))
+            row = con.execute("SELECT owner FROM ask_progress WHERE request_id = ?", (rid,)).fetchone()
+            if row is not None and row["owner"] != owner:
                 raise ApiError(409, "That request id is already in use.")
-            self.items[rid] = {"owner": owner, "stage": "searching", "t": now}
+            con.execute("INSERT INTO ask_progress (request_id, owner, stage, rank, updated) VALUES (?,?,?,0,?) "
+                        "ON CONFLICT(request_id) DO UPDATE SET stage = excluded.stage, rank = 0, updated = excluded.updated", (rid, owner, self.ORDER[0], now))
 
-    def move(self, rid, stage):
-        with self.lock:
-            item = self.items.get(rid)
-            if item and self.ORDER.index(stage) > self.ORDER.index(item["stage"]):
-                item["stage"], item["t"] = stage, time.time()
+    def move(self, rid, stage, owner=None):
+        """Advance to `stage` (never backwards). With `owner`, only that user's own entry moves (a refused start must not touch another user's request)."""
+        rank = self.ORDER.index(stage)
+        with appstate.txn() as con:
+            con.execute("UPDATE ask_progress SET stage = ?, rank = ?, updated = ? WHERE request_id = ? AND rank < ? AND (? IS NULL OR owner = ?)",
+                        (stage, rank, time.time(), rid, rank, owner, owner))
 
     def get(self, rid, owner):
-        with self.lock:
-            item = self.items.get(rid)
-        if item is None or item["owner"] != owner:
+        with appstate.read() as con:
+            row = con.execute("SELECT owner, stage, updated FROM ask_progress WHERE request_id = ?", (rid,)).fetchone()
+        if row is None or row["owner"] != owner or time.time() - row["updated"] > self.KEEP:
             raise ApiError(404, "No question with that id is being answered.")
-        return item["stage"]
+        return row["stage"]
+
+
+_PROGRESS = Progress()
 
 
 def progress_of(request: Request) -> Progress:
-    if getattr(request.app.state, "progress", None) is None:
-        request.app.state.progress = Progress()
-    return request.app.state.progress
+    return _PROGRESS                                       # stateless: the state is in the database
 
 
 def log_timing(question, brief, rec, total, tokens=None):
@@ -142,7 +143,7 @@ async def ask(body: AskIn, request: Request, ctx: Ctx = Depends(deps.student_ctx
         except asyncio.TimeoutError:
             raise gateway.HardDeadline() from None
         if rid:
-            progress.start(rid, ctx.owner)
+            await run_in_threadpool(progress.start, rid, ctx.owner)          # a database write: never on the event loop
         gate = admission.gate(request.app)
         sem = await gate.acquire(min(gateway.queue_timeout(), left()))
         fut = asyncio.ensure_future(run_in_threadpool(answer, body, request, ctx, rt, progress, question, body_type, chat, abandoned))
@@ -155,7 +156,7 @@ async def ask(body: AskIn, request: Request, ctx: Ctx = Depends(deps.student_ctx
             raise gateway.HardDeadline() from None
     finally:
         if rid:
-            progress.move(rid, "done")
+            await asyncio.shield(run_in_threadpool(progress.move, rid, "done", ctx.owner))
 
 
 def answer(body, request, ctx, rt, progress, question, body_type, chat, abandoned=None):
@@ -167,7 +168,7 @@ def answer(body, request, ctx, rt, progress, question, body_type, chat, abandone
     brief = body.length != "detailed"
     t0 = time.perf_counter()
     rid = body.request_id
-    rec = stagetime.Recorder(on_phase=(lambda phase: progress.move(rid, phase)) if rid else None)
+    rec = stagetime.Recorder(on_phase=(lambda phase: progress.move(rid, phase, ctx.owner)) if rid else None)
     with stagetime.use(rec):
         reply = service.ask_for_student(
             question, body_type, brief, allowed, runtime=rt, session_cost=ctx.cost, cap=usage.load_settings()["spending_cap_usd"],

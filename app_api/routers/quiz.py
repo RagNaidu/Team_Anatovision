@@ -3,6 +3,8 @@
 The key, the explanations and the evidence are read only by service.results after submit. Nothing here reads them earlier: the open quiz
 comes from service.open_view (question text and options only). Access is re-checked on every call that opens a quiz.
 """
+import json
+import os
 import threading
 import time
 import uuid
@@ -13,7 +15,7 @@ from app_api import catalog, config, convert, deps
 from app_api.deps import Ctx
 from app_api.errors import ApiError
 from app_api.schemas import (AnswerIn, AnsweredOut, BuildIn, CurrentIn, HistoryItem, JobOut, JobStatus, LatestQuiz, Ok, OpenQuiz, Results)
-from src import gateway, ratelimit
+from src import appstate, gateway, ratelimit
 from src.quiz import service as qs
 from src.quiz.store import QuizError, QuizStore
 
@@ -41,21 +43,47 @@ def note_lectures(rt):
     return getattr(rt.searcher, "note_lectures", frozenset())
 
 
-# ---- the job table (in memory: a server restart forgets running builds; saved questions are in the quiz database) ----
-class Jobs:
-    def __init__(self):
-        self.lock, self.items = threading.Lock(), {}
+# ---- the job table: app_state.db (table quiz_jobs). A build still runs in a worker thread of the process that started it; its state is in the database, so any
+# worker can answer a poll and a restart no longer loses track of it (a job whose process is gone is marked failed at startup). Saved questions are in the quiz database.
+RESTART_MESSAGE = "The server restarted. Please start the quiz again."
 
+
+class _Job(dict):
+    """One running job: a dict (as the old in-memory job was) whose changes are written to its row."""
+
+    def __init__(self, jid, **kw):
+        super().__init__(**kw)
+        self.jid = jid
+
+    def update(self, *a, **kw):
+        super().update(*a, **kw)
+        self._save()
+
+    def __setitem__(self, key, value):
+        super().__setitem__(key, value)
+        self._save()
+
+    def _save(self):
+        try:
+            with appstate.txn() as con:
+                con.execute("UPDATE quiz_jobs SET have = ?, requested = ?, note = ?, done = ?, result = ?, updated = ? WHERE job_id = ?",
+                            (self.get("have", 0), self.get("requested", 0), self.get("note", ""), 1 if self.get("done") else 0,
+                             json.dumps(self["result"]) if self.get("result") is not None else None, time.time(), self.jid))
+        except Exception:
+            pass                                          # a progress write must never break the build itself
+
+
+class Jobs:
     def start(self, owner, request, work):
-        with self.lock:
-            now = time.time()
-            for k in [k for k, j in self.items.items() if now - j["created"] > JOB_KEEP_SECONDS]:
-                del self.items[k]
-            if any(j["owner"] == owner and not j["done"] for j in self.items.values()):
+        now, jid = time.time(), uuid.uuid4().hex[:16]
+        note = "Looking for saved questions that were already checked"
+        with appstate.txn() as con:
+            con.execute("DELETE FROM quiz_jobs WHERE created < ?", (now - JOB_KEEP_SECONDS,))
+            if con.execute("SELECT 1 FROM quiz_jobs WHERE owner = ? AND done = 0", (owner,)).fetchone():
                 raise ApiError(409, "A quiz is already being prepared. Wait for it to finish.")
-            jid = uuid.uuid4().hex[:16]
-            job = self.items[jid] = {"owner": owner, "created": now, "done": False, "have": 0, "requested": request["n"],
-                                     "note": "Looking for saved questions that were already checked", "result": None}
+            con.execute("INSERT INTO quiz_jobs (job_id, owner, created, updated, done, have, requested, note, pid) VALUES (?,?,?,?,0,0,?,?,?)",
+                        (jid, owner, now, now, request["n"], note, os.getpid()))
+        job = _Job(jid, owner=owner, created=now, done=False, have=0, requested=request["n"], note=note, result=None)
         threading.Thread(target=self._run, args=(job, work), daemon=True, name=f"quiz-build-{jid}").start()
         return jid
 
@@ -76,17 +104,48 @@ class Jobs:
         job.update(have=job["result"]["have"], requested=job["result"]["requested"], done=True)
 
     def get(self, owner, jid):
-        with self.lock:
-            job = self.items.get(jid)
-        if job is None or job["owner"] != owner:
+        with appstate.read() as con:
+            row = con.execute("SELECT * FROM quiz_jobs WHERE job_id = ?", (jid,)).fetchone()
+        if row is None or row["owner"] != owner:
             raise ApiError(404, "That quiz job was not found.")
-        return {"done": job["done"], "have": job["have"], "requested": job["requested"], "note": job["note"], "result": job["result"]}
+        return {"done": bool(row["done"]), "have": row["have"], "requested": row["requested"], "note": row["note"],
+                "result": json.loads(row["result"]) if row["result"] else None}
+
+    def fail_interrupted(self):
+        """At startup: a job still "running" whose process no longer exists was cut off by a restart. It becomes failed, with a clear message, so the student can start again.
+        A job whose process is alive (another worker's) is left alone. -> how many were marked."""
+        n = 0
+        with appstate.txn() as con:
+            for row in con.execute("SELECT job_id, have, requested, pid FROM quiz_jobs WHERE done = 0").fetchall():
+                if row["pid"] and row["pid"] != os.getpid() and _alive(row["pid"]):
+                    continue
+                if row["pid"] == os.getpid() and _own_threads(row["job_id"]):
+                    continue                              # this process is still building it
+                result = {"status": "failed", "reason": "restart", "quiz_id": None, "have": row["have"], "requested": row["requested"], "message": RESTART_MESSAGE}
+                con.execute("UPDATE quiz_jobs SET done = 1, result = ?, updated = ? WHERE job_id = ?", (json.dumps(result), time.time(), row["job_id"]))
+                n += 1
+        return n
+
+
+def _alive(pid):
+    try:
+        os.kill(pid, 0)
+        return True
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+
+
+def _own_threads(jid):
+    return any(t.name == f"quiz-build-{jid}" and t.is_alive() for t in threading.enumerate())
+
+
+_JOBS = Jobs()
 
 
 def jobs(request: Request) -> Jobs:
-    if getattr(request.app.state, "quiz_jobs", None) is None:
-        request.app.state.quiz_jobs = Jobs()
-    return request.app.state.quiz_jobs
+    return _JOBS                                           # stateless: the state is in the database
 
 
 def selected_titles(ctx, body):

@@ -46,6 +46,13 @@ CREATE INDEX IF NOT EXISTS question_log_by_ts ON question_log (ts);
 CREATE INDEX IF NOT EXISTS question_log_by_user ON question_log (user, ts);
 CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS versions (name TEXT PRIMARY KEY, n INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS ask_progress (request_id TEXT PRIMARY KEY, owner TEXT NOT NULL, stage TEXT NOT NULL, rank INTEGER NOT NULL, updated REAL NOT NULL);
+CREATE INDEX IF NOT EXISTS ask_progress_by_updated ON ask_progress (updated);
+CREATE TABLE IF NOT EXISTS quiz_jobs (job_id TEXT PRIMARY KEY, owner TEXT NOT NULL, created REAL NOT NULL, updated REAL NOT NULL, done INTEGER NOT NULL DEFAULT 0,
+                                      have INTEGER NOT NULL DEFAULT 0, requested INTEGER NOT NULL DEFAULT 0, note TEXT NOT NULL DEFAULT '', result TEXT, pid INTEGER);
+CREATE INDEX IF NOT EXISTS quiz_jobs_by_owner ON quiz_jobs (owner, done);
+CREATE TABLE IF NOT EXISTS login_fails (key TEXT NOT NULL, ts REAL NOT NULL);
+CREATE INDEX IF NOT EXISTS login_fails_by_key ON login_fails (key, ts);
 """
 
 _local = threading.local()          # one long-lived READ connection per thread and path (the change counter is read on every request)

@@ -31,7 +31,38 @@ PASSWORD_RULES = (f"At least {MIN_PASSWORD} characters.", "Not the same as the u
 ROLES = ("professor", "student")
 DEMO_USERNAMES = ("inglis", "student1", "student2")        # the accounts ensure_seed creates in development; never in production
 MAX_FAILS, LOCK_SECONDS = 5, 300
-_fails = {}          # username -> [timestamps of recent failures] (in memory: demo-grade throttling)
+
+
+class _FailsView:
+    """The login-failure counters live in app_state.db (table login_fails), shared by every worker and kept over a restart. This object is only what older code and
+    tests call to reset them: `_fails.clear()` deletes the rows of this prefix ("user:" for usernames, "ip:" for client addresses)."""
+
+    def __init__(self, prefix):
+        self.prefix = prefix
+
+    def clear(self):
+        with appstate.txn() as con:
+            con.execute("DELETE FROM login_fails WHERE key LIKE ?", (self.prefix + "%",))
+
+
+_fails = _FailsView("user:")
+
+
+def fail_count(key, now, window=LOCK_SECONDS):
+    """Recent failures recorded under `key` (the window slides; older rows are dropped when a new failure is written)."""
+    with appstate.read() as con:
+        return con.execute("SELECT count(*) AS c FROM login_fails WHERE key = ? AND ts > ?", (key, now - window)).fetchone()["c"]
+
+
+def record_fail(key, now):
+    with appstate.txn() as con:
+        con.execute("DELETE FROM login_fails WHERE ts < ?", (now - 3600,))
+        con.execute("INSERT INTO login_fails (key, ts) VALUES (?, ?)", (key, now))
+
+
+def clear_fails(key):
+    with appstate.txn() as con:
+        con.execute("DELETE FROM login_fails WHERE key = ?", (key,))
 
 
 def demo_mode():
@@ -212,10 +243,9 @@ def ensure_seed(announce=_say):
 
 
 def locked(username, now=None):
+    """5 failures for one username in 5 minutes. The counters are in the database: every worker sees them and a restart does not reset them."""
     now = now if now is not None else time.time()
-    recent = [t for t in _fails.get(username, []) if now - t < LOCK_SECONDS]
-    _fails[username] = recent
-    return len(recent) >= MAX_FAILS
+    return fail_count("user:" + username, now) >= MAX_FAILS
 
 
 def authenticate(username, password, now=None):
@@ -231,9 +261,9 @@ def authenticate(username, password, now=None):
     else:
         ok = check_password(password or "", record["salt"], record["hash"])
     if not ok:
-        _fails.setdefault(username, []).append(now if now is not None else time.time())
+        record_fail("user:" + username, now if now is not None else time.time())
         return None
-    _fails.pop(username, None)
+    clear_fails("user:" + username)
     return public(username, record)
 
 
