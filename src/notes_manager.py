@@ -896,29 +896,22 @@ def rebuild_stage_index(stage, L):
 
 
 def retrieval_check(stage, doc_id, payload):
-    """The quick check before a swap: the new document must be FOUND, in the first five results, by queries made from its own headings (up to 3; at least half)."""
-    import os
+    """The quick check before a swap: the new document must be FOUND, in the first five results, by queries made from its own headings (up to 3; at least half).
+    The reranker is switched off for these test searches with an explicit argument (search(..., rerank=False)); nothing global is changed, so live students'
+    questions keep their reranking while a publish is checking."""
     from src.ingest import stage as ST
     secs = payload_secs(payload)
     pick = sorted(secs, key=lambda s: -len(s["text"]))[:3]
     queries = [(s["path"].split(" > ")[-1] + " " + " ".join(s["text"].split()[:14])).strip() for s in pick]
-    old = os.environ.get("RERANK")
-    os.environ["RERANK"] = "off"
-    try:
-        with ST.use(stage):
-            from src.retrieval.search import Searcher
-            s = Searcher()
-            s._model = embedder()
-            passed = 0
-            for q in queries:
-                res = s.search(q, k=8)
-                if res.found and any(h.chunk.get("doc_id") == doc_id for h in res.hits[:5]):
-                    passed += 1
-    finally:
-        if old is None:
-            os.environ.pop("RERANK", None)
-        else:
-            os.environ["RERANK"] = old
+    with ST.use(stage):                                    # ST.use points the index modules at the STAGED copy for this thread of work only
+        from src.retrieval.search import Searcher
+        s = Searcher()
+        s._model = embedder()
+        passed = 0
+        for q in queries:
+            res = s.search(q, k=8, rerank=False)
+            if res.found and any(h.chunk.get("doc_id") == doc_id for h in res.hits[:5]):
+                passed += 1
     need = (len(queries) + 1) // 2
     if passed < need:
         raise ManagerError(f"The quick retrieval check failed: the new text was found for {passed} of {len(queries)} test questions made from its own headings (it needs {need}). "
@@ -926,20 +919,40 @@ def retrieval_check(stage, doc_id, payload):
     return {"queries": len(queries), "passed": passed}
 
 
-def _swap(doc_id, payload, version, title, flags=None):
-    """payload None = remove the document from the live data (archive). Returns {"backup", "index", ...}. The only function that writes live data files."""
-    from src import auth
-    with _LOCK:
+@contextmanager
+def _publish_lock():
+    """One publish (or any other change of live data) at a time across ALL worker processes: the in-process RLock below does not reach another worker."""
+    import fcntl
+    path = Path(DB_PATH).with_name("publish.lock")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w") as fh:
+        fcntl.flock(fh, fcntl.LOCK_EX)
+        try:
+            yield
+        finally:
+            fcntl.flock(fh, fcntl.LOCK_UN)
+
+
+def _swap(doc_id, payload, version, title, flags=None, on_step=None):
+    """payload None = remove the document from the live data (archive). Returns {"backup", "index", ...}. The only function that writes live data files.
+    The new search index is built in a version directory that has no final name yet and goes live by ONE atomic pointer switch (src/index_versions.py)."""
+    from src import auth, index_versions
+    step = on_step or (lambda text: None)
+    with _LOCK, _publish_lock():
         L = live()
         stage, S = _stage_copy(doc_id)
         try:
             body = payload if payload is not None else load_payload(doc_id, _live_or_last(doc_id))
+            step("Preparing the new text")
             (_apply_note(S, body, version, payload is None) if body["kind"] == "note" else _apply_guide(S, body, version, payload is None, doc_id))
             if body["kind"] == "note":
                 _update_factcheck(S, doc_id, title, body["records"] if payload is not None else None, flags if payload is not None else [])
+            step("Building the search index")
             info = rebuild_stage_index(stage, L)
             if payload is not None:
+                step("Checking that the new text can be found")
                 info["check"] = retrieval_check(stage, doc_id, payload)
+            step("Switching to the new version")
             bdir = BACKUP_DIR / f"{slug(doc_id)}-{int(time.time() * 1000)}"
             bdir.mkdir(parents=True, exist_ok=True)
             for key in ("sections", "slides", "gchunks", "map", "factcheck"):
@@ -952,14 +965,12 @@ def _swap(doc_id, payload, version, title, flags=None):
                 if Path(S[key]).exists():
                     shutil.copy2(S[key], L[key])
             idx = Path(L["index"])
-            new_idx, old_idx = idx.with_name(idx.name + ".new"), idx.with_name(idx.name + ".old")
-            shutil.rmtree(new_idx, ignore_errors=True)
-            shutil.copytree(S["index"], new_idx)
-            shutil.rmtree(old_idx, ignore_errors=True)
-            if idx.exists():
-                idx.rename(old_idx)
-            new_idx.rename(idx)
-            shutil.rmtree(old_idx, ignore_errors=True)
+            index_versions.ensure_layout(idx)                         # a plain directory becomes v1 + the pointer (normally already done at startup)
+            n, building = index_versions.next_slot(idx)
+            shutil.rmtree(building, ignore_errors=True)
+            shutil.copytree(S["index"], building)                     # complete, under a name no reader follows ...
+            index_versions.activate(idx, n)                           # ... then ONE atomic switch of data/index
+            info["index_version"] = n
             info["backup"] = bdir.name
         finally:
             shutil.rmtree(stage, ignore_errors=True)
@@ -1123,7 +1134,21 @@ def _mark_live(con, doc_id, version, user, note=None):
                 (version, version, time.time(), time.time(), doc_id))
 
 
-def publish(user, doc_id, access="none", students=None):
+def check_publishable(doc_id):
+    """The refusals that need no work: raises ManagerError when there is nothing ready to publish (used before a publish job is started)."""
+    with db() as con:
+        doc = _row(con, doc_id)
+        if doc is None:
+            raise ManagerError("That document was not found.", 404)
+        if doc["status"] == "archived":
+            raise ManagerError("Restore this document first.", 409)
+        pend = _pending(con, doc_id)
+    if pend is None or pend["status"] != "ready":
+        raise ManagerError("There is no prepared version to publish." if pend is None else "This version is not ready yet." if pend["status"] == "processing"
+                           else "This version failed to process. Discard it and upload the file again.", 409)
+
+
+def publish(user, doc_id, access="none", students=None, on_step=None):
     """Make the ready version live. access: all | selected (students = usernames) | none | same (the grants of the document it replaces). First publish only."""
     if access not in ("all", "selected", "none", "same"):
         raise ManagerError("Choose who can see it: everyone, selected students, or no one yet.")
@@ -1147,7 +1172,7 @@ def publish(user, doc_id, access="none", students=None):
         old_payload = load_payload(doc_id, doc["live_version"]) if doc["live_version"] else None
         replaced = next((d for d in live_documents() if d["doc_id"] == doc["replaces"]), None) if doc["replaces"] and first else None
         flags = json.loads(pend["flags"])
-        info = _swap(doc_id, payload, version, doc["title"], flags)
+        info = _swap(doc_id, payload, version, doc["title"], flags, on_step)
         with db() as con:
             _mark_live(con, doc_id, version, user)
             if first:

@@ -2236,6 +2236,7 @@
           "notes"
         ],
         "summary": "Publish",
+        "description": "Publishing rebuilds and swaps the search index, so it runs as a background job: 202 {\"job_id\"} now, then poll GET /api/admin/notes/jobs/{job_id}.\nOutside PUBLISH_WINDOW: 409 {\"error\": \"publish_window\"} unless the request has override=true.",
         "operationId": "publish_api_admin_notes__doc_id__publish_post",
         "parameters": [
           {
@@ -2259,12 +2260,54 @@
           }
         },
         "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublishJob"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/notes/jobs/{job_id}": {
+      "get": {
+        "tags": [
+          "notes"
+        ],
+        "summary": "Publish Job",
+        "operationId": "publish_job_api_admin_notes_jobs__job_id__get",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Job Id"
+            }
+          }
+        ],
+        "responses": {
           "200": {
             "description": "Successful Response",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/NoteChange"
+                  "$ref": "#/components/schemas/PublishJobStatus"
                 }
               }
             }
@@ -7291,6 +7334,11 @@
             "maxItems": 500,
             "title": "Students",
             "default": []
+          },
+          "override": {
+            "type": "boolean",
+            "title": "Override",
+            "default": false
           }
         },
         "type": "object",
@@ -7560,6 +7608,75 @@
           "name"
         ],
         "title": "PreviewState"
+      },
+      "PublishJob": {
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "title": "Job Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "job_id"
+        ],
+        "title": "PublishJob"
+      },
+      "PublishJobError": {
+        "properties": {
+          "status": {
+            "type": "integer",
+            "title": "Status"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "message"
+        ],
+        "title": "PublishJobError"
+      },
+      "PublishJobStatus": {
+        "properties": {
+          "done": {
+            "type": "boolean",
+            "title": "Done"
+          },
+          "step": {
+            "type": "string",
+            "title": "Step"
+          },
+          "result": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/NoteChange"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "error": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PublishJobError"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "done",
+          "step"
+        ],
+        "title": "PublishJobStatus"
       },
       "QuestionItem": {
         "properties": {

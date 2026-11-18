@@ -566,6 +566,7 @@ class NoteMappingIn(Model):
 class NotePublishIn(Model):
     access: Literal["all", "selected", "none", "same"] = "none"
     students: List[str] = Field(default=[], max_length=500)
+    override: bool = False        # additive: publish outside PUBLISH_WINDOW anyway
 
 
 class NoteEdit(Model):
@@ -594,6 +595,22 @@ class NoteChange(Model):
     fixes_to_recheck: int = 0
     progress_moved: int = 0
     restorable_until: Optional[str] = None
+
+
+class PublishJob(Model):
+    job_id: str
+
+
+class PublishJobError(Model):
+    status: int
+    message: str
+
+
+class PublishJobStatus(Model):
+    done: bool
+    step: str
+    result: Optional[NoteChange] = None
+    error: Optional[PublishJobError] = None
 
 
 class NoteVersion(Model):

@@ -109,4 +109,6 @@ def runtime(request: Request):
             if rt is None:
                 from src import service
                 rt = request.app.state.runtime = service.build_runtime()
+    from src import service as _service
+    _service.maybe_reload_index(rt)                        # another worker may have published: pick up the new index version (checked at most every 10 s)
     return rt

@@ -12,6 +12,7 @@ Run a quick query:  .venv/bin/python -m src.retrieval.search "walls of the middl
 """
 import json
 import os
+from pathlib import Path
 import sys
 import time
 from dataclasses import dataclass, field
@@ -129,14 +130,27 @@ def configure_torch():
         pass
 
 
+def index_paths():
+    """(chunks file, chroma folder) of the index to load, both from the SAME version: data/index is a pointer to data/index_versions/v<N> (src/index_versions.py), so the
+    pointer is followed ONCE here and both paths are taken from that one directory. A Searcher keeps these resolved paths: a publish that switches the pointer
+    later cannot change what an open searcher reads, and chromadb (which caches a client per path) never confuses two versions."""
+    chunks, chroma = Path(CHUNKS_PATH), Path(CHROMA_DIR)
+    if chunks.parent == chroma.parent and chunks.parent.is_symlink():
+        base = chunks.parent.resolve()
+        return base / chunks.name, base / chroma.name
+    return chunks, chroma
+
+
 class Searcher:
     def __init__(self):
         import chromadb
-        self.chunks = load_jsonl(CHUNKS_PATH)
+        chunks_path, chroma_path = index_paths()
+        self.index_dir = chunks_path.parent
+        self.chunks = load_jsonl(chunks_path)
         self.by_id = {c["id"]: c for c in self.chunks}
         self.ids = [c["id"] for c in self.chunks]
         self.bm25 = BM25Okapi([tokenize(c["breadcrumb"] + " " + c["text"]) for c in self.chunks])
-        self.col = chromadb.PersistentClient(path=str(CHROMA_DIR)).get_collection(COLLECTION)
+        self.col = chromadb.PersistentClient(path=str(chroma_path)).get_collection(COLLECTION)
         self._model = None
         self.rerank_fn = llm.rerank      # replaced in tests
 

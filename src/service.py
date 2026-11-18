@@ -18,6 +18,7 @@ user may not use never reach this function's caller or the model. audience="stud
 """
 import functools
 import os
+import threading
 import time
 from dataclasses import dataclass
 from pathlib import Path
@@ -78,6 +79,9 @@ class Runtime:
     model: str
     rewrite_model: str = ""          # small model for follow-up rewriting and the off-topic check ("" = src/query.py default)
     web_lookup: object = None        # tests replace this; None = src.web_fallback.lookup
+    index_seen: int = -1             # the index version (app_state.db) this runtime's searcher was loaded from
+    index_checked: float = 0.0       # when it was last compared (at most every INDEX_CHECK_SECONDS)
+    searcher_factory: object = None  # tests replace this; None = Searcher() sharing the loaded embedding model
 
 
 def build_runtime(warm=True):
@@ -86,8 +90,80 @@ def build_runtime(warm=True):
     searcher = Searcher()
     if warm:
         searcher.search("warm up")           # loads the embedding model now, not on the first question
+    try:
+        from src import appstate
+        seen = appstate.counter("index")
+    except Exception:
+        seen = -1
     return Runtime(searcher=searcher, next_of=qa.next_sections(searcher), client=llm.make_client(),
-                   model=llm.default_model(), rewrite_model=llm.rewrite_model())
+                   model=llm.default_model(), rewrite_model=llm.rewrite_model(), index_seen=seen, index_checked=time.monotonic())
+
+
+INDEX_CHECK_SECONDS = 10.0
+_reload_lock = threading.Lock()
+
+
+def index_check_seconds():
+    try:
+        return float(os.environ.get("INDEX_CHECK_SECONDS") or INDEX_CHECK_SECONDS)
+    except ValueError:
+        return INDEX_CHECK_SECONDS
+
+
+def reload_searcher(rt):
+    """Load the CURRENT index (the pointer data/index names) into rt.searcher, keeping the loaded embedding model. The old searcher stays valid for questions
+    already using it (it holds its own resolved paths)."""
+    old = rt.searcher
+    if rt.searcher_factory is not None:
+        s = rt.searcher_factory()
+    else:
+        if not hasattr(old, "_model"):
+            return False
+        s = Searcher()
+        s._model = old._model
+    rt.searcher, rt.next_of = s, qa.next_sections(s)
+    try:
+        from app_api import catalog
+        catalog._cache.clear()                          # the lecture list is read from the sections of the new version
+    except Exception:
+        pass
+    return True
+
+
+def maybe_reload_index(rt, now=None):
+    """Called on a request (deps.runtime): at most every INDEX_CHECK_SECONDS compare the index version in app_state.db with the one this worker loaded and reload the
+    searcher when it changed (a publish made by ANY worker). A reload is skipped, and tried again at the next check, while a staged copy is being worked on in this
+    process (src/ingest/stage.py) or another thread is already reloading. -> True when it reloaded."""
+    now = time.monotonic() if now is None else now
+    if now - rt.index_checked < index_check_seconds():
+        return False
+    rt.index_checked = now
+    try:
+        from src import appstate
+        version = appstate.counter("index")
+    except Exception:
+        return False
+    if rt.index_seen == -1:                             # first look: whatever was loaded at startup is the current one
+        rt.index_seen = version
+        return False
+    if version == rt.index_seen:
+        return False
+    from src.ingest import stage as ST
+    if not _reload_lock.acquire(blocking=False):
+        rt.index_checked = 0.0
+        return False
+    try:
+        if ST.active():                                 # a staged copy is being worked on in this process: try again at the next check
+            rt.index_checked = 0.0
+            return False
+        if reload_searcher(rt):
+            rt.index_seen = version
+            return True
+    except Exception:                                   # a failed reload keeps the old searcher and is retried at the next check
+        rt.index_checked = 0.0
+    finally:
+        _reload_lock.release()
+    return False
 
 
 def cost_for(usage, model):

@@ -13,8 +13,8 @@ QUOTA_MESSAGE = "The AI service limit was reached. Tell your instructor."
 
 
 class ApiError(Exception):
-    def __init__(self, status, message, retry_after=None):
-        self.status, self.message, self.retry_after = status, message, retry_after
+    def __init__(self, status, message, retry_after=None, code=None):
+        self.status, self.message, self.retry_after, self.code = status, message, retry_after, code
 
 
 def respond(status, message, request=None):
@@ -64,6 +64,8 @@ def validation_message(exc):
 def install(app: FastAPI):
     @app.exception_handler(ApiError)
     async def _api(request: Request, exc: ApiError):
+        if exc.code:                                        # a coded error ("publish_window", "password_change_required"): {"error": code, "message": words}
+            return respond_coded(exc.status, exc.code, exc.message, request, exc.retry_after)
         if exc.retry_after is not None:                     # a rate limit: the same {"error", "message"} shape as "busy", with Retry-After
             return respond_coded(exc.status, "rate_limited", exc.message, request, exc.retry_after)
         return respond(exc.status, exc.message, request)

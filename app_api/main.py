@@ -53,6 +53,13 @@ async def lifespan(app: FastAPI):
     from app_api import admission
     app.state.thread_tokens = admission.configure_threads()      # ASK_MAX_CONCURRENT + 32 worker threads: light endpoints always have threads
     users.ensure_seed()                                    # development: demo accounts, passwords printed once. production: see src/auth.ensure_seed
+    if config.production() or (os.environ.get("INDEX_VERSIONING") or "").strip().lower() in ("1", "on", "true", "yes"):
+        try:                                               # data/index becomes v1 + the pointer once, while nothing is being served (see src/index_versions.py)
+            from src import index_versions
+            from src.retrieval import index as IDX
+            index_versions.ensure_layout(IDX.INDEX_DIR)
+        except Exception as exc:
+            logging.getLogger("anatovision.startup").warning(json.dumps({"event": "index_layout_failed", "error": type(exc).__name__}))
     try:
         from src import notes_manager
         with notes_manager.db():                           # the notes manager's schema is created here once, not on every connection
@@ -62,6 +69,8 @@ async def lifespan(app: FastAPI):
     try:                                                   # a quiz build that a restart cut off is marked failed (with a clear message), not left "running"
         from app_api.routers import quiz as quiz_router
         quiz_router.Jobs().fail_interrupted()
+        from app_api import publish_jobs
+        publish_jobs.fail_interrupted()
     except Exception as exc:
         logging.getLogger("anatovision.startup").warning(json.dumps({"event": "quiz_jobs_cleanup_failed", "error": type(exc).__name__}))
     cleaner = asyncio.create_task(_session_cleanup(app))
@@ -118,10 +127,13 @@ def _hook_reload(app):
         old = getattr(rt, "searcher", None)
         if old is None or not hasattr(old, "_model"):
             return
-        s = Searcher()
-        s._model = old._model
-        rt.searcher = s
-        rt.next_of = qa.next_sections(s)
+        from src import service
+        service.reload_searcher(rt)                      # this worker reloads at once; the others notice the new index version within INDEX_CHECK_SECONDS
+        try:
+            from src import appstate
+            rt.index_seen = appstate.counter("index")
+        except Exception:
+            pass
 
     NM.RELOAD = [reload]
     NM.MODEL_PROVIDER = lambda: getattr(getattr(getattr(app.state, "runtime", None), "searcher", None), "_model", None)

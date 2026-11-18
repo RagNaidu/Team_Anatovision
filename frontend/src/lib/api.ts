@@ -2,6 +2,7 @@
 // VITE_USE_MOCK !== "false" (the default) -> realistic mock data from ./mock with a 600 to 1,200 ms delay.
 // VITE_USE_MOCK === "false"               -> fetch(`${VITE_API_URL ?? ""}/api/...`, { credentials: "include" }).
 import { messageFromBody } from "./apiBody";
+import { JobFailed, waitForJob } from "./jobs";
 import type {
   AdminStats, AskBody, AskStatus, BodyTip, GuideBodyType, ChatDetail, ChatSummary, GuideHistoryItem, GuideSummary, Me, Message, OpenQuiz, QuestionPage, QuizBuildBody, QuizHistoryItem,
   BankDetail, BankData, BankFilters, BankImportPreview, BankImportResult, BankList, AnnGuide, Explanation, Mark, MarkKind, NoteAudit, NoteChange, NoteDetail, NoteDiff, NoteFilters, NoteList, NoteVersion, QuizJob, QuizLatest, QuizResults, ReviewPage, Scope, Station, StationCheck, Student, User, WebQuizPage,
@@ -189,8 +190,17 @@ export const api = {
     f.append("file", file);
     return http("POST", `/admin/notes/${encodeURIComponent(id)}/replace`, f);
   },
-  notesPublish: (id: string, access: "all" | "selected" | "none" | "same", students: string[]): Promise<NoteChange> =>
-    USE_MOCK ? mock().then((m) => m.notesPublish(id, access, students)) : http("POST", `/admin/notes/${encodeURIComponent(id)}/publish`, { access, students }),
+  /** Publishing is a background job on the server: POST answers 202 {job_id}, then this polls GET /admin/notes/jobs/{job_id} and resolves with the NoteChange (or throws an ApiError with the server's message). `override` publishes outside the maintenance window. */
+  notesPublish: async (id: string, access: "all" | "selected" | "none" | "same", students: string[], override = false, onStep?: (step: string) => void): Promise<NoteChange> => {
+    if (USE_MOCK) return mock().then((m) => m.notesPublish(id, access, students));
+    const { job_id } = await http<{ job_id: string }>("POST", `/admin/notes/${encodeURIComponent(id)}/publish`, { access, students, override });
+    try {
+      return await waitForJob<NoteChange>(() => http("GET", `/admin/notes/jobs/${encodeURIComponent(job_id)}`), { onStep });
+    } catch (e) {
+      if (e instanceof JobFailed) throw new ApiError(e.message, e.status);
+      throw e;
+    }
+  },
   notesDiscard: (id: string): Promise<{ ok: true }> => (USE_MOCK ? mock().then((m) => m.notesDiscard(id)) : http("POST", `/admin/notes/${encodeURIComponent(id)}/discard`)),
   notesEdit: (id: string, edits: { index: number; text: string }[], note: string): Promise<NoteChange> =>
     USE_MOCK ? mock().then((m) => m.notesEdit(id, edits, note)) : http("PUT", `/admin/notes/${encodeURIComponent(id)}/sections`, { edits, note }),

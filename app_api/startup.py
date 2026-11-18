@@ -110,6 +110,8 @@ def problems():
     if _env("TAVILY_API_KEY") and not _truthy("WEB_FALLBACK_TAVILY_OK"):
         found.append("TAVILY_API_KEY must be unset (a new outside service). If it is approved, set WEB_FALLBACK_TAVILY_OK=1.")
     found += grader_problems()
+    from src import publish_window
+    found += publish_window.problems()
     legacy = legacy_problem()
     if legacy:
         found.append(legacy)

@@ -268,6 +268,21 @@ def sign_in(c, user):
     assert r.status_code == 200, r.text
 
 
+def publish_via_api(api, doc_id, body):
+    """Publishing is a background job: POST answers 202 {job_id}, then the job status is polled until it is done. -> the job's result."""
+    import time as _t
+    r = api.post(f"/api/admin/notes/{doc_id}/publish", json=body)
+    assert r.status_code == 202, r.text
+    job = r.json()["job_id"]
+    for _ in range(600):
+        st = api.get(f"/api/admin/notes/jobs/{job}").json()
+        if st["done"]:
+            assert st["error"] is None, st
+            return st["result"]
+        _t.sleep(0.05)
+    raise AssertionError("the publish job never finished")
+
+
 def test_the_api_lifecycle_for_an_instructor_and_403_for_every_route_for_a_student(api, lab):
     before = md5s()
     sign_in(api, "s1")
@@ -289,7 +304,7 @@ def test_the_api_lifecycle_for_an_instructor_and_403_for_every_route_for_a_stude
     assert d["status"] == "ready" and d["job"]["status"] == "ready" and d["flags"]["count"] == 1 and len(d["sections"]) == 2
     bad = api.post("/api/admin/notes", files={"file": ("x.exe", b"MZ")})
     assert bad.status_code == 422 and "error" in bad.json()
-    assert api.post(f"/api/admin/notes/{doc_id}/publish", json={"access": "selected", "students": ["s2"]}).json()["granted"] == 1
+    assert publish_via_api(api, doc_id, {"access": "selected", "students": ["s2"]})["granted"] == 1
     listing = api.get("/api/admin/notes", params={"q": "zebra"}).json()
     assert listing["items"][0]["status"] == "published" and listing["items"][0]["access_count"] == 1
     assert api.put(f"/api/admin/notes/{doc_id}/sections", json={"edits": [{"index": 0, "text": "The zebra hoof is one digit."}]}).json()["version"] == 2

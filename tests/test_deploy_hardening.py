@@ -295,7 +295,7 @@ def system(monkeypatch, tmp_path):
 def test_meta_has_the_ask_status_flag_and_no_secret(system):
     client = system[0]
     body = client.get("/api/meta").json()
-    assert body == {"ask_status": True, "version": config.VERSION, "grader_mode": "off"}
+    assert body == {"ask_status": True, "version": config.VERSION, "grader_mode": "off", "publish_window": None}
 
 
 def test_health_needs_no_session_and_touches_nothing(system, monkeypatch):

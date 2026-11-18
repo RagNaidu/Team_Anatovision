@@ -2,10 +2,11 @@
 from fastapi import APIRouter, Depends, File, Form, UploadFile
 from starlette.concurrency import run_in_threadpool
 
-from app_api import catalog, convert, deps
+from app_api import catalog, convert, deps, publish_jobs
 from app_api.errors import ApiError
-from app_api.schemas import (NoteAuditRow, NoteChange, NoteCreated, NoteDetail, NoteDiff, NoteEditIn, NoteList, NoteMappingIn, NotePublishIn, NotePurgeIn, NoteRollbackIn, NoteVersion, Ok)
+from app_api.schemas import (NoteAuditRow, NoteChange, NoteCreated, NoteDetail, NoteDiff, NoteEditIn, NoteList, NoteMappingIn, NotePublishIn, NotePurgeIn, NoteRollbackIn, NoteVersion, Ok, PublishJob, PublishJobStatus)
 from src import notes_manager as NM
+from src import publish_window
 
 router = APIRouter(prefix="/admin/notes", tags=["notes"], dependencies=[Depends(deps.instructor_ctx)])
 MAX_READ = 61 << 20
@@ -75,9 +76,19 @@ async def replace_file(doc_id: str, file: UploadFile = File(...), ctx=Depends(de
     return await run_in_threadpool(guarded, NM.create_upload, ctx.log_user, name, data, doc_id=doc_id)
 
 
-@router.post("/{doc_id}/publish", response_model=NoteChange)
+@router.post("/{doc_id}/publish", response_model=PublishJob, status_code=202)
 def publish(doc_id: str, body: NotePublishIn, ctx=Depends(deps.instructor_ctx)):
-    return guarded(NM.publish, ctx.log_user, doc_id, access=body.access, students=body.students)
+    """Publishing rebuilds and swaps the search index, so it runs as a background job: 202 {"job_id"} now, then poll GET /api/admin/notes/jobs/{job_id}.
+    Outside PUBLISH_WINDOW: 409 {"error": "publish_window"} unless the request has override=true."""
+    if not body.override and not publish_window.is_open():
+        raise ApiError(409, publish_window.refusal(), code="publish_window")
+    guarded(NM.check_publishable, doc_id)                 # the cheap refusals (nothing to publish, not ready, archived) come back at once, not as a failed job
+    return {"job_id": publish_jobs.start(ctx.log_user, doc_id, body.access, body.students)}
+
+
+@router.get("/jobs/{job_id}", response_model=PublishJobStatus)
+def publish_job(job_id: str):
+    return publish_jobs.status(job_id)
 
 
 @router.post("/{doc_id}/discard", response_model=Ok)

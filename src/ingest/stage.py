@@ -6,7 +6,17 @@
 Used for the revised-notes build: the tests and live checks run on the stage before it is swapped in (scripts/revision_build.py swap).
 """
 import contextlib
+import threading
 from pathlib import Path
+
+_active = 0                        # how many `with use(...)` windows are open in this process. While one is open the module paths point at a staged copy, so a worker thread
+_active_lock = threading.Lock()    # that wants to RELOAD the live search index (service.maybe_reload_index) must not run (it would open staged files): it checks active()
+                                   # WITHOUT waiting and tries again at its next check. (A lock held for the whole window would invert with the notes manager's own locks.)
+
+
+def active():
+    with _active_lock:
+        return _active
 
 
 def layout(stage):
@@ -34,6 +44,9 @@ def use(stage):
                (index, "CHUNKS_PATH", L["index"] / "chunks.jsonl"), (index, "CHROMA_DIR", L["index"] / "chroma"),
                (search, "CHROMA_DIR", L["index"] / "chroma"), (search, "CHUNKS_PATH", L["index"] / "chunks.jsonl"),
                (qa, "FACTCHECK_PATH", L["factcheck"]), (review, "FACTCHECK_PATH", L["factcheck"]), (reports, "FACTCHECK_PATH", L["factcheck"])]
+    global _active
+    with _active_lock:
+        _active += 1
     old = [(m, a, getattr(m, a)) for m, a, _ in patches]
     for m, a, v in patches:
         setattr(m, a, v)
@@ -44,3 +57,5 @@ def use(stage):
         for m, a, v in old:
             setattr(m, a, v)
         catalog._cache.clear()
+        with _active_lock:
+            _active -= 1

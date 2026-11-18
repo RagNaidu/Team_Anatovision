@@ -3,7 +3,7 @@
 GET /api/health  process is up (no database, no model, no file)
 GET /api/ready   the search is loaded, every SQLite database opens, the index exists and there is at least one account. 503 otherwise.
                  READY_CHECK_GATEWAY=1 also asks the BullsAI gateway (2 s, result cached 60 s).
-GET /api/meta    {"ask_status": true, "version": "...", "grader_mode": "off|label|block"}: what the front end may rely on (replaces probing /api/openapi.json)
+GET /api/meta    {"ask_status": true, "version": "...", "grader_mode": "off|label|block", "publish_window": null | {"window", "tz", "open"}}: what the front end may rely on (replaces probing /api/openapi.json)
 """
 import os
 import sqlite3
@@ -101,5 +101,7 @@ def ready(request: Request):
 
 @router.get("/meta")
 async def meta():
-    from src import grader
-    return {"ask_status": True, "version": config.VERSION, "grader_mode": grader.mode()}
+    from src import grader, publish_window
+    w = publish_window.status()
+    return {"ask_status": True, "version": config.VERSION, "grader_mode": grader.mode(),
+            "publish_window": {"window": w["window"], "tz": w["tz"], "open": w["open"]} if w["window"] else None}
