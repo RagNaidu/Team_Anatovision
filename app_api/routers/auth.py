@@ -6,7 +6,7 @@ from fastapi import APIRouter, Depends, Request, Response
 from app_api import catalog, config, deps
 from app_api.deps import Ctx, public_user
 from app_api.errors import ApiError
-from app_api.schemas import LoginIn, MeOut, Ok, ScopeOut, UserOut
+from app_api.schemas import ChangePasswordIn, LoginIn, MeOut, Ok, ScopeOut, UserOut
 from src import auth
 
 router = APIRouter()
@@ -28,7 +28,7 @@ def login(body: LoginIn, request: Request, response: Response, store=Depends(dep
     now, ip, username = time.time(), _client(request), body.username.strip()
     if _ip_blocked(ip, now) or auth.locked(username, now):
         raise ApiError(429, "Too many sign-in attempts. Wait a few minutes and try again.")
-    user = auth.authenticate(username, body.password, now)
+    user = auth.backend.authenticate(username, body.password, now)
     if user is None:
         auth.record_fail("ip:" + ip, now)
         raise ApiError(401, "Wrong username or password.")
@@ -42,6 +42,18 @@ def login(body: LoginIn, request: Request, response: Response, store=Depends(dep
 def logout(request: Request, response: Response, store=Depends(deps.sessions)):
     store.delete(request.cookies.get(config.COOKIE_NAME, ""))
     response.delete_cookie(config.COOKIE_NAME, path="/")
+    return {"ok": True}
+
+
+@router.post("/auth/change-password", response_model=Ok, tags=["auth"])
+def change_password(body: ChangePasswordIn, request: Request, ctx: Ctx = Depends(deps.current)):
+    """The signed-in user chooses a new password: needs the current one, at least 10 characters. Clears must_change_password and ends this user's OTHER sessions
+    (this one stays). 422 with the reason otherwise; a wrong current password counts as a failed sign-in (the same lockout)."""
+    try:
+        auth.backend.change_password(ctx.real["username"], body.current_password, body.new_password)
+    except ValueError as exc:
+        raise ApiError(429 if "Too many" in str(exc) else 422, str(exc))
+    ctx.sessions.delete_user_sessions(ctx.real["username"], keep_token=ctx.token)
     return {"ok": True}
 
 

@@ -127,6 +127,48 @@
         }
       }
     },
+    "/api/auth/change-password": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Change Password",
+        "description": "The signed-in user chooses a new password: needs the current one, at least 10 characters. Clears must_change_password and ends this user's OTHER sessions\n(this one stays). 422 with the reason otherwise; a wrong current password counts as a failed sign-in (the same lockout).",
+        "operationId": "change_password_api_auth_change_password_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChangePasswordIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Ok"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/auth/me": {
       "get": {
         "tags": [
@@ -1892,6 +1934,131 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Ok"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/students/import": {
+      "post": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Import Preview",
+        "description": "Step one: upload a CSV (username, name?, lectures?). Validates every row and creates NOTHING; returns an import_id and the problems per row.",
+        "operationId": "import_preview_api_admin_students_import_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_import_preview_api_admin_students_import_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RosterPreview"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/students/import/confirm": {
+      "post": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Import Confirm",
+        "description": "Step two: create every previewed student in ONE transaction, each with a one-time temporary password and must_change_password. The answer IS the CSV of\nusernames and temporary passwords: it is shown once, nowhere stored in plain text, never logged. 422 / 409 (nothing created) when a row has a problem.",
+        "operationId": "import_confirm_api_admin_students_import_confirm_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RosterConfirmIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/students/{student_id}/reset-password": {
+      "post": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Reset Password",
+        "description": "A new one-time temporary password for a student (returned once, never stored, never logged), must_change_password on, every session of the student ended.",
+        "operationId": "reset_password_api_admin_students__student_id__reset_password_post",
+        "parameters": [
+          {
+            "name": "student_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Student Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TempPasswordOut"
                 }
               }
             }
@@ -5405,6 +5572,20 @@
         "type": "object",
         "title": "Body_import_preview_api_admin_bank_import_preview_post"
       },
+      "Body_import_preview_api_admin_students_import_post": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "contentMediaType": "application/octet-stream",
+            "title": "File"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_import_preview_api_admin_students_import_post"
+      },
       "Body_replace_file_api_admin_notes__doc_id__replace_post": {
         "properties": {
           "file": {
@@ -5580,6 +5761,26 @@
           "message"
         ],
         "title": "BuildResult"
+      },
+      "ChangePasswordIn": {
+        "properties": {
+          "current_password": {
+            "type": "string",
+            "maxLength": 200,
+            "title": "Current Password"
+          },
+          "new_password": {
+            "type": "string",
+            "maxLength": 200,
+            "title": "New Password"
+          }
+        },
+        "type": "object",
+        "required": [
+          "current_password",
+          "new_password"
+        ],
+        "title": "ChangePasswordIn"
       },
       "Changed": {
         "properties": {
@@ -8118,6 +8319,95 @@
         ],
         "title": "ReviewList"
       },
+      "RosterConfirmIn": {
+        "properties": {
+          "import_id": {
+            "type": "string",
+            "maxLength": 64,
+            "title": "Import Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "import_id"
+        ],
+        "title": "RosterConfirmIn"
+      },
+      "RosterPreview": {
+        "properties": {
+          "import_id": {
+            "type": "string",
+            "title": "Import Id"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "valid": {
+            "type": "integer",
+            "title": "Valid"
+          },
+          "invalid": {
+            "type": "integer",
+            "title": "Invalid"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/RosterRow"
+            },
+            "type": "array",
+            "title": "Rows"
+          }
+        },
+        "type": "object",
+        "required": [
+          "import_id",
+          "total",
+          "valid",
+          "invalid",
+          "rows"
+        ],
+        "title": "RosterPreview"
+      },
+      "RosterRow": {
+        "properties": {
+          "row": {
+            "type": "integer",
+            "title": "Row"
+          },
+          "username": {
+            "type": "string",
+            "title": "Username"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "lectures": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Lectures"
+          },
+          "problems": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Problems"
+          }
+        },
+        "type": "object",
+        "required": [
+          "row",
+          "username",
+          "name",
+          "lectures",
+          "problems"
+        ],
+        "title": "RosterRow"
+      },
       "ScopeOut": {
         "properties": {
           "lectures": {
@@ -8471,6 +8761,24 @@
         ],
         "title": "StudentItem"
       },
+      "TempPasswordOut": {
+        "properties": {
+          "username": {
+            "type": "string",
+            "title": "Username"
+          },
+          "temporary_password": {
+            "type": "string",
+            "title": "Temporary Password"
+          }
+        },
+        "type": "object",
+        "required": [
+          "username",
+          "temporary_password"
+        ],
+        "title": "TempPasswordOut"
+      },
       "TitleIn": {
         "properties": {
           "title": {
@@ -8520,6 +8828,11 @@
               "instructor"
             ],
             "title": "Role"
+          },
+          "must_change_password": {
+            "type": "boolean",
+            "title": "Must Change Password",
+            "default": false
           }
         },
         "type": "object",

@@ -53,6 +53,7 @@ CREATE TABLE IF NOT EXISTS quiz_jobs (job_id TEXT PRIMARY KEY, owner TEXT NOT NU
 CREATE INDEX IF NOT EXISTS quiz_jobs_by_owner ON quiz_jobs (owner, done);
 CREATE TABLE IF NOT EXISTS publish_jobs (job_id TEXT PRIMARY KEY, doc_id TEXT NOT NULL, user TEXT NOT NULL, created REAL NOT NULL, updated REAL NOT NULL,
                                          status TEXT NOT NULL, step TEXT NOT NULL DEFAULT '', result TEXT, error TEXT, pid INTEGER);
+CREATE TABLE IF NOT EXISTS roster_imports (import_id TEXT PRIMARY KEY, owner TEXT NOT NULL, created REAL NOT NULL, rows TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS login_fails (key TEXT NOT NULL, ts REAL NOT NULL);
 CREATE INDEX IF NOT EXISTS login_fails_by_key ON login_fails (key, ts);
 """

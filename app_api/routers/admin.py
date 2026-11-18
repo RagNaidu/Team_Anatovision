@@ -6,14 +6,15 @@ src/usage.py (the question log), src/auth.py (grants), src/ingest/guides.py (gui
 import hashlib
 from datetime import datetime, timedelta, timezone
 
-from fastapi import APIRouter, Depends, Query, Request
+from fastapi import APIRouter, Depends, File, Query, Request, UploadFile
+from fastapi.responses import Response
 
 from app_api import catalog, config, convert, deps
 from app_api.deps import Ctx, FULL
 from app_api.errors import ApiError
 from app_api.routers import chats
-from app_api.schemas import (AccessIn, Ok, PreviewIn, QuestionList, ReviewActionIn, ReviewList, StatsOut, StudentItem, WebQuizPage)
-from src import auth, review, usage, verified
+from app_api.schemas import (AccessIn, Ok, PreviewIn, QuestionList, ReviewActionIn, ReviewList, RosterConfirmIn, RosterPreview, StatsOut, StudentItem, TempPasswordOut, WebQuizPage)
+from src import auth, review, roster, usage, verified
 from src.quiz import service as quiz_service
 from src.quiz.store import QuizStore
 
@@ -279,6 +280,42 @@ def set_access(student_id: str, body: AccessIn):
         titles.append(g["label"])
     auth.set_allowed_lectures(student_id, titles)
     return {"ok": True}
+
+
+# ---- accounts without SSO: class list import and password reset ----
+@router.post("/students/import", response_model=RosterPreview)
+def import_preview(file: UploadFile = File(...), ctx: Ctx = Depends(deps.instructor_ctx)):
+    """Step one: upload a CSV (username, name?, lectures?). Validates every row and creates NOTHING; returns an import_id and the problems per row."""
+    data = file.file.read(roster.MAX_BYTES + 1)
+    try:
+        return roster.preview(ctx.real["username"], data, catalog.lecture_title)
+    except roster.RosterError as exc:
+        raise ApiError(422, str(exc))
+
+
+@router.post("/students/import/confirm")
+def import_confirm(body: RosterConfirmIn, ctx: Ctx = Depends(deps.instructor_ctx)):
+    """Step two: create every previewed student in ONE transaction, each with a one-time temporary password and must_change_password. The answer IS the CSV of
+    usernames and temporary passwords: it is shown once, nowhere stored in plain text, never logged. 422 / 409 (nothing created) when a row has a problem."""
+    try:
+        rows, made = roster.confirm(ctx.real["username"], body.import_id)
+    except roster.RosterError as exc:
+        raise ApiError(422, str(exc))
+    except ValueError as exc:
+        raise ApiError(409, str(exc))
+    return Response(roster.passwords_csv(made), media_type="text/csv; charset=utf-8",
+                    headers={"Content-Disposition": 'attachment; filename="new-students.csv"', "Cache-Control": "no-store"})
+
+
+@router.post("/students/{student_id}/reset-password", response_model=TempPasswordOut)
+def reset_password(student_id: str, ctx: Ctx = Depends(deps.instructor_ctx)):
+    """A new one-time temporary password for a student (returned once, never stored, never logged), must_change_password on, every session of the student ended."""
+    try:
+        temp = auth.backend.reset_password(student_id)
+    except ValueError:
+        raise ApiError(404, "That student was not found.")
+    ctx.sessions.delete_user_sessions(student_id)
+    return {"username": student_id, "temporary_password": temp}
 
 
 # ---- preview as a student ----

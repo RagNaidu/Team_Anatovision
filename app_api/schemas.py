@@ -27,6 +27,7 @@ class User(Model):
     id: str
     name: str
     role: Literal["student", "instructor"]
+    must_change_password: bool = False      # additive: while true, every call except /auth/change-password, /auth/logout and /auth/me answers 403 password_change_required
 
 
 class PreviewState(Model):
@@ -882,3 +883,34 @@ class ExplainOut(Model):
     sources: List[Source]
     grade: Literal["checked", "not_supported", "unverified", "off"] = "off"     # additive: the second-model check of this explanation (label only: it is always shown)
     grade_note: str = ""
+
+
+# ---- accounts without SSO (additive) ----
+class ChangePasswordIn(Model):
+    current_password: str = Field(max_length=200)
+    new_password: str = Field(max_length=200)
+
+
+class RosterRow(Model):
+    row: int
+    username: str
+    name: str
+    lectures: List[str]
+    problems: List[str]
+
+
+class RosterPreview(Model):
+    import_id: str
+    total: int
+    valid: int
+    invalid: int
+    rows: List[RosterRow]
+
+
+class RosterConfirmIn(Model):
+    import_id: str = Field(max_length=64)
+
+
+class TempPasswordOut(Model):
+    username: str
+    temporary_password: str

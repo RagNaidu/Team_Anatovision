@@ -145,7 +145,7 @@ def new_record(name, role, password, allowed_lectures=()):
 def public(username, record):
     """The record without the salt and hash: the only form that goes to the UI."""
     return {"username": username, "name": record["name"], "role": record["role"],
-            "allowed_lectures": list(record.get("allowed_lectures", []))}
+            "allowed_lectures": list(record.get("allowed_lectures", [])), "must_change_password": bool(record.get("must_change_password"))}
 
 
 _cache = {"key": None, "users": {}}
@@ -290,6 +290,107 @@ def add_student(username, name, password, confirm=None):
         if appstate.user_get(con, username) is not None:
             raise ValueError(f"{username} already exists")
         appstate.user_put(con, username, record)
+
+
+# ---- temporary passwords, the forced change, bulk creation ------------------------------------------------------------------------------------
+def new_temporary_password():
+    """A one-time password for a new or reset account (12 URL-safe characters; it meets the 10-character rule). Never stored, never logged."""
+    return secrets.token_urlsafe(9)
+
+
+def change_password(username, current, new, now=None):
+    """A signed-in user changes their OWN password. The current password must be right (a wrong one counts as a failed login: the same lockout applies), the new one
+    must pass the password rules and differ from the current one. The must-change flag is cleared in the same transaction. Raises ValueError with a message
+    that never contains a password. The caller ends the user's other sessions."""
+    now = now if now is not None else time.time()
+    if locked(username, now):
+        raise ValueError("Too many attempts. Wait a few minutes and try again.")
+    if authenticate(username, current, now) is None:
+        raise ValueError("The current password is not right.")
+    check_password_rules(new, username=username)
+    if new == current:
+        raise ValueError("The new password must be different from the current one.")
+    with appstate.txn() as con:
+        rec = appstate.user_get(con, username)
+        if rec is None:
+            raise ValueError(f"no account {username}")
+        rec["salt"], rec["hash"] = hash_password(new)
+        rec.pop("must_change_password", None)
+        appstate.user_put(con, username, rec)
+
+
+def reset_password(username):
+    """A professor resets a STUDENT's password: a new one-time password (returned once, never stored) and must_change_password on. -> the temporary password."""
+    temp = new_temporary_password()
+    salt, digest = hash_password(temp)                       # hashed before the transaction: scrypt is slow and must not hold the write lock
+    with appstate.txn() as con:
+        rec = appstate.user_get(con, username)
+        if rec is None or rec["role"] != "student":
+            raise ValueError(f"{username} is not a student account")
+        rec["salt"], rec["hash"], rec["must_change_password"] = salt, digest, True
+        appstate.user_put(con, username, rec)
+    clear_fails("user:" + username)
+    return temp
+
+
+def create_students(rows):
+    """rows: [{"username", "name", "allowed_lectures"}]. Creates every account in ONE transaction, each with its own one-time password and must_change_password on.
+    If any username already exists nothing is created (ValueError). -> [(username, temporary password)] (returned to the caller once; only hashes are stored)."""
+    made = []
+    for r in rows:                                           # the slow part (scrypt) runs before the write transaction opens
+        temp = new_temporary_password()
+        rec = {"name": (r.get("name") or r["username"]).strip(), "role": "student", "allowed_lectures": sorted(set(r.get("allowed_lectures") or [])),
+               "must_change_password": True}
+        rec["salt"], rec["hash"] = hash_password(temp)
+        made.append((r["username"], rec, temp))
+    with appstate.txn() as con:
+        taken = [u for u, _rec, _t in made if appstate.user_get(con, u) is not None]
+        if taken:
+            raise ValueError("These usernames already exist: " + ", ".join(taken))
+        for username, rec, _t in made:
+            appstate.user_put(con, username, rec)
+    return [(u, t) for u, _rec, t in made]
+
+
+# ---- the adapter: everything the web app needs from an account system ---------------------------------------------------------------------------------
+class AuthBackend:
+    """What the API asks of an account system. LocalAuth (below) is the database of this app; the later UB single sign-on replaces `backend` with a class that has
+    these same methods, and nothing else in the API changes."""
+
+    def authenticate(self, username, password, now=None):
+        raise NotImplementedError
+
+    def get_user(self, username):
+        raise NotImplementedError
+
+    def change_password(self, username, current, new):
+        raise NotImplementedError
+
+    def reset_password(self, username):
+        raise NotImplementedError
+
+    def create_students(self, rows):
+        raise NotImplementedError
+
+
+class LocalAuth(AuthBackend):
+    def authenticate(self, username, password, now=None):
+        return authenticate(username, password, now)
+
+    def get_user(self, username):
+        return get_user(username)
+
+    def change_password(self, username, current, new):
+        return change_password(username, current, new)
+
+    def reset_password(self, username):
+        return reset_password(username)
+
+    def create_students(self, rows):
+        return create_students(rows)
+
+
+backend = LocalAuth()
 
 
 def set_password(username, password, confirm=None):

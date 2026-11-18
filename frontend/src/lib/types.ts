@@ -1,7 +1,7 @@
 // Types for docs/api_contract.md. That document is the single source of truth; change it first, then this file.
 
 export type Role = "student" | "instructor";
-export interface User { id: string; name: string; role: Role }
+export interface User { id: string; name: string; role: Role; /** true until a new or reset account chooses its own password (the forced-change screen comes in Step 6) */ must_change_password?: boolean }
 export interface Preview { profile: "full" | string; name: string }
 export interface Me { user: User; preview: Preview | null }
 

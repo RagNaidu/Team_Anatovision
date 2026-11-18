@@ -53,7 +53,7 @@ def test_same_password_gets_a_different_salt_and_hash():
 def test_authenticate_accepts_the_right_password_only(users_file):
     auth.save_users({"s": auth.new_record("S", "student", "right-password", ["Lecture 09 - The Hand"])})
     user = auth.authenticate("s", "right-password")
-    assert user == {"username": "s", "name": "S", "role": "student", "allowed_lectures": ["Lecture 09 - The Hand"]}
+    assert user == {"username": "s", "name": "S", "role": "student", "allowed_lectures": ["Lecture 09 - The Hand"], "must_change_password": False}
     assert "hash" not in user and "salt" not in user
     assert auth.authenticate("s", "wrong-password") is None
     assert auth.authenticate("nobody", "right-password") is None

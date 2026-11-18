@@ -136,7 +136,7 @@ def test_login_logout_me_and_the_cookie_flags(client):
     bad = client.post("/api/auth/login", json={"username": "stud", "password": "wrong-wrong-wrong"})
     assert bad.status_code == 401 and set(bad.json()) - {"request_id"} == {"error"}
     r = client.post("/api/auth/login", json={"username": "stud", "password": PW})
-    assert r.json() == {"user": {"id": "stud", "name": "Stu Dent", "role": "student"}}
+    assert r.json() == {"user": {"id": "stud", "name": "Stu Dent", "role": "student", "must_change_password": False}}
     cookie = r.headers["set-cookie"].lower()
     assert "httponly" in cookie and "samesite=lax" in cookie and f"max-age={12 * 3600}" in cookie and "path=/" in cookie
     me = client.get("/api/auth/me").json()
@@ -146,7 +146,7 @@ def test_login_logout_me_and_the_cookie_flags(client):
 
 
 def test_the_instructor_role_is_named_instructor(client):
-    assert login(client, "prof").json()["user"] == {"id": "prof", "name": "Dr. Inglis", "role": "instructor"}
+    assert login(client, "prof").json()["user"] == {"id": "prof", "name": "Dr. Inglis", "role": "instructor", "must_change_password": False}
 
 
 def test_session_survives_a_page_reload_and_a_server_restart(world, client):

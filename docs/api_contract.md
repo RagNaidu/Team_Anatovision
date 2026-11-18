@@ -9,9 +9,11 @@ Errors: every non-2xx response is {error: string, request_id?: string} where err
 - GET /api/meta → {"ask_status": true, "version": "1.0", "grader_mode": "off|label|block"} (`grader_mode` is additive: see "Answer grading"). The front end reads this once (it used to probe /api/openapi.json, which is hidden when APP_ENV=production, as are /api/docs and /api/redoc).
 
 ## Auth
-- POST /api/auth/login {username, password} → {user: {id, name, role: "student" | "instructor"}}. Wrong login → 401 {error}.
+- POST /api/auth/login {username, password} → {user: {id, name, role: "student" | "instructor", must_change_password}}. Wrong login → 401 {error}.
 - POST /api/auth/logout → {ok: true}
-- GET /api/auth/me → {user, preview} or 401. `preview` is null, or {profile: "full" | student_id, name} while an instructor is previewing (added so a page reload can show the preview bar).
+- POST /api/auth/change-password {current_password, new_password} → {ok: true}. Needs the current password (a wrong one counts as a failed sign-in: the same lockout, 429) and a new one of at least 10 characters that differs from the current one and the username (422 with the reason). It clears `must_change_password` and ends the user's OTHER sessions; the session that made the call stays.
+- While `must_change_password` is true (a new student created from a class list, or after a password reset) every call except POST /api/auth/change-password, POST /api/auth/logout and GET /api/auth/me answers **403** `{"error": "password_change_required", "message": ...}`.
+- GET /api/auth/me → {user (with must_change_password), preview} or 401. `preview` is null, or {profile: "full" | student_id, name} while an instructor is previewing (added so a page reload can show the preview bar).
 - Login is throttled: 5 failures for one username, or 20 from one address, in 5 minutes → 429 {error}. A session lasts 12 h from login.
 
 ## Scope (what this student may use)
@@ -129,6 +131,11 @@ Building a quiz can take a while (reuse first, then generate and verify), so it 
 - GET /api/admin/students → [{id, name, username, lecture_ids, guide_ids}]
 - PUT /api/admin/students/{id}/access {lecture_ids, guide_ids} → {ok: true}
 - POST /api/admin/preview {profile: "full" | student_id} → {ok: true}; starts preview-as-student. POST /api/admin/preview/exit ends it (also ends with logout).
+
+## Accounts without single sign-on (instructor only; additive)
+- POST /api/admin/students/import (multipart: file) → {import_id, total, valid, invalid, rows: [{row, username, name, lectures: [titles], problems: [text]}]}. CSV columns `username` (required), `name`, `lectures` (lecture ids separated by `;`); UTF-8; at most 300 rows. It validates (bad or reserved or repeated usernames, existing accounts, unknown lecture ids) and creates NOTHING.
+- POST /api/admin/students/import/confirm {import_id} → **text/csv** download `username,temporary_password`, shown once. Creates every previewed student in ONE transaction (each with its own random one-time password and `must_change_password`); 422 if any row had a problem or the import expired (nothing created); 409 if a username was taken in the meantime. The passwords are never stored in plain text (only hashes), never logged and never in an audit log; confirming again is 422.
+- POST /api/admin/students/{id}/reset-password → {username, temporary_password}: a new one-time password (shown once), `must_change_password` on, the student's sessions ended. 404 for an unknown student.
 
 ## Notes manager (instructor only; 403 for students on every route; additive)
 Uploads, previews, publishes, edits, versions, archives and purges lecture notes and dissection guides. The AI parses, maps and flags; it never edits text. The instructor approves everything. Every change to the live data goes through one staged copy -> quick retrieval check -> backup -> swap, and the running search is reloaded. Statuses: `draft | processing | ready | published | archived` (a published document can also have a waiting new version: `has_pending`).

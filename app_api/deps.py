@@ -19,6 +19,7 @@ from app_api.sessions import SessionStore
 from src import auth
 
 FULL = "full"
+PASSWORD_CHANGE_OK = ("/api/auth/change-password", "/api/auth/logout", "/api/auth/me")     # the only calls a signed-in user with must_change_password may make
 _runtime_lock = threading.Lock()
 
 
@@ -52,7 +53,8 @@ class Ctx:
 
 
 def public_user(rec):
-    return {"id": rec["username"], "name": rec["name"], "role": "instructor" if rec["role"] == "professor" else "student"}
+    return {"id": rec["username"], "name": rec["name"], "role": "instructor" if rec["role"] == "professor" else "student",
+            "must_change_password": bool(rec.get("must_change_password"))}
 
 
 def preview_student(profile):
@@ -74,9 +76,11 @@ def sessions(request: Request) -> SessionStore:
 def current(request: Request, store: SessionStore = Depends(sessions)) -> Ctx:
     token = request.cookies.get(config.COOKIE_NAME)
     sess = store.get(token)
-    user = auth.get_user(sess["username"]) if sess else None
+    user = auth.backend.get_user(sess["username"]) if sess else None
     if sess is None or user is None:
         raise ApiError(401, "Please sign in.")
+    if user.get("must_change_password") and request.scope.get("path", "").rstrip("/") not in PASSWORD_CHANGE_OK:
+        raise ApiError(403, "You must choose a new password before you continue.", code="password_change_required")
     preview = sess["preview"] if user["role"] == "professor" else None
     student = None
     if user["role"] == "student":

@@ -96,6 +96,13 @@ class SessionStore:
             with self._db() as db:
                 db.execute("UPDATE sessions SET cost = cost + ? WHERE token_hash = ?", (cost, _hash(token)))
 
+    def delete_user_sessions(self, username, keep_token=None):
+        """End every session of a user, except `keep_token` (the one that just changed the password). -> how many were ended."""
+        with self._db() as db:
+            if keep_token:
+                return db.execute("DELETE FROM sessions WHERE username = ? AND token_hash != ?", (username, _hash(keep_token))).rowcount
+            return db.execute("DELETE FROM sessions WHERE username = ?", (username,)).rowcount
+
     def delete(self, token):
         with self._db() as db:
             db.execute("DELETE FROM sessions WHERE token_hash = ?", (_hash(token),))

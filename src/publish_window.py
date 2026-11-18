@@ -56,13 +56,17 @@ def configured():
     return _env("PUBLISH_WINDOW")
 
 
+def _now():
+    return datetime.now(zone())
+
+
 def is_open(now=None, text=None):
     """True when publishing is allowed now (always, if no window is set)."""
     ranges = parse(configured() if text is None else text)
     if not ranges:
         return True
     zone_ = zone()
-    now = datetime.now(zone_) if now is None else (now.astimezone(zone_) if now.tzinfo else now.replace(tzinfo=zone_))
+    now = _now() if now is None else (now.astimezone(zone_) if now.tzinfo else now.replace(tzinfo=zone_))
     minute = now.hour * 60 + now.minute
     return any((a <= minute < b) if a < b else (minute >= a or minute < b) for a, b in ranges)
 
