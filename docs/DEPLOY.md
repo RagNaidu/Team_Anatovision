@@ -15,7 +15,7 @@ APP_ENV=production .venv/bin/uvicorn app_api.main:app --host 127.0.0.1 --port 80
     --proxy-headers --forwarded-allow-ips=127.0.0.1
 ```
 - `--proxy-headers --forwarded-allow-ips=127.0.0.1` is required. The login limiter (`LOGIN_IP_MAX` failures per client address in 5 minutes) uses the client address; without these flags every student looks like the proxy (127.0.0.1) and a few wrong passwords lock EVERYONE out. The proxy (nginx) must send `X-Forwarded-For` (set, not appended from the client) and may send `X-Request-ID`. Never put an address you do not control in `--forwarded-allow-ips`.
-- Use exactly ONE uvicorn worker (a WARNING is logged if `WEB_CONCURRENCY` or `UVICORN_WORKERS` is above 1). Login lockouts, ask progress and quiz jobs live in the memory of that process (documented in `docs/deploy/BASELINE.md`). A second worker splits them.
+- One uvicorn worker is the tested setup. More than one is supported since Step 5B (see "State that is shared between workers" below) but two limits are per worker; a WARNING names them if `WEB_CONCURRENCY` or `UVICORN_WORKERS` is above 1. (The Step 0 baseline in `docs/deploy/BASELINE.md` lists what used to be per process; Step 5B moved it into the database.)
 - Install with `pip install -r requirements.lock` (exact versions, made on macOS: check torch for Linux) or `pip install -r requirements.txt`.
 
 ## What happens at start
@@ -59,7 +59,7 @@ A second model checks every Ask answer against the passages it cites, before the
 - **Hot-path caches** reload when the file's mtime or size changes, not on a timer: the fact-check context and verified fixes (`qa.load_context`) and the users file (`auth.get_user`).
 - **Answer cache** (`src/answer_cache.py`): exact match only, 7 days, only answers the grader marked "checked", never a follow-up that used the chat history or a rewrite; its key includes the text of every passage as the model saw it, so a notes publish (or a new verified fix or "under review" flag) simply misses, and publishing also empties it.
 - **CPU**: the embedding model is built with `device="cpu"` (`EMBED_DEVICE`) and torch uses `EMBED_THREADS` threads. Embedding, Chroma and BM25 run inside the synchronous pipeline, which runs in a worker thread, never on the event loop.
-- **One uvicorn worker.** A WARNING is logged at start when `WEB_CONCURRENCY` or `UVICORN_WORKERS` is above 1: ask progress, quiz jobs, login throttles, the gateway limiter and the index reload hook are per process (Step 5 moves that state).
+- **Workers.** A WARNING is logged at start when `WEB_CONCURRENCY` or `UVICORN_WORKERS` is above 1, naming what is still per worker (the gateway limiter and ask gate limits, and the in-memory search index): see "State that is shared between workers".
 
 ### Time and calls per question
 - Typical: 1 answer call + 1 grader call (the grade is cached for a repeated answer; a cached checked answer needs none).
@@ -75,6 +75,28 @@ Accounts, flags (the review queue), verified fixes, the question log and the set
 - **Retention** runs at startup and every 24 hours (`src/maintenance.py`): `CHAT_RETENTION_DAYS` (chats, saved Guide sessions, quizzes; 90), `QUESTION_LOG_RETENTION_DAYS` (the question log; 90, 0 = keep), `WEB_CACHE_DAYS` (files of `data/web_cache/` and lines of the `API_TIMING_LOG` file; 30). Dr. Inglis mentioned 60 to 90 days for chats: set `CHAT_RETENTION_DAYS` to his choice.
 - **Evaluation export:** `EVAL_EXPORT_SALT=<secret> .venv/bin/python scripts/export_eval_log.py --out reports/eval_log.jsonl` writes only a salted-hash user, the timestamp, the question text, the mode and the grade. Real usernames, costs, lectures, URLs and professor previews are dropped. The salt is never printed or written.
 
+## State that is shared between workers (Step 5B)
+Now in `data/app_state.db` (WAL, transactions): accounts, flags, verified fixes, the question log, settings, **ask progress** (`ask_progress`, 2-minute retention, a student can only read their own request id), **quiz jobs** (`quiz_jobs`: any worker answers a poll; at startup a job whose process is gone is marked failed with "The server restarted. Please start the quiz again."), **publish jobs** (`publish_jobs`, same rule), **login throttles** (`login_fails`: 5 failures per username, `LOGIN_IP_MAX` per address, 5 minutes), the roster imports waiting for a confirm, and the **index version**. Sessions, chats, guide sessions, rate limits and the grader/answer caches were already in SQLite.
+
+**Still per worker (nothing else):**
+1. The gateway limiter and the ask gate (`GATEWAY_MAX_INFLIGHT`, `QUIZ_MAX_INFLIGHT`, `ASK_MAX_CONCURRENT`, the thread pool): with N workers the totals are N times as large. Divide the settings by N so the sum matches BullsAI's real limit.
+2. The search index, BM25 and the embedding model in memory: one copy per worker (RAM), reloaded within `INDEX_CHECK_SECONDS` (10 s) after a publish by ANY worker.
+3. Small caches that only save work and can differ between workers for a moment: the 2-minute rewrite/rerank cache, the Guide "Explain simply" cache, the lecture catalog (cleared on an index reload).
+4. A quiz build or a publish runs in a thread of the worker that accepted it; if that worker dies the job is marked failed at the next start.
+5. While a publish stages the new index, the module paths of THAT worker point at the staged copy (`src/ingest/stage.py`); that worker skips index reloads until it is done. Other workers are not affected, and publishes are serialized across workers by a file lock (`data/publish.lock`).
+With these limits more than one worker is safe for correctness; the first production deployment should still run one worker (the tested setup).
+
+## Safe notes publish (Step 5B)
+- **No global switches:** the retrieval self-check passes `rerank=False` to its own searches; the old `os.environ["RERANK"]` flip is gone (a test fails if a publish touches the environment), so students keep reranking during a publish.
+- **Maintenance window:** `PUBLISH_WINDOW` (for example `18:00-07:00`, 24-hour, may cross midnight; several windows separated by commas; empty = always) read in `PUBLISH_TZ` (default `America/New_York`). Outside it, `POST /api/admin/notes/{id}/publish` answers 409 `{"error": "publish_window", "message": ...}` unless the request has `override=true`. `GET /api/meta` shows `publish_window: {window, tz, open}`. Only Publish is gated; edit, rollback, archive and restore also swap the index and are not (open decision). Production refuses to start with a window or zone it cannot read.
+- **Versioned index:** `data/index` is a symlink to `data/index_versions/v<N>`. A publish builds `v<N>.building`, renames it to `v<N>` when complete and switches the pointer with one `os.replace`; the last 2 older versions are kept (rollback: `src/index_versions.rollback`), older ones deleted. The first production start converts a plain `data/index` directory into `v1` + the pointer (an instant rename, before any request is served; set `INDEX_VERSIONING=on` to do the same in development, otherwise the first publish converts it). To undo it: stop the app, `rm data/index`, `mv data/index_versions/vN data/index`. A reader follows the pointer once and reads both the chunks and the vectors from that one directory. The existing backup under `data/archive/notes_swaps/` and the retrieval self-check are unchanged.
+- **Publish is a background job:** the POST answers 202 `{job_id}`; `GET /api/admin/notes/jobs/{job_id}` returns `{done, step, result, error}`. The Notes page polls it (`frontend/src/lib/jobs.ts`).
+
+## Accounts without single sign-on (Step 5B; backend only)
+- Class list: `POST /api/admin/students/import` (CSV: `username`, `name`, `lectures` = lecture ids separated by `;`; at most 300 rows) previews and creates nothing; `POST /api/admin/students/import/confirm {import_id}` creates every student in ONE transaction and answers with the CSV of one-time temporary passwords (shown once; only hashes are stored; never logged, never in an audit log).
+- New and reset accounts have `must_change_password`: until the user calls `POST /api/auth/change-password` (current password, at least 10 characters; it ends their other sessions) every other call except `/auth/logout` and `/auth/me` answers 403 `password_change_required`. `POST /api/admin/students/{id}/reset-password` returns a new temporary password once.
+- `auth.backend` (`LocalAuth`) is the one adapter the API uses (`authenticate`, `get_user`, `change_password`, `reset_password`, `create_students`); the later UB SSO replaces that object. SSO is not implemented. The roster screen, the forced-change screen and the reset button are Step 6.
+
 ## Accuracy evaluation runs
 Any run that measures answer accuracy (the planned `scripts/eval_run.py`, `scripts/live_eval.py`, a manual spot check) must set **`ANSWER_CACHE=off`**: a cached checked answer would be replayed instead of a fresh model answer and would hide a regression. Also set `GRADER_MODE` explicitly and keep the run on a throw-away data folder.
 
@@ -86,7 +108,7 @@ Prod = the value to use in production. "-" = no production value needed. Secrets
 | APP_ENV | development | **production** | production = startup checks, no CORS, no API docs, no Anthropic paths |
 | API_COOKIE_SECURE | 0 | **1** | `Secure` flag on the session cookie |
 | ANATOVISION_DEMO | 1 | **0** | 1 shows the "demo login" notice |
-| LOGIN_IP_MAX | 20 | 20 | failed logins per client address in 5 minutes |
+| LOGIN_IP_MAX | 20 | 20 | failed logins per client address in 5 minutes (the counters are in app_state.db: shared by every worker and kept over a restart) |
 | BOOTSTRAP_PROFESSOR_USERNAME / _PASSWORD | unset | first start only | creates the first professor when there are no accounts; remove afterwards |
 | DEMO_PROFESSOR_PASSWORD, DEMO_STUDENT_PASSWORD | unset | unset | development seeding only |
 | ANATOVISION_APP_STATE_PATH | data/app_state.db | same | accounts, flags, verified fixes, question log, settings (WAL) |
@@ -139,6 +161,10 @@ Prod = the value to use in production. "-" = no production value needed. Secrets
 | EMBED_THREADS | 2 | 2 | torch CPU threads for embedding |
 | WEB_CONCURRENCY, UVICORN_WORKERS | unset | unset / 1 | only read to log a WARNING when more than one worker is asked for |
 | ANATOVISION_GATEWAY_USAGE_PATH, ANATOVISION_RATELIMIT_PATH, ANATOVISION_ANSWER_CACHE_PATH | data/gateway_usage.db, data/ratelimit.db, data/answer_cache.db | same | the new SQLite files (all WAL) |
+| PUBLISH_WINDOW | empty (always) | e.g. `18:00-07:00` | when notes may be published without `override` |
+| PUBLISH_TZ | America/New_York | America/New_York | the time zone of `PUBLISH_WINDOW` |
+| INDEX_CHECK_SECONDS | 10 | 10 | how often a request compares the index version with the one its worker loaded |
+| INDEX_VERSIONING | off | (production converts at start) | `on` converts `data/index` into `index_versions/v1` + the pointer at startup in development too |
 | JUDGE_MODEL | openai/gpt-oss-120b | - | guide-to-lecture mapping script only |
 | BULLSAI_THINKING | default | default | `off` sends thinking disabled |
 | BULLSAI_REASONING_EFFORT | unset | unset | low / medium / high |

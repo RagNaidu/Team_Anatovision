@@ -196,8 +196,8 @@ def log_config():
 
 
 def warn_workers():
-    """ONE uvicorn worker only: the ask progress, quiz jobs, login throttles, the gateway limiter and the index reload hook live in process memory.
-    Log a WARNING when WEB_CONCURRENCY (or UVICORN_WORKERS) asks for more. Returns the number asked for."""
+    """More than one uvicorn worker is supported since Step 5B (ask progress, quiz and publish jobs, login throttles, rate limits, sessions and the index version are in
+    SQLite), but two things are still PER WORKER, so a WARNING says so when WEB_CONCURRENCY (or UVICORN_WORKERS) asks for more than one. Returns the number asked for."""
     n = 1
     for name in ("WEB_CONCURRENCY", "UVICORN_WORKERS"):
         try:
@@ -207,6 +207,8 @@ def warn_workers():
     if n > 1:
         configure_logging()
         log.warning(json.dumps({"event": "multiple_workers", "workers": n,
-                                "advice": "run ONE worker: ask progress, quiz jobs, login throttles, the gateway limiter and the notes reload hook are per process "
-                                          "(the per-user rate limits, sessions and daily counters are in SQLite and do survive)."}))
+                                "per_worker": ["the gateway limiter and the ask gate: GATEWAY_MAX_INFLIGHT, QUIZ_MAX_INFLIGHT and ASK_MAX_CONCURRENT apply to EACH worker, so the "
+                                               "totals are multiplied by the number of workers (divide them by it)",
+                                               "the search index and the embedding model in memory: every worker loads its own copy (about one copy of RAM per worker) and "
+                                               "reloads it within INDEX_CHECK_SECONDS of a publish"]}))
     return n

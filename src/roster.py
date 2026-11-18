@@ -32,6 +32,8 @@ def parse(data):
         text = data.decode("utf-8-sig")
     except UnicodeDecodeError:
         raise RosterError("The file is not UTF-8 text. Save it as CSV (UTF-8) and try again.") from None
+    if not text.strip():
+        raise RosterError("The file has no students in it.")
     reader = csv.DictReader(io.StringIO(text))
     names = [(h or "").strip().lower() for h in (reader.fieldnames or [])]
     if "username" not in names:
