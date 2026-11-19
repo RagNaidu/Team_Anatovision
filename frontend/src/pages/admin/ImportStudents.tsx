@@ -67,8 +67,19 @@ export default function ImportStudents() {
       {preview && (
         <section className="mt-6" aria-label="Preview">
           <p className="text-[14px]" data-testid="import-summary"><b>{preview.valid}</b> of {preview.total} rows are ready{preview.invalid > 0 && <>, <b className="text-accent">{preview.invalid}</b> with a problem</>}.</p>
-          <div className="mt-2 overflow-x-auto rounded-xl border border-line">
-            <table className="w-full min-w-[560px] text-left text-[14px]" data-testid="import-preview">
+          <div data-testid="import-preview">
+          <ul className="mt-2 space-y-2 sm:hidden" aria-label="Rows to import">
+            {preview.rows.map((r) => (
+              <li key={r.row} className={"rounded-xl border px-3 py-2.5 text-[14px] " + (r.problems.length ? "border-accent bg-surface-2" : "border-line bg-surface")}>
+                <p className="break-all font-medium">{r.username || "(empty username)"} <span className="font-normal text-muted">row {r.row}</span></p>
+                {r.name && <p className="text-body-2">{r.name}</p>}
+                {r.lectures.length > 0 && <p className="text-[13px] text-muted">{r.lectures.join(", ")}</p>}
+                {r.problems.length > 0 && <p className="mt-1 flex items-start gap-1 text-accent"><TriangleAlert size={14} strokeWidth={1.5} className="mt-[3px] shrink-0" aria-hidden />{r.problems.join(" ")}</p>}
+              </li>
+            ))}
+          </ul>
+          <div className="mt-2 hidden overflow-x-auto rounded-xl border border-line sm:block">
+            <table className="w-full min-w-[560px] text-left text-[14px]">
               <thead className="bg-surface-2 text-[13px] text-muted"><tr><th className="px-3 py-2">Row</th><th className="px-3 py-2">Username</th><th className="px-3 py-2">Name</th><th className="px-3 py-2">Lectures</th><th className="px-3 py-2">Problem</th></tr></thead>
               <tbody>
                 {preview.rows.map((r) => (
@@ -81,7 +92,8 @@ export default function ImportStudents() {
               </tbody>
             </table>
           </div>
-          <div className="mt-4 flex items-center gap-3">
+          </div>
+          <div className="mt-4 flex flex-wrap items-center gap-3">
             <Button onClick={() => void confirm()} disabled={busy || !canConfirm(preview)}>{busy ? "Creating…" : `Create ${preview.valid} account${preview.valid === 1 ? "" : "s"}`}</Button>
             {!canConfirm(preview) && <span className="text-[13px] text-muted">Fix the rows with a problem in your file and choose it again.</span>}
           </div>

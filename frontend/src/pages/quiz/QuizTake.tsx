@@ -111,9 +111,9 @@ export default function QuizTake() {
         onConfirm={(oid) => choose(oid)} onNext={() => (last ? navigate(`/quiz/${id}/review`) : goto(cur + 1))} />
       <div aria-live="polite" className="mt-3 min-h-[20px]">{saveError && <p role="alert" className="text-[13px] text-accent">{saveError}</p>}</div>
 
-      <div className="mt-6 flex items-center justify-between gap-3">
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
         <Button variant="outline" onClick={() => goto(cur - 1)} disabled={cur === 0}><ArrowLeft size={15} strokeWidth={1.5} /> Back</Button>
-        <nav aria-label="Jump to question" className="flex flex-wrap justify-center gap-1.5">
+        <nav aria-label="Jump to question" className="order-last flex basis-full flex-wrap justify-center gap-1.5 sm:order-none sm:basis-auto">
           {quiz.questions.map((_, i) => (
             <button key={i} type="button" onClick={() => goto(i)} aria-label={`Question ${i + 1}${answered(i) ? ", answered" : ""}`} aria-current={i === cur ? "step" : undefined}
               className={cn("h-7 w-7 rounded-full border text-[12px] transition-colors duration-150", answered(i) ? "border-accent bg-accent text-accent-fg" : "border-line-strong text-body-2 hover:bg-surface-2", i === cur && "ring-2 ring-accent/40 ring-offset-2 ring-offset-bone")}>

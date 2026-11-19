@@ -61,7 +61,11 @@ export function QuizVoice({ options, pending, onPending, chosen, questionNo, onC
     <div className="mt-5 rounded-xl border border-line bg-surface-2 px-4 py-3" aria-label="Answer by voice" data-testid="quiz-voice">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0 text-[13px] text-body-2">
-          Tap the mic, then say <b className="font-semibold">A</b>, <b className="font-semibold">B</b>, <b className="font-semibold">C</b> or <b className="font-semibold">D</b>, then <b className="font-semibold">“submit”</b>. Say <b className="font-semibold">“next”</b> to move on.
+          {voice.enabled ? (
+            <>
+              Tap the mic, then say <b className="font-semibold">A</b>, <b className="font-semibold">B</b>, <b className="font-semibold">C</b> or <b className="font-semibold">D</b>, then <b className="font-semibold">“submit”</b>. Say <b className="font-semibold">“next”</b> to move on.
+            </>
+          ) : "Answer by voice: turn voice input on with the mic. It is off by default."}
         </div>
         <MicButton voice={voice} label={`voice answers for question ${questionNo}`} />
       </div>
