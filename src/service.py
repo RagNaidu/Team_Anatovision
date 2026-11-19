@@ -566,7 +566,7 @@ def _grade_inputs(prep):
             by_chunk.setdefault(c["chunk"], c["cite"])
     passages = [{"id": chunks[i]["sid"], "chunk_id": chunks[i]["id"], "cite": cite, "text": chunks[i]["text"]} for i, cite in sorted(by_chunk.items())]
     passages += [{"id": f"F{i + 1}", "chunk_id": fixes[i]["id"], "cite": cite, "text": fixes[i]["correction"]} for i, cite in sorted(by_fix.items())]
-    return prep["out"]["answer"], passages
+    return qa.strip_program_notices(prep["out"]["answer"]), passages          # the program's own notices are never graded as claims
 
 
 def _grade_meta(outcome):

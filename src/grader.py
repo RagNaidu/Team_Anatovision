@@ -394,7 +394,7 @@ class Outcome:
     regens: int = 0
     regenerated: object = None          # the regenerated state, if one was written (kept for the review queue even when it was not used)
     queue: bool = False                 # a professor should look at this
-    queue_reason: str = ""              # fix | fail | unsafe | error | regenerated
+    queue_reason: str = ""              # fix | fail | unsafe | error | deadline | rewritten_ok | rewritten_not_fixed (old entries: regenerated)
     latency_ms: int = 0
     cache_hit: bool = False
     calls: int = 0                      # grader calls that reached the model (cache hits are not counted)
@@ -447,13 +447,14 @@ def check(question, state, *, client, mode_, prepare, regen, kind="qa", extra=No
                     return _deadline(o, mode_)
                 break
             o.regens += 1
-            o.queue_reason = "regenerated"          # whatever the re-grade says, the professor sees that this answer needed a rewrite
+            o.queue_reason = "rewritten_not_fixed"      # until the re-grade says otherwise: the professor sees that this answer needed a rewrite
             o.regenerated = new
             ans2, passages2 = prepare(new)
             last = grade(question, ans2, passages2, kind, extra, client=client)
             o.grades.append(last)
             if last.ok and last.overall == "pass":
                 o.state = new
+                o.queue_reason = "rewritten_ok"
                 return _finish(o, "checked")
             if not last.ok:
                 break

@@ -145,13 +145,22 @@ every item they name (borders, contents, branches, walls, ...), grouped in bulle
 to save space: if there are more items than lines, put several short items on one line. Do not add a closing notice \
 about completeness: the program adds it."""
 
+ANSWER_PROMPT_VERSION = "a2"      # part of the answer-cache key: change it with any change to the answer rules below (a1 = before the opening-sentence rule)
+
+OPENING_RULES = """OPENING AND DETAIL RULES (they apply to every answer): every sentence you write must be stated by a source you cite for it. \
+ANY opening sentence must end with the citation of a passage that states it. Never write a framing, importance or source-describing sentence: \
+no "X is a landmark of clinical importance", no "The steps are found in the dissection guide", no "This answer lists ...". If you have no cited \
+statement to open with, begin with the first bold group or the first step instead. For a "how do I ..." question start directly with step 1, or with \
+ONE short lead line that itself ends with the citation of the guide slide it comes from. Keep each bullet or paragraph to facts from ONE passage and \
+cite that passage: never combine facts from different passages in one bullet, and leave out any detail the passages do not state."""
+
 FORMAT_LONG = """How to answer (DETAILED): write the answer in the `answer` field as MARKDOWN, like a thorough chat answer. Begin with the direct \
 answer in one or two sentences. Then develop it in short groups: a bold lead-in on its own line (for example "**Boundaries**") followed by \
 a short paragraph or "- " bullets, whichever fits the content (explanations and reasons read better as short paragraphs; bullets only for a genuine list of parallel items; never bullet everything); steps as a numbered list ("1."). Say what \
 the student should be able to see or identify only where a source says it, and what goes wrong clinically only if a source explicitly states \
 it. Put the citations at the END of each bullet or paragraph; never repeat the same citation on consecutive lines (cite it on the last line \
 of the group). Do not write "Not stated in the sources" as filler and do not add a closing line.
-"""
+""" + OPENING_RULES + "\n"
 
 BRIEF_CLOSING = "Ask for more detail if you need it."
 BRIEF_MAX_LINES = 8
@@ -163,16 +172,16 @@ BRIEF_MAX_WORDS = 50   # hard cap per line, not counting [bracketed citations] (
 
 def brief_format(max_lines=BRIEF_MAX_LINES, closing=BRIEF_CLOSING):
     return f"""How to answer (BRIEF mode): write the answer in the `answer` field as MARKDOWN, like a clear chat answer, in AT MOST \
-{max_lines} non-blank lines in total, as short as the question allows. Begin with the direct answer as one real sentence. Then, where the \
+{max_lines} non-blank lines in total, as short as the question allows. Begin with the direct answer as one real sentence that ends with its citation. Then, where the \
 question has parts, group them: a bold lead-in on its own line (for example "**Boundaries**" and "**Contents**") followed by a short paragraph or "- " bullets, whichever fits the content: explanations, reasons and "how it works" read better as a short paragraph; \
 use bullets only for a genuine list of parallel items. Never turn everything into bullets, and do not mix both for one group. \
-Each bullet or paragraph is a full sentence or a tight phrase that MERGES related facts: put ALL the items of a group in ONE bullet \
+Each bullet or paragraph is a full sentence or a tight phrase that MERGES related facts from the SAME passage: put ALL the items of a group that one passage names in ONE bullet \
 ("The contents are A, B and C."), never one bullet per item, never a bullet that is a single noun, never the same sentence frame repeated. Steps are a numbered list ("1."). Each line is about 25 words (never more than \
 {BRIEF_MAX_WORDS}), NOT counting the [bracketed citations]. Put the citations at the END of the bullet or paragraph, as described below. \
 Mention clinical relevance only if a source states it and it fits; never write "Not stated in the sources" as filler. The LAST line must be \
 exactly: {closing}
 The "under review" wording, verified-fix citations and "(flagged for review, see fact-check)" all still apply and count toward the {max_lines} lines.
-"""
+""" + OPENING_RULES + "\n"
 
 
 FORMAT_BRIEF = brief_format()
@@ -185,7 +194,7 @@ TERM_MODEL_LINES = 8    # a term lookup: one intro line, up to 6 places, the clo
 BODY_EXTRA_LINES = 3     # a lab answer for a known body type may add one "For this body type" line and two general tips
 PROC_MODEL_LINES = 10   # a "how do I ..." question: up to 8 steps, an opening line and the closing line
 
-PROC_RULE = """The student asked HOW to do something in the lab. Begin with one plain sentence saying where the steps come from, then give the ORDERED STEPS as a numbered list, one step per line ("1.", "2.", ...), \
+PROC_RULE = """The student asked HOW to do something in the lab. Start directly with step 1, or with ONE short lead line that ends with the citation of the guide slide it comes from (never a line that only says where the steps come from), then give the ORDERED STEPS as a numbered list, one step per line ("1.", "2.", ...), \
 in the order the dissection guide gives them (follow the slide numbers). Use the dissection-guide slides for the steps; use the \
 course notes only to say what a structure is. Each step ends with its citation, exactly as given, for example [Dissection Guide, \
 Class 15, slide 3]. Put "what you should see" in the step itself only where the guide says it. Do not add a step, cut, landmark, \
@@ -467,7 +476,10 @@ def conversation_block(history):
 
 GRADER_FEEDBACK = ("A checker compared your previous answer with the sources and found this problem: {feedback}\n"
                    "Write the answer again. State only what the cited sources say, cite the source that states each point, remove or reword the "
-                   "point the checker named, and do not add anything the sources do not say. If the sources do not answer the question, say so.")
+                   "point the checker named, and do not add anything the sources do not say. If the problem is an opening or framing sentence "
+                   "that is uncited or unsupported, REMOVE that sentence (start with the first group or step), or keep it only if it ends with the "
+                   "citation of a passage that really states it: never rephrase it into another uncited framing line. "
+                   "If the sources do not answer the question, say so.")
 
 
 def build_user_message(question, hits, body_type, ctx, next_of, texts_out=None, history=None, audience="professor", gaps=None, feedback=None):
@@ -553,6 +565,30 @@ def normalize_brief(answer, closing=BRIEF_CLOSING):
     elif lines and closing not in lines[-1]:
         lines.append(closing)
     return "\n".join(lines)
+
+
+_REVIEW_SENTENCE = re.compile(r"Dr\. Inglis is reviewing this line\.(?:\s*Check with him before relying on it\.)?(?:\s*\[[^\]]*\])*", re.I)
+_DOUBTFUL_MARK = re.compile(r"\s*\(flagged for review, see fact-check\)", re.I)
+
+
+def strip_program_notices(answer):
+    """The answer text WITHOUT the notices the program itself writes or dictates: the "Dr. Inglis is reviewing this line" sentence (and the cite that
+    follows it), the "(flagged for review, see fact-check)" mark, the "this list may be incomplete" note and the closing "Ask for more detail" /
+    term-lookup line. The grader sees this text, so a notice is never a claim. A line left empty is dropped. If nothing else is left the original is
+    returned (there is then nothing to grade away from). Only text goes in and out; the answer shown to the student is not changed."""
+    kept = []
+    for line in (answer or "").splitlines():
+        s = line.strip()
+        if s in (BRIEF_CLOSING, TERM_CLOSING) or s.startswith("This list may be incomplete: it is built from"):
+            continue
+        s2 = _DOUBTFUL_MARK.sub("", _REVIEW_SENTENCE.sub("", line)).rstrip()
+        if s2 != line.rstrip():
+            if not re.sub(r"[\s\-*#>\d.]+", "", s2) or not re.sub(r"[\s\-*#>\d.\[\]]+", "", re.sub(r"\[[^\]]*\]", "", s2)):
+                continue                  # nothing but a list mark, a heading mark or a cite is left
+            line = s2
+        kept.append(line)
+    out = "\n".join(kept).strip()
+    return out if out else (answer or "")
 
 
 def add_list_note(answer, brief):
@@ -788,7 +824,7 @@ def answer_question(searcher, client, model, question, body_type, ctx, next_of, 
         cache_key = answer_cache.make_key(
             mode=mode, question=question, scope=allowed_lectures, passages=[(h.chunk["id"], out["source_texts"].get(f"S{n}", h.chunk["text"])) for n, h in enumerate(result.hits, 1)],
             marks=[(k, mid, obj) for k, mid, sid, obj in marks], body_type=body_type if body_rule_active(call, body_type) else "",
-            options={k: v for k, v in call.items() if k != "history"}, model=model, grader_model=grader_info[0], grader_prompt_version=grader_info[1], system_prompt=sys_text)
+            options={**{k: v for k, v in call.items() if k != "history"}, "answer_prompt": ANSWER_PROMPT_VERSION}, model=model, grader_model=grader_info[0], grader_prompt_version=grader_info[1], system_prompt=sys_text)
         cached = answer_cache.get(cache_key)
     if cached is not None:
         data, usage = cached, {"input_tokens": 0, "output_tokens": 0}

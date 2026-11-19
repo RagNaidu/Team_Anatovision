@@ -223,7 +223,7 @@ def test_fix_then_pass_rewrites_once_and_shows_the_rewrite():
     again = gw.of("answer")[1]["messages"][1]["content"]
     assert "<checker_feedback>" in again and "Remove the claim about the roof" in again
     [f] = flags()                                                    # a rewrite is queued for the professor
-    assert f["reason"] == "regenerated" and "as the notes say" in f["regenerated_answer"] and f["answer"].startswith("The walls are six. ")
+    assert f["reason"] == "rewritten_ok" and "as the notes say" in f["regenerated_answer"] and f["answer"].startswith("The walls are six. ")
     assert f["grader_model"] == GRADER_MODEL and f["answer_model"] == ANSWER_MODEL and f["prompt_version"] == "g1" and f["cited_ids"] == ["n1"]
     assert len(f["grader"]) == 2 and f["grader"][0]["overall"] == "fix"
 
@@ -239,7 +239,7 @@ def test_fix_then_fail_label_mode_shows_the_first_answer_as_not_supported():
     gw = gateway(verdict("fix", claims=BAD_CLAIM), verdict("fail", claims=BAD_CLAIM), answers=[reply(ANSWER), reply(REWRITE)])
     res = ask(gw)
     assert res["status"] == "answered" and res["grade"] == "not_supported" and res["answer_text"].startswith("The walls are six. ")
-    assert len(gw.of("answer")) == 2 and flags()[0]["reason"] == "regenerated"
+    assert len(gw.of("answer")) == 2 and flags()[0]["reason"] == "rewritten_not_fixed"
 
 
 def test_a_fix_is_rewritten_at_most_once():

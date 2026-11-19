@@ -110,7 +110,9 @@ def report_item(n, f):
 def check_item(n, f):
     """A flag the answer grader wrote (type answer_check): the answer, why it was queued, and the full grader JSON. Instructors only."""
     why = {"fix": "an unsupported sentence or a wrong citation", "fail": "most of the answer is not in the cited passages",
-           "unsafe": "out of scope or unsafe", "error": "the grader could not check it", "regenerated": "it was rewritten once and still not a pass"
+           "unsafe": "out of scope or unsafe", "error": "the grader could not check it", "rewritten_ok": "it was not a pass at first; it was rewritten once and the rewrite passed (the student saw the rewrite)",
+           "rewritten_not_fixed": "it was rewritten once and the rewrite is still not a pass",
+           "regenerated": "it was rewritten once (older entry: the outcome was not recorded)"
            }.get(f.get("reason"), f.get("reason") or "")
     note = f"Answer check: {why}. Shown to the student as: {f.get('grade', '')}.\nQuestion: {f.get('question', '')}"
     if f.get("regenerated_answer"):
