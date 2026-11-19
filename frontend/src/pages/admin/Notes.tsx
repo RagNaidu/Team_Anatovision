@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { PublishWindowNote } from "./WindowGuard";
 import { Link, useNavigate } from "react-router-dom";
 import { Search, Upload } from "lucide-react";
 import { api, errorMessage } from "@/lib/api";
@@ -77,6 +78,7 @@ export default function Notes() {
 
   return (
     <AdminFrame title="Notes" sub="Lecture notes and dissection guides: upload, preview, publish, edit and keep every version." wide>
+      <PublishWindowNote className="-mt-2 mb-4 text-[13px] text-muted" />
       <div className="mb-4 flex flex-wrap items-center gap-2">
         <div className="relative min-w-[200px] flex-1 sm:max-w-xs">
           <Search size={15} strokeWidth={1.5} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted" aria-hidden />

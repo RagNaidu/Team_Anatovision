@@ -3,6 +3,7 @@ import Overview from "./Overview";
 import ReviewQueue from "./ReviewQueue";
 import Questions from "./Questions";
 import Access from "./Access";
+import ImportStudents from "./ImportStudents";
 import PreviewPicker from "./PreviewPicker";
 import WebQuizzes from "./WebQuizzes";
 import Notes from "./Notes";
@@ -22,6 +23,7 @@ export default function AdminRoutes() {
       <Route path="questions" element={<Questions />} />
       <Route path="web-quizzes" element={<WebQuizzes />} />
       <Route path="access" element={<Access />} />
+      <Route path="access/import" element={<ImportStudents />} />
       <Route path="preview" element={<PreviewPicker />} />
     </Routes>
   );

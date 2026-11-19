@@ -7,6 +7,9 @@ import { Notice, PageTitle } from "@/components/ui/misc";
 import { ProgressRow } from "@/components/ProgressRow";
 import { QuizFrame, lastBuild, rememberBuild } from "./shared";
 
+/** How often the quiz build is asked about (it takes a minute or more; a slower rhythm keeps the load low). */
+export const QUIZ_POLL_MS = 3000;
+
 export default function QuizBuild() {
   const { jobId = "" } = useParams();
   const navigate = useNavigate();
@@ -30,7 +33,7 @@ export default function QuizBuild() {
           setResult(j.result);
           return;
         }
-        timer = setTimeout(poll, 1500);
+        timer = setTimeout(poll, QUIZ_POLL_MS);
       } catch (e) {
         if (!live) return;
         if (e instanceof ApiError && e.status === 404) { setError("This quiz is no longer being prepared. Start again from the Quiz page."); return; }

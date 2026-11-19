@@ -9,6 +9,12 @@ import { useSpeechInput } from "@/hooks/useSpeechInput";
 import { MicButton, VoiceNote } from "@/components/voice/Voice";
 
 export const MAX_Q = 600;
+const DRAFT_KEY = "av_draft";
+/** A question that was typed when the session ended is kept for the next sign-in (this tab only), then used once. */
+export function saveDraft(text: string) { try { sessionStorage.setItem(DRAFT_KEY, text); } catch { /* storage can be blocked */ } }
+function takeDraft(): string {
+  try { const d = sessionStorage.getItem(DRAFT_KEY) ?? ""; if (d) sessionStorage.removeItem(DRAFT_KEY); return d.slice(0, MAX_Q); } catch { return ""; }
+}
 export interface ComposerHandle { focus: () => void }
 
 interface Props {
@@ -24,7 +30,7 @@ interface Props {
 }
 
 export const Composer = forwardRef<ComposerHandle, Props>(function Composer({ disabled, length, onLength, lectures, selected, onSelected, body, onBody, onSend }, ref) {
-  const [text, setText] = useState("");
+  const [text, setText] = useState(() => takeDraft());
   const ta = useRef<HTMLTextAreaElement>(null);
   useImperativeHandle(ref, () => ({ focus: () => ta.current?.focus() }));
   useLayoutEffect(() => {

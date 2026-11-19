@@ -24,10 +24,10 @@ export function FlagDialog({ messageId, open, onOpenChange }: { messageId: strin
   }
   return (
     <Dialog open={open} onOpenChange={change}>
-      <DialogContent title={sent ? "Thank you" : "Report an error"} description={sent ? undefined : "This goes to your instructor, who decides what is correct."}>
+      <DialogContent title={sent ? "Thank you" : "Report a mistake"} description={sent ? undefined : "This goes to your instructor, who decides what is correct."}>
         {sent ? (
           <>
-            <p className="text-[14px] text-body-2">Your report was sent to Dr. Inglis.</p>
+            <p className="text-[14px] text-body-2">Thank you. Your report was sent to Dr. Inglis.</p>
             <div className="mt-4 flex justify-end"><DialogClose asChild><Button>Close</Button></DialogClose></div>
           </>
         ) : (

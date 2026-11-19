@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { PublishWindowNote, useWindowGuard } from "./WindowGuard";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { ArrowLeft, Check, Loader2 } from "lucide-react";
 import { api, errorMessage } from "@/lib/api";
@@ -49,7 +50,9 @@ function Steps({ job }: { job: NonNullable<NoteDetail["job"]> }) {
   );
 }
 
-function PublishDialog({ doc, open, onOpenChange, onDone }: { doc: NoteDetail; open: boolean; onOpenChange: (o: boolean) => void; onDone: (m: string) => void }) {
+type Guard = <T,>(call: (override: boolean) => Promise<T>) => Promise<T>;
+
+function PublishDialog({ doc, open, onOpenChange, onDone, guard }: { doc: NoteDetail; open: boolean; onOpenChange: (o: boolean) => void; onDone: (m: string) => void; guard: Guard }) {
   const first = doc.live_version === null;
   const [access, setAccess] = useState<"all" | "selected" | "none" | "same">(doc.replaces ? "same" : "none");
   const [students, setStudents] = useState<Student[]>([]);
@@ -60,7 +63,7 @@ function PublishDialog({ doc, open, onOpenChange, onDone }: { doc: NoteDetail; o
   async function go() {
     setBusy(true); setError(null);
     try {
-      const r = await api.notesPublish(doc.id, access, picked);
+      const r = await guard((override) => api.notesPublish(doc.id, access, picked, override));
       onOpenChange(false);
       onDone(`Published version ${r.version}.${first ? ` ${r.granted} student${r.granted === 1 ? " can" : "s can"} open it.` : ""}${r.flags_added ? ` ${r.flags_added} AI flag${r.flags_added === 1 ? "" : "s"} added to the review queue.` : ""}`);
     } catch (e) { setError(errorMessage(e)); } finally { setBusy(false); }
@@ -126,14 +129,14 @@ function ConfirmDialog({ open, onOpenChange, title, description, action, label, 
   );
 }
 
-function Editor({ doc, onSaved }: { doc: NoteDetail; onSaved: (m: string) => void }) {
+function Editor({ doc, onSaved, guard }: { doc: NoteDetail; onSaved: (m: string) => void; guard: Guard }) {
   const [editing, setEditing] = useState<number | null>(null);
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   async function save(i: number) {
     setBusy(true); setError(null);
-    try { const r = await api.notesEdit(doc.id, [{ index: i, text }], ""); setEditing(null); onSaved(`Saved as version ${r.version} and published.${r.fixes_to_recheck ? ` ${r.fixes_to_recheck} verified decision${r.fixes_to_recheck === 1 ? "" : "s"} need a second look.` : ""}`); }
+    try { const r = await guard((override) => api.notesEdit(doc.id, [{ index: i, text }], "", override)); setEditing(null); onSaved(`Saved as version ${r.version} and published.${r.fixes_to_recheck ? ` ${r.fixes_to_recheck} verified decision${r.fixes_to_recheck === 1 ? "" : "s"} need a second look.` : ""}`); }
     catch (e) { setError(errorMessage(e)); } finally { setBusy(false); }
   }
   return (
@@ -166,6 +169,7 @@ export default function NoteDetailPage() {
   const [error, setError] = useState<string | null>(null);
   const [tab, setTab] = useState<Tab>("preview");
   const [msg, setMsg] = useState<string | null>(null);
+  const guard = useWindowGuard();
   const [dlg, setDlg] = useState<"" | "publish" | "discard" | "archive" | "restore" | "purge">("");
   const [versions, setVersions] = useState<NoteVersion[] | null>(null);
   const [audit, setAudit] = useState<NoteAudit[] | null>(null);
@@ -206,6 +210,7 @@ export default function NoteDetailPage() {
 
   return (
     <AdminFrame title={doc.title} wide sub={<span className="inline-flex flex-wrap items-center gap-2"><StatusChip status={doc.status} /> <span>{doc.kind === "guide" ? "Dissection guide" : "Lecture notes"} · {doc.region || "No region"} · version {doc.version}</span></span>}>
+      <PublishWindowNote className="mb-2 text-[13px] text-muted" />
       <Link to="/admin/notes" className="mb-4 inline-flex items-center gap-1 text-[14px] text-accent hover:underline"><ArrowLeft size={14} aria-hidden /> All documents</Link>
       {msg && <Notice className="mb-4" action={<Button size="sm" variant="ghost" onClick={() => setMsg(null)}>Dismiss</Button>}>{msg}</Notice>}
       {error && <ErrorLine message={error} />}
@@ -253,7 +258,7 @@ export default function NoteDetailPage() {
                     <div className="mt-3"><DiffRows diff={doc.diff} /></div>
                   </details>
                 )}
-                {doc.sections.length === 0 ? <Notice>No sections to show.</Notice> : <Editor doc={doc} onSaved={refresh} />}
+                {doc.sections.length === 0 ? <Notice>No sections to show.</Notice> : <Editor doc={doc} onSaved={refresh} guard={guard.run} />}
               </div>
               <aside className="space-y-4 lg:sticky lg:top-0 lg:self-start" aria-label="Mapping and checks">
                 {(waiting || doc.status === "published") && (
@@ -344,16 +349,17 @@ export default function NoteDetailPage() {
         </>
       )}
 
-      <PublishDialog doc={doc} open={dlg === "publish"} onOpenChange={(o) => setDlg(o ? "publish" : "")} onDone={(m) => { setTab("preview"); refresh(m); }} />
+      {guard.dialog}
+      <PublishDialog guard={guard.run} doc={doc} open={dlg === "publish"} onOpenChange={(o) => setDlg(o ? "publish" : "")} onDone={(m) => { setTab("preview"); refresh(m); }} />
       <ConfirmDialog open={dlg === "discard"} onOpenChange={(o) => setDlg(o ? "discard" : "")} title="Discard this?" description="The prepared text is deleted. What is live does not change." label="Discard" danger
         onRun={async () => { await api.notesDiscard(doc.id); if (doc.live_version === null) nav("/admin/notes"); else await refresh("Discarded."); }} />
       <ConfirmDialog open={dlg === "archive"} onOpenChange={(o) => setDlg(o ? "archive" : "")} title={`Archive ${doc.title}?`}
-        description="It is taken out of every answer straight away. You can restore it for 30 days." label="Archive" danger onRun={async () => { const r = await api.notesArchive(doc.id); await refresh(`Archived. You can restore it until ${formatDate(r.restorable_until ?? new Date().toISOString(), { month: "short", day: "numeric" })}.`); }} />
-      <ConfirmDialog open={dlg === "restore"} onOpenChange={(o) => setDlg(o ? "restore" : "")} title={`Restore ${doc.title}?`} description="It becomes available in answers again for the students who had it." label="Restore" onRun={async () => { await api.notesRestore(doc.id); await refresh("Restored."); }} />
+        description="It is taken out of every answer straight away. You can restore it for 30 days." label="Archive" danger onRun={async () => { const r = await guard.run((o) => api.notesArchive(doc.id, o)); await refresh(`Archived. You can restore it until ${formatDate(r.restorable_until ?? new Date().toISOString(), { month: "short", day: "numeric" })}.`); }} />
+      <ConfirmDialog open={dlg === "restore"} onOpenChange={(o) => setDlg(o ? "restore" : "")} title={`Restore ${doc.title}?`} description="It becomes available in answers again for the students who had it." label="Restore" onRun={async () => { await guard.run((o) => api.notesRestore(doc.id, o)); await refresh("Restored."); }} />
       <ConfirmDialog open={dlg === "purge"} onOpenChange={(o) => setDlg(o ? "purge" : "")} title="Delete permanently?" typed={doc.title} label="Purge" action="Delete forever" danger
         description="Every version and the uploaded file are deleted and cannot be brought back. The activity log stays." onRun={async () => { await api.notesPurge(doc.id, doc.title); nav("/admin/notes"); }} />
       <ConfirmDialog open={rollTo !== null} onOpenChange={(o) => !o && setRollTo(null)} title={`Roll back to version ${rollTo}?`} description="Its text becomes a new version and goes live. Nothing is deleted: you can roll forward again." label="Roll back"
-        onRun={async () => { await api.notesRollback(doc.id, rollTo!); setRollTo(null); await refresh(`Rolled back to version ${rollTo}.`); }} />
+        onRun={async () => { await guard.run((o) => api.notesRollback(doc.id, rollTo!, o)); setRollTo(null); await refresh(`Rolled back to version ${rollTo}.`); }} />
     </AdminFrame>
   );
 }

@@ -5,6 +5,7 @@ import { AuthProvider, useAuth } from "@/state/auth";
 import { DataProvider } from "@/state/data";
 import { AppShell } from "@/components/AppShell";
 import Login from "@/pages/Login";
+import ChangePassword from "@/pages/ChangePassword";
 import AskPage from "@/pages/ask/AskPage";
 import { Skeleton } from "@/components/ui/misc";
 
@@ -21,10 +22,11 @@ function Loading() {
 }
 
 function Protected() {
-  const { status, user, preview } = useAuth();
+  const { status, user, preview, mustChange } = useAuth();
   if (status === "loading") return <div className="flex h-dvh items-center justify-center bg-bone"><Loading /></div>;
   if (!user) return <Navigate to="/login" replace />;
   void preview;
+  if (mustChange) return <ChangePassword />;          // a temporary password: nothing else is reachable until it is changed
   return (
     <DataProvider>
       <AppShell />

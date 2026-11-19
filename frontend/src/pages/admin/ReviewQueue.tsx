@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { GraderDetails } from "@/components/GraderDetails";
 import { api, ApiError, errorMessage } from "@/lib/api";
 import type { ReviewItem, ReviewStatus, ReviewType } from "@/lib/types";
 import { useData } from "@/state/data";
@@ -54,12 +55,7 @@ function Detail({ item, onDecided, onClose }: { item: ReviewItem; onDecided: () 
         <h3 className="serif-label mb-1 !font-sans !not-italic !text-[13px]">{report ? "Report" : "The AI's note"}</h3>
         <p className="whitespace-pre-wrap text-[14px] leading-relaxed text-body-2">{item.ai_note}</p>
       </section>
-      {item.grader && (
-        <details className="text-[13px] text-muted">
-          <summary className="cursor-pointer">Grader JSON, models and prompt version</summary>
-          <pre className="mt-2 max-h-80 overflow-auto whitespace-pre-wrap rounded-md bg-surface-2 p-3 text-[12px]">{JSON.stringify(item.grader, null, 2)}</pre>
-        </details>
-      )}
+      {item.grader && <GraderDetails item={item} />}
       {item.sources.length > 0 && (
         <section>
           <h3 className="serif-label mb-1 !font-sans !not-italic !text-[13px]">Sources</h3>

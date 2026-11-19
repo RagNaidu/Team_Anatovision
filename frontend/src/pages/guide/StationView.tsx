@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { GradeBadge } from "@/components/GradeBadge";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, ImageIcon } from "lucide-react";
@@ -254,9 +255,7 @@ export default function StationView({ kind }: { kind: "guide" | "lecture" }) {
                               <p className="serif-label !text-[13px]">{explain.data.label}</p>
                               <p className="mt-1.5 text-[15px] leading-relaxed">{explain.data.text}</p>
                               <p className="mt-2 text-[12px] text-muted">From: {explain.data.sources.map((s) => `${s.title}, ${s.subtitle}`).join(" · ")}</p>
-                              {explain.data.grade && explain.data.grade !== "off" && explain.data.grade_note && (
-                                <p className="mt-1 text-[12px] text-muted" data-grade={explain.data.grade}>{explain.data.grade_note}</p>
-                              )}
+                              <GradeBadge grade={explain.data.grade} className="mt-1" size={12} />
                             </aside>
                           )}
                         </div>

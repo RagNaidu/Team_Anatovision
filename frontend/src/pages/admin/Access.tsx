@@ -1,13 +1,55 @@
 import { useEffect, useState } from "react";
-import { Lock } from "lucide-react";
+import { Link } from "react-router-dom";
+import { KeyRound, Lock } from "lucide-react";
 import { api, errorMessage } from "@/lib/api";
 import type { Student } from "@/lib/types";
 import { useData } from "@/state/data";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Notice, Skeleton } from "@/components/ui/misc";
+import { Dialog, DialogClose, DialogContent } from "@/components/ui/dialog";
+import { PASSWORD_FILE_WARNING } from "@/lib/roster";
 import { cn } from "@/lib/utils";
 import { AdminFrame, ErrorLine } from "./shared";
+
+/** "Reset password": asks first, then shows the new temporary password ONCE (only in this dialog; closing it forgets it). */
+function ResetPassword({ student }: { student: Student }) {
+  const [open, setOpen] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [temp, setTemp] = useState<string | null>(null);
+  async function go() {
+    setBusy(true); setError(null);
+    try { setTemp((await api.adminResetPassword(student.id)).temporary_password); } catch (e) { setError(errorMessage(e)); } finally { setBusy(false); }
+  }
+  function change(o: boolean) { setOpen(o); if (!o) { setTemp(null); setError(null); } }
+  return (
+    <>
+      <Button size="sm" variant="outline" onClick={() => setOpen(true)}><KeyRound size={14} strokeWidth={1.5} aria-hidden /> Reset password</Button>
+      <Dialog open={open} onOpenChange={change}>
+        <DialogContent title={temp ? "Temporary password" : `Reset ${student.name}'s password?`}
+          description={temp ? undefined : "They are signed out everywhere and must choose a new password the next time they sign in."}>
+          {temp ? (
+            <div data-testid="temp-password-dialog">
+              <p role="alert" className="text-[14px] font-medium text-accent">{PASSWORD_FILE_WARNING.replace("file", "password")}</p>
+              <p className="mt-3 select-all rounded-md border border-line-strong bg-bone px-3 py-2 font-mono text-[16px]" data-testid="temp-password">{temp}</p>
+              <p className="mt-2 text-[13px] text-muted">Give it to {student.name} ({student.username}). It cannot be shown again.</p>
+              <div className="mt-4 flex justify-end"><DialogClose asChild><Button>Done</Button></DialogClose></div>
+            </div>
+          ) : (
+            <>
+              {error && <p role="alert" className="mb-2 text-[13px] text-accent">{error}</p>}
+              <div className="mt-2 flex justify-end gap-2">
+                <DialogClose asChild><Button variant="outline">Cancel</Button></DialogClose>
+                <Button onClick={() => void go()} disabled={busy}>{busy ? "Resetting…" : "Reset password"}</Button>
+              </div>
+            </>
+          )}
+        </DialogContent>
+      </Dialog>
+    </>
+  );
+}
 
 export default function Access() {
   const { scope, scopeError } = useData();
@@ -46,6 +88,7 @@ export default function Access() {
 
   return (
     <AdminFrame title="Access" sub="Choose which lectures and dissection guides each student can open." wide>
+      <p className="-mt-2 mb-4 text-[14px]"><Link to="/admin/access/import" className="text-accent underline underline-offset-2">Import students from a class list</Link></p>
       {error || scopeError ? <ErrorLine message={(error ?? scopeError)!} retry={() => setTries((t) => t + 1)} /> : !students || !scope ? (
         <div className="grid gap-6 md:grid-cols-[240px_1fr]"><Skeleton className="h-40 !rounded-xl" /><Skeleton className="h-64 !rounded-xl" /></div>
       ) : students.length === 0 ? <Notice>There are no students yet.</Notice> : (
@@ -65,7 +108,10 @@ export default function Access() {
             <section className="rounded-xl border border-line bg-surface p-5" aria-label={`Access for ${student.name}`}>
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="font-serif text-[22px] font-semibold">{student.name}</h2>
-                <Button size="sm" variant="outline" onClick={() => { setLectures(allL); setGuides(allG); setSaved(null); }}>Grant all</Button>
+                <div className="flex gap-2">
+                  <ResetPassword student={student} />
+                  <Button size="sm" variant="outline" onClick={() => { setLectures(allL); setGuides(allG); setSaved(null); }}>Grant all</Button>
+                </div>
               </div>
               <fieldset className="mt-4">
                 <legend className="mb-1.5 text-[14px] font-medium text-body-2">Lectures</legend>

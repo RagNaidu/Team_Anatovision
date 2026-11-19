@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Check, Copy, Flag, Info, RotateCcw } from "lucide-react";
+import { Check, Copy, Info, RotateCcw } from "lucide-react";
 import type { Message } from "@/lib/types";
 import type { StageView } from "@/hooks/useAskProgress";
 import { AnswerMarkdown } from "./AnswerMarkdown";
 import { SourcesRow } from "./SourcesRow";
-import { FlagDialog } from "./FlagDialog";
+import { AnswerFeedback } from "./AnswerFeedback";
+import { GradeBadge } from "@/components/GradeBadge";
 import { ChatImages } from "@/components/guide/ChatImages";
 import { ProgressRow } from "@/components/ProgressRow";
 import { Button } from "@/components/ui/button";
@@ -27,7 +28,6 @@ export function AssistantMessage({
   onOpenSource: (messageId: string, n: number) => void; onRetry?: () => void;
 }) {
   const [copied, setCopied] = useState(false);
-  const [flagOpen, setFlagOpen] = useState(false);
   const calm = message.kind === "not_covered" || message.kind === "refused";
   const isError = message.kind === "error";
   const cur = (n: number) => onOpenSource(message.id, n);
@@ -58,18 +58,13 @@ export function AssistantMessage({
           {message.footer.access_note && <p>{message.footer.access_note}</p>}
         </div>
       )}
-      {!calm && !isError && message.grade && message.grade !== "off" && message.grade_note && (
-        <p className={"mt-3 text-[13px] " + (message.grade === "checked" ? "text-muted" : "text-body-2")} data-grade={message.grade}>{message.grade_note}</p>
-      )}
+      {!calm && !isError && <GradeBadge grade={message.grade} className="mt-3" />}
       {!calm && !isError && (
         <div className="mt-2 flex items-center gap-1 text-[13px] text-muted">
           <button type="button" onClick={() => void copy()} className="-ml-2 inline-flex items-center gap-1.5 rounded-md px-2 py-1 hover:bg-surface-2 hover:text-body-2">
             {copied ? <Check size={14} strokeWidth={1.75} /> : <Copy size={14} strokeWidth={1.5} />} {copied ? "Copied" : "Copy"}
           </button>
-          <button type="button" onClick={() => setFlagOpen(true)} className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 hover:bg-surface-2 hover:text-body-2">
-            <Flag size={14} strokeWidth={1.5} /> Flag
-          </button>
-          <FlagDialog messageId={message.id} open={flagOpen} onOpenChange={setFlagOpen} />
+          <AnswerFeedback messageId={message.id} initial={message.feedback ?? null} />
         </div>
       )}
     </motion.article>

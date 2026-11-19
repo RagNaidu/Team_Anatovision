@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowDown } from "lucide-react";
 import { api, errorMessage } from "@/lib/api";
+import { describe, type ErrorKind } from "@/lib/apiError";
 import type { AnswerLength, Message } from "@/lib/types";
 import { useData } from "@/state/data";
 import { useAuth } from "@/state/auth";
@@ -12,7 +13,7 @@ import { useAskProgress, type StageView } from "@/hooks/useAskProgress";
 import { ProgressRow } from "@/components/ProgressRow";
 import { Skeleton, Notice } from "@/components/ui/misc";
 import { Button } from "@/components/ui/button";
-import { Composer, type ComposerHandle } from "./Composer";
+import { Composer, saveDraft, type ComposerHandle } from "./Composer";
 import { AssistantMessage, UserMessage } from "./MessageItem";
 import { SourcePanelHost } from "./SourcePanel";
 
@@ -28,17 +29,32 @@ const EXAMPLES = [
 
 type Item =
   | { type: "msg"; msg: Message; fresh?: boolean; stages?: StageView[]; local?: boolean }
-  | { type: "pending"; id: string; requestId: string }
-  | { type: "failed"; id: string; question: string; error: string };
+  | { type: "pending"; id: string; requestId: string; note?: string }
+  | { type: "failed"; id: string; question: string; error: string; ref?: string | null; kind?: ErrorKind };
 
 function newRequestId(): string {
   try { return crypto.randomUUID(); } catch { return `r${Date.now()}${Math.random().toString(36).slice(2, 8)}`; }
 }
 
-function Pending({ requestId, onStages }: { requestId: string; onStages: (id: string, s: StageView[]) => void }) {
+/** After this long without an answer the screen says so (the request keeps running; nothing is cancelled). */
+export const SLOW_AFTER_MS = 30000;
+
+function Pending({ requestId, note, onStages }: { requestId: string; note?: string; onStages: (id: string, s: StageView[]) => void }) {
   const { available, stages } = useAskProgress(requestId, true);
+  const [slow, setSlow] = useState(false);
   useEffect(() => { onStages(requestId, stages); }, [stages, requestId, onStages]);
-  return <ProgressRow phase="waiting" stages={available ? stages : undefined} />;
+  useEffect(() => { const t = setTimeout(() => setSlow(true), SLOW_AFTER_MS); return () => clearTimeout(t); }, [requestId]);
+  return (
+    <div>
+      <ProgressRow phase="waiting" stages={available ? stages : undefined} />
+      {note ? <p role="status" className="text-[13px] text-muted" data-testid="busy-note">{note}</p>
+        : slow ? <p role="status" className="text-[13px] text-muted" data-testid="slow-note">This is taking longer than usual...</p> : null}
+    </div>
+  );
+}
+
+function ErrorRef({ id }: { id?: string | null }) {
+  return id ? <p className="mt-1 text-[12px] text-muted" data-testid="error-ref">ref: {id}</p> : null;
 }
 
 export default function AskPage() {
@@ -103,7 +119,9 @@ export default function AskPage() {
         navigate(`/ask/${id}`, { replace: true });
       }
     } catch (e) {
-      setItems((is) => [...is, { type: "failed", id: requestId, question, error: errorMessage(e) }]);
+      const d = describe(e);
+      if (d.kind === "session") saveDraft(question);
+      setItems((is) => [...is, { type: "failed", id: requestId, question, error: d.message, ref: d.ref, kind: d.kind }]);
       return;
     }
     const chat = id;
@@ -119,7 +137,8 @@ export default function AskPage() {
         chat_id: chat, question, length: opts?.length ?? length,
         ...(selected.length ? { lecture_ids: selected } : {}),
         ...(body ? { body_type: bodyTypeString(body) } : {}),
-      }, requestId);
+      }, requestId, (s) => setItems((is) => is.map((i) => (i.type === "pending" && i.id === requestId
+        ? { ...i, note: `Lots of students are asking right now. Trying again in ${s} second${s === 1 ? "" : "s"}...` } : i))));
       const seen = stagesRef.current.get(requestId) ?? [];
       const known = seen.reduce((t, s) => t + (s.seconds ?? 0), 0);
       const stages = seen.map((s, i): StageView => ({ ...s, state: "done", seconds: s.seconds ?? (i === seen.length - 1 ? Math.max(0, Math.round((a.timing_ms / 1000 - known) * 10) / 10) : null) }));
@@ -128,7 +147,9 @@ export default function AskPage() {
       void refreshChats();
     } catch (e) {
       stagesRef.current.delete(requestId);
-      setItems((is) => is.map((i) => (i.type === "pending" && i.id === requestId ? { type: "failed", id: requestId, question, error: errorMessage(e) } : i)));
+      const d = describe(e);
+      if (d.kind === "session") saveDraft(question);        // the session ended: the question comes back in the box after the next sign-in
+      setItems((is) => is.map((i) => (i.type === "pending" && i.id === requestId ? { type: "failed", id: requestId, question, error: d.message, ref: d.ref, kind: d.kind } : i)));
     }
   }, [chatId, navigate, length, selected, body, toBottom, refreshChats]);
 
@@ -191,11 +212,14 @@ export default function AskPage() {
                       );
                     }
                     if (it.type === "pending") {
-                      return <motion.div key={it.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.2 }} className={ASSISTANT_SHIFT}><Pending requestId={it.requestId} onStages={onStages} /></motion.div>;
+                      return <motion.div key={it.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.2 }} className={ASSISTANT_SHIFT}><Pending requestId={it.requestId} note={it.note} onStages={onStages} /></motion.div>;
                     }
                     return (
                       <motion.div key={it.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>
-                        <Notice tone="error" action={<Button size="sm" variant="outline" onClick={() => void send(it.question, { retryOf: it.id })}>Try again</Button>}>{it.error}</Notice>
+                        <Notice tone="error" action={<Button size="sm" variant="outline" onClick={() => void send(it.question, { retryOf: it.id })}>{it.kind === "busy" ? "Retry" : "Try again"}</Button>}>
+                          <span data-error-kind={it.kind}>{it.error}</span>
+                          <ErrorRef id={it.ref} />
+                        </Notice>
                       </motion.div>
                     );
                   })}

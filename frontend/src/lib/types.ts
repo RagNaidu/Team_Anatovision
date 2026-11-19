@@ -40,6 +40,8 @@ export interface Message {
   /** the second-model check of this answer: "checked" | "not_supported" | "unverified" | "off" (absent in older stored answers = off) */
   grade?: "checked" | "not_supported" | "unverified" | "off";
   grade_note?: string;
+  /** this student's thumb on the answer (chat history only) */
+  feedback?: "up" | "down" | null;
   /** slide image cards of the guide steps this answer used (only guides the student may open) */
   images?: SlideImage[];
 }
@@ -148,6 +150,9 @@ export interface AdminStats {
   web_answers_7d: number;
   review_counts: { confirmed_factual: number; doubtful: number; wording: number; typo: number; start_here: number };
   bank_counts?: BankCounts | null;
+  /** thumbs on answers: last 7 days and all time (additive) */
+  feedback_7d?: { up: number; down: number } | null;
+  feedback_total?: { up: number; down: number } | null;
 }
 export interface ReviewItem {
   id: string;
@@ -173,6 +178,9 @@ export interface QuestionRow {
   message: Message | null;
 }
 export interface QuestionPage { items: QuestionRow[]; total: number }
+/** POST /api/admin/students/import: what WOULD be created (nothing is created yet) */
+export interface ImportRow { row: number; username: string; name: string; lectures: string[]; problems: string[] }
+export interface ImportPreview { import_id: string; total: number; valid: number; invalid: number; rows: ImportRow[] }
 export interface Student { id: string; name: string; username: string; lecture_ids: string[]; guide_ids: string[] }
 
 /** GET /api/ask/status/{request_id}: only the stage word; 404 until the POST registered the id (treat as "searching"). */

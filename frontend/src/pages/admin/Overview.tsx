@@ -37,6 +37,18 @@ export default function Overview() {
               </div>
             ))}
           </dl>
+          <section className="mt-8 rounded-xl border border-line bg-surface p-5" aria-label="Answer feedback">
+            <h2 className="font-serif text-[20px] font-semibold">Answer feedback</h2>
+            <p className="serif-label mb-3">Thumbs students gave to answers.</p>
+            <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4" data-testid="thumb-counts">
+              {([["Helped, last 7 days", s?.feedback_7d?.up], ["Did not help, last 7 days", s?.feedback_7d?.down], ["Helped, all time", s?.feedback_total?.up], ["Did not help, all time", s?.feedback_total?.down]] as const).map(([label, v]) => (
+                <div key={label} className="rounded-lg border border-line bg-surface-2 p-3">
+                  <dt className="text-[13px] text-muted">{label}</dt>
+                  <dd className="mt-1 font-serif text-[28px] font-semibold leading-none">{s ? (v ?? "–") : <Skeleton className="h-7 w-10" />}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
           <section className="mt-8 rounded-xl border border-line bg-surface p-5" aria-label="Question bank">
             <div className="flex items-baseline justify-between"><h2 className="font-serif text-[20px] font-semibold">Question bank</h2><Link to="/admin/bank" className="text-[14px] text-accent hover:underline">Open the bank</Link></div>
             <p className="serif-label mb-3">{s?.bank_counts ? `${s.bank_counts.total} question${s.bank_counts.total === 1 ? "" : "s"}` : "Your questions and the AI questions students' quizzes produce."}</p>

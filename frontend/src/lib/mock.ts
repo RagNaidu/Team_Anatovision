@@ -269,6 +269,49 @@ export async function askStatus(requestId: string): Promise<AskStatus | null> {
   if (frac >= 1) return { stage: "done" };
   return { stage: STAGES[Math.min(3, Math.floor(frac * 4))] };
 }
+const THUMBS = new Map<string, "up" | "down">();
+export async function feedbackMessage(id: string, value: "up" | "down" | "none"): Promise<{ ok: true }> {
+  await sleep(200);
+  studentSession();
+  if (value === "none") THUMBS.delete(id); else THUMBS.set(id, value);
+  return { ok: true };
+}
+export async function changePassword(current: string, next: string): Promise<{ ok: true }> {
+  await sleep(300);
+  if (next.length < 10) throw new ApiError("The new password needs at least 10 characters.", 422);
+  if (next === current) throw new ApiError("The new password must be different from the current one.", 422);
+  return { ok: true };
+}
+export async function meta(): Promise<import("./meta").Meta> {
+  await sleep(100);
+  return { ask_status: true, version: "1.0", grader_mode: "label", publish_window: { window: "18:00-07:00", tz: "America/New_York", open: true },
+    chat_retention_days: 90, question_log_retention_days: 90, web_fallback: false,
+    voice_note: "Voice input uses your browser's own speech service (Chrome, Edge or Safari). Your browser's maker may process the audio; AnatoVision never receives or stores it, only the text you choose to send." };
+}
+export async function adminImportPreview(file: File): Promise<import("./types").ImportPreview> {
+  await delay();
+  instructorSession();
+  const lines = (await file.text()).split(/\r?\n/).filter((l) => l.trim());
+  const rows = lines.slice(1).map((l, i) => {
+    const [username = "", name = "", lectures = ""] = l.split(",").map((x) => x.trim());
+    const problems = username ? (/^[A-Za-z0-9_.-]+$/.test(username) ? [] : ["The username may use letters, digits, - _ and . only."]) : ["The username is empty."];
+    return { row: i + 2, username, name, lectures: lectures ? lectures.split(";").map((x) => x.trim()) : [], problems };
+  });
+  const invalid = rows.filter((r) => r.problems.length).length;
+  return { import_id: "mock-import", total: rows.length, valid: rows.length - invalid, invalid, rows };
+}
+export async function adminImportConfirm(_id: string): Promise<string> {
+  await delay();
+  instructorSession();
+  return "username,temporary_password\nmock.student,Temp-Pass-1234\n";
+}
+export async function adminResetPassword(id: string): Promise<{ username: string; temporary_password: string }> {
+  await delay();
+  instructorSession();
+  const s = STUDENTS.find((x) => x.id === id);
+  if (!s) throw new ApiError("That student was not found.", 404);
+  return { username: s.username, temporary_password: "Temp-Pass-5678" };
+}
 export async function flagMessage(_id: string, reason: string, _comment?: string): Promise<{ ok: true }> {
   await sleep(300);
   studentSession();
@@ -676,7 +719,7 @@ const REVIEW: ReviewItem[] = [
 export async function adminStats(): Promise<AdminStats> {
   await delay();
   instructorSession();
-  return { questions_7d: 84, flagged_open: 5, web_answers_7d: 11, review_counts: { confirmed_factual: 90, doubtful: 32, wording: 442, typo: 169, start_here: 14 }, bank_counts: bankCountsNow() };
+  return { questions_7d: 84, flagged_open: 5, web_answers_7d: 11, review_counts: { confirmed_factual: 90, doubtful: 32, wording: 442, typo: 169, start_here: 14 }, bank_counts: bankCountsNow(), feedback_7d: { up: 23, down: 4 }, feedback_total: { up: 61, down: 9 } };
 }
 export async function adminReview(q: { type?: string; status?: string; lecture?: string; page?: number }): Promise<ReviewPage> {
   await delay();
@@ -850,7 +893,7 @@ export async function notesDiscard(id: string): Promise<{ ok: true }> {
   if (d.row.status === "published" && d.pending) { d.versions.shift(); d.pending = false; d.row.note = ""; } else NDOCS.splice(NDOCS.indexOf(d), 1);
   return { ok: true };
 }
-export async function notesEdit(id: string, edits: { index: number; text: string }[], note: string): Promise<NoteChange> {
+export async function notesEdit(id: string, edits: { index: number; text: string }[], note: string, _override = false): Promise<NoteChange> {
   await sleep(1200); instructorSession(); const d = ndoc(id);
   edits.forEach((e) => { d.sections[e.index].text = e.text; });
   d.row.version += 1; d.versions.forEach((v) => { v.status = "superseded"; }); d.versions.unshift({ version: d.row.version, status: "live", created_at: new Date().toISOString(), note: note || "edited in the browser", text: JSON.stringify(d.sections) });
@@ -865,18 +908,18 @@ export async function notesVersionDiff(id: string, version: number): Promise<Not
   await delay(); instructorSession(); ndoc(id);
   return { against: `version ${version - 1}`, counts: { unchanged: 1, edited: 1, rewritten: 0, added: 0, removed: 0 }, rows: [{ status: "edited", path: "Overview › Nerves", old: "The nerve runs deep to the muscle.", new: "The nerve runs deep to the muscle and supplies the skin of the region." }] };
 }
-export async function notesRollback(id: string, version: number): Promise<NoteChange> {
+export async function notesRollback(id: string, version: number, _override = false): Promise<NoteChange> {
   await sleep(1200); instructorSession(); const d = ndoc(id);
   d.row.version += 1; d.versions.forEach((v) => { v.status = "superseded"; }); d.versions.unshift({ version: d.row.version, status: "live", created_at: new Date().toISOString(), note: `rolled back to version ${version}` });
   nlog(d, "rolled back", `to version ${version}`);
   return { doc_id: id, version: d.row.version, granted: 0, flags_added: 0, fixes_to_recheck: 0, progress_moved: 0, restorable_until: null };
 }
-export async function notesArchive(id: string): Promise<NoteChange> {
+export async function notesArchive(id: string, _override = false): Promise<NoteChange> {
   await sleep(1000); instructorSession(); const d = ndoc(id);
   d.row.status = "archived"; d.archived_at = new Date().toISOString(); d.row.access_count = 0; nlog(d, "archived");
   return { doc_id: id, version: null, granted: 0, flags_added: 0, fixes_to_recheck: 0, progress_moved: 0, restorable_until: new Date(Date.now() + 30 * 864e5).toISOString() };
 }
-export async function notesRestore(id: string): Promise<NoteChange> {
+export async function notesRestore(id: string, _override = false): Promise<NoteChange> {
   await sleep(1000); instructorSession(); const d = ndoc(id);
   d.row.status = "published"; d.archived_at = undefined; nlog(d, "restored");
   return { doc_id: id, version: d.row.version, granted: 0, flags_added: 0, fixes_to_recheck: 0, progress_moved: 0, restorable_until: null };

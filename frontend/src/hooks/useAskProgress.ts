@@ -10,6 +10,9 @@ export const STAGE_LABELS: Record<string, string> = {
 };
 const ORDER = ["searching", "reading", "writing", "checking", "verifying"];
 
+/** How often the stage is asked for (the server is shared by about 100 students: not faster than this). */
+export const POLL_MS = 1500;
+
 export interface StageView { key: string; label: string; state: "done" | "current"; seconds: number | null }
 
 /**
@@ -58,7 +61,7 @@ export function useAskProgress(requestId: string | null, active: boolean) {
       });
       setAvailable(true);
       setStages(views);
-      if (!done) timer = setTimeout(tick, 700);
+      if (!done) timer = setTimeout(tick, POLL_MS);
     };
     timer = setTimeout(tick, 350);
     return () => { live = false; clearTimeout(timer); };

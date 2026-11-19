@@ -1,25 +1,19 @@
 // The ONLY place that talks to the backend. One typed function per endpoint of docs/api_contract.md.
 // VITE_USE_MOCK !== "false" (the default) -> realistic mock data from ./mock with a 600 to 1,200 ms delay.
 // VITE_USE_MOCK === "false"               -> fetch(`${VITE_API_URL ?? ""}/api/...`, { credentials: "include" }).
-import { messageFromBody } from "./apiBody";
+import { ApiError, classify, networkError, timeoutError, timeoutFor } from "./apiError";
 import { JobFailed, waitForJob } from "./jobs";
+import { withBusyRetryOnce } from "./apiError";
 import type {
   AdminStats, AskBody, AskStatus, BodyTip, GuideBodyType, ChatDetail, ChatSummary, GuideHistoryItem, GuideSummary, Me, Message, OpenQuiz, QuestionPage, QuizBuildBody, QuizHistoryItem,
-  BankDetail, BankData, BankFilters, BankImportPreview, BankImportResult, BankList, AnnGuide, Explanation, Mark, MarkKind, NoteAudit, NoteChange, NoteDetail, NoteDiff, NoteFilters, NoteList, NoteVersion, QuizJob, QuizLatest, QuizResults, ReviewPage, Scope, Station, StationCheck, Student, User, WebQuizPage,
+  BankDetail, BankData, BankFilters, BankImportPreview, BankImportResult, BankList, AnnGuide, Explanation, Mark, MarkKind, NoteAudit, NoteChange, NoteDetail, NoteDiff, NoteFilters, NoteList, NoteVersion, QuizJob, QuizLatest, QuizResults, ImportPreview, ReviewPage, Scope, Station, StationCheck, Student, User, WebQuizPage,
 } from "./types";
-import { askStatusOffered } from "./meta";
+import { askStatusOffered, parseMeta, type Meta } from "./meta";
 
 export const USE_MOCK: boolean = String(import.meta.env.VITE_USE_MOCK ?? "true") !== "false";
 const BASE: string = String(import.meta.env.VITE_API_URL ?? "").replace(/\/$/, "");
 
-export class ApiError extends Error {
-  status: number;
-  constructor(message: string, status: number) {
-    super(message);
-    this.name = "ApiError";
-    this.status = status;
-  }
-}
+export { ApiError };
 
 /** Text fit for a person. Never a raw status code or a stack trace. */
 export function errorMessage(e: unknown, fallback = "Something went wrong. Please try again."): string {
@@ -28,7 +22,6 @@ export function errorMessage(e: unknown, fallback = "Something went wrong. Pleas
   return fallback;
 }
 
-const NETWORK_MESSAGE = "Can't reach the server. Check your connection and try again.";
 const GENERIC_BY_STATUS: Record<number, string> = {
   400: "That request wasn't valid.",
   401: "Please sign in again.",
@@ -49,27 +42,37 @@ function qs(q?: Query): string {
   return s ? `?${s}` : "";
 }
 
-async function http<T>(method: string, path: string, body?: unknown, extra?: { headers?: Record<string, string> }): Promise<T> {
+async function http<T>(method: string, path: string, body?: unknown, extra?: { headers?: Record<string, string>; text?: boolean }): Promise<T> {
   let res: Response;
+  const ctl = new AbortController();
+  const limit = timeoutFor(path, body instanceof FormData, import.meta.env as Record<string, string | undefined>);
+  const timer = setTimeout(() => ctl.abort(), limit);
   try {
     res = await fetch(`${BASE}/api${path}`, {
       method,
       credentials: "include",
-      headers: { ...(body !== undefined && !(body instanceof FormData) ? { "Content-Type": "application/json" } : {}), Accept: "application/json", ...(extra?.headers ?? {}) },
+      signal: ctl.signal,
+      headers: { ...(body !== undefined && !(body instanceof FormData) ? { "Content-Type": "application/json" } : {}), Accept: extra?.text ? "text/csv, application/json" : "application/json", ...(extra?.headers ?? {}) },
       body: body === undefined ? undefined : body instanceof FormData ? body : JSON.stringify(body),
     });
   } catch {
-    throw new ApiError(NETWORK_MESSAGE, 0);
+    clearTimeout(timer);
+    throw ctl.signal.aborted ? timeoutError() : networkError();
   }
   let data: unknown = null;
-  const text = await res.text();
+  let text = "";
+  try { text = await res.text(); } catch { clearTimeout(timer); throw ctl.signal.aborted ? timeoutError() : networkError(); }
+  clearTimeout(timer);
+  if (res.ok && extra?.text) return text as T;
   if (text) {
     try { data = JSON.parse(text); } catch { data = null; }
   }
   if (!res.ok) {
-    const msg = messageFromBody(data);
-    if (res.status === 401 && !path.startsWith("/auth/login") && !path.startsWith("/auth/me")) window.dispatchEvent(new Event("av:unauthorized"));
-    throw new ApiError(msg || GENERIC_BY_STATUS[res.status] || "Something went wrong. Please try again.", res.status);
+    const err = classify(res.status, data, { retryAfter: res.headers.get("Retry-After"), requestId: res.headers.get("X-Request-ID") }, path);
+    if (err.kind === "session") window.dispatchEvent(new Event("av:unauthorized"));
+    if (err.kind === "password_change") window.dispatchEvent(new Event("av:password-change"));
+    if (!err.message) err.message = GENERIC_BY_STATUS[res.status] || "Something went wrong. Please try again.";
+    throw err;
   }
   return data as T;
 }
@@ -97,6 +100,13 @@ export const api = {
     USE_MOCK ? mock().then((m) => m.login(username, password)) : http("POST", "/auth/login", { username, password }),
   logout: (): Promise<{ ok: true }> => (USE_MOCK ? mock().then((m) => m.logout()) : http("POST", "/auth/logout")),
   me: (): Promise<Me> => (USE_MOCK ? mock().then((m) => m.me()) : http("GET", "/auth/me")),
+  changePassword: (current: string, next: string): Promise<{ ok: true }> =>
+    USE_MOCK ? mock().then((m) => m.changePassword(current, next)) : http("POST", "/auth/change-password", { current_password: current, new_password: next }),
+  /** GET /api/meta, parsed: what the backend offers (publish window, retention days, web fallback, voice note). null if it cannot be read. */
+  meta: async (): Promise<Meta | null> => {
+    if (USE_MOCK) return mock().then((m) => m.meta());
+    try { return parseMeta(await http<unknown>("GET", "/meta")); } catch { return null; }
+  },
 
   // ---- Scope
   scope: (): Promise<Scope> => (USE_MOCK ? mock().then((m) => m.scope()) : http("GET", "/scope")),
@@ -111,13 +121,18 @@ export const api = {
     USE_MOCK ? mock().then((m) => m.deleteChat(id)) : http("DELETE", `/chats/${encodeURIComponent(id)}`),
 
   // ---- Ask
-  ask: (body: AskBody, requestId?: string): Promise<Message> =>
-    USE_MOCK ? mock().then((m) => m.ask(body, requestId)) : http("POST", "/ask", requestId ? { ...body, request_id: requestId } : body),
+  /** A 503 busy is retried ONCE after Retry-After (onBusyWait tells the screen how long); the second failure is thrown so the screen can show a Retry button. */
+  ask: (body: AskBody, requestId?: string, onBusyWait?: (seconds: number) => void): Promise<Message> =>
+    USE_MOCK ? mock().then((m) => m.ask(body, requestId))
+      : withBusyRetryOnce(() => http<Message>("POST", "/ask", requestId ? { ...body, request_id: requestId } : body), { onWait: onBusyWait }),
   askStatus: async (requestId: string): Promise<AskStatus | null> => {
     if (USE_MOCK) return mock().then((m) => m.askStatus(requestId));
     if (!(await askStatusAvailable())) return null;
     try { return await http<AskStatus>("GET", `/ask/status/${encodeURIComponent(requestId)}`); } catch { return null; }
   },
+  /** A thumb on one of the student's own answers: "up" | "down", or "none" to take it back. */
+  feedbackMessage: (id: string, value: "up" | "down" | "none"): Promise<{ ok: true }> =>
+    USE_MOCK ? mock().then((m) => m.feedbackMessage(id, value)) : http("POST", `/messages/${encodeURIComponent(id)}/feedback`, { value }),
   flagMessage: (id: string, reason: string, comment?: string): Promise<{ ok: true }> =>
     USE_MOCK ? mock().then((m) => m.flagMessage(id, reason, comment)) : http("POST", `/messages/${encodeURIComponent(id)}/flag`, { reason, ...(comment ? { comment } : {}) }),
 
@@ -168,6 +183,18 @@ export const api = {
   adminStudents: (): Promise<Student[]> => (USE_MOCK ? mock().then((m) => m.adminStudents()) : http("GET", "/admin/students")),
   adminSetAccess: (id: string, lectureIds: string[], guideIds: string[]): Promise<{ ok: true }> =>
     USE_MOCK ? mock().then((m) => m.adminSetAccess(id, lectureIds, guideIds)) : http("PUT", `/admin/students/${encodeURIComponent(id)}/access`, { lecture_ids: lectureIds, guide_ids: guideIds }),
+  // ---- Class list import and password reset (instructor only). The temporary passwords come back ONCE, so they are never kept by this module.
+  adminImportPreview: (file: File): Promise<ImportPreview> => {
+    if (USE_MOCK) return mock().then((m) => m.adminImportPreview(file));
+    const f = new FormData();
+    f.append("file", file);
+    return http("POST", "/admin/students/import", f);
+  },
+  /** -> the text/csv the server sends: `username,temporary_password`. Shown once; the caller hands it to the browser's download and drops it. */
+  adminImportConfirm: (importId: string): Promise<string> =>
+    USE_MOCK ? mock().then((m) => m.adminImportConfirm(importId)) : http<string>("POST", "/admin/students/import/confirm", { import_id: importId }, { text: true }),
+  adminResetPassword: (id: string): Promise<{ username: string; temporary_password: string }> =>
+    USE_MOCK ? mock().then((m) => m.adminResetPassword(id)) : http("POST", `/admin/students/${encodeURIComponent(id)}/reset-password`),
   adminPreview: (profile: string): Promise<{ ok: true }> => (USE_MOCK ? mock().then((m) => m.adminPreview(profile)) : http("POST", "/admin/preview", { profile })),
   adminPreviewExit: (): Promise<{ ok: true }> => (USE_MOCK ? mock().then((m) => m.adminPreviewExit()) : http("POST", "/admin/preview/exit")),
 
@@ -202,15 +229,15 @@ export const api = {
     }
   },
   notesDiscard: (id: string): Promise<{ ok: true }> => (USE_MOCK ? mock().then((m) => m.notesDiscard(id)) : http("POST", `/admin/notes/${encodeURIComponent(id)}/discard`)),
-  notesEdit: (id: string, edits: { index: number; text: string }[], note: string): Promise<NoteChange> =>
-    USE_MOCK ? mock().then((m) => m.notesEdit(id, edits, note)) : http("PUT", `/admin/notes/${encodeURIComponent(id)}/sections`, { edits, note }),
+  notesEdit: (id: string, edits: { index: number; text: string }[], note: string, override = false): Promise<NoteChange> =>
+    USE_MOCK ? mock().then((m) => m.notesEdit(id, edits, note, override)) : http("PUT", `/admin/notes/${encodeURIComponent(id)}/sections`, { edits, note, ...(override ? { override: true } : {}) }),
   notesVersions: (id: string): Promise<NoteVersion[]> => (USE_MOCK ? mock().then((m) => m.notesVersions(id)) : http("GET", `/admin/notes/${encodeURIComponent(id)}/versions`)),
   notesVersionDiff: (id: string, version: number): Promise<NoteDiff> =>
     USE_MOCK ? mock().then((m) => m.notesVersionDiff(id, version)) : http("GET", `/admin/notes/${encodeURIComponent(id)}/versions/${version}/diff`),
-  notesRollback: (id: string, version: number): Promise<NoteChange> =>
-    USE_MOCK ? mock().then((m) => m.notesRollback(id, version)) : http("POST", `/admin/notes/${encodeURIComponent(id)}/rollback`, { version }),
-  notesArchive: (id: string): Promise<NoteChange> => (USE_MOCK ? mock().then((m) => m.notesArchive(id)) : http("POST", `/admin/notes/${encodeURIComponent(id)}/archive`)),
-  notesRestore: (id: string): Promise<NoteChange> => (USE_MOCK ? mock().then((m) => m.notesRestore(id)) : http("POST", `/admin/notes/${encodeURIComponent(id)}/restore`)),
+  notesRollback: (id: string, version: number, override = false): Promise<NoteChange> =>
+    USE_MOCK ? mock().then((m) => m.notesRollback(id, version, override)) : http("POST", `/admin/notes/${encodeURIComponent(id)}/rollback`, { version, ...(override ? { override: true } : {}) }),
+  notesArchive: (id: string, override = false): Promise<NoteChange> => (USE_MOCK ? mock().then((m) => m.notesArchive(id, override)) : http("POST", `/admin/notes/${encodeURIComponent(id)}/archive${qs({ override: override ? "true" : undefined })}`)),
+  notesRestore: (id: string, override = false): Promise<NoteChange> => (USE_MOCK ? mock().then((m) => m.notesRestore(id, override)) : http("POST", `/admin/notes/${encodeURIComponent(id)}/restore${qs({ override: override ? "true" : undefined })}`)),
   notesPurge: (id: string, confirmTitle: string): Promise<{ ok: true }> =>
     USE_MOCK ? mock().then((m) => m.notesPurge(id, confirmTitle)) : http("POST", `/admin/notes/${encodeURIComponent(id)}/purge`, { confirm_title: confirmTitle }),
   notesAudit: (id: string): Promise<NoteAudit[]> => (USE_MOCK ? mock().then((m) => m.notesAudit(id)) : http("GET", `/admin/notes/${encodeURIComponent(id)}/audit`)),
