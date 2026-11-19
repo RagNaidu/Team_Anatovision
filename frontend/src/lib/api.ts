@@ -1,6 +1,6 @@
 // The ONLY place that talks to the backend. One typed function per endpoint of docs/api_contract.md.
-// VITE_USE_MOCK !== "false" (the default) -> realistic mock data from ./mock with a 600 to 1,200 ms delay.
-// VITE_USE_MOCK === "false"               -> fetch(`${VITE_API_URL ?? ""}/api/...`, { credentials: "include" }).
+// development only: VITE_USE_MOCK !== "false" (the default) -> realistic mock data from ./mock with a 600 to 1,200 ms delay.
+// VITE_USE_MOCK === "false", and every production build ->  fetch(`${VITE_API_URL ?? ""}/api/...`, { credentials: "include" }).
 import { ApiError, classify, networkError, timeoutError, timeoutFor } from "./apiError";
 import { JobFailed, waitForJob } from "./jobs";
 import { withBusyRetryOnce } from "./apiError";
@@ -10,7 +10,8 @@ import type {
 } from "./types";
 import { askStatusOffered, parseMeta, type Meta } from "./meta";
 
-export const USE_MOCK: boolean = String(import.meta.env.VITE_USE_MOCK ?? "true") !== "false";
+/** The mock backend is a development tool: in a production build this is the constant false, so the bundler removes ./mock and its demo accounts entirely. */
+export const USE_MOCK: boolean = import.meta.env.DEV && String(import.meta.env.VITE_USE_MOCK ?? "true") !== "false";
 const BASE: string = String(import.meta.env.VITE_API_URL ?? "").replace(/\/$/, "");
 
 export { ApiError };
@@ -45,7 +46,7 @@ function qs(q?: Query): string {
 async function http<T>(method: string, path: string, body?: unknown, extra?: { headers?: Record<string, string>; text?: boolean }): Promise<T> {
   let res: Response;
   const ctl = new AbortController();
-  const limit = timeoutFor(path, body instanceof FormData, import.meta.env as Record<string, string | undefined>);
+  const limit = timeoutFor(path, body instanceof FormData, { VITE_API_TIMEOUT_MS: import.meta.env.VITE_API_TIMEOUT_MS, VITE_ASK_TIMEOUT_MS: import.meta.env.VITE_ASK_TIMEOUT_MS });
   const timer = setTimeout(() => ctl.abort(), limit);
   try {
     res = await fetch(`${BASE}/api${path}`, {

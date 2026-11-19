@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vite",
     "credits": "node scripts/gen-credits.ts",
+    "prebuild": "node scripts/check-build-env.ts && node scripts/gen-credits.ts",
     "build": "tsc -b && vite build",
+    "postbuild": "node scripts/check-dist.ts",
     "preview": "vite preview",
     "test:e2e": "playwright test && playwright test -c playwright.routes.config.ts",
     "test:e2e:mock": "playwright test",

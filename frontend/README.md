@@ -19,7 +19,7 @@ npm run test:e2e       # Playwright smoke test (mock mode, uses the installed Go
 | `.env.local` | Meaning |
 |---|---|
 | `VITE_USE_MOCK=true` (default) | every call is answered by `src/lib/mock.ts` after a 600 to 1,200 ms delay. Users: `inglis` (instructor) and `student1`; any password works. No backend needed. |
-| `VITE_USE_MOCK=false` | calls the real API with `credentials: "include"` |
+| `VITE_USE_MOCK=false` | calls the real API with `credentials: "include"` (development only: a production build never uses the mock and refuses to build if `VITE_USE_MOCK` is set) |
 | `VITE_API_URL=` (empty, default) | same origin: the Vite dev server proxies `/api` to `http://localhost:8000`, so the httpOnly session cookie works and no CORS is needed |
 | `VITE_API_URL=http://localhost:8000` | call the backend directly. It allows exactly `http://localhost:5173` with credentials, and only while `APP_ENV=development` |
 

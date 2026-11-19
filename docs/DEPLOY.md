@@ -3,7 +3,7 @@
 Status: started in Step 2 of the deployment hardening. Later steps add capacity, storage and the server recipe. Nothing here needs the real BullsAI gateway to be read.
 
 ## What is deployed, and what is not
-Deployed: the JSON API (`app_api/` with `src/`) behind HTTPS, and the built React app (`frontend/`, `npm run build`, with `VITE_USE_MOCK=false` at build time, served from the same origin as `/api`).
+Deployed: the JSON API (`app_api/` with `src/`) behind HTTPS, and the built React app (`frontend/`, `npm run build` with NO `VITE_USE_MOCK` set, served from the same origin as `/api`).
 **NOT deployed:**
 - the legacy Streamlit app in `app/` (and `streamlit`, `pandas`: only in `requirements-dev.txt`). It never runs on the server.
 - `scripts/`, `tests/`, `eval/`, the Playwright tests, and any Anthropic code path (see "To remove after launch").
@@ -182,7 +182,8 @@ Prod = the value to use in production. "-" = no production value needed. Secrets
 | API_TIMING_LOG | unset | **unset** | file path; records question text |
 | LLM_MODEL, REWRITE_MODEL, QUIZ_GEN_MODEL, QUIZ_VERIFIER_MODEL | unset | unset | Anthropic only; unreachable in production |
 | LLM_EFFORT | medium | - | fact-check script only |
-| VITE_USE_MOCK, VITE_API_URL | true, "" | **false**, "" | front-end BUILD settings (mock data off, same origin) |
+| VITE_USE_MOCK | unset (dev: true) | **unset** | front-end BUILD setting: a production build FAILS if it is set (the mock exists only in development builds; in production it is compiled out) |
+| VITE_API_URL (also VITE_API_BASE) | "" | "" | front-end BUILD setting: empty = the page's own origin (nginx serves the app and /api together). An absolute URL fails the build unless `VITE_ALLOW_CROSS_ORIGIN_API=1` is set on purpose |
 | VITE_ASK_TIMEOUT_MS, VITE_API_TIMEOUT_MS | 85000, 15000 | 85000, 15000 | front-end BUILD settings: the browser's wait before it gives up (ms): /ask, model-backed Guide calls and uploads / everything else. Keep the first at or below nginx's `proxy_read_timeout` (90 s) |
 
 ## Production checklist
@@ -192,7 +193,7 @@ Prod = the value to use in production. "-" = no production value needed. Secrets
 - [ ] `data/` copied to the server by hand (index, processed notes, users); never from git.
 - [ ] `/api/ready` returns 200; `/api/docs` returns 404; a request shows `X-Request-ID`.
 - [ ] `API_TIMING_LOG` unset; the log is shipped or rotated.
-- [ ] Front end built with `VITE_USE_MOCK=false`.
+- [ ] Front end built with `npm run build` and no `VITE_USE_MOCK` (the build refuses otherwise); the last line of its output says `dist ok`.
 - [ ] `WEB_FALLBACK` is off by default in production. Turn it on only deliberately (it sends only anatomy keywords to Wikipedia / NCBI, never student names; set `off` if no outside traffic is wanted).
 
 ## To remove after launch (guarded now, not deleted)
@@ -228,3 +229,11 @@ Checked by reading the code and locked in with `tests/test_exam_secure.py` (6 te
 - **Notes and guides:** a document reaches the index and the Guide only when it is PUBLISHED. Upload and preview build a staged copy; publish swaps it in; archive removes the sections, chunks and the guide-map entry again (the Guide list, stations and slide images all read the published map, so an archived or unpublished guide id is not served). An unpublished document has no grant.
 - **Scope:** `/ask` narrows the grants to the lectures picked and never widens them; the quiz and Guide re-check access on every call; chat history, guide sessions and quiz history are per user in SQL; the student-report flags are write-only for students; every `/api/admin/*` route is 403 for students (`test_students_get_403_on_every_instructor_endpoint`).
 - **Not a leak, but worth knowing:** the notes themselves have no per-lecture "exam-secure" flag in the data; exam-secure applies to bank questions. Rendered guide slide images (`data/processed/guide_images/`) stay on disk after an archive AND after a purge (purge deletes the managed copies, not the renders); they are only reachable through the published guide map, so students cannot open them, but a purge does not remove them from the server.
+
+## Production build guards (Step 6B)
+`npm run build` in `frontend/` runs `prebuild` (`scripts/check-build-env.ts`, then `gen-credits.ts`), `tsc -b`, `vite build` (`build.sourcemap` is false) and `postbuild` (`scripts/check-dist.ts`). The build fails when:
+- `VITE_USE_MOCK` is set to anything (process environment, `.env`, `.env.production`, `.env.production.local`; a developer's git-ignored `.env.local` only gets a warning, because the production bundle ignores it: `USE_MOCK` is `import.meta.env.DEV && ...`, so `mock.ts` and its demo accounts are compiled out);
+- `VITE_API_URL` / `VITE_API_BASE` is an absolute URL (another origin) and `VITE_ALLOW_CROSS_ORIGIN_API=1` is not set. The allowed default is empty: same origin;
+- dist/ contains a `.map` file or a `sourceMappingURL`, a demo string (`student1`, `student2`, the `inglis` username, the mock's session key and passwords, "DEMO"), a font/CDN/analytics host (Google Fonts, jsDelivr, unpkg, cdnjs, Google Analytics and similar), or an `index.html` with an inline script, an inline event handler or anything loaded from another origin.
+Fonts are bundled (`@fontsource-variable/*`), so the page loads nothing from another host. The check lists every other host named in the bundle: today only text inside libraries and links shown as text (bit.ly, redux.js.org, redux-toolkit.js.org, reactjs.org, reactrouter.com, www.w3.org namespaces, github.com in a library message, creativecommons.org and openstax.org on the Credits page); none is requested by the page. Tests: `frontend/unit/buildguards.test.ts` (a failing and a passing case for each guard, and a real production build).
+Production frontend variables, exactly: none required. Optional: `VITE_PRIVACY_CONTACT`, `VITE_ASK_TIMEOUT_MS`, `VITE_API_TIMEOUT_MS`, and `VITE_ALLOW_CROSS_ORIGIN_API` (+ an absolute `VITE_API_URL`) only for a deliberate cross-origin deployment.
