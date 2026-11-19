@@ -2,9 +2,9 @@ import { useState } from "react";
 import { Flag, ThumbsDown, ThumbsUp } from "lucide-react";
 import { api, errorMessage } from "@/lib/api";
 import { cn } from "@/lib/utils";
+import { nextThumb, thanksFor, thumbValue, type Thumb } from "@/lib/feedback";
 import { FlagDialog } from "./FlagDialog";
 
-type Thumb = "up" | "down" | null;
 
 /** Thumbs up / down (the student's own, replaceable, removable) and "Report a mistake". Keyboard reachable, state in aria-pressed. */
 export function AnswerFeedback({ messageId, initial }: { messageId: string; initial?: Thumb }) {
@@ -14,10 +14,10 @@ export function AnswerFeedback({ messageId, initial }: { messageId: string; init
   const [flagOpen, setFlagOpen] = useState(false);
 
   async function choose(v: "up" | "down") {
-    const next: Thumb = thumb === v ? null : v;          // pressing the chosen thumb again takes it back
+    const next = nextThumb(thumb, v);          // pressing the chosen thumb again takes it back
     const before = thumb;
-    setThumb(next); setErr(""); setThanks(next ? "Thanks for the feedback." : "");
-    try { await api.feedbackMessage(messageId, next ?? "none"); }
+    setThumb(next); setErr(""); setThanks(thanksFor(next));
+    try { await api.feedbackMessage(messageId, thumbValue(next)); }
     catch (e) { setThumb(before); setThanks(""); setErr(errorMessage(e, "Couldn't save that. Try again.")); }
   }
   const btn = (v: "up" | "down", label: string, Icon: typeof ThumbsUp) => (

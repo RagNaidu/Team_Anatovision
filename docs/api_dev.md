@@ -65,3 +65,23 @@ It wraps `service.ask_for_student`, `student_view`, `chat_store`, `guide_slides`
 ## Faster answers and progress (Step D)
 
 Time per question follows the length of the model's answer; see `reports/build_status.md` for the measurements. To show progress without streaming text, send a `request_id` with `POST /api/ask` and poll `GET /api/ask/status/{request_id}` once a second: it returns only `searching`, `reading`, `writing`, `checking` or `done`. The answer arrives whole in the POST response after the student-safe layer. Measure with `scripts/api_timing.py` against the sandbox server.
+
+
+## Front end and the error contract (Step 6A)
+`frontend/src/lib/apiError.ts` (pure, unit-tested) turns every non-2xx answer into a typed `ApiError` with `kind`, `code`, `retryAfter` and `requestId`:
+
+| Answer | kind | What the person sees |
+|---|---|---|
+| 401 | session | back to sign-in; a question that was typed is kept for the box (`sessionStorage av_draft`) |
+| 403 `password_change_required` | password_change | the full-page "Choose a new password" screen (`POST /auth/change-password`), then the app |
+| 429 | rate_limited | "You're asking quickly. Try again in N seconds." (Retry-After; 10 if missing; a sign-in lockout keeps the server's own words) |
+| 503 `busy` | busy | "Lots of students are asking right now." One automatic retry after Retry-After (10 s default, 30 s at most), then a Retry button |
+| 503 `quota` | quota | "The AI service limit was reached. Tell your instructor." |
+| 409 `publish_window` | publish_window | Publish, Edit, Rollback, Archive and Restore (instructor): a confirm ("Students may briefly see unapproved text ... Only do this when no one is in the lab."), then the call is repeated with `override=true` |
+| no answer / too slow | network / timeout | two different messages |
+
+Timeouts: 85 s for `/ask` (server hard cap 75 s, nginx 90 s), the Guide check/explain calls and file uploads; 15 s for everything else. `VITE_ASK_TIMEOUT_MS` and `VITE_API_TIMEOUT_MS` override them (build time). After 30 s without an answer the Ask screen adds "This is taking longer than usual..." and keeps waiting. Error notes show the request id as a small "ref: ..." line. Polling: the ask stage every 1.5 s, the quiz build every 3 s, publish jobs every 1.5 s.
+
+Other front-end features: the grader badge on every answer and Guide explanation (words and an icon; none for `off`); thumbs (`POST /messages/{id}/feedback`) and "Report a mistake" (`POST /messages/{id}/flag` with the optional comment); instructors see the grader details in words in the review queue, the thumb counts on the Overview, "Import students" (`/admin/access/import`: preview, confirm, one-time password CSV; the text lives outside React state until the one download) and "Reset password" on each student.
+
+Tests: `npm run test:unit` (59), `npm run test:e2e` = the mock-front-end cases plus `playwright.routes.config.ts` (the real API client against `page.route()` responses). Screenshots are written to `frontend/test-results/step6a/` (git-ignored).

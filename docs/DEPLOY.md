@@ -183,6 +183,7 @@ Prod = the value to use in production. "-" = no production value needed. Secrets
 | LLM_MODEL, REWRITE_MODEL, QUIZ_GEN_MODEL, QUIZ_VERIFIER_MODEL | unset | unset | Anthropic only; unreachable in production |
 | LLM_EFFORT | medium | - | fact-check script only |
 | VITE_USE_MOCK, VITE_API_URL | true, "" | **false**, "" | front-end BUILD settings (mock data off, same origin) |
+| VITE_ASK_TIMEOUT_MS, VITE_API_TIMEOUT_MS | 85000, 15000 | 85000, 15000 | front-end BUILD settings: the browser's wait before it gives up (ms): /ask, model-backed Guide calls and uploads / everything else. Keep the first at or below nginx's `proxy_read_timeout` (90 s) |
 
 ## Production checklist
 - [ ] `APP_ENV=production`, `API_COOKIE_SECURE=1`, `ANATOVISION_DEMO=0`, HTTPS in front, one uvicorn worker with `--proxy-headers --forwarded-allow-ips=127.0.0.1`.
