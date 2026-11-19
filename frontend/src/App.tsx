@@ -6,6 +6,8 @@ import { DataProvider } from "@/state/data";
 import { AppShell } from "@/components/AppShell";
 import Login from "@/pages/Login";
 import ChangePassword from "@/pages/ChangePassword";
+import Privacy from "@/pages/Privacy";
+import Credits from "@/pages/Credits";
 import AskPage from "@/pages/ask/AskPage";
 import { Skeleton } from "@/components/ui/misc";
 
@@ -59,6 +61,8 @@ export default function App() {
           <Suspense fallback={<Loading />}>
             <Routes>
               <Route path="/login" element={<Login />} />
+              <Route path="/privacy" element={<Privacy />} />
+              <Route path="/credits" element={<Credits />} />
               <Route element={<Protected />}>
                 <Route index element={<Home />} />
                 <Route path="ask" element={<StudentOnly><AskPage /></StudentOnly>} />

@@ -200,3 +200,23 @@ These are unreachable when `APP_ENV=production` (`src/llm.py`: `production()`, `
 - `src/llm.py:80-81` Anthropic model names in `default_model()`; `:87-88` `rewrite_model()` branch; `:100-102` `make_client()` Anthropic client; `:179` and `:314` Anthropic-shaped client branches; `:123` the Anthropic billing message; `:326` `QUIZ_DEFAULT_ANTHROPIC`; `:334-341` the Anthropic quiz backend in `quiz_backend()`; `:346` `_QUIZ_CLIENT`.
 - `anthropic` in `requirements-dev.txt`; the env vars `LLM_MODEL`, `REWRITE_MODEL`, `QUIZ_GEN_MODEL`, `QUIZ_VERIFIER_MODEL`, `QUIZ_LLM_PROVIDER=anthropic`.
 - The `ANTHROPIC_API_KEY` line in the local `.env` should be revoked at the provider and deleted (name only noted here; its value is never printed).
+
+
+## Privacy, voice and credits (Step 6B)
+- **Privacy page** (`/privacy`, no sign-in needed) and a first-use notice (once per user per browser). Retention days are read from `GET /api/meta` (`chat_retention_days`, `question_log_retention_days`), never typed into the page. Contact: build-time `VITE_PRIVACY_CONTACT` (default "your course instructor"). Links to Privacy and Credits are on the login page, the sidebar and both info pages. The draft text is `docs/PRIVACY_NOTICE_DRAFT.md` (**DRAFT - pending UBIT and Dr. Inglis approval**).
+- **Wording still to be decided (UBIT / Dr. Inglis):**
+  1. Who exactly "your instructors" are (Dr. Inglis only, or teaching assistants and UBIT administrators too).
+  2. What BullsAI keeps of the prompts and answers, and for how long. The notice only says questions are "sent to the university's AI service".
+  3. Whether to say that the instructors' question log shows the student's username (it does).
+  4. The retention figures (the defaults are 90 and 90 days) and how a student can ask for earlier deletion beyond deleting a chat.
+  5. Whether questions and chats count as education records (FERPA) and what that requires the notice to say.
+  6. The web fallback (Wikipedia keywords): default OFF in production; the sentence appears only when `web_fallback` is true.
+  7. Voice: "recognised on your device" relies on the browser's on-device speech engine (Chrome's `processLocally`); Chrome may download a language pack first. Browsers without that API (Safari today) get no voice input.
+  8. The contact line is a placeholder. The notice is remembered per browser, not server-side, so it shows again on a new browser.
+- **Voice input** is opt-in (off by default, switch on the Privacy page and next to the mic). It uses the Web Speech API with `processLocally`; if the browser cannot prove recognition runs on the device, the mic is disabled with "Voice input isn't available privately in this browser. Type your question instead." and nothing falls back to cloud recognition. No audio goes to the backend (a unit test greps the voice code for network calls).
+- **Credits** (`/credits`): the books come from `data/raw/open_text/ATTRIBUTION.md`, the libraries from `frontend/package.json` and `requirements.txt`, through `npm run credits` (runs in the build; output `frontend/src/generated/credits.json`, committed because `data/` is not in the repository).
+- **Needs attribution check** (no licence or source is recorded for these in the data):
+  - the lecture notes themselves (`data/processed/sections.jsonl`, 618 sections): author Dr. Inglis, no licence field; confirm permission to deploy and the credit line;
+  - the dissection guides and the pictures cropped from their slides (`data/processed/guide_chunks.jsonl`, `guide_images/`): no source or licence recorded for the figures; the guides may contain images from published atlases;
+  - the notes' `readings` lines cite Netter's Clinical Anatomy and Moore (page and plate numbers only, not reproduced), and some say "Images - Netter, plates ...": check whether any Netter plate appears in the notes or guides;
+  - Wikipedia pages, when the web fallback is on: CC BY-SA 4.0 is shown with each source, but the production default is off.

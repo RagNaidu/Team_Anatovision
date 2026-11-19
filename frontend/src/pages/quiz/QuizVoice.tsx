@@ -65,7 +65,7 @@ export function QuizVoice({ options, pending, onPending, chosen, questionNo, onC
         </div>
         <MicButton voice={voice} label={`voice answers for question ${questionNo}`} />
       </div>
-      {voice.supported && (
+      {voice.usable && (
         <div role="status" aria-live="polite" data-testid="quiz-heard" className="mt-2 min-h-[20px] text-[13px]">
           {heard && <p><span className="text-muted">Heard:</span> <span className="font-medium text-ink">“{heard}”</span></p>}
           {note && <p className="text-body-2">{note}</p>}

@@ -10,6 +10,8 @@ export interface SpeechResultLike { isFinal: boolean; length: number; [i: number
 export interface SpeechEventLike { resultIndex: number; results: { length: number; [i: number]: SpeechResultLike } }
 export interface RecognitionLike {
   lang: string; continuous: boolean; interimResults: boolean; maxAlternatives?: number;
+  /** recognition on the device itself (Chrome): set to true before start() so audio is not sent to a speech service */
+  processLocally?: boolean;
   onresult: ((e: SpeechEventLike) => void) | null;
   onerror: ((e: { error: string }) => void) | null;
   onend: (() => void) | null;
@@ -19,12 +21,13 @@ export interface RecognitionLike {
 export type RecognitionCtor = new () => RecognitionLike;
 
 export type VoiceState = "idle" | "listening" | "error";
-export type VoiceErrorKind = "denied" | "insecure" | "unsupported" | "no-speech" | "no-mic" | "network" | "other";
+export type VoiceErrorKind = "denied" | "insecure" | "unsupported" | "not-private" | "no-speech" | "no-mic" | "network" | "other";
 
 export const VOICE_MESSAGES: Record<VoiceErrorKind, string> = {
   denied: "The microphone is blocked. Allow it in your browser's site settings, then tap the mic again.",
   insecure: "Voice input needs a secure page (https or localhost). It is not available on this address.",
   unsupported: "Voice input works in Chrome, Edge and Safari",
+  "not-private": "Voice input isn't available privately in this browser. Type your question instead.",
   "no-speech": "I didn't hear anything. Tap the mic and try again.",
   "no-mic": "No microphone was found. Check that one is connected, then try again.",
   network: "The browser's speech service could not be reached. Check your connection and try again.",
@@ -50,6 +53,8 @@ export interface ControllerOptions {
   graceMs?: number;
   maxLength?: number;
   secure?: () => boolean;
+  /** true: recognition must run on the device (processLocally). If the browser does not accept that, listening does not start (no cloud fallback). */
+  requireLocal?: boolean;
   timers?: { set: (fn: () => void, ms: number) => unknown; clear: (t: unknown) => void };
 }
 
@@ -103,6 +108,10 @@ export class SpeechController {
     if (!secure) { this.set("error", "insecure"); return false; }
     let rec: RecognitionLike;
     try { rec = new this.o.ctor(); } catch { this.set("error", "other"); return false; }
+    if (this.o.requireLocal) {
+      rec.processLocally = true;
+      if (rec.processLocally !== true) { this.set("error", "not-private"); return false; }          // the browser ignored it: never listen through a cloud service
+    }
     rec.lang = this.o.lang ?? "en-US";
     rec.continuous = true;
     rec.interimResults = true;
@@ -180,6 +189,7 @@ export class SpeechController {
       code === "not-allowed" || code === "service-not-allowed" ? "denied"
       : code === "no-speech" ? "no-speech"
       : code === "audio-capture" ? "no-mic"
+      : code === "language-not-supported" && this.o.requireLocal ? "not-private"
       : code === "network" ? "network" : "other";
     this.rec = null;
     this.set("error", kind);

@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "credits": "node scripts/gen-credits.ts",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "test:e2e": "playwright test && playwright test -c playwright.routes.config.ts",

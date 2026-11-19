@@ -8,13 +8,16 @@ import fs from "node:fs";
  */
 const SHOTS = process.env.SHELL_SHOTS_DIR ?? "../reports/ui_screenshots/react";
 
-type Mode = "ok" | "denied" | "none";
+type Mode = "ok" | "denied" | "none" | "cloud" | "off";
 async function fakeSpeech(page: Page, mode: Mode = "ok") {
   await page.addInitScript((mode) => {
     const w = window as unknown as Record<string, unknown>;
+    localStorage.setItem("av_privacy_seen_student1", "1");                         // pages from browser.newPage() do not get the config's storage state
+    if (mode !== "off") localStorage.setItem("av_voice_on", "1");                 // voice is opt-in: these tests have turned it on
     if (mode === "none") { Object.defineProperty(window, "SpeechRecognition", { value: undefined, configurable: true }); Object.defineProperty(window, "webkitSpeechRecognition", { value: undefined, configurable: true }); return; }
     class FakeSR {
-      lang = ""; continuous = false; interimResults = false;
+      lang = ""; continuous = false; interimResults = false; processLocally = false;
+      static available() { return Promise.resolve("available"); }          // on-device recognition is available (Chrome's SpeechRecognition.available)
       onresult: ((e: unknown) => void) | null = null; onerror: ((e: { error: string }) => void) | null = null; onend: (() => void) | null = null;
       constructor() { (w.__sr as unknown[]).push(this); }
       start() { (w.__srStarts as number[])[0]++; if (mode === "denied") setTimeout(() => { this.onerror?.({ error: "not-allowed" }); this.onend?.(); }, 0); }
@@ -28,6 +31,7 @@ async function fakeSpeech(page: Page, mode: Mode = "ok") {
       const results = items.map(([t, f]) => Object.assign([{ transcript: t }], { isFinal: f }));
       cur.onresult?.({ resultIndex: 0, results: Object.assign(results, { length: results.length }) });
     };
+    if (mode === "cloud") delete (FakeSR as unknown as Record<string, unknown>).available;      // a browser that cannot prove recognition is local
     w.SpeechRecognition = FakeSR; w.webkitSpeechRecognition = FakeSR;
   }, mode);
 }
@@ -55,7 +59,7 @@ test("Chat: dictation fills the box live, appends, stops after silence and is ne
   await expect(mic).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
   await expect(mic.locator("svg")).toHaveAttribute("width", "16");
   await expect(page.getByTestId("handsfree-toggle")).toHaveCount(0);                       // and no Hands-free switch
-  await expect(page.getByTestId("voice-privacy")).toHaveText("Voice is processed by your browser's speech service.");
+  await expect(page.getByTestId("voice-privacy")).toHaveText("Voice is recognised on your device by your browser. Nothing is sent to AnatoVision.");
 
   await box.fill("About the");                                      // text already in the box is kept
   await mic.click();
@@ -129,10 +133,9 @@ test("Chat: microphone blocked shows a clear message; Firefox-style browsers get
   await fakeSpeech(none, "none");
   await login(none);
   await expect(none.getByTestId("mic-button")).toHaveCount(0);
-  const info = none.getByTestId("voice-unsupported");
-  await info.focus();
-  await expect(none.getByRole("tooltip")).toHaveText("Voice input works in Chrome, Edge and Safari");
-    await none.close();
+  await expect(none.getByTestId("voice-unavailable")).toBeDisabled();
+  await expect(none.getByTestId("voice-unsupported-note")).toHaveText("Voice input works in Chrome, Edge and Safari");
+  await none.close();
 });
 
 test("Guide: the describe box takes dictation and only Check sends it", async ({ page }) => {
@@ -218,4 +221,37 @@ test("Voice controls fit at phone width and in dark mode", async ({ page }) => {
   await page.screenshot({ path: `${SHOTS}/voice-chat-listening-390.png` });
   await page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark"));
   await page.screenshot({ path: `${SHOTS}/voice-chat-listening-390-dark.png` });
+});
+
+test("Voice is OFF by default; the switch with its explanation turns it on", async ({ page }) => {
+  await fakeSpeech(page, "off");
+  await login(page);
+  await expect(page.getByTestId("mic-button")).toHaveCount(0);
+  await page.getByTestId("voice-off").click();
+  await expect(page.getByTestId("voice-optin")).toContainText("It stays off until you turn it on");
+  await expect(page.getByTestId("voice-note")).toContainText("browser's own speech service");     // the server's voice_note
+  await page.getByTestId("voice-switch").click();
+  await expect(page.getByTestId("mic-button")).toBeVisible();                       // on: the mic replaces the off button
+  expect(await page.evaluate(() => localStorage.getItem("av_voice_on"))).toBe("1");
+});
+
+test("A browser that cannot recognise speech on the device gets a disabled mic and the private-use message, never a cloud fallback", async ({ page }) => {
+  await fakeSpeech(page, "cloud");
+  await login(page);
+  await expect(page.getByTestId("mic-button")).toHaveCount(0);
+  await expect(page.getByTestId("voice-unavailable")).toBeDisabled();
+  await expect(page.getByTestId("voice-private-note")).toHaveText("Voice input isn't available privately in this browser. Type your question instead.");
+  expect(await page.evaluate(() => (window as unknown as { __srStarts: number[] }).__srStarts[0])).toBe(0);      // nothing was ever started
+});
+
+test("Voice never talks to our backend", async ({ page }) => {
+  await fakeSpeech(page);
+  const requests: string[] = [];
+  page.on("request", (r) => { if (/\/api\//.test(r.url()) || r.postData()) requests.push(r.url()); });
+  await login(page);
+  requests.length = 0;
+  await page.getByRole("button", { name: /^Start voice input/ }).click();
+  await say(page, [["femoral triangle", true]]);
+  await expect(page.locator("#composer")).toHaveValue("femoral triangle");
+  expect(requests).toEqual([]);
 });

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { LegalLinks } from "./LegalLinks";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { Plus, LogOut, Sun, Moon, Monitor } from "lucide-react";
 import { Wordmark } from "./Wordmark";
@@ -89,6 +90,7 @@ export function Sidebar({ slotRef }: { slotRef: (el: HTMLElement | null) => void
       )}
 
       <div className="border-t border-side-line p-3">
+        <LegalLinks dark className="mb-2 px-2" />
         <Menu>
           <MenuTrigger className="flex w-full items-center gap-3 rounded-lg px-2 py-2 text-left transition-colors duration-150 hover:bg-side-hover data-[state=open]:bg-side-hover">
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-side-ink text-[12px] font-semibold text-[#1E1A17]" aria-hidden>{initials(user?.name ?? "")}</span>

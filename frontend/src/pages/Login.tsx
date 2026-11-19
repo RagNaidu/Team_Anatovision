@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import { Navigate } from "react-router-dom";
 import { Eye, EyeOff } from "lucide-react";
 import { Wordmark } from "@/components/Wordmark";
+import { ATTRIBUTION_LINE, LegalLinks } from "@/components/LegalLinks";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/state/auth";
 import { errorMessage } from "@/lib/api";
@@ -52,6 +53,8 @@ export default function Login() {
         </form>
       </div>
       <p className="mt-6 text-center text-[13px] text-muted">For students and instructors of the Human Anatomy Lab.</p>
+      <LegalLinks className="mt-2 justify-center" />
+      <p className="mt-2 max-w-[400px] text-center text-[12px] text-muted">{ATTRIBUTION_LINE}</p>
     </div>
   );
 }

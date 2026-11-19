@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { Eye, EyeOff } from "lucide-react";
 import { Wordmark } from "@/components/Wordmark";
+import { LegalLinks } from "@/components/LegalLinks";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/state/auth";
 import { api, ApiError, errorMessage } from "@/lib/api";
@@ -58,6 +59,7 @@ export default function ChangePassword() {
           <button type="button" onClick={() => void signOut()} className="w-full text-center text-[13px] text-muted underline underline-offset-2">Sign out instead</button>
         </form>
       </div>
+      <LegalLinks className="mt-6 justify-center" />
     </div>
   );
 }

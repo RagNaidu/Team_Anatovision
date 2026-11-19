@@ -3,6 +3,7 @@ import { Outlet, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu as MenuIcon } from "lucide-react";
 import { Sidebar } from "./Sidebar";
+import { PrivacyNotice } from "./PrivacyNotice";
 import { PreviewBar } from "./PreviewBar";
 import { Wordmark } from "./Wordmark";
 import { SlotContext } from "./SidebarSlot";
@@ -23,6 +24,7 @@ export function AppShell() {
       {/* Fixed-height shell: the window never scrolls (overflow-hidden also clips absolutely positioned sr-only text that used to stretch the document), the sidebar keeps its place, and only <main> scrolls. */}
       <div className="relative flex h-screen flex-col overflow-hidden bg-bone supports-[height:100dvh]:h-dvh" data-testid="app-shell">
         <PreviewBar />
+        <PrivacyNotice />
         <div className="flex min-h-0 flex-1 overflow-hidden">
           {isDesktop ? (
             <aside className="h-full min-h-0 w-[272px] shrink-0 overflow-hidden" data-testid="app-sidebar"><Sidebar slotRef={setSlot} /></aside>
