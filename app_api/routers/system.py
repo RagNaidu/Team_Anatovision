@@ -110,5 +110,5 @@ async def meta():
     w = publish_window.status()
     return {"ask_status": True, "version": config.VERSION, "grader_mode": grader.mode(),
             "publish_window": {"window": w["window"], "tz": w["tz"], "open": w["open"]} if w["window"] else None,
-            "chat_retention_days": chat_store.retention_days(), "question_log_retention_days": maintenance.question_log_days(),
+            "chat_retention_days": chat_store.retention_days(), "question_log_retention_days": int(maintenance.question_log_days()),
             "web_fallback": bool(web_sources.web_fallback_on()), "voice_note": VOICE_NOTE}
