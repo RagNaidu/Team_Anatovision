@@ -65,3 +65,4 @@ reports/*
 
 # grader capture runs contain note-derived text
 eval/runs/
+eval/loadtests/

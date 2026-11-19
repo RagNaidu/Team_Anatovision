@@ -5,3 +5,4 @@ pandas
 streamlit            # the legacy app/ (never deployed)
 anthropic            # only the guarded, non-production paths in src/llm.py
 ocrmac               # macOS only: Apple Vision OCR for the guide-image scripts (src/ocr.py falls back to pytesseract)
+locust               # load tests (scripts/loadtest/): development only
