@@ -51,6 +51,7 @@
           "system"
         ],
         "summary": "Meta",
+        "description": "What the backend offers and its public settings. No secrets (never a key, a host or a path).",
         "operationId": "meta_api_meta_get",
         "responses": {
           "200": {
@@ -2550,6 +2551,16 @@
               "type": "string",
               "title": "Doc Id"
             }
+          },
+          {
+            "name": "override",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Override"
+            }
           }
         ],
         "requestBody": {
@@ -2699,6 +2710,16 @@
               "type": "string",
               "title": "Doc Id"
             }
+          },
+          {
+            "name": "override",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Override"
+            }
           }
         ],
         "requestBody": {
@@ -2751,6 +2772,16 @@
               "type": "string",
               "title": "Doc Id"
             }
+          },
+          {
+            "name": "override",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Override"
+            }
           }
         ],
         "responses": {
@@ -2792,6 +2823,16 @@
             "schema": {
               "type": "string",
               "title": "Doc Id"
+            }
+          },
+          {
+            "name": "override",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Override"
             }
           }
         ],
@@ -7281,6 +7322,11 @@
             "maxLength": 200,
             "title": "Note",
             "default": ""
+          },
+          "override": {
+            "type": "boolean",
+            "title": "Override",
+            "default": false
           }
         },
         "type": "object",
@@ -7565,6 +7611,11 @@
             "type": "integer",
             "minimum": 1.0,
             "title": "Version"
+          },
+          "override": {
+            "type": "boolean",
+            "title": "Override",
+            "default": false
           }
         },
         "type": "object",

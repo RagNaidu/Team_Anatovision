@@ -578,10 +578,12 @@ class NoteEdit(Model):
 class NoteEditIn(Model):
     edits: List[NoteEdit] = Field(max_length=500)
     note: str = Field(default="", max_length=200)
+    override: bool = False        # additive: edit outside PUBLISH_WINDOW anyway
 
 
 class NoteRollbackIn(Model):
     version: int = Field(ge=1)
+    override: bool = False        # additive: roll back outside PUBLISH_WINDOW anyway
 
 
 class NotePurgeIn(Model):

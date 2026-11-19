@@ -295,7 +295,8 @@ def system(monkeypatch, tmp_path):
 def test_meta_has_the_ask_status_flag_and_no_secret(system):
     client = system[0]
     body = client.get("/api/meta").json()
-    assert body == {"ask_status": True, "version": config.VERSION, "grader_mode": "off", "publish_window": None}
+    assert body["ask_status"] is True and body["version"] == config.VERSION and body["grader_mode"] == "off" and body["publish_window"] is None
+    assert set(body) == {"ask_status", "version", "grader_mode", "publish_window", "chat_retention_days", "question_log_retention_days", "web_fallback", "voice_note"}
 
 
 def test_health_needs_no_session_and_touches_nothing(system, monkeypatch):
@@ -599,3 +600,18 @@ def test_development_does_not_need_allowed_hosts(monkeypatch):
     monkeypatch.setenv("APP_ENV", "development")
     monkeypatch.setenv("BULLSAI_ALLOWED_HOSTS", "")
     startup.check_production()                  # does nothing outside production
+
+
+def test_meta_has_the_public_settings_and_still_no_secret(system, monkeypatch):
+    client = system[0]
+    monkeypatch.setenv("CHAT_RETENTION_DAYS", "30")
+    monkeypatch.setenv("QUESTION_LOG_RETENTION_DAYS", "45")
+    monkeypatch.setenv("WEB_FALLBACK", "off")
+    body = client.get("/api/meta").json()
+    assert body["chat_retention_days"] == 30 and body["question_log_retention_days"] == 45 and body["web_fallback"] is False
+    assert "speech service" in body["voice_note"]
+    monkeypatch.setenv("WEB_FALLBACK", "on")
+    assert client.get("/api/meta").json()["web_fallback"] is True
+    text = json.dumps(body).lower()
+    for secret in ("key", "password", "token", "bullsai.buffalo", "/users/"):
+        assert secret not in text, secret

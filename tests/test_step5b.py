@@ -892,3 +892,38 @@ def test_the_forced_change_flag_is_a_real_column_and_survives_a_cache_reload(wor
     with appstate.read() as con:
         assert con.execute("SELECT must_change_password FROM users WHERE username = 'ann.lee'").fetchone()["must_change_password"] == 1
     assert auth.get_user("ann.lee")["must_change_password"] is True
+
+
+# ---- Step 6A item 0c: Edit, Rollback, Archive and Restore follow the same window rule as Publish ------------------------------------------
+def test_edit_rollback_archive_and_restore_are_409_outside_the_window_until_override(api, monkeypatch):
+    doc = upload_zebra(api)
+    publish_via_api(api, doc, {"access": "all", "override": True})
+    monkeypatch.setenv("PUBLISH_WINDOW", "18:00-07:00")
+    monkeypatch.setattr(publish_window, "_now", lambda: at(12))
+    edit = {"edits": [{"index": 0, "text": "A zebra has stripes."}], "note": "x"}
+    calls = [("put", f"/api/admin/notes/{doc}/sections", edit), ("post", f"/api/admin/notes/{doc}/rollback", {"version": 1}),
+             ("post", f"/api/admin/notes/{doc}/archive", None), ("post", f"/api/admin/notes/{doc}/restore", None)]
+    for method, url, body in calls:
+        r = getattr(api, method)(url, **({"json": body} if body is not None else {}))
+        assert r.status_code == 409 and r.json()["error"] == "publish_window" and r.json()["request_id"], url
+        if body is not None:
+            r = getattr(api, method)(url, json={**body, "override": False})
+            assert r.status_code == 409, url
+    # with the override each one gets past the window (body field where there is a body, query string otherwise)
+    assert api.put(f"/api/admin/notes/{doc}/sections", json={**edit, "override": True}).status_code != 409
+    assert api.post(f"/api/admin/notes/{doc}/rollback", json={"version": 1, "override": True}).status_code != 409
+    assert api.post(f"/api/admin/notes/{doc}/archive?override=true").status_code == 200
+    assert api.post(f"/api/admin/notes/{doc}/restore").status_code == 409
+    assert api.post(f"/api/admin/notes/{doc}/restore?override=true").status_code == 200
+
+
+def test_edit_rollback_archive_and_restore_just_work_inside_the_window(api, monkeypatch):
+    doc = upload_zebra(api)
+    publish_via_api(api, doc, {"access": "all", "override": True})
+    monkeypatch.setenv("PUBLISH_WINDOW", "18:00-07:00")
+    monkeypatch.setattr(publish_window, "_now", lambda: at(23))
+    assert api.post(f"/api/admin/notes/{doc}/archive").status_code == 200
+    assert api.post(f"/api/admin/notes/{doc}/restore").status_code == 200
+    monkeypatch.setattr(publish_window, "_now", lambda: at(12))
+    monkeypatch.setenv("PUBLISH_WINDOW", "")
+    assert api.post(f"/api/admin/notes/{doc}/archive").status_code == 200              # no window set: always allowed

@@ -76,12 +76,18 @@ async def replace_file(doc_id: str, file: UploadFile = File(...), ctx=Depends(de
     return await run_in_threadpool(guarded, NM.create_upload, ctx.log_user, name, data, doc_id=doc_id)
 
 
+def window_gate(override):
+    """Edit, Rollback, Archive and Restore also rebuild the search index, so they follow the same rule as Publish: outside PUBLISH_WINDOW -> 409
+    {"error": "publish_window"} unless override=true (in the body where there is one, else the query string)."""
+    if not override and not publish_window.is_open():
+        raise ApiError(409, publish_window.refusal(), code="publish_window")
+
+
 @router.post("/{doc_id}/publish", response_model=PublishJob, status_code=202)
 def publish(doc_id: str, body: NotePublishIn, ctx=Depends(deps.instructor_ctx)):
     """Publishing rebuilds and swaps the search index, so it runs as a background job: 202 {"job_id"} now, then poll GET /api/admin/notes/jobs/{job_id}.
     Outside PUBLISH_WINDOW: 409 {"error": "publish_window"} unless the request has override=true."""
-    if not body.override and not publish_window.is_open():
-        raise ApiError(409, publish_window.refusal(), code="publish_window")
+    window_gate(body.override)
     guarded(NM.check_publishable, doc_id)                 # the cheap refusals (nothing to publish, not ready, archived) come back at once, not as a failed job
     return {"job_id": publish_jobs.start(ctx.log_user, doc_id, body.access, body.students)}
 
@@ -98,7 +104,8 @@ def discard(doc_id: str, ctx=Depends(deps.instructor_ctx)):
 
 
 @router.put("/{doc_id}/sections", response_model=NoteChange)
-def edit(doc_id: str, body: NoteEditIn, ctx=Depends(deps.instructor_ctx)):
+def edit(doc_id: str, body: NoteEditIn, override: bool = False, ctx=Depends(deps.instructor_ctx)):
+    window_gate(body.override or override)
     return guarded(NM.edit_sections, ctx.log_user, doc_id, [e.model_dump() for e in body.edits], body.note)
 
 
@@ -114,18 +121,21 @@ def version_diff(doc_id: str, version: int):
 
 
 @router.post("/{doc_id}/rollback", response_model=NoteChange)
-def rollback(doc_id: str, body: NoteRollbackIn, ctx=Depends(deps.instructor_ctx)):
+def rollback(doc_id: str, body: NoteRollbackIn, override: bool = False, ctx=Depends(deps.instructor_ctx)):
+    window_gate(body.override or override)
     return guarded(NM.rollback, ctx.log_user, doc_id, body.version)
 
 
 @router.post("/{doc_id}/archive", response_model=NoteChange)
-def archive(doc_id: str, ctx=Depends(deps.instructor_ctx)):
+def archive(doc_id: str, override: bool = False, ctx=Depends(deps.instructor_ctx)):
+    window_gate(override)
     out = guarded(NM.archive, ctx.log_user, doc_id)
     return {"doc_id": doc_id, "restorable_until": when(out["restorable_until"])}
 
 
 @router.post("/{doc_id}/restore", response_model=NoteChange)
-def restore(doc_id: str, ctx=Depends(deps.instructor_ctx)):
+def restore(doc_id: str, override: bool = False, ctx=Depends(deps.instructor_ctx)):
+    window_gate(override)
     return guarded(NM.restore, ctx.log_user, doc_id)
 
 

@@ -99,9 +99,16 @@ def ready(request: Request):
     return JSONResponse({"error": f"Not ready: {failed}.", "ready": False, "checks": checks}, status_code=503)
 
 
+VOICE_NOTE = ("Voice input uses your browser's own speech service (Chrome, Edge or Safari). Your browser's maker may process the audio; "
+              "AnatoVision never receives or stores it, only the text you choose to send.")
+
+
 @router.get("/meta")
 async def meta():
-    from src import grader, publish_window
+    """What the backend offers and its public settings. No secrets (never a key, a host or a path)."""
+    from src import chat_store, grader, maintenance, publish_window, web_sources
     w = publish_window.status()
     return {"ask_status": True, "version": config.VERSION, "grader_mode": grader.mode(),
-            "publish_window": {"window": w["window"], "tz": w["tz"], "open": w["open"]} if w["window"] else None}
+            "publish_window": {"window": w["window"], "tz": w["tz"], "open": w["open"]} if w["window"] else None,
+            "chat_retention_days": chat_store.retention_days(), "question_log_retention_days": maintenance.question_log_days(),
+            "web_fallback": bool(web_sources.web_fallback_on()), "voice_note": VOICE_NOTE}
