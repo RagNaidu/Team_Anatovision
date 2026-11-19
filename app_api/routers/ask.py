@@ -14,8 +14,8 @@ from app_api import admission, catalog, config, convert, deps
 from app_api.deps import Ctx
 from app_api.errors import ApiError
 from app_api.routers import chats
-from app_api.schemas import AskIn, AskStatus, FlagIn, Message, Ok
-from src import appstate, chat_store, gateway, ratelimit, service, student_report, usage
+from app_api.schemas import AskIn, AskStatus, FeedbackIn, FlagIn, Message, Ok
+from src import appstate, chat_store, feedback, gateway, ratelimit, service, student_report, usage
 from src import stagetime
 from src import query as qry
 
@@ -208,6 +208,21 @@ def ask_status(request_id: str, ctx: Ctx = Depends(deps.student_ctx), progress: 
     return {"stage": progress.get(request_id, ctx.owner)}
 
 
+@router.post("/messages/{message_id}/feedback", response_model=Ok)
+def feedback_message(message_id: str, body: FeedbackIn, request: Request, ctx: Ctx = Depends(deps.student_ctx)):
+    """A student's thumb on one of their OWN answers: value up | down (replaces an earlier one) or none (removes it). A preview saves nothing.
+    404 for a message that is not theirs or not an answer."""
+    chat_id, seq = convert.parse_message_id(message_id)
+    if chat_id is None:
+        raise ApiError(404, "That message was not found.")
+    chat = chats.need_chat(request, ctx, chat_id)
+    if not any(m["seq"] == seq and m["role"] == "assistant" for m in chat["messages"]):
+        raise ApiError(404, "That message was not found.")
+    if not ctx.preview:
+        feedback.set_value(ctx.real["username"], message_id, body.value)
+    return {"ok": True}
+
+
 @router.post("/messages/{message_id}/flag", response_model=Ok)
 def flag_message(message_id: str, body: FlagIn, request: Request, ctx: Ctx = Depends(deps.student_ctx)):
     """A student's "Report an error": goes to the instructor's queue (data/flags.jsonl, type student_report). A preview saves nothing."""
@@ -228,5 +243,5 @@ def flag_message(message_id: str, body: FlagIn, request: Request, ctx: Ctx = Dep
     result = msg["result"]
     cites = [c["cite"] for c in result.get("citations", [])]
     student_report.report_error(ctx.real["username"], prev["text"] if prev else "", result.get("answer_text", ""), cites, reason, comment,
-                                convert.web_urls(result))
+                                convert.web_urls(result), grade=result.get("grade", ""))
     return {"ok": True}

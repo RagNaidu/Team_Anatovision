@@ -14,7 +14,7 @@ from app_api.deps import Ctx, FULL
 from app_api.errors import ApiError
 from app_api.routers import chats
 from app_api.schemas import (AccessIn, Ok, PreviewIn, QuestionList, ReviewActionIn, ReviewList, RosterConfirmIn, RosterPreview, StatsOut, StudentItem, TempPasswordOut, WebQuizPage)
-from src import auth, review, roster, usage, verified
+from src import auth, feedback, review, roster, usage, verified
 from src.quiz import service as quiz_service
 from src.quiz.store import QuizStore
 
@@ -49,7 +49,8 @@ def stats():
     counts = {k: sum(1 for i in items if KIND_NAME[i["kind"]] == k) for k in ("confirmed_factual", "doubtful", "wording", "typo")}
     return {"questions_7d": len(chat), "flagged_open": len(verified.list_open()), "web_answers_7d": sum(1 for e in chat if e.get("web")),
             "review_counts": {**counts, "start_here": len([i for i in review.start_here(items)])}, "bank_counts": bank_counts(),
-            "grade_counts_7d": grade_counts(chat), "gateway": gateway_stats()}
+            "grade_counts_7d": grade_counts(chat), "gateway": gateway_stats(),
+            "feedback_7d": feedback.counts(7), "feedback_total": feedback.counts()}
 
 
 def gateway_stats():
@@ -103,8 +104,15 @@ def report_item(n, f):
     sources = [{"n": i + 1, "type": "web", "title": "Web page", "subtitle": "", "lecture_id": None, "url": u, "snippet": "", "retrieved_at": None,
                 "license": None} for i, u in enumerate(f.get("web_urls") or [])]
     note = f"Reported by {f.get('student', '?')}: {f.get('reason', '')}" + (f". {f['comment']}" if f.get("comment") else "") + f"\nQuestion: {f.get('question', '')}"
-    return {"id": f"sr-{n}", "type": "student_report", "status": "open" if f.get("status") == "open" else "dismissed", "lecture": "", "section": "",
-            "original_text": f.get("answer", ""), "ai_note": note, "sources": sources}
+    out = {"id": f"sr-{n}", "type": "student_report", "status": "open" if f.get("status") == "open" else "dismissed", "lecture": "", "section": "",
+           "original_text": f.get("answer", ""), "ai_note": note, "sources": sources}
+    if f.get("grade"):
+        out["ai_note"] += f"\nThe answer was shown to the student as: {f['grade']}."
+    check = latest_check_for(f.get("question", ""))              # the grader's own verdict on the same question, next to the student's comment
+    if check is not None:
+        out["grader"] = check_item(check[0], check[1])["grader"]
+        out["ai_note"] += f"\nGrader verdict on this question: {(check[1].get('grader') or [{}])[-1].get('overall') or check[1].get('reason', '')}."
+    return out
 
 
 def check_item(n, f):
@@ -121,6 +129,12 @@ def check_item(n, f):
             "original_text": f.get("answer", ""), "ai_note": note, "sources": [],
             "grader": {k: f.get(k) for k in ("question", "answer", "regenerated_answer", "cited_ids", "grade", "reason", "grader", "grader_model",
                                               "answer_model", "prompt_version", "grader_mode")}}
+
+
+def latest_check_for(question):
+    """The newest answer_check flag written for exactly this question, as (number, flag), or None."""
+    q = (question or "").strip()
+    return next(((n, f) for n, f in reversed(all_checks()) if q and (f.get("question") or "").strip() == q), None)
 
 
 def all_checks():

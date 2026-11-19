@@ -477,6 +477,59 @@
         }
       }
     },
+    "/api/messages/{message_id}/feedback": {
+      "post": {
+        "tags": [
+          "ask"
+        ],
+        "summary": "Feedback Message",
+        "description": "A student's thumb on one of their OWN answers: value up | down (replaces an earlier one) or none (removes it). A preview saves nothing.\n404 for a message that is not theirs or not an answer.",
+        "operationId": "feedback_message_api_messages__message_id__feedback_post",
+        "parameters": [
+          {
+            "name": "message_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Message Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FeedbackIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Ok"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/messages/{message_id}/flag": {
       "post": {
         "tags": [
@@ -6171,6 +6224,24 @@
         ],
         "title": "ExplainOut"
       },
+      "FeedbackIn": {
+        "properties": {
+          "value": {
+            "type": "string",
+            "enum": [
+              "up",
+              "down",
+              "none"
+            ],
+            "title": "Value"
+          }
+        },
+        "type": "object",
+        "required": [
+          "value"
+        ],
+        "title": "FeedbackIn"
+      },
       "FlagIn": {
         "properties": {
           "reason": {
@@ -6884,6 +6955,21 @@
             "type": "array",
             "title": "Images",
             "default": []
+          },
+          "feedback": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "up",
+                  "down"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Feedback"
           }
         },
         "type": "object",
@@ -8748,6 +8834,34 @@
               }
             ],
             "title": "Gateway"
+          },
+          "feedback_7d": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "integer"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Feedback 7D"
+          },
+          "feedback_total": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "integer"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Feedback Total"
           },
           "grade_counts_7d": {
             "anyOf": [

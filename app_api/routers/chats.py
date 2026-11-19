@@ -12,7 +12,7 @@ from app_api import convert, deps
 from app_api.deps import Ctx
 from app_api.errors import ApiError
 from app_api.schemas import ChatItem, ChatOut, Ok, TitleIn, TitleOut
-from src import chat_store
+from src import chat_store, feedback
 
 router = APIRouter(prefix="/chats", tags=["chats"])
 NEW = "New chat"
@@ -90,7 +90,13 @@ def new_chat(request: Request, ctx: Ctx = Depends(deps.student_ctx)):
 @router.get("/{chat_id}", response_model=ChatOut)
 def get_chat(chat_id: str, request: Request, ctx: Ctx = Depends(deps.student_ctx), rt=Depends(deps.runtime)):
     chat = need_chat(request, ctx, chat_id)
-    return {"id": chat["id"], "title": chat["title"], "messages": convert.chat_messages(chat, current_index(rt), allowed=ctx.allowed)}
+    messages = convert.chat_messages(chat, current_index(rt), allowed=ctx.allowed)
+    if not ctx.preview:
+        thumbs = feedback.values_for(ctx.real["username"], [m["id"] for m in messages if m["role"] == "assistant"])
+        for m in messages:
+            if m["id"] in thumbs:
+                m["feedback"] = thumbs[m["id"]]
+    return {"id": chat["id"], "title": chat["title"], "messages": messages}
 
 
 @router.patch("/{chat_id}", response_model=TitleOut)

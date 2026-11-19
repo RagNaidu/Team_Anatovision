@@ -55,6 +55,8 @@ CREATE TABLE IF NOT EXISTS publish_jobs (job_id TEXT PRIMARY KEY, doc_id TEXT NO
                                          status TEXT NOT NULL, step TEXT NOT NULL DEFAULT '', result TEXT, error TEXT, pid INTEGER);
 CREATE TABLE IF NOT EXISTS roster_imports (import_id TEXT PRIMARY KEY, owner TEXT NOT NULL, created REAL NOT NULL, rows TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS login_fails (key TEXT NOT NULL, ts REAL NOT NULL);
+CREATE TABLE IF NOT EXISTS message_feedback (message_id TEXT NOT NULL, user_id TEXT NOT NULL, value TEXT NOT NULL CHECK (value IN ('up', 'down')),
+                                             created_at TEXT NOT NULL, PRIMARY KEY (message_id, user_id));
 CREATE INDEX IF NOT EXISTS login_fails_by_key ON login_fails (key, ts);
 """
 

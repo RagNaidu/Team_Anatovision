@@ -127,6 +127,7 @@ class Message(Model):
     grade: Literal["checked", "not_supported", "unverified", "off"] = "off"     # additive: the second-model check of this answer (see "Answer grading")
     grade_note: str = ""                                                         # additive: one short sentence for the student; "" when grade is "off"
     images: List["ChatImage"] = []              # additive: slide image cards of the guide steps this answer used (only guides the student may open)
+    feedback: Optional[Literal["up", "down"]] = None      # additive: this student's thumb on the answer (chat history only)
 
 
 # ---- chats ----
@@ -162,6 +163,10 @@ class AskIn(Model):
 
 class AskStatus(Model):
     stage: Literal["searching", "reading", "writing", "checking", "verifying", "done"]
+
+
+class FeedbackIn(Model):
+    value: Literal["up", "down", "none"]          # "none" removes the student's thumb
 
 
 class FlagIn(Model):
@@ -390,6 +395,8 @@ class StatsOut(Model):
     review_counts: ReviewCounts
     bank_counts: Optional[Dict[str, int]] = None       # additive: {total, draft, approved, retired, exam_secure, flagged, needs_recheck}
     gateway: Optional[Dict[str, int]] = None           # additive: {calls_today, soft_cap, hard_cap, inflight, waiting} of the BullsAI gateway (a cap of 0 = not set)
+    feedback_7d: Optional[Dict[str, int]] = None        # additive: thumbs of the last 7 days {up, down}
+    feedback_total: Optional[Dict[str, int]] = None     # additive: thumbs of all time {up, down}
     grade_counts_7d: Optional[Dict[str, int]] = None   # additive: answers of the last 7 days by grade {checked, not_supported, unverified, off}
 
 
