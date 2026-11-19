@@ -15,7 +15,7 @@ export function InfoPage({ title, intro, children }: { title: string; intro?: st
           <Link to={user ? "/" : "/login"} className="text-[14px] text-accent underline underline-offset-2">{user ? "Back to the app" : "Back to sign in"}</Link>
         </div>
       </header>
-      <main id="main" className="mx-auto max-w-[760px] px-6 py-10 max-sm:px-4">
+      <main id="main" tabIndex={-1} className="focus:outline-none mx-auto max-w-[760px] px-6 py-10 max-sm:px-4">
         <h1 className="font-serif text-[30px] font-semibold text-ink max-sm:text-[26px]">{title}</h1>
         {intro && <p className="mt-2 text-[15px] text-body-2">{intro}</p>}
         <div className="mt-6 space-y-8">{children}</div>

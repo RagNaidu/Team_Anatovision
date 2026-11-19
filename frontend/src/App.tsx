@@ -1,6 +1,8 @@
 import { lazy, Suspense } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { MotionConfig } from "framer-motion";
+import { TitleSync } from "@/components/TitleSync";
+import { SkipLink } from "@/components/SkipLink";
 import { AuthProvider, useAuth } from "@/state/auth";
 import { DataProvider } from "@/state/data";
 import { AppShell } from "@/components/AppShell";
@@ -17,7 +19,7 @@ const AdminRoutes = lazy(() => import("@/pages/admin/AdminRoutes"));
 
 function Loading() {
   return (
-    <div className="mx-auto max-w-[700px] space-y-4 p-8" aria-label="Loading">
+    <div className="mx-auto max-w-[700px] space-y-4 p-8" role="status" aria-label="Loading">
       <Skeleton className="h-8 w-1/2" /><Skeleton className="h-4" /><Skeleton className="h-4 w-5/6" /><Skeleton className="h-4 w-2/3" />
     </div>
   );
@@ -58,6 +60,8 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <AuthProvider>
         <BrowserRouter>
+          <SkipLink />
+          <TitleSync />
           <Suspense fallback={<Loading />}>
             <Routes>
               <Route path="/login" element={<Login />} />

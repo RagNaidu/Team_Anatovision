@@ -54,7 +54,7 @@ export default function GuidePicker() {
           error ? (
             <Notice tone="error" className="mt-6" action={<Button size="sm" variant="outline" onClick={() => setTries((t) => t + 1)}>Try again</Button>}>{error}</Notice>
           ) : !guides ? (
-            <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" aria-label="Loading guides">{[0, 1, 2, 3, 4, 5].map((i) => <Skeleton key={i} className="h-24 !rounded-xl" />)}</div>
+            <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" role="status" aria-label="Loading guides">{[0, 1, 2, 3, 4, 5].map((i) => <Skeleton key={i} className="h-24 !rounded-xl" />)}</div>
           ) : guides.length === 0 ? (
             <Notice className="mt-6">No dissection guides are available yet.</Notice>
           ) : (

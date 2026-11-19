@@ -41,7 +41,7 @@ export function ChatList() {
     <div className="flex min-h-0 flex-1 flex-col">
       <nav aria-label="Chat history" className="scroll-side min-h-0 flex-1 overflow-y-auto px-3 pb-3">
         {chatsLoading && chats.length === 0 ? (
-          <div className="space-y-3 px-2 pt-3" aria-label="Loading chats">
+          <div className="space-y-3 px-2 pt-3" role="status" aria-label="Loading chats">
             <Skeleton className="h-3 w-16 !bg-side-hover" />
             {[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-4 !bg-side-hover" />)}
           </div>

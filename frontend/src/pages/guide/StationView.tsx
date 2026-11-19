@@ -193,11 +193,11 @@ export default function StationView({ kind }: { kind: "guide" | "lecture" }) {
           {error ? (
             <Notice tone="error" className="mt-6" action={<Button size="sm" variant="outline" onClick={() => setTries((t) => t + 1)}>Try again</Button>}>{error}</Notice>
           ) : !stations ? (
-            <div className="mt-8 space-y-4" aria-label="Loading stations"><Skeleton className="h-3 w-full" /><Skeleton className="h-8 w-2/3" /><Skeleton className="h-4" /><Skeleton className="h-4 w-5/6" /><Skeleton className="h-28 !rounded-xl" /></div>
+            <div className="mt-8 space-y-4" role="status" aria-label="Loading stations"><Skeleton className="h-3 w-full" /><Skeleton className="h-8 w-2/3" /><Skeleton className="h-4" /><Skeleton className="h-4 w-5/6" /><Skeleton className="h-28 !rounded-xl" /></div>
           ) : !st ? (
             <Notice className="mt-6">This guide has no stations yet.</Notice>
           ) : kind === "guide" && bodyType === undefined ? (
-            <div className="mt-8 space-y-4" aria-label="Loading"><Skeleton className="h-6 w-1/3" /><Skeleton className="h-28 !rounded-xl" /></div>
+            <div className="mt-8 space-y-4" role="status" aria-label="Loading"><Skeleton className="h-6 w-1/3" /><Skeleton className="h-28 !rounded-xl" /></div>
           ) : kind === "guide" && bodyType === null ? (
             <BodyTypeAsk onChoose={chooseBodyType} />
           ) : (
@@ -234,7 +234,7 @@ export default function StationView({ kind }: { kind: "guide" | "lecture" }) {
                           return (
                             <li key={i}>
                               {hasMarks ? (
-                                <button type="button" onClick={() => setStepSel(i)} aria-pressed={on} aria-label={`Step ${i + 1}: ${s}`}
+                                <button type="button" onClick={() => setStepSel(i)} aria-pressed={on}
                                   className={cn("flex w-full gap-3 rounded-xl border px-3 py-2.5 text-left transition-colors duration-150", on ? "border-accent bg-accent-soft/50" : "border-transparent hover:bg-surface-2")}>{body}</button>
                               ) : <div className="flex gap-3">{body}</div>}
                             </li>
@@ -269,7 +269,8 @@ export default function StationView({ kind }: { kind: "guide" | "lecture" }) {
                   </div>
                   {images.length > 0 && (
                     <figure className="max-lg:order-1 lg:sticky lg:top-4" aria-label="Slide image" data-image-panel>
-                      <button type="button" onClick={() => setLightbox(true)} aria-label={`Enlarge ${images[Math.min(imgIdx, images.length - 1)].alt}`} className="block w-full cursor-zoom-in rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+                      <button type="button" onClick={() => setLightbox(true)} className="block w-full cursor-zoom-in rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+                        <span className="sr-only">Enlarge picture: </span>
                         <MarkedImage image={images[Math.min(imgIdx, images.length - 1)]} step={activeStep} eager={imgIdx === 0} />
                       </button>
                       <figcaption className="mt-2 text-[13px] text-muted">{images[Math.min(imgIdx, images.length - 1)].caption} · {DISCLAIMER}</figcaption>

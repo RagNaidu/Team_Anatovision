@@ -32,7 +32,7 @@ export function HistoryList({
     <div className="px-3 pb-3">
       {heading && <h2 className="px-2 pb-1 pt-1 font-serif text-[13px] font-normal italic text-side-faint">{heading}</h2>}
       {items === null && !error ? (
-        <div className="space-y-3 px-2 pt-2" aria-label="Loading history">{[0, 1, 2].map((i) => <Skeleton key={i} className="h-4 !bg-side-hover" />)}</div>
+        <div className="space-y-3 px-2 pt-2" role="status" aria-label="Loading history">{[0, 1, 2].map((i) => <Skeleton key={i} className="h-4 !bg-side-hover" />)}</div>
       ) : error && items === null ? (
         <div className="px-2 pt-2 text-[13px] text-side-muted"><p>{error}</p><button onClick={retry} className="mt-1 underline underline-offset-2 hover:text-side-ink">Try again</button></div>
       ) : groups.length === 0 ? (

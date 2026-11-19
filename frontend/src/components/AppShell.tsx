@@ -40,7 +40,7 @@ export function AppShell() {
                 <Wordmark size={20} />
               </header>
             )}
-            <main className="scroll-quiet min-h-0 flex-1 overflow-y-auto overscroll-y-contain" id="main" data-testid="app-main">
+            <main className="scroll-quiet min-h-0 flex-1 overflow-y-auto overscroll-y-contain focus:outline-none" id="main" tabIndex={-1} data-testid="app-main">
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div key={segment} className="h-full" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }}>
                   <Outlet />

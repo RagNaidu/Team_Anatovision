@@ -32,6 +32,9 @@ export function ProgressRow({
 
   return (
     <div className={cn("text-muted", className)} data-testid="progress-row">
+      {expandable && phase === "waiting" && (
+        <span role="status" aria-live="polite" className="sr-only" data-testid="progress-live">{stages!.find((s) => s.state === "current")?.label ?? "Preparing the answer"}</span>
+      )}
       {expandable ? (
         <button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen((o) => !o)}
           className="-ml-1 inline-flex items-center gap-2 rounded-md px-1 py-1 hover:text-body-2">

@@ -40,7 +40,7 @@ export default function ChangePassword() {
     </div>
   );
   return (
-    <div className="flex min-h-dvh flex-col items-center justify-center bg-bone px-4 py-10" data-testid="change-password">
+    <main id="main" tabIndex={-1} className="flex min-h-dvh flex-col items-center justify-center bg-bone px-4 py-10 focus:outline-none" data-testid="change-password">
       <div className="w-full max-w-[420px] rounded-xl border border-line bg-surface p-8 shadow-soft">
         <h1 className="m-0"><Wordmark size={34} /></h1>
         <h2 className="mt-5 font-serif text-[22px] font-semibold text-ink">Choose a new password</h2>
@@ -60,6 +60,6 @@ export default function ChangePassword() {
         </form>
       </div>
       <LegalLinks className="mt-6 justify-center" />
-    </div>
+    </main>
   );
 }

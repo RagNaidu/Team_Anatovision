@@ -62,7 +62,7 @@ export default function QuizTake() {
   }
 
   if (error) return <QuizFrame center><Notice tone="error" action={<div className="flex gap-2"><Button size="sm" variant="outline" onClick={() => setTries((t) => t + 1)}>Try again</Button><Button size="sm" variant="outline" onClick={() => navigate("/quiz")}>Back to Quiz</Button></div>}>{error}</Notice></QuizFrame>;
-  if (!quiz) return <QuizFrame center><div className="space-y-4" aria-label="Loading quiz"><Skeleton className="h-2 w-full" /><Skeleton className="h-4 w-1/4" /><Skeleton className="h-6 w-4/5" />{[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-[52px] !rounded-xl" />)}</div></QuizFrame>;
+  if (!quiz) return <QuizFrame center><div className="space-y-4" role="status" aria-label="Loading quiz"><Skeleton className="h-2 w-full" /><Skeleton className="h-4 w-1/4" /><Skeleton className="h-6 w-4/5" />{[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-[52px] !rounded-xl" />)}</div></QuizFrame>;
 
   const q = quiz.questions[cur];
   const total = quiz.questions.length;

@@ -133,7 +133,7 @@ export default function QuizResultsPage() {
   }, [id, tries]);
 
   if (error) return <QuizFrame center><Notice tone="error" action={<div className="flex gap-2"><Button size="sm" variant="outline" onClick={() => setTries((t) => t + 1)}>Try again</Button><Button size="sm" variant="outline" onClick={() => navigate("/quiz")}>Back to Quiz</Button></div>}>{error}</Notice></QuizFrame>;
-  if (!r) return <QuizFrame wide center><div className="space-y-4" aria-label="Loading results"><Skeleton className="h-14 w-40" />{[0, 1].map((i) => <Skeleton key={i} className="h-64 !rounded-xl" />)}</div></QuizFrame>;
+  if (!r) return <QuizFrame wide center><div className="space-y-4" role="status" aria-label="Loading results"><Skeleton className="h-14 w-40" />{[0, 1].map((i) => <Skeleton key={i} className="h-64 !rounded-xl" />)}</div></QuizFrame>;
 
   return (
     <QuizFrame wide center>

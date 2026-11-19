@@ -30,7 +30,7 @@ export function MultiSelect({
     <div>
       <p className="mb-1.5 text-[14px] font-medium text-body-2" id={`ms-${label}`}>{label}</p>
       <Popover onOpenChange={(o) => !o && setQ("")}>
-        <PopoverTrigger aria-labelledby={`ms-${label}`} aria-label={`${label}: ${summary}`}
+        <PopoverTrigger aria-label={`${label}: ${summary}`}
           className={cn("flex h-11 w-full items-center justify-between rounded-lg border bg-surface px-3.5 text-left text-[15px] transition-colors duration-150 hover:bg-surface-2",
             count ? "border-accent" : "border-line-strong")}>
           <span className={count ? "text-ink" : "text-muted"}>{summary}</span>

@@ -25,7 +25,7 @@ export default function Login() {
   }
 
   return (
-    <div className="flex min-h-dvh flex-col items-center justify-center bg-bone px-4 py-10">
+    <main id="main" tabIndex={-1} className="flex min-h-dvh flex-col items-center justify-center bg-bone px-4 py-10 focus:outline-none">
       <div className="w-full max-w-[400px] rounded-xl border border-line bg-surface p-8 shadow-soft">
         <h1 className="m-0"><Wordmark size={34} /></h1>
         <p className="mt-1 font-serif text-[15px] italic text-muted">Anatomy lab assistant</p>
@@ -55,6 +55,6 @@ export default function Login() {
       <p className="mt-6 text-center text-[13px] text-muted">For students and instructors of the Human Anatomy Lab.</p>
       <LegalLinks className="mt-2 justify-center" />
       <p className="mt-2 max-w-[400px] text-center text-[12px] text-muted">{ATTRIBUTION_LINE}</p>
-    </div>
+    </main>
   );
 }

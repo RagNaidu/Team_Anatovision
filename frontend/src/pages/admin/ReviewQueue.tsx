@@ -140,7 +140,7 @@ export default function ReviewQueue() {
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)]">
         <div>
           {error ? <ErrorLine message={error} retry={load} /> : !items ? (
-            <div className="space-y-2" aria-label="Loading">{[0, 1, 2, 3, 4].map((i) => <Skeleton key={i} className="h-[72px] !rounded-xl" />)}</div>
+            <div className="space-y-2" role="status" aria-label="Loading">{[0, 1, 2, 3, 4].map((i) => <Skeleton key={i} className="h-[72px] !rounded-xl" />)}</div>
           ) : items.length === 0 ? <Notice>Nothing matches these filters.</Notice> : (
             <>
               <p className="mb-2 text-[13px] text-muted">{total} item{total === 1 ? "" : "s"}</p>

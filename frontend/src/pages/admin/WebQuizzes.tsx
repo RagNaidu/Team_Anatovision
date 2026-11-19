@@ -22,7 +22,7 @@ export default function WebQuizzes() {
   return (
     <AdminFrame title="Web quizzes" sub="Quizzes with questions built from Wikipedia because the course material did not cover the topic. Preview quizzes are never listed." wide>
       {error ? <ErrorLine message={error} retry={() => setTries((t) => t + 1)} /> : !rows ? (
-        <div className="space-y-2" aria-label="Loading">{[0, 1, 2].map((i) => <Skeleton key={i} className="h-14 !rounded-xl" />)}</div>
+        <div className="space-y-2" role="status" aria-label="Loading">{[0, 1, 2].map((i) => <Skeleton key={i} className="h-14 !rounded-xl" />)}</div>
       ) : rows.length === 0 ? <Notice>No student has taken a web-built quiz yet.</Notice> : (
         <>
           <div className="overflow-x-auto rounded-xl border border-line bg-surface">

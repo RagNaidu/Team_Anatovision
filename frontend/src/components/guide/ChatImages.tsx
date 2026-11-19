@@ -16,8 +16,8 @@ export function ChatImages({ images }: { images: SlideImage[] }) {
           const w = im.w || 1280, h = im.h || 720;
           return (
             <li key={`${im.slide}-${i}`} className="w-[190px] shrink-0">
-              <button type="button" onClick={() => { setIdx(i); setOpen(true); }} aria-label={`Enlarge ${im.alt}`}
-                className="block w-full cursor-zoom-in overflow-hidden rounded-xl border border-line bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+              <button type="button" onClick={() => { setIdx(i); setOpen(true); }} className="block w-full cursor-zoom-in overflow-hidden rounded-xl border border-line bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+                <span className="sr-only">Enlarge picture: </span>
                 <span className="relative block" style={{ aspectRatio: `${w} / ${h}` }}>
                   <img src={imageSrc(im.thumb_url)} alt={im.alt} loading="lazy" width={w} height={h} className="absolute inset-0 h-full w-full object-contain" />
                   <MarkOverlay w={w} h={h} marks={im.marks} step={im.step ?? null} />

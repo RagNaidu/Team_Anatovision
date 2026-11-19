@@ -36,7 +36,7 @@ export default function QuizReview() {
   }
 
   if (error) return <QuizFrame><Notice tone="error" action={<Button size="sm" variant="outline" onClick={() => { setError(null); setTries((t) => t + 1); }}>Try again</Button>}>{error}</Notice></QuizFrame>;
-  if (!quiz) return <QuizFrame><div className="space-y-3" aria-label="Loading"><Skeleton className="h-8 w-1/2" />{[0, 1, 2, 3, 4].map((i) => <Skeleton key={i} className="h-12 !rounded-lg" />)}</div></QuizFrame>;
+  if (!quiz) return <QuizFrame><div className="space-y-3" role="status" aria-label="Loading"><Skeleton className="h-8 w-1/2" />{[0, 1, 2, 3, 4].map((i) => <Skeleton key={i} className="h-12 !rounded-lg" />)}</div></QuizFrame>;
 
   const unanswered = quiz.questions.filter((_, i) => !(quiz.selections[String(i)]?.length)).length;
   return (

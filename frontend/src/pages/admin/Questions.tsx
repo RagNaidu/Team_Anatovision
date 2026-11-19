@@ -69,7 +69,7 @@ export default function Questions() {
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)]">
         <div>
           {error ? <ErrorLine message={error} retry={() => setTries((t) => t + 1)} /> : !rows ? (
-            <div className="space-y-2" aria-label="Loading">{[0, 1, 2, 3, 4].map((i) => <Skeleton key={i} className="h-11 !rounded-lg" />)}</div>
+            <div className="space-y-2" role="status" aria-label="Loading">{[0, 1, 2, 3, 4].map((i) => <Skeleton key={i} className="h-11 !rounded-lg" />)}</div>
           ) : rows.length === 0 ? <Notice>No questions match these filters.</Notice> : (
             <>
               <div className="overflow-x-auto rounded-xl border border-line bg-surface">

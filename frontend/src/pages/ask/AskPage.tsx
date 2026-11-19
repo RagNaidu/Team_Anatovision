@@ -179,7 +179,7 @@ export default function AskPage() {
         <div ref={scrollRef} className="scroll-quiet relative min-h-0 flex-1 overflow-y-auto" data-testid="chat-scroll">
           <div ref={contentRef} className="mx-auto w-full max-w-[700px] px-6 pb-6 pt-2 max-lg:px-4">
             {loading ? (
-              <div className="space-y-4 pt-6" aria-label="Loading chat">
+              <div className="space-y-4 pt-6" role="status" aria-label="Loading chat">
                 <Skeleton className="ml-auto h-10 w-2/5 !rounded-2xl" />
                 <Skeleton className="h-4" /><Skeleton className="h-4 w-11/12" /><Skeleton className="h-4 w-4/5" /><Skeleton className="h-4 w-2/3" />
               </div>
