@@ -62,3 +62,6 @@ reports/*
 !reports/decisions_log.md
 !reports/quiz_item_writing_checklist.md
 
+
+# grader capture runs contain note-derived text
+eval/runs/
