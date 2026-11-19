@@ -221,13 +221,14 @@ test("student guide: slide image, step-by-step marks, lightbox keyboard, image-o
   await expect(fig.getByText("Your cadaver may look different.")).toBeVisible();
   const marks = () => fig.locator("svg[data-marks]").first().getAttribute("data-marks");
   expect(await marks()).toBe("2");                                              // step 1: its label pin and arrow (the draft pin is never sent)
-  await page.getByRole("button", { name: /^Step 2:/ }).click();
+  const steps = page.getByRole("list", { name: "Steps" }).getByRole("button");           // the step buttons are named by their visible text
+  await steps.nth(1).click();
   await expect.poll(marks).toBe("1");                                          // step 2: the cut line only
   await page.getByRole("button", { name: "Next step" }).click();
-  await expect(page.getByRole("button", { name: /^Step 3:/ })).toHaveAttribute("aria-pressed", "true");
+  await expect(steps.nth(2)).toHaveAttribute("aria-pressed", "true");
   await expect.poll(marks).toBe("1");                                          // step 3: the circle
   await page.getByRole("button", { name: "Back a step" }).click();
-  await expect(page.getByRole("button", { name: /^Step 2:/ })).toHaveAttribute("aria-pressed", "true");
+  await expect(steps.nth(1)).toHaveAttribute("aria-pressed", "true");
 
   // lightbox: open, keep the marks, arrows move between the station's slides, Esc closes
   await page.getByRole("button", { name: /^Enlarge/ }).click();
