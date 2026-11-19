@@ -35,6 +35,7 @@ PROFILES = {
     "A": dict(scenario="A", seconds=1080),
     "B": dict(scenario="B", seconds=1000),
     "C": dict(scenario="C", seconds=600),
+    "C400": dict(scenario="C400", seconds=720),                   # 4x the class: where does the recommended setting degrade, and how
     "D": dict(scenario="D", seconds=1980),
     "E1": dict(scenario="E", seconds=480, timeline=[(180, "fake", {"force_429_for": 60})]),
     "E2": dict(scenario="E", seconds=480, timeline=[(180, "fake", {"grader_down": True}), (300, "fake", {"grader_down": False})]),
@@ -42,7 +43,8 @@ PROFILES = {
     "E4": dict(scenario="E", seconds=480, timeline=[(180, "fake", {"down_for": 60})]),
     "E5": dict(scenario="E", seconds=480, timeline=[(180, "sigterm", None), (190, "restart", None)]),
     "F": dict(scenario="F", seconds=720, fake_profile="pessimistic"),
-    "cache": dict(scenario="cache", seconds=240, env={"ANSWER_CACHE": "on"}),
+    "cache": dict(scenario="cache", seconds=240, env={"ANSWER_CACHE": "on", "GRADER_CACHE_DAYS": "7", "HELPER_CACHE_SECONDS": "120"}),
+    "S": dict(scenario="S", seconds=240),                       # a short steady run (60 students) for comparing settings: cache off, caps, workers
 }
 
 
@@ -83,7 +85,8 @@ class Session:
         e.update(LOADTEST_DIR=str(self.work), APP_ENV="development", LLM_PROVIDER="bullsai", BULLSAI_API_KEY="loadtest-fake-key", BULLSAI_BASE_URL=f"http://127.0.0.1:{self.fake_port}/v1",
                  BULLSAI_MODEL="google/gemma-4-31B-it", BULLSAI_GRADER_MODEL="openai/gpt-oss-120b", GRADER_MODE="label", ANSWER_CACHE="off", WEB_FALLBACK="off", RERANK="on",
                  ANATOVISION_DEMO="0", INDEX_VERSIONING="1", HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1", REQUEST_LOG="on", LOGIN_IP_MAX="1000",
-                 GATEWAY_MAX_INFLIGHT="8", ASK_MAX_CONCURRENT="8", GATEWAY_QUEUE_TIMEOUT_S="15", LLM_READ_TIMEOUT_S="60",
+                 GATEWAY_MAX_INFLIGHT="8", ASK_MAX_CONCURRENT="8", GRADER_CACHE_DAYS="0", HELPER_CACHE_SECONDS="0",       # cold caches: the planning numbers (the "cache" profile turns them on)
+                  GATEWAY_QUEUE_TIMEOUT_S="15", LLM_READ_TIMEOUT_S="60",
                  ANATOVISION_APP_STATE_PATH=str(w / "app_state.db"), ANATOVISION_USERS_PATH=str(w / "users.json"), ANATOVISION_API_SESSIONS_PATH=str(w / "api_sessions.db"),
                  ANATOVISION_GATEWAY_USAGE_PATH=str(w / "gateway_usage.db"), ANATOVISION_RATELIMIT_PATH=str(w / "ratelimit.db"), ANATOVISION_ANSWER_CACHE_PATH=str(w / "answer_cache.db"),
                  ANATOVISION_CHATS_PATH=str(w / "chats.db"), ANATOVISION_GUIDE_SESSIONS_PATH=str(w / "guide_sessions.db"), ANATOVISION_MARKS_PATH=str(w / "guide_annotations.db"),

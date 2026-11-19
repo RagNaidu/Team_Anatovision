@@ -40,10 +40,12 @@ def ask_stats(reqs, t_from=0, t_to=1e12):
     final = Counter((r.get("extra") or {}).get("final") for r in a)
     ok = [r for r in a if (r.get("extra") or {}).get("final") == "ok"]
     grades = Counter((r.get("extra") or {}).get("grade") or "none" for r in ok)
+    kinds = Counter((r.get("extra") or {}).get("kind") or "none" for r in ok)
     ms = [r["ms"] for r in ok]
     n = len(a)
     return {"asks": n, "first_attempt": dict(first), "final": dict(final), "busy_first_pct": round(100 * first.get("busy", 0) / n, 2) if n else 0,
-            "busy_final_pct": round(100 * final.get("busy", 0) / n, 2) if n else 0, "ok": len(ok), "grades": dict(grades),
+            "busy_final_pct": round(100 * final.get("busy", 0) / n, 2) if n else 0, "ok": len(ok), "grades": dict(grades), "kinds": dict(kinds), "error_answers": kinds.get("error", 0),
+            "answers_without_grade": sum(1 for r in ok if (r.get("extra") or {}).get("kind") in ("answer", "term_lookup") and (r.get("extra") or {}).get("grade") not in ("checked", "not_supported", "unverified")),
             "e2e_ms": {"p50": pct(ms, .5), "p95": pct(ms, .95), "p99": pct(ms, .99), "max": max(ms) if ms else None},
             "over_hard_deadline": sum(1 for r in a if r["ms"] > HARD_DEADLINE_MS),
             "server_errors": sum(v for k, v in final.items() if k and k.startswith("http_5")), "connection_or_timeout": final.get("http_0", 0)}
@@ -122,7 +124,7 @@ def windows(reqs, size=30, t_from=0, t_to=1e12):
         rs = out[w]
         ex = [(x.get("extra") or {}) for x in rs]
         ms = [x["ms"] for x in rs if (x.get("extra") or {}).get("final") == "ok"]
-        rows.append({"t": w, "asks": len(rs), "ok": len(ms), "p95_ms": pct(ms, .95), "busy": sum(1 for e in ex if e.get("final") == "busy"), "errors": sum(1 for e in ex if (e.get("final") or "").startswith("http_")),
+        rows.append({"t": w, "asks": len(rs), "ok": len(ms), "p95_ms": pct(ms, .95), "busy": sum(1 for e in ex if e.get("final") == "busy"), "errors": sum(1 for e in ex if (e.get("final") or "").startswith("http_") or e.get("kind") == "error"),
                      "unverified": sum(1 for e in ex if e.get("grade") == "unverified"), "not_supported": sum(1 for e in ex if e.get("grade") == "not_supported")})
     return rows
 
@@ -146,6 +148,6 @@ def summarize(folder, scenario, timeline=()):
     h = out["health"]["/api/health"]
     out["headline"] = {"asks": a["asks"], "ok": a["ok"], "busy_first_pct": a["busy_first_pct"], "busy_final_pct": a["busy_final_pct"], "e2e_p95_ms": a["e2e_ms"]["p95"], "e2e_max_ms": a["e2e_ms"]["max"],
                        "over_75s": a["over_hard_deadline"], "unexpected_5xx": out["five_xx_unexpected"]["count"], "locked": out["logs"]["database_is_locked"], "health_p99_ms": h["p99"],
-                       "non_ask_worst_p95": out["non_ask_worst_p95_ms"], "calls_per_ask": out["gateway"]["calls_per_ask"], "grades": a["grades"],
+                       "non_ask_worst_p95": out["non_ask_worst_p95_ms"], "calls_per_ask": out["gateway"]["calls_per_ask"], "grades": a["grades"], "error_answers": a["error_answers"], "answers_without_grade": a["answers_without_grade"],
                        "rss_growth_pct": out["resources"].get("rss_growth_pct_after_5min"), "fd_growth": out["resources"].get("fd_growth"), "thread_growth": out["resources"].get("thread_growth")}
     return out
