@@ -80,15 +80,19 @@ def health_stats(rows):
 
 
 def resource_stats(rows, skip_s=300):
+    """Growth after the first 5 minutes, judged on the MEDIANS of the first and the last third of the samples taken after that (one sample is noise: connections come and go).
+    Memory is USS (the physical footprint) when the run recorded it, else RSS (unreliable on macOS: compressed pages drop out of it)."""
     after = [r for r in rows if r["t"] >= skip_s]
-    if len(after) < 2:
-        return {"samples": len(rows), "note": "run shorter than the 5-minute warm-up"}
-    first, last = after[0], after[-1]
-    def growth(k):
-        return round(100 * (last[k] - first[k]) / first[k], 1) if first[k] else 0
-    return {"samples": len(rows), "rss_mb_first": round(first["rss"] / 1e6), "rss_mb_last": round(last["rss"] / 1e6), "rss_growth_pct_after_5min": growth("rss"),
-            "rss_mb_max": round(max(r["rss"] for r in rows) / 1e6), "fds_first": first["fds"], "fds_last": last["fds"], "fds_max": max(r["fds"] for r in rows),
-            "threads_first": first["threads"], "threads_last": last["threads"], "threads_max": max(r["threads"] for r in rows),
+    if len(after) < 6:
+        return {"samples": len(rows), "note": "run shorter than the 5-minute warm-up plus 6 samples"}
+    key = "uss" if all(r.get("uss") for r in rows) else "rss"
+    third = max(2, len(after) // 3)
+    med = lambda xs: sorted(xs)[len(xs) // 2]
+    first = {k: med([r[k] for r in after[:third]]) for k in (key, "fds", "threads")}
+    last = {k: med([r[k] for r in after[-third:]]) for k in (key, "fds", "threads")}
+    growth = round(100 * (last[key] - first[key]) / first[key], 1) if first[key] else 0
+    return {"samples": len(rows), "memory_metric": key, "rss_growth_pct_after_5min": growth, "rss_mb_first": round(first[key] / 1e6), "rss_mb_last": round(last[key] / 1e6), "rss_mb_max": round(max(r[key] for r in rows) / 1e6),
+            "fds_first": first["fds"], "fds_last": last["fds"], "fds_max": max(r["fds"] for r in rows), "threads_first": first["threads"], "threads_last": last["threads"], "threads_max": max(r["threads"] for r in rows),
             "fd_growth": last["fds"] - first["fds"], "thread_growth": last["threads"] - first["threads"]}
 
 

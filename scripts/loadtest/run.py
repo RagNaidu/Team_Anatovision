@@ -34,8 +34,8 @@ PROFILES = {
     "smoke": dict(scenario="smoke", seconds=70),
     "A": dict(scenario="A", seconds=1080),
     "B": dict(scenario="B", seconds=1000),
-    "C": dict(scenario="C", seconds=600),
-    "C400": dict(scenario="C400", seconds=720),                   # 4x the class: where does the recommended setting degrade, and how
+    "C": dict(scenario="C", seconds=600, students=240),
+    "C400": dict(scenario="C400", seconds=720, students=440),                   # 4x the class: where does the recommended setting degrade, and how
     "D": dict(scenario="D", seconds=1980),
     "E1": dict(scenario="E", seconds=480, timeline=[(180, "fake", {"force_429_for": 60})]),
     "E2": dict(scenario="E", seconds=480, timeline=[(180, "fake", {"grader_down": True}), (300, "fake", {"grader_down": False})]),
@@ -46,6 +46,24 @@ PROFILES = {
     "cache": dict(scenario="cache", seconds=240, env={"ANSWER_CACHE": "on", "GRADER_CACHE_DAYS": "7", "HELPER_CACHE_SECONDS": "120"}),
     "S": dict(scenario="S", seconds=240),                       # a short steady run (60 students) for comparing settings: cache off, caps, workers
 }
+
+
+def footprint_bytes(pid):
+    """The process's physical footprint (compressed pages included) from macOS `footprint`; on Linux the USS from /proc via psutil. None if neither is available.
+    (RSS alone is not usable on macOS: compressed pages drop out of it, so it swings by hundreds of MB without any leak.)"""
+    import re
+    try:
+        out = subprocess.run(["footprint", str(pid)], capture_output=True, text=True, timeout=10).stdout
+        m = re.search(r"Footprint:\s+([\d.]+)\s*(B|KB|MB|GB)", out)
+        if m:
+            return int(float(m.group(1)) * {"B": 1, "KB": 1 << 10, "MB": 1 << 20, "GB": 1 << 30}[m.group(2)])
+    except (OSError, subprocess.SubprocessError):
+        pass
+    try:
+        import psutil
+        return psutil.Process(pid).memory_full_info().uss
+    except Exception:
+        return None
 
 
 def free_port():
@@ -136,19 +154,23 @@ class Session:
         s, body, h = http("POST", self.url + "/api/auth/login", {"username": "loadprof", "password": pw_prof})
         cookie = h.get("Set-Cookie", "").split(";")[0]
         lectures = json.load(open(BASE / "base" / "questions.json"))["lecture_ids"]
-        rows = "username,name,lectures\n" + "".join(f"student{i:03d},Student {i:03d},{';'.join(lectures)}\n" for i in range(1, N_STUDENTS + 1))
-        boundary = "----lt" + os.urandom(4).hex()
-        payload = (f"--{boundary}\r\nContent-Disposition: form-data; name=\"file\"; filename=\"class.csv\"\r\nContent-Type: text/csv\r\n\r\n{rows}\r\n--{boundary}--\r\n").encode()
-        req = urllib.request.Request(self.url + "/api/admin/students/import", data=payload, method="POST", headers={"Cookie": cookie, "Content-Type": f"multipart/form-data; boundary={boundary}"})
-        preview = json.load(urllib.request.urlopen(req, timeout=60))
-        assert preview["invalid"] == 0 and preview["valid"] == N_STUDENTS, preview
-        s, csv_text, _ = http("POST", self.url + "/api/admin/students/import/confirm", {"import_id": preview["import_id"]}, headers={"Cookie": cookie}, timeout=120)
-        assert s == 200, s
-        lines = csv_text.decode().strip().splitlines()[1:]
+        n_students = self.spec.get("students", N_STUDENTS)               # one account per simulated student: a second user on the same account would fail its login
+        accounts = []
+        for first in range(1, n_students + 1, 250):                      # the roster import takes at most 300 rows: several imports, each through the real endpoints
+            last = min(first + 249, n_students)
+            rows = "username,name,lectures\n" + "".join(f"student{i:03d},Student {i:03d},{';'.join(lectures)}\n" for i in range(first, last + 1))
+            boundary = "----lt" + os.urandom(4).hex()
+            payload = (f"--{boundary}\r\nContent-Disposition: form-data; name=\"file\"; filename=\"class.csv\"\r\nContent-Type: text/csv\r\n\r\n{rows}\r\n--{boundary}--\r\n").encode()
+            req = urllib.request.Request(self.url + "/api/admin/students/import", data=payload, method="POST", headers={"Cookie": cookie, "Content-Type": f"multipart/form-data; boundary={boundary}"})
+            preview = json.load(urllib.request.urlopen(req, timeout=120))
+            assert preview["invalid"] == 0 and preview["valid"] == last - first + 1, preview
+            s, csv_text, _ = http("POST", self.url + "/api/admin/students/import/confirm", {"import_id": preview["import_id"]}, headers={"Cookie": cookie}, timeout=300)
+            assert s == 200, s
+            accounts += csv_text.decode().strip().splitlines()[1:]
         path = self.work / "creds.csv"
         with open(path, "w", newline="") as f:
             w = csv.writer(f); w.writerow(["username", "password", "role"])
-            for ln in lines:
+            for ln in accounts:
                 u, p = ln.split(",")
                 w.writerow([u, p, "student"])
             w.writerow(["loadprof", pw_prof, "professor"])
@@ -172,7 +194,7 @@ class Session:
             import psutil
             f = open(self.out / "resources.jsonl", "w", buffering=1)
             while not self.stop_event.is_set():
-                row = {"t": round(time.time() - self.t0, 1), "rss": 0, "fds": 0, "threads": 0, "procs": 0}
+                row = {"t": round(time.time() - self.t0, 1), "rss": 0, "uss": 0, "fds": 0, "threads": 0, "procs": 0}
                 for tag in ("app", "app2"):
                     p = self.procs.get(tag)
                     if p and p.poll() is None:
@@ -180,6 +202,7 @@ class Session:
                             root = psutil.Process(p.pid)
                             for q in [root] + root.children(recursive=True):
                                 row["rss"] += q.memory_info().rss; row["fds"] += q.num_fds(); row["threads"] += q.num_threads(); row["procs"] += 1
+                                row["uss"] += footprint_bytes(q.pid) or q.memory_info().rss
                         except psutil.Error:
                             pass
                 try:

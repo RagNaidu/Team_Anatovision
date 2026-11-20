@@ -26,10 +26,13 @@ def steady_rows(s, soak=False):
             row("asks over the 75 s hard deadline", a["over_hard_deadline"], "0", a["over_hard_deadline"] == 0),
             row("answers without a grade (grade must be checked / not_supported / unverified)", a["answers_without_grade"], "0", a["answers_without_grade"] == 0),
             row("error answers ('could not answer just now')", a["error_answers"], "(info)", True)]
-    if "rss_growth_pct_after_5min" in r:
-        rows += [row("memory growth after the first 5 min, %", r["rss_growth_pct_after_5min"], "< 15", r["rss_growth_pct_after_5min"] < 15),
-                 row("open file descriptors growth", r["fd_growth"], f"<= {FD_NOISE} (noise)", r["fd_growth"] <= FD_NOISE),
-                 row("threads growth", r["thread_growth"], f"<= {THREAD_NOISE} (noise)", r["thread_growth"] <= THREAD_NOISE)]
+    if "fd_growth" in r:
+        if r.get("memory_metric") == "uss":
+            rows.append(row("memory growth after the first 5 min, % (physical footprint)", r["rss_growth_pct_after_5min"], "< 15", r["rss_growth_pct_after_5min"] < 15))
+        else:
+            rows.append(row("memory growth", "not judged: this run sampled RSS, which swings by hundreds of MB on macOS without a leak (see the soak run D)", "(info)", True))
+        rows += [row("open file descriptors growth (median of the last third minus the first third)", r["fd_growth"], f"<= {FD_NOISE} (noise)", r["fd_growth"] <= FD_NOISE),
+                 row("threads growth (same)", r["thread_growth"], f"<= {THREAD_NOISE} (noise)", r["thread_growth"] <= THREAD_NOISE)]
     rows.append(row("SQLite integrity_check on every database", "ok" if all(v == "ok" for k, v in s["integrity"].items() if k.endswith(".db")) else s["integrity"], "ok", all(v == "ok" for k, v in s["integrity"].items() if k.endswith(".db"))))
     return rows
 

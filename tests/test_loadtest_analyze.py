@@ -42,13 +42,19 @@ def test_endpoint_percentiles_and_health():
     assert h["/api/health"]["max"] == 402 and h["/api/health"]["non_200"] == 0 and h["/api/ready"]["non_200"] == 1
 
 
-def test_resource_growth_is_measured_after_the_warm_up():
-    rows = [{"t": t, "rss": 100e6 + (t * 1e4 if t < 300 else 0) + (t - 300) * 1e3 * (t >= 300), "fds": 50, "threads": 40} for t in range(0, 1800, 30)]
+def test_resource_growth_uses_the_medians_after_the_warm_up():
+    rows = [{"t": t, "rss": 100e6 + (t * 1e4 if t < 300 else 0), "fds": 50 + (t % 60) // 20, "threads": 40} for t in range(0, 1800, 30)]
     r = an.resource_stats(rows)
-    assert r["rss_growth_pct_after_5min"] < 2 and r["fd_growth"] == 0 and r["thread_growth"] == 0
+    assert r["rss_growth_pct_after_5min"] == 0 and r["fd_growth"] == 0 and r["thread_growth"] == 0 and r["memory_metric"] == "rss"
     leaky = [{"t": t, "rss": 100e6 + t * 1e6, "fds": 50 + t // 30, "threads": 40} for t in range(0, 1800, 30)]
     assert an.resource_stats(leaky)["rss_growth_pct_after_5min"] > 15 and an.resource_stats(leaky)["fd_growth"] > 0
     assert "note" in an.resource_stats(rows[:5])
+
+
+def test_uss_is_preferred_when_the_run_recorded_it():
+    rows = [{"t": t, "rss": 300e6 - (t % 90) * 1e6, "uss": 200e6, "fds": 50, "threads": 40} for t in range(0, 1800, 30)]   # RSS jumps around (compressed pages), the footprint is flat
+    r = an.resource_stats(rows)
+    assert r["memory_metric"] == "uss" and r["rss_growth_pct_after_5min"] == 0
 
 
 def test_gateway_calls_per_ask_and_per_hour():

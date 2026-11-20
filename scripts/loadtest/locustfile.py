@@ -20,7 +20,8 @@ from locust import HttpUser, LoadTestShape, between, events, task
 OUT = os.environ.get("LT_OUT", "/tmp/lt_out")
 SCENARIO = os.environ.get("LT_SCENARIO", "smoke")
 ROLE = os.environ.get("LT_ROLE", "student")
-QUESTIONS = json.load(open(os.environ["LT_QUESTIONS"]))["answerable_and_not"] if os.environ.get("LT_QUESTIONS") else ["What does the sartorius do?"]
+_q = json.load(open(os.environ["LT_QUESTIONS"])) if os.environ.get("LT_QUESTIONS") else {"answerable_and_not": ["What does the sartorius do?"], "lecture_ids": []}
+QUESTIONS, LECTURES = _q["answerable_and_not"], _q["lecture_ids"]
 ASK_TIMEOUT = 85.0
 POLL_S = 1.5
 _creds = []
@@ -164,7 +165,7 @@ class StudentUser(Base):
             self.get(f"/api/chats/{self.chat}", "GET /api/chats/[id]")
 
     def quiz(self):
-        r = self.client.post("/api/quiz/build", json={"mode": "materials", "n": 5}, name="POST /api/quiz/build")
+        r = self.client.post("/api/quiz/build", json={"mode": "materials", "n": 5, "lecture_ids": random.sample(LECTURES, 2)}, name="POST /api/quiz/build")
         if r.status_code == 200 and "job_id" in r.json():
             job = r.json()["job_id"]
             for _ in range(8):
