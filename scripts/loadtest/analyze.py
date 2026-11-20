@@ -47,7 +47,8 @@ def ask_stats(reqs, t_from=0, t_to=1e12):
             "busy_final_pct": round(100 * final.get("busy", 0) / n, 2) if n else 0, "ok": len(ok), "grades": dict(grades), "kinds": dict(kinds), "error_answers": kinds.get("error", 0),
             "answers_without_grade": sum(1 for r in ok if (r.get("extra") or {}).get("kind") in ("answer", "term_lookup") and (r.get("extra") or {}).get("grade") not in ("checked", "not_supported", "unverified")),
             "e2e_ms": {"p50": pct(ms, .5), "p95": pct(ms, .95), "p99": pct(ms, .99), "max": max(ms) if ms else None},
-            "over_hard_deadline": sum(1 for r in a if r["ms"] > HARD_DEADLINE_MS),
+            "over_hard_deadline": sum(1 for r in reqs if r["name"] == "POST /api/ask" and t_from <= r["t"] <= t_to and r["ms"] > HARD_DEADLINE_MS),   # one REQUEST: the server's 75 s cap is per request (an end-to-end time includes the client's automatic retry and its wait)
+            "e2e_over_75s": sum(1 for r in a if r["ms"] > HARD_DEADLINE_MS),
             "server_errors": sum(v for k, v in final.items() if k and k.startswith("http_5")), "connection_or_timeout": final.get("http_0", 0)}
 
 

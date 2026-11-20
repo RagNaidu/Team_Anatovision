@@ -7,7 +7,6 @@ import pytest
 
 from scripts.loadtest import analyze as an
 from scripts.loadtest import run as rig
-from scripts.loadtest import locustfile  # noqa: F401  (imports under the default env: the student shape table)
 
 
 def ask(t, ms, first="ok", final=None, grade="checked", kind="answer"):
@@ -20,12 +19,15 @@ def req(t, name, ms, status=200, error=""):
 
 def test_ask_stats_counts_busy_first_attempts_and_final_outcomes():
     reqs = [ask(1, 5000), ask(2, 7000), ask(3, 20000, first="busy", final="ok"), ask(4, 15000, first="busy", final="busy", grade=""), ask(5, 80000, first="http_0", grade=""),
-            ask(6, 9000, grade="unverified")]
+            ask(6, 9000, grade="unverified"), req(5, "POST /api/ask", 80000, 0), req(6, "POST /api/ask", 60000)]
     s = an.ask_stats(reqs)
     assert s["asks"] == 6 and s["ok"] == 4 and s["first_attempt"]["busy"] == 2 and s["busy_first_pct"] == 33.33 and s["busy_final_pct"] == 16.67
-    assert s["over_hard_deadline"] == 1 and s["connection_or_timeout"] == 1 and s["server_errors"] == 0
+    assert s["over_hard_deadline"] == 1 and s["e2e_over_75s"] == 1 and s["connection_or_timeout"] == 1 and s["server_errors"] == 0
     assert s["grades"] == {"checked": 3, "unverified": 1} and s["e2e_ms"]["max"] == 20000
     assert an.ask_stats(reqs, 0, 2)["asks"] == 2
+    # a slow END-TO-END time that is a busy attempt + the retry wait + a second attempt is not a request over the cap
+    retry = [ask(1, 80000, first="busy", final="ok"), req(1, "POST /api/ask", 30000, 503, "busy"), req(2, "POST /api/ask", 40000)]
+    assert an.ask_stats(retry)["over_hard_deadline"] == 0 and an.ask_stats(retry)["e2e_over_75s"] == 1
 
 
 def test_only_unexpected_5xx_are_counted():
@@ -84,8 +86,11 @@ def test_summarize_reads_a_folder(tmp_path):
 # ---- the rig -------------------------------------------------------------------------------------------------------------------------------
 def test_every_profile_has_a_known_scenario_shape():
     assert set(rig.PROFILES) >= {"smoke", "A", "B", "C", "D", "E1", "E2", "E3", "E4", "E5", "F", "cache"}
+    import re
+    text = (rig.ROOT / "scripts" / "loadtest" / "locustfile.py").read_text()          # not imported: Locust monkey-patches gevent into the importing process
+    shapes = set(re.findall(r'^    "([A-Za-z0-9]+)": \[', text, re.M))
     for name, spec in rig.PROFILES.items():
-        assert spec["scenario"] in locustfile.SHAPES, name
+        assert spec["scenario"] in shapes, name
 
 
 def test_the_rig_points_nothing_at_the_repository_data_folder(tmp_path, monkeypatch):
@@ -142,7 +147,7 @@ def test_error_answers_and_answers_without_a_grade_are_counted():
 def _summary(scenario, **over):
     base = {"scenario": scenario, "asks": {"busy_first_pct": 0.0, "busy_final_pct": 0.0, "e2e_ms": {"p95": 20000}, "over_hard_deadline": 0, "answers_without_grade": 0, "error_answers": 0, "asks": 300,
                                            "final": {"ok": 300}, "connection_or_timeout": 0}, "five_xx_unexpected": {"count": 0}, "logs": {"database_is_locked": 0},
-            "health": {"/api/health": {"p99": 9}}, "non_ask_worst_p95_ms": {"ms": 70}, "resources": {"rss_growth_pct_after_5min": 4.0, "fd_growth": 0, "thread_growth": 0}, "integrity": {"app_state.db": "ok", "ask_progress_not_done": 0},
+            "health": {"/api/health": {"p99": 9}}, "non_ask_worst_p95_ms": {"ms": 70}, "resources": {"memory_metric": "uss", "rss_growth_pct_after_5min": 4.0, "fd_growth": 0, "thread_growth": 0}, "integrity": {"app_state.db": "ok", "ask_progress_not_done": 0},
             "windows_30s": [{"t": 420, "asks": 5, "busy": 0, "errors": 0, "p95_ms": 20000}]}
     for k, v in over.items():
         base[k].update(v) if isinstance(v, dict) else base.__setitem__(k, v)
@@ -155,7 +160,7 @@ def test_the_report_applies_the_documented_limits():
     assert all(r["pass"] for r in ok)
     bad = {r["check"]: r for r in report.rows_for(_summary("A", asks={"busy_first_pct": 3.0, "e2e_ms": {"p95": 50000}}, resources={"rss_growth_pct_after_5min": 20.0, "fd_growth": 30}))}
     assert not bad["busy 503 on the first attempt, % of asks"]["pass"] and not bad["ask end-to-end p95 ms"]["pass"]
-    assert not bad["memory growth after the first 5 min, %"]["pass"] and not bad["open file descriptors growth"]["pass"]
+    assert not bad["memory growth after the first 5 min, % (physical footprint)"]["pass"] and not bad["open file descriptors growth (median of the last third minus the first third)"]["pass"]
     burst = report.rows_for(_summary("B"))
     assert all(r["pass"] for r in burst)
     assert not all(r["pass"] for r in report.rows_for(_summary("B", asks={"busy_first_pct": 12.0})))
@@ -170,3 +175,12 @@ def test_the_manifest_tool_sees_a_changed_file(tmp_path):
     before = manifest.manifest(tmp_path)
     (tmp_path / "a.txt").write_text("two")
     assert manifest.manifest(tmp_path) != before and len(before) == 1
+
+
+def test_the_test_session_never_opens_the_live_search_index():
+    """conftest copies the live index for the session: Chroma writes to its sqlite file even when only reading (the Step 7 manifest caught it)."""
+    from src.retrieval import index, search
+    real = rig.ROOT / "data"
+    if (real / "index" / "chunks.jsonl").exists():
+        for p in (index.INDEX_DIR, index.CHUNKS_PATH, index.CHROMA_DIR, search.CHUNKS_PATH, search.CHROMA_DIR):
+            assert real not in p.resolve().parents and p.resolve() != real, p

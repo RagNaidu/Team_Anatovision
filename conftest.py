@@ -2,6 +2,31 @@
 import pytest
 
 
+@pytest.fixture(scope="session", autouse=True)
+def _the_live_index_is_a_throwaway_copy(tmp_path_factory):
+    """Some tests (retrieval regression, access, search, dissection guides) run against the LIVE search index. Opening a Chroma database writes to its sqlite file even for a
+    read, so a test run used to change data/index_versions/v1/chroma/chroma.sqlite3 (found in the Step 7 load test with a before/after SHA-256 manifest). The whole session now uses a
+    temporary COPY of the live index (deleted afterwards): the real data/ folder is only read. Nothing happens when there is no live index (a fresh clone)."""
+    import shutil
+    from src.retrieval import index, search
+    live = index.INDEX_DIR.resolve()
+    if not (live / "chunks.jsonl").exists() or not (live / "chroma").exists() or getattr(index.INDEX_DIR, "_av_copy", False):
+        yield
+        return
+    copy = tmp_path_factory.mktemp("live_index_copy") / "index"
+    shutil.copytree(live, copy)
+    old = [(index, "INDEX_DIR", index.INDEX_DIR), (index, "CHUNKS_PATH", index.CHUNKS_PATH), (index, "CHROMA_DIR", index.CHROMA_DIR),
+           (search, "CHUNKS_PATH", search.CHUNKS_PATH), (search, "CHROMA_DIR", search.CHROMA_DIR)]
+    index.INDEX_DIR, index.CHUNKS_PATH, index.CHROMA_DIR = copy, copy / "chunks.jsonl", copy / "chroma"
+    search.CHUNKS_PATH, search.CHROMA_DIR = copy / "chunks.jsonl", copy / "chroma"
+    try:
+        yield
+    finally:
+        for m, a, v in old:
+            setattr(m, a, v)
+        shutil.rmtree(copy.parent, ignore_errors=True)
+
+
 @pytest.fixture(autouse=True)
 def _never_touch_real_runtime_files(tmp_path, monkeypatch):
     from src import appstate, auth, chat_store, guide_store, usage, web_fallback
