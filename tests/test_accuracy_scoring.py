@@ -123,10 +123,10 @@ def test_judging_run_is_resumable_and_stops_at_the_budget(tmp_path):
     items = {"a": {"id": "a", "category": "answerable", "key_points": ["k"], "question": "q"}, "b": {"id": "b", "category": "answerable", "key_points": ["k"], "question": "q"}}
     recs = [rec(id="a"), rec(id="b")]
     g = budget.Guard(tmp_path / "b.db", cap=3)
-    calls = []
+    calls, holder = [], {"g": g}
 
     def fake(client, kind, item, r, cj=None):
-        g.take("u")
+        holder["g"].take("u")
         calls.append((item["id"], kind))
         return {"verdict": "yes", "points": [{"point": "k", "status": "covered"}], "error": ""}
     orig = judge.call
@@ -136,6 +136,7 @@ def test_judging_run_is_resumable_and_stops_at_the_budget(tmp_path):
         st = judging.run(None, g, items, recs, path, workers=1, log=lambda *_: None)
         assert st["stopped"] and len(store.read_jsonl(path)) == 2                          # 4 calls were needed; with fewer than 2 calls left none is started
         g2 = budget.Guard(tmp_path / "b.db", cap=10)
+        holder["g"] = g2
         judging.run(None, g2, items, recs, path, workers=1, log=lambda *_: None)
         assert len(store.read_jsonl(path)) == 4 and len(calls) == 4
         keys = [(r["id"], r["rep"], r["kind"]) for r in store.read_jsonl(path)]
