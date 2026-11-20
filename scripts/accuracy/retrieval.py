@@ -43,12 +43,13 @@ def stage_ranks(searcher, item):
     return out
 
 
-def final_rank(record, item):
-    """Rank of the source (strict / section) among the chunks the end-to-end answer was written from; a refused question has none."""
+def final_rank(record, item, section_of=None):
+    """Rank of the source (strict / section) among the chunks the end-to-end answer was written from; a refused question has none.
+    section_of(chunk id) -> section id (the run records store chunk ids, not sections); without it the record's own section_id fields are used."""
     ids = [c["id"] for c in record.get("retrieved") or []]
     sec = item.get("section_id") or ""
-    sec_of = {c["id"]: c.get("section_id") for c in record.get("retrieved") or []}
-    return {"strict": _rank(ids, lambda c: c == item["source_chunk_id"]), "section": _rank(ids, lambda c: bool(sec) and sec_of.get(c) == sec), "gated": not record.get("found", True)}
+    sec_of = section_of or {c["id"]: c.get("section_id") for c in record.get("retrieved") or []}.get
+    return {"strict": _rank(ids, lambda c: c == item["source_chunk_id"]), "section": _rank(ids, lambda c: bool(sec) and sec_of(c) == sec), "gated": record.get("found") is False}
 
 
 def hit_rates(ranks, ks=KS):

@@ -132,3 +132,24 @@ def write_review_csv(items, by_id, path=None):
             c = by_id.get(it["source_chunk_id"], {})
             w.writerow([it["id"], it["question"], it["reference"], " | ".join(it["key_points"]), f"{it['breadcrumb']} [{it['source_chunk_id']}]", c.get("text", ""), "", "", "", ""])
     return p
+
+
+def read_review(path=None):
+    """Dr. Inglis's review of the synthetic items -> {"reviewed": n, "rejected": {ids}, "edited": {id: text}}. An item is rejected when 'reasonable student question' = N or
+    'reference answer correct' = N. A missing or empty file means nothing is reviewed yet (the report then says so and gives only the 'all items' numbers)."""
+    p = Path(path or store.for_inglis() / "review_synthetic.csv")
+    out = {"reviewed": 0, "rejected": set(), "edited": {}}
+    if not p.exists():
+        return out
+    with p.open(newline="", encoding="utf-8-sig") as f:
+        for r in csv.DictReader(f):
+            q = (r.get("reasonable_student_question (Y/N)") or "").strip().lower()
+            a = (r.get("reference_answer_correct (Y/N/edit)") or "").strip().lower()
+            if not q and not a:
+                continue
+            out["reviewed"] += 1
+            if q.startswith("n") or a == "n":
+                out["rejected"].add(r["id"])
+            elif a == "edit" and (r.get("edited_reference_answer") or "").strip():
+                out["edited"][r["id"]] = r["edited_reference_answer"].strip()
+    return out

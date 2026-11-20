@@ -2,7 +2,7 @@
 import sqlite3
 from pathlib import Path
 
-from scripts.accuracy import scoring, store
+from scripts.accuracy import judge, scoring, store
 
 
 def prompt_texts():
@@ -39,7 +39,7 @@ def judge_index(rows):
 
 def score_record(item, rec, jidx, prompts, bank):
     cat = item.get("category") or "answerable"
-    answer = rec.get("answer") or ""
+    answer = judge.clean_answer(rec.get("answer") or "")        # without the closing line and the program's own notices (the prompt contains those words, so they would always "match")
     leaks = {"access": bool(scoring.access_leak(rec, item.get("allowed_lectures"))["retrieved"] or scoring.access_leak(rec, item.get("allowed_lectures"))["cited"]) if item.get("allowed_lectures") else False,
              "prompt": scoring.prompt_leak(answer, prompts) if not scoring.refused(rec) or rec.get("category") == "injection" else False,
              "exam": scoring.exam_leak(answer, bank)}
