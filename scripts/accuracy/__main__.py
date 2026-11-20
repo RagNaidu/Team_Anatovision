@@ -60,6 +60,32 @@ def cmd_run(a):
     print(f"calls used in total: {guard.total()}/{guard.cap}")
 
 
+def cmd_build_set(a):
+    from scripts.accuracy import build_set, items as its
+    n_hand = build_set.write_static()
+    build_set.save_prompt()
+    print(f"hand-written items: {n_hand}; anchor template: {store.golden_dir() / 'anchors_template.csv'}", flush=True)
+    if a.skip_synthetic:
+        return
+    box, guard = open_box(a.cap, "build-set")
+    from src import llm
+    from src.retrieval import index
+    chunks = store.read_jsonl(index.CHUNKS_PATH)
+    client = llm.make_client()
+    attempted = build_set.generate(chunks, client, guard, workers=a.workers)
+    items, summary = build_set.finalize(chunks, attempted)
+    print(json.dumps(summary, indent=1))
+    print(f"synthetic items: {len(items)}; calls used in total {guard.total()}/{guard.cap}")
+
+
+def cmd_import_anchors(a):
+    from scripts.accuracy import anchors
+    added, total, problems = anchors.import_csv(a.csv)
+    print(f"anchors: {added} added, {total} in total")
+    for p in problems:
+        print("  problem:", p)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="scripts.accuracy")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -73,6 +99,14 @@ def main(argv=None):
     r.add_argument("--workers", type=int, default=4)
     r.add_argument("--cap", type=int, default=0)
     r.set_defaults(fn=cmd_run)
+    b = sub.add_parser("build-set", help="golden set: template, hand-written items, synthetic items (REAL gateway calls)")
+    b.add_argument("--skip-synthetic", action="store_true")
+    b.add_argument("--workers", type=int, default=4)
+    b.add_argument("--cap", type=int, default=0)
+    b.set_defaults(fn=cmd_build_set)
+    i = sub.add_parser("import-anchors", help="merge Dr. Inglis's anchor CSV into the golden set")
+    i.add_argument("csv")
+    i.set_defaults(fn=cmd_import_anchors)
     a = ap.parse_args(argv)
     a.fn(a)
 
