@@ -41,12 +41,13 @@ def norm_cite(text):
     return squash(text).lower()
 
 
-_JOINED = re.compile(r",\s*(?=(?:Dissection Guide\b|OpenStax A&P|Web:|Verified by\b|Lecture\s+\d+[a-z]?\s*[-–]|ANA407 Class\s+\d+))")
+_JOINED = re.compile(r"[,;]\s*(?=(?:Dissection Guide\b|OpenStax A&P|Web:|Verified by\b|Lecture\s+\d+[a-z]?\s*[-–]|ANA407 Class\s+\d+))")
 
 
 def split_joined_cites(answer):
-    """The model sometimes joins two citations in ONE bracket: "[Lecture 22 - X > Y, Dissection Guide, Class 29, slides 11-14]". Neither half would match as a whole, so
-    the claim was dropped. Split such a bracket at the comma before a new citation prefix into separate brackets ("[A] [B]"). Brackets with one citation are untouched."""
+    """The model sometimes joins two citations in ONE bracket: "[Lecture 22 - X > Y, Dissection Guide, Class 29, slides 11-14]" (or with a semicolon: "[A; OpenStax A&P 2e §13.2]", found in the Step 8
+    accuracy run). Neither half would match as a whole, so the claim was dropped and a heading could be left with no body. Split such a bracket at the comma or
+    semicolon before a new citation prefix into separate brackets ("[A] [B]"). Brackets with one citation are untouched."""
     def one(m):
         parts = [p.strip() for p in _JOINED.split(m.group(1)) if p.strip()]
         if len(parts) < 2 or not all(classify(p) for p in parts):

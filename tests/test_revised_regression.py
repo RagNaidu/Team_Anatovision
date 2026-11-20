@@ -65,3 +65,18 @@ def test_the_anterior_triangle_question_is_answered_when_the_model_joins_two_cit
     res = service.ask("What are the boundaries of the anterior triangle of the neck?", "", True, None, runtime=runtime, ctx=EMPTY, log=False)
     assert res["status"] == "answered" and "midline" in res["answer_text"]
     assert [c["matched"] for c in res["citations"]] == [True, True]
+
+
+def test_two_citations_joined_with_a_semicolon_are_split_and_the_claim_is_kept():
+    """Step 8 finding F1: the model wrote "[Lecture 03 - A > B > C; OpenStax A&P 2e §13.2]". Only a comma was split, so neither half matched, the claim was removed
+    and the answer was left with a bold heading and no body. A semicolon before a new citation prefix is a join too."""
+    a = "They contain autonomic cell bodies [Lecture 03 - Nerves > Spinal Cord > Cross Section; OpenStax A&P 2e §13.2]."
+    out = cit.split_joined_cites(a)
+    assert out == "They contain autonomic cell bodies [Lecture 03 - Nerves > Spinal Cord > Cross Section] [OpenStax A&P 2e §13.2]."
+    chunks = [{"cite": "Lecture 03 - Nerves > Spinal Cord > Cross Section", "breadcrumb": "Lecture 03 - Nerves > Spinal Cord > Cross Section", "source_type": "notes"},
+              {"cite": "OpenStax A&P 2e §13.2", "breadcrumb": "x", "source_type": "open_text"}]
+    answer = "**Cell bodies**\n- " + a
+    fixed, rep = cit.repair_citations(answer, chunks)
+    assert not rep["removed"] and not rep["dropped"] and "autonomic cell bodies" in fixed                     # nothing dropped: the heading keeps its body
+    one = "Kept [Lecture 08 - Thigh > A; B] and [Lecture 22 - X; nonsense words]."
+    assert cit.split_joined_cites(one) == one                                                              # a semicolon inside ONE citation, or before a non-citation, is not a join
