@@ -66,3 +66,6 @@ reports/*
 # grader capture runs contain note-derived text
 eval/runs/
 eval/loadtests/
+
+# accuracy evaluation (Step 8): note-derived questions, answers, passages and label sheets live here, never in git
+eval/accuracy/
