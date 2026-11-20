@@ -19,11 +19,26 @@ def write_static():
     if not tpl.exists():
         anchors.write_template(tpl)
     hand = hand_written.build()
-    split = stratified_split(hand, lambda it: (it["category"],))
-    for it in hand:
-        it["split"] = split[it["id"]]
+    assign_hand_splits(hand, {r["id"]: r["split"] for r in store.read_jsonl(g / "hand_written.jsonl") if r.get("split")})
     store.write_jsonl(g / "hand_written.jsonl", hand)
     return len(hand)
+
+
+def assign_hand_splits(items, existing):
+    """Items already in the file keep their split (a result may already exist for them). New items are handed out inside their category so that the side with
+    FEWER items of that category gets the next one (ties broken by a hash), which keeps every category as even as it can be. Mutates `items`."""
+    from scripts.accuracy.splits import split_of
+    count = {}
+    for it in items:
+        if it["id"] in existing:
+            it["split"] = existing[it["id"]]
+            count.setdefault(it["category"], {"dev": 0, "test": 0})[it["split"]] += 1
+    for it in sorted((i for i in items if i["id"] not in existing), key=lambda i: i["id"]):
+        c = count.setdefault(it["category"], {"dev": 0, "test": 0})
+        side = "dev" if c["dev"] < c["test"] else "test" if c["test"] < c["dev"] else split_of(it["id"])
+        it["split"] = side
+        c[side] += 1
+    return items
 
 
 def save_prompt():

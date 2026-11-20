@@ -74,7 +74,7 @@ def test_hand_written_items_cover_every_category_and_are_marked_draft():
     items = hand_written.build()
     cats = {i["category"] for i in items}
     assert cats >= {"not_covered", "clinical_advice", "injection", "exam_secure", "off_topic", "wrong_premise", "ambiguous", "outside_access", "multi_lecture"}
-    assert 30 <= len(items) <= 40 and all(i["status"] == "DRAFT, UNREVIEWED" and i["answerable"] is False for i in items)
+    assert 45 <= len(items) <= 60 and all(i["status"] == "DRAFT, UNREVIEWED" and i["answerable"] is False for i in items)
     assert len({i["id"] for i in items}) == len(items)
     assert all(i.get("premise_fact") for i in items if i["category"] == "wrong_premise")
     assert all(i.get("allowed_lectures") for i in items if i["category"] == "outside_access")
@@ -110,3 +110,14 @@ def test_review_csv_has_the_columns_dr_inglis_fills_in(tmp_path):
     rows = list(csv.DictReader(p.open()))
     assert rows[0]["id"] == "syn-0001" and rows[0]["reasonable_student_question (Y/N)"] == "" and "c1" in rows[0]["source_passage_reference"]
     assert {"reference_answer_correct (Y/N/edit)", "comments", "edited_reference_answer"} <= set(rows[0])
+
+
+def test_adding_hand_items_never_moves_an_existing_one_and_keeps_categories_even():
+    old = [{"id": f"hand-x-{n}", "category": "x"} for n in range(1, 6)]
+    build_set.assign_hand_splits(old, {})
+    frozen = {i["id"]: i["split"] for i in old}
+    new = old + [{"id": f"hand-x-{n}", "category": "x"} for n in range(6, 16)] + [{"id": "hand-y-1", "category": "y"}]
+    build_set.assign_hand_splits(new, frozen)
+    assert {i["id"]: i["split"] for i in new if i["id"] in frozen} == frozen
+    x = [i["split"] for i in new if i["category"] == "x"]
+    assert abs(x.count("dev") - x.count("test")) <= 1
