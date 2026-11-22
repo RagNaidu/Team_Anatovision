@@ -1,0 +1,35 @@
+# Default ignore list for any docker build run from the repository root without the per-Dockerfile lists (deploy/docker/*.Dockerfile.dockerignore take precedence under BuildKit).
+# Nothing private or large may enter a build context: data, reports, keys, databases, git history, caches, test and eval material.
+.git
+.gitignore
+.venv
+node_modules
+**/node_modules
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.env
+.env.*
+!.env.example
+data
+reports
+eval
+tests
+outputs
+docs
+scripts
+app
+frontend/dist
+frontend/test-results
+frontend/playwright-report
+*.zip
+*.db
+*.db-*
+*.sqlite*
+*.jsonl
+*.docx
+*.doc
+*.pptx
+*.pdf
+users.json
+.DS_Store

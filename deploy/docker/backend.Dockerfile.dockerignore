@@ -1,0 +1,21 @@
+# Used by BuildKit for backend.Dockerfile only. Whitelist style: everything is excluded, then the three folders the image needs are let back in.
+*
+!requirements.linux.lock
+!app_api
+!src
+!deploy/docker/tools
+# never, even inside the folders above
+**/__pycache__
+**/*.pyc
+**/.env
+**/.env.*
+**/*.db
+**/*.db-*
+**/*.sqlite*
+**/*.jsonl
+**/*.zip
+**/*.pptx
+**/*.docx
+**/*.pdf
+**/users.json
+.DS_Store

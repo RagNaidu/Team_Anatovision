@@ -1,0 +1,14 @@
+*
+!requirements.txt
+!frontend
+frontend/node_modules
+frontend/dist
+frontend/test-results
+frontend/playwright-report
+frontend/e2e
+frontend/e2e-routes
+frontend/e2e-shared
+frontend/unit
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
