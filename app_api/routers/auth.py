@@ -3,7 +3,7 @@ import time
 
 from fastapi import APIRouter, Depends, Request, Response
 
-from app_api import catalog, config, deps
+from app_api import catalog, clientip, config, deps
 from app_api.deps import Ctx, public_user
 from app_api.errors import ApiError
 from app_api.schemas import ChangePasswordIn, LoginIn, MeOut, Ok, ScopeOut, UserOut
@@ -15,7 +15,7 @@ WINDOW = 300
 
 
 def _client(request):
-    return request.client.host if request.client else "?"
+    return clientip.client_ip(request)      # the proxy's X-Forwarded-For / X-Real-IP, believed only from a trusted proxy (TRUSTED_PROXY_CIDRS)
 
 
 def _ip_blocked(ip, now):
