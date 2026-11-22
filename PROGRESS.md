@@ -92,3 +92,8 @@ Next
 ## 2026-11-02 (later): body type changes lab answers; sidebar edge check
 - Sidebar edge: `border-side-edge/[0.06]` already compiles to rgba(255,255,255,0.06) in dark (computed style checked); added `borderColor.DEFAULT` = `--line` so a border with no colour class can never fall back to Tailwind's grey; audit found none.
 - Body type (`src/body_type.py`): lab answers (ordered steps), guide checks and a new per-station note (`GET /api/guides/{id}/stations/{index}/body-tip`) use it; concept answers ignore it. Guide asks first (lean / average / more fat / more muscular / not sure), shows a chip in the station header, saves it per guide (`guide_history.body_type`, `PUT /api/guide-history`). A line from the guide is cited; anything else is labelled "General tip, not from your notes:". Tests: `tests/test_body_type.py` + 3 in `tests/test_api.py` (1028 pass).
+
+## 2026-11-21: Step 9-D, Docker for the shared droplet
+- Images (`deploy/docker/`, `docker-compose.yml`, `requirements.linux.lock`), real client address behind proxies (`app_api/clientip.py`, `TRUSTED_PROXY_CIDRS`), in-container tools, `load_data.sh` (minimum data, about 308 MB, SHA-256 verified), host-nginx file and read-only pre-flight for tonight's droplet, guide `docs/DEPLOY_DOCKER.md`.
+- Local container benchmark (fake gateway, ARM VM) in `docs/BENCHMARK_DOCKER.md`: 24/24 matches Step 7; 8/8 does not carry 100 students. Not run: the droplet, the real gateway, a container soak.
+- Tests: 1,692 pass, 9 skipped; front-end unit 90; Playwright mock 31.
