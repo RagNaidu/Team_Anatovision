@@ -7,13 +7,13 @@ Written for a first deployment. Every command is typed in the Terminal on **your
 > - `docker system prune`, `docker image prune -a`, `docker volume prune`, `docker network prune`, or any `prune` at all (they delete things that belong to the other app);
 > - `docker rm -f`, `docker stop`, `docker restart`, `docker kill` on any container whose name does **not** start with `anatovision`;
 > - `docker compose down` (or any compose command) **outside this folder**, or without `-p anatovision`; never `down -v`; never `docker volume rm` / `docker network rm`;
-> - edits to **another site's** nginx file, or `nginx` restarts: always `sudo nginx -t` first and `sudo systemctl **reload**` only if it says "test is successful";
+> - edits to **another site's** nginx file (the only nginx block we may change is the existing one for `drstuart.gansonstreet.com`, and only with the instructor's OK, Part 7A), or `nginx` restarts: always `sudo nginx -t` first and `sudo systemctl **reload**` only if it says "test is successful" and prints no "conflicting server name" warning;
 > - anything that opens or changes ports 80 or 443 directly (the host nginx owns them): we only ever publish `127.0.0.1:18082`.
 >
 > **Before EVERY command:** look at `docker context show`. The helper `dc` in Part 2 prints it for you and always adds `-p anatovision`. If you are not sure what a command will touch, stop and ask.
 
 **How it fits together.** The droplet (4 vCPU / 32 GB, Ubuntu 24.04) is shared. There are **two setups**, and this guide works with both:
-- **Tonight (host nginx):** the droplet still runs the old setup: an nginx installed on the host, proxying to apps on `127.0.0.1` ports. Our frontend container publishes **one** port, on the loopback address only (`127.0.0.1:18082`), and the host nginx forwards `drstuart.gansonstreet.com` to it (Part 7A).
+- **Tonight (host nginx):** the droplet still runs the old setup: an nginx installed on the host, proxying to apps on `127.0.0.1` ports. Our frontend container publishes **one** port, on the loopback address only (`127.0.0.1:18082`), and the existing host-nginx block for `drstuart.gansonstreet.com` is changed to forward to it (Part 7A).
 - **Later (Docker nginx cutover):** one nginx container owns 80/443 and reaches apps over a Docker network called `web`. At that point the single `ports:` line in `docker-compose.yml` is deleted and the instructor's nginx uses the alias `anatovision-frontend:8080` (Part 7B). Our compose file already joins `web` with that alias.
 
 ```
@@ -29,7 +29,7 @@ Files: `docker-compose.yml`, `deploy/docker/` (Dockerfiles, nginx configs, `env.
 Known: droplet 4 vCPU / 32 GB, Ubuntu 24.04, shared; our host name will be **drstuart.gansonstreet.com** (it already resolves to the droplet; **pending the instructor's confirmation**: do not change nginx until they confirm); the host nginx is 1.24.
 Ask or get:
 1. **SSH access** to the droplet as a user who may run `docker` (member of the `docker` group) and may use `sudo` for nginx and certbot (or someone who can run those two steps for you).
-2. **The instructor's OK** for the host name and for adding one new nginx file (Part 7A).
+2. **The instructor's OK** for the host name and for changing the `location` part of the **existing** nginx block for `drstuart.gansonstreet.com` (Part 7A).
 3. **From UBIT (BullsAI):** the gateway URL, the key, the allowed number of requests **in flight** for the key, and whether the gateway only accepts connections from certain addresses (then UBIT needs the droplet's public IP, shown on the droplet's page at digitalocean.com).
 
 ## Part 1. Install the Docker command on your Mac (once)
@@ -49,11 +49,11 @@ docker context create droplet --docker "host=ssh://YOURUSER@DROPLET_IP"
 docker context use droplet
 docker context show          # must print: droplet
 ```
-3. **The read-only pre-flight** (changes nothing; prints Docker and Compose versions, container names, free memory and disk, listening ports, whether port 18082 is free, whether the network `web` exists, `nginx -t`):
+3. **The read-only pre-flight** (changes nothing; prints Docker and Compose versions, container names, free memory and disk, listening ports, whether port 18082 is free, whether the network `web` exists, `nginx -t` with any "conflicting server name" warning, the existing nginx block for `drstuart`, whether a certificate covers it):
 ```
 ssh YOURUSER@DROPLET_IP 'bash -s' < deploy/docker/preflight_droplet.sh
 ```
-Read it. If it says port 18082 is IN USE, pick another number and use it everywhere below as `ANATOVISION_HOST_PORT` (and in the nginx file). Check it yourself too: `ssh YOURUSER@DROPLET_IP "sudo ss -tlnp | grep 18082"` must print **nothing**.
+Read it. If it says port 18082 is IN USE, pick another number and use it everywhere below as `ANATOVISION_HOST_PORT` (and in the snippet's `proxy_pass` line). Check it yourself too: `ssh YOURUSER@DROPLET_IP "sudo ss -tlnp | grep 18082"` must print **nothing**.
 4. **The helper for every compose command.** Put this in your Terminal session (or in `~/.zshrc`). It prints the context each time and always uses the project name `anatovision` and our settings file:
 ```
 dc() { echo "[docker context: $(docker context show)]"; docker compose -p anatovision --env-file .env.production "$@"; }
@@ -114,26 +114,42 @@ dc exec backend python tools/smoke_test.py
 
 ## Part 7. Connect it to the internet
 ### 7A. Tonight: the host nginx (only after the instructor confirms the host name)
-Everything is in `deploy/docker/host_nginx_drstuart.conf` (read its header; the steps are repeated here). One new file; the other site's files are never edited.
-1. Port free? `sudo ss -tlnp | grep 18082` prints nothing (else choose another and change the file and `ANATOVISION_HOST_PORT`).
-2. Back up: `sudo cp -a /etc/nginx /root/nginx-backup-$(date +%Y%m%d-%H%M%S)`
-3. Add the file and enable it:
+**Important fact:** the host nginx **already has** a server block for `drstuart.gansonstreet.com` (today it answers `302` from `/` to `/ask_inglis_professor/` and then `502`), with a TLS certificate. A **second** block with the same `server_name` does **not** fail: `nginx -t` only prints a warning ("conflicting server name ... ignored"), the old block wins, and our site would silently not be served. So we **do not add a file**. With the instructor's OK we change the `location` part of that **existing** block and keep its `listen 443` and certificate lines. `deploy/docker/host_nginx_drstuart.conf` is a reference snippet (the `location /` to paste), not a file to install; its header repeats these steps.
+0. **Pre-flight** (read-only; ran in Part 2). Its nginx section prints any "conflicting server name" warning, the files that mention `drstuart`, the existing block and whether a certificate covers the name.
+1. **Find and show the existing block** (read-only). Show the output to the instructor:
 ```
-sudo cp deploy/docker/host_nginx_drstuart.conf /etc/nginx/sites-available/drstuart.gansonstreet.com
-sudo ln -s /etc/nginx/sites-available/drstuart.gansonstreet.com /etc/nginx/sites-enabled/drstuart.gansonstreet.com
+sudo grep -rln drstuart /etc/nginx/
+sudo nginx -T 2>/dev/null | grep -n "server_name.*drstuart"
 ```
-(First `ls -l /etc/nginx/sites-enabled/ /etc/nginx/conf.d/` to see how the other site is arranged, and follow the same arrangement.)
-4. **Test, then reload, never restart:** `sudo nginx -t` must say "test is successful"; only then `sudo systemctl reload nginx`.
-5. `curl -s -o /dev/null -w "%{http_code}\n" -H "Host: drstuart.gansonstreet.com" http://127.0.0.1/api/health` prints 200.
-6. The certificate, with the certbot that is already installed: `sudo certbot --nginx -d drstuart.gansonstreet.com --dry-run` first (changes nothing), then without `--dry-run`. Then `sudo nginx -t` again.
-7. Open `https://drstuart.gansonstreet.com` and sign in as the professor.
-**Rollback (the other site is not affected):** `sudo rm /etc/nginx/sites-enabled/drstuart.gansonstreet.com && sudo nginx -t && sudo systemctl reload nginx`. If `nginx -t` fails and you cannot see why, restore the backup of step 2 (command in the file's header).
+Open the file the first command lists (if it is a link in `sites-enabled`, edit the real file: `readlink -f` on the link shows it). Note its `listen` lines, `ssl_certificate` lines and every `location`, `return` and `rewrite`.
+2. **Port free?** `sudo ss -tlnp | grep 18082` prints nothing (else choose another number and change both the snippet's `proxy_pass` and `ANATOVISION_HOST_PORT`).
+3. **Back up** (a copy outside `/etc/nginx`; nothing changes): `sudo cp -a /etc/nginx /root/nginx-backup-$(date +%Y%m%d-%H%M%S)`
+4. **Only with the instructor's OK, edit THAT existing block** (no other file, no other server block):
+   - remove the `/` to `/ask_inglis_professor/` redirect (the `return 302` or `rewrite` line) and the `location` blocks for `/ask_inglis_professor`;
+   - make `location /` the one in `deploy/docker/host_nginx_drstuart.conf` (proxy to `127.0.0.1:18082`, the three `proxy_set_header` lines for address and scheme, buffering off, 300 s timeouts) and add `client_max_body_size 64m;` inside the server block once;
+   - **keep** the existing `listen 443 ssl` lines, the `ssl_certificate` and `ssl_certificate_key` lines and any http-to-https redirect.
+5. **Test. Both must be true, otherwise stop and roll back:**
+```
+sudo nginx -t 2>&1 | tee /tmp/nginx-test.txt      # the last line must say: test is successful
+grep -i "conflicting server name" /tmp/nginx-test.txt      # must print NOTHING
+```
+6. **Reload, never restart** (only if step 5 passed): `sudo systemctl reload nginx`
+7. Check it answers: `curl -sk --resolve drstuart.gansonstreet.com:443:127.0.0.1 https://drstuart.gansonstreet.com/api/health` prints `{"status":"ok"}`.
+8. **Certificate: skip certbot** unless the existing one does not cover the name. Check with `sudo certbot certificates` (look for `drstuart.gansonstreet.com` under "Domains" and a future expiry; the pre-flight also reports this). Only if it is missing, ask the instructor first (`sudo certbot --nginx -d drstuart.gansonstreet.com --dry-run` changes nothing).
+9. Open `https://drstuart.gansonstreet.com` and sign in as the professor.
+
+**Rollback (the other site is not affected):** put back the one file you edited from the step-3 backup (same path under the backup folder), then test and reload:
+```
+sudo cp -a /root/nginx-backup-<folder from step 3>/<path inside /etc/nginx> /etc/nginx/<path inside /etc/nginx>
+sudo nginx -t && sudo systemctl reload nginx
+```
+If `nginx -t` fails and you cannot see why, restore the whole backup (command in the snippet file's header). To take our page off the air without touching nginx: `docker stop anatovision-frontend` (the page then answers 502 for our name only).
 
 ### 7B. Later: the Docker nginx cutover (the instructor)
 1. Make sure the network `web` exists (Part 2, step 5) and the instructor's nginx container is on it (`docker network inspect web` lists our two containers and theirs).
 2. Delete the one `ports:` block of the `frontend` service in `docker-compose.yml`, then `dc up -d` (this recreates only our frontend; it no longer listens on the loopback).
 3. Send the instructor `deploy/docker/nginx_server_block.conf` (replace HOSTNAME with `drstuart.gansonstreet.com`); they add it, run `nginx -t` and reload, and run `certbot --nginx -d drstuart.gansonstreet.com`.
-4. Remove the host-nginx file of 7A (its rollback command) so the name is served in one place only.
+4. The `drstuart.gansonstreet.com` block in the host nginx (edited in 7A) must stop serving the name, otherwise the name is served in two places: the instructor moves the name to the Docker nginx and removes or restores that block (the backup of 7A step 3 holds the original), then runs `nginx -t` (no "conflicting server name" warning) and reloads.
 5. If the page says "The server is starting or restarting", wait a minute. A 502 or 504 from their nginx means it cannot reach `anatovision-frontend:8080`: check step 1.
 
 ## Part 8. Add the students and day-to-day commands

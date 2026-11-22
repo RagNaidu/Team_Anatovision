@@ -605,16 +605,29 @@ def test_the_docs_exist_and_cover_the_required_parts():
 
 # ---- the droplet files (host nginx, pre-flight, docs) -----------------------------------------------------------------------------------------------------------
 
-def test_host_nginx_file_proxies_to_the_loopback_with_the_agreed_settings():
+def test_host_nginx_file_is_a_snippet_for_the_existing_block_not_a_second_server_block():
     c = read("deploy/docker/host_nginx_drstuart.conf")
     live = "\n".join(l for l in c.splitlines() if not l.lstrip().startswith("#"))
-    assert "server_name drstuart.gansonstreet.com;" in live and "proxy_pass http://127.0.0.1:18082;" in live
-    assert live.count("proxy_read_timeout 300s") == 1 and "proxy_send_timeout 300s" in live and "client_max_body_size 64m" in live
+    assert "proxy_pass http://127.0.0.1:18082;" in live
+    assert live.count("proxy_read_timeout 300s") == 1 and "proxy_send_timeout 300s" in live and "client_max_body_size 64m" in live and "proxy_buffering off" in live
     assert "proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for" in live
-    for step in ("sudo ss -tlnp | grep 18082", "sudo cp -a /etc/nginx", "sudo nginx -t", "sudo systemctl reload nginx", "ROLLBACK", "certbot --nginx"):
+    assert not re.search(r"^\s*server\s*\{", live, re.M) and "server_name" not in live and "listen" not in live       # a second block with this name would be ignored by nginx
+    assert "conflicting server name" in c and "ALREADY has a server block" in c and "ask_inglis_professor" in c
+    for step in ("sudo grep -rln drstuart /etc/nginx/", "server_name.*drstuart", "sudo ss -tlnp | grep 18082", "sudo cp -a /etc/nginx", "sudo nginx -t", "sudo systemctl reload nginx", "ROLLBACK",
+                 "sudo certbot certificates", "instructor's OK", "ssl_certificate"):
         assert step in c, step
     assert "systemctl restart" not in c and "inglis.gansonstreet.com" in c            # it names the other site only to say it is never touched
-    assert c.index("sudo nginx -t") < c.index("sudo systemctl reload nginx")
+    assert c.index("sudo grep -rln drstuart") < c.index("sudo cp -a /etc/nginx") < c.index("sudo nginx -t") < c.index("sudo systemctl reload nginx")
+
+
+def test_the_guide_edits_the_existing_block_and_checks_for_the_warning():
+    d = read("docs/DEPLOY_DOCKER.md")
+    part = d.split("### 7A.")[1].split("### 7B.")[0]
+    for needle in ("sudo grep -rln drstuart /etc/nginx/", "server_name.*drstuart", "already has", "conflicting server name", "ask_inglis_professor", "instructor's OK", "sudo certbot certificates",
+                   "skip certbot", "systemctl reload nginx", "never restart", "127.0.0.1:18082", "Rollback"):
+        assert needle in part, needle
+    assert "sudo cp deploy/docker/host_nginx_drstuart.conf /etc/nginx" not in d and "ln -s /etc/nginx/sites-available" not in d       # no second server block is installed
+    assert part.index("sudo grep -rln") < part.index("sudo cp -a /etc/nginx") < part.index("sudo nginx -t") < part.index("systemctl reload nginx")
 
 
 def test_preflight_script_is_read_only():
@@ -625,6 +638,7 @@ def test_preflight_script_is_read_only():
                 r"\bapt\b", r"\btee\b", r"[^-=2]>\s*[^&/ ]", r">>", r"nginx -s", r"\bsed -i"):
         assert not re.search(bad, code), bad
     assert "nginx -t" in code and "ss -tln" in code and "18082" in code and "docker network ls" in code
+    assert "conflicting server name" in text and "grep -rln drstuart /etc/nginx/" in code and "server_name.*drstuart" in code and "sudo -n" in code
     assert subprocess.run(["bash", "-n", str(DOCKER / "preflight_droplet.sh")]).returncode == 0
 
 

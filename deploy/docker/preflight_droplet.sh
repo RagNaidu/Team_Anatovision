@@ -33,8 +33,31 @@ if ss -tln 2>/dev/null | awk '{print $4}' | grep -qE "[:.]$PORT\$"; then echo "p
 say "nginx (syntax test only: writes nothing)"
 if command -v nginx >/dev/null 2>&1; then
   nginx -v 2>&1
-  if sudo -n true 2>/dev/null; then sudo -n nginx -t 2>&1; else echo "nginx -t: needs sudo (run: sudo nginx -t)"; fi
+  if sudo -n true 2>/dev/null; then
+    TEST_OUT=$(sudo -n nginx -t 2>&1)
+    printf '%s\n' "$TEST_OUT"
+    if printf '%s\n' "$TEST_OUT" | grep -qi "conflicting server name"; then
+      echo "WARNING: nginx reports a 'conflicting server name'. Two server blocks use the same name and the FIRST one wins, so a second block of ours would never be served."
+      printf '%s\n' "$TEST_OUT" | grep -i "conflicting server name"
+    else
+      echo "no 'conflicting server name' warning"
+    fi
+  else
+    echo "nginx -t: needs sudo (run: sudo nginx -t, and look for 'conflicting server name')"
+  fi
   echo "-- enabled sites (names only):"; ls /etc/nginx/sites-enabled/ /etc/nginx/conf.d/ 2>/dev/null
+  say "is drstuart.gansonstreet.com already configured in nginx? (read-only)"
+  if sudo -n true 2>/dev/null; then
+    echo "-- files that mention drstuart:"; sudo -n grep -rln drstuart /etc/nginx/ 2>/dev/null || echo "(none)"
+    echo "-- server_name lines (file view of the running configuration):"; sudo -n nginx -T 2>/dev/null | grep -n "server_name.*drstuart" || echo "(none)"
+    echo "-- the existing server block(s) for it, for you to show the instructor (certificate file names appear; keys are never printed):"
+    sudo -n nginx -T 2>/dev/null | awk '/^[ \t]*server[ \t]*\{/ && !inb {inb=1; depth=0; buf=""} inb {buf=buf $0 "\n"; n=gsub(/\{/,"{"); m=gsub(/\}/,"}"); depth+=n-m; if (depth<=0) {inb=0; if (buf ~ /server_name[^;]*drstuart/) printf "%s\n", buf}}'
+    echo "-- does a certificate already cover drstuart? (names only; certbot itself is not run)"
+    CERT_OUT=$(sudo -n sh -c 'for c in /etc/letsencrypt/live/*/cert.pem; do if openssl x509 -noout -ext subjectAltName -in "$c" 2>/dev/null | grep -q drstuart; then echo "covered by: $c"; openssl x509 -noout -enddate -in "$c"; fi; done' 2>/dev/null)
+    if [ -n "$CERT_OUT" ]; then printf '%s\n' "$CERT_OUT"; else echo "no Let's Encrypt certificate found that names drstuart (or it could not be read): ask the instructor before running certbot"; fi
+  else
+    echo "needs sudo: run   sudo grep -rln drstuart /etc/nginx/   and   sudo nginx -T 2>/dev/null | grep -n \"server_name.*drstuart\""
+  fi
 else
   echo "nginx: not installed on the host (the Docker nginx may be in use)"
 fi
