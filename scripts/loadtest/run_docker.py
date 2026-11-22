@@ -206,6 +206,10 @@ class DockerSession(R.Session):
         return res
 
     def integrity_from_volume(self):
+        # The databases are in WAL mode: committed rows can still sit in the -wal file, and copying only *.db would show STALE rows (the first Docker runs of Step 9-D did exactly that and
+        # reported ask_progress rows as "not done"). So every database is checkpointed inside a one-off container first, then copied.
+        script = ("import glob, sqlite3\nfor f in glob.glob('/data/**/*.db', recursive=True):\n    c = sqlite3.connect(f)\n    c.execute('PRAGMA wal_checkpoint(TRUNCATE)')\n    c.close()\n")
+        sh(["docker", "run", "--rm", "-v", f"{VOLUME}:/data", "anatovision-backend:localtest", "python", "-c", script])
         extract_from_volume(self.work / "data")
         return self.integrity()
 

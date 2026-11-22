@@ -1,6 +1,9 @@
 # AnatoVision on the shared Docker + nginx droplet.  Run with the droplet's docker context:   docker --context <name> compose up -d --build
-# Read docs/DEPLOY_DOCKER.md first.  Rules this file keeps:
-#   - NO "ports:" anywhere.  The instructor's nginx container owns 80/443 and reaches us over the external network "web" by the aliases below.
+# Read docs/DEPLOY_DOCKER.md first.  ALWAYS run it as   docker compose -p anatovision ...   after checking   docker context show .  Rules this file keeps:
+#   - The backend publishes NOTHING.  The frontend publishes ONE port, on the loopback address only: 127.0.0.1:${ANATOVISION_HOST_PORT:-18082}:8080 (never 0.0.0.0). Tonight the droplet's
+#     HOST nginx proxies to it (deploy/docker/host_nginx_drstuart.conf). At the later cutover to the Docker nginx, delete that one "ports:" line: the external network "web" and the
+#     aliases below already let the instructor's nginx container reach us as anatovision-frontend:8080.
+#   - The external network "web" must exist (docs/DEPLOY_DOCKER.md says how to create it ONLY if it is missing; never remove it: other apps use it).
 #   - Nothing is bind-mounted from the host (with a remote context a ./path would mean a path on the droplet): config is baked into the images, data lives in the named volume.
 #   - The secrets are in .env.production (git-ignored), never in this file or in an image.
 name: anatovision
@@ -22,8 +25,9 @@ services:
       default: {}
       web:
         aliases: [anatovision-backend]
-    mem_limit: 3g                 # the container is killed and restarted at this size; the measured peak is in docs/BENCHMARK_DOCKER.md
-    memswap_limit: 3g             # no swap on top: a leak must show up as a restart, not as a slow droplet that the other apps on it also feel
+    cpus: 2                       # the droplet (4 vCPU / 32 GB) is shared with another team's live app: we never take more than half of it
+    mem_limit: 4g                 # the container is killed and restarted at this size; the measured peak is in docs/BENCHMARK_DOCKER.md
+    memswap_limit: 4g             # no swap on top: a leak must show up as a restart, not as a slow droplet that the other apps on it also feel
     pids_limit: 512
     init: true                    # a real PID 1: signals reach uvicorn, so a restart waits for the questions in flight (docker stop sends SIGTERM)
     stop_grace_period: 40s
@@ -44,11 +48,14 @@ services:
     depends_on:
       backend:
         condition: service_started
+    ports:
+      - "127.0.0.1:${ANATOVISION_HOST_PORT:-18082}:8080"   # loopback only, for the host nginx. Delete this line at the cutover to the Docker nginx.
     networks:
       default: {}
       web:
         aliases: [anatovision-frontend]
-    mem_limit: 128m
+    cpus: 0.5
+    mem_limit: 256m
     pids_limit: 128
     security_opt:
       - no-new-privileges:true
@@ -81,6 +88,7 @@ services:
       timeout: 10s
       retries: 1
       start_period: 30s
+    cpus: 0.25
     mem_limit: 256m
     pids_limit: 64
     init: true

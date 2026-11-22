@@ -36,10 +36,22 @@ def compose():
     return yaml.safe_load(read("docker-compose.yml"))
 
 
-def test_no_service_publishes_a_port(compose):
+def test_only_the_frontend_publishes_a_port_and_only_on_the_loopback(compose):
     for name, svc in compose["services"].items():
-        assert "ports" not in svc, name
-    assert not re.search(r"^\s*ports:", read("docker-compose.yml"), re.M)
+        if name != "frontend":
+            assert "ports" not in svc, name
+    ports = compose["services"]["frontend"]["ports"]
+    assert ports == ["127.0.0.1:${ANATOVISION_HOST_PORT:-18082}:8080"]                 # never 0.0.0.0, never another port
+    assert not re.search(r'^\s*-\s*"?(0\.0\.0\.0|\[::\]|\*)?:?\d+:\d+', read("docker-compose.yml"), re.M)
+
+
+def test_everything_is_named_anatovision_and_capped(compose):
+    assert compose["name"] == "anatovision" and compose["volumes"]["anatovision_data"]["name"] == "anatovision_data"
+    for name, svc in compose["services"].items():
+        assert svc["container_name"].startswith("anatovision"), name
+        assert svc["mem_limit"] and svc["cpus"]
+    be, fe = compose["services"]["backend"], compose["services"]["frontend"]
+    assert (be["cpus"], be["mem_limit"]) == (2, "4g") and (fe["cpus"], fe["mem_limit"]) == (0.5, "256m")
 
 
 def test_the_web_network_is_the_external_one_and_the_aliases_are_the_agreed_names(compose):
@@ -120,6 +132,16 @@ def test_the_backend_image_ignore_list_lets_in_only_what_it_needs():
     assert allowed == {"requirements.linux.lock", "app_api", "src", "deploy/docker/tools"}
     for must in ("**/.env", "**/*.db", "**/*.jsonl", "**/*.pptx", "**/users.json"):
         assert must in lines
+
+
+def test_every_file_a_dockerfile_copies_is_let_in_by_its_ignore_list():
+    for dockerfile in ("backend", "frontend"):
+        text = read(f"deploy/docker/{dockerfile}.Dockerfile")
+        allowed = {l[1:] for l in read(f"deploy/docker/{dockerfile}.Dockerfile.dockerignore").splitlines() if l.startswith("!")}
+        for m in re.finditer(r"^COPY (?!--from)(.+) \S+$", text, re.M):
+            for src in m.group(1).split():
+                top = src.rstrip("/")
+                assert any(top == a or top.startswith(a + "/") for a in allowed), f"{dockerfile}: COPY {src} is excluded by its .dockerignore"
 
 
 def test_the_default_ignore_list_keeps_private_things_out_of_any_build():
@@ -579,3 +601,39 @@ def test_the_docs_exist_and_cover_the_required_parts():
     for needle in ("sudo ss -tlnp", "rollback", "Class-day checklist", "docker context create", "load_data.sh", "tools/bootstrap_professor.py", "tools/roster_import.py", "tools/check_bullsai.py",
                    "tools/smoke_test.py", "nginx_server_block.conf", "certbot", "UBIT"):
         assert needle in d, needle
+
+
+# ---- the droplet files (host nginx, pre-flight, docs) -----------------------------------------------------------------------------------------------------------
+
+def test_host_nginx_file_proxies_to_the_loopback_with_the_agreed_settings():
+    c = read("deploy/docker/host_nginx_drstuart.conf")
+    live = "\n".join(l for l in c.splitlines() if not l.lstrip().startswith("#"))
+    assert "server_name drstuart.gansonstreet.com;" in live and "proxy_pass http://127.0.0.1:18082;" in live
+    assert live.count("proxy_read_timeout 300s") == 1 and "proxy_send_timeout 300s" in live and "client_max_body_size 64m" in live
+    assert "proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for" in live
+    for step in ("sudo ss -tlnp | grep 18082", "sudo cp -a /etc/nginx", "sudo nginx -t", "sudo systemctl reload nginx", "ROLLBACK", "certbot --nginx"):
+        assert step in c, step
+    assert "systemctl restart" not in c and "inglis.gansonstreet.com" in c            # it names the other site only to say it is never touched
+    assert c.index("sudo nginx -t") < c.index("sudo systemctl reload nginx")
+
+
+def test_preflight_script_is_read_only():
+    text = read("deploy/docker/preflight_droplet.sh")
+    code = "\n".join(l.split("#")[0] for l in text.splitlines() if not l.lstrip().startswith("#"))
+    code = re.sub(r"(say|echo|printf)\s+(\"[^\"]*\"|'[^']*')", "", code)             # text that is only printed
+    for bad in (r"\brm\b", r"\bmv\b", r"\bcp\b", r"\bchmod\b", r"\bchown\b", r"\bkill\b", r"systemctl", r"\bdocker (run|rm|stop|start|restart|kill|exec|create|pull|build|compose (up|down)|network (create|rm)|volume (create|rm)|system prune|image prune)",
+                r"\bapt\b", r"\btee\b", r"[^-=2]>\s*[^&/ ]", r">>", r"nginx -s", r"\bsed -i"):
+        assert not re.search(bad, code), bad
+    assert "nginx -t" in code and "ss -tln" in code and "18082" in code and "docker network ls" in code
+    assert subprocess.run(["bash", "-n", str(DOCKER / "preflight_droplet.sh")]).returncode == 0
+
+
+def test_the_guide_has_the_never_box_and_the_safe_habits():
+    d = read("docs/DEPLOY_DOCKER.md")
+    box = d.split("## Part 0.")[0]
+    for needle in ("NEVER ON THE SHARED DROPLET", "docker system prune", "docker volume prune", "docker network prune", "docker image prune", "docker rm -f", "outside this folder", "nginx -t",
+                   "ports 80 or 443", "docker context show", "-p anatovision"):
+        assert needle in box, needle
+    assert "dc() { echo" in d and "docker compose -p anatovision --env-file .env.production" in d
+    assert "sudo ss -tlnp | grep 18082" in d and "docker network create web" in d and "only if it is missing" in d.lower() and "preflight_droplet.sh" in d
+    assert not re.search(r"docker compose (up|down|build|stop|restart|start|exec|logs|ps|run)\b", d.split("## Part 0.")[1])       # every compose command in the guide goes through dc (project name + context line)

@@ -22,6 +22,16 @@ def post_login(base, username, password, **headers):
         return e.code
 
 
+def _status(url):
+    """The port is published before the app is up: a refused or cut connection just means "not yet"."""
+    try:
+        return R.http("GET", url, timeout=3)[0]
+    except OSError as exc:
+        return type(exc).__name__
+    except Exception as exc:                       # http.client.RemoteDisconnected and friends
+        return type(exc).__name__
+
+
 def _stack(extra_env, fake_port):
     """Throw-away synthetic data in the local volume, the test professor, the stack up with the extra environment. -> (compose args prefix, env, override path)."""
     base = R.BASE / "base"
@@ -55,7 +65,7 @@ def _run_with(extra_env):
         raise RuntimeError(up.stderr[-400:])
     base = f"http://127.0.0.1:{D.PORT}"
     t0 = time.time()
-    while time.time() - t0 < 300 and R.http("GET", base + "/api/ready", timeout=3)[0] != 200:
+    while time.time() - t0 < 300 and _status(base + "/api/ready") != 200:
         time.sleep(2)
     return base, pw, override, env
 
