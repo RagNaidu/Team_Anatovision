@@ -1,0 +1,84 @@
+# ======================================================================================================================================================================
+#  LOCAL TEST ONLY.  NEVER RUN THIS FILE ON THE DROPLET.  It is for trying the images on a laptop against a FAKE BullsAI.
+#  Differences from docker-compose.yml, all on purpose and all unsafe for production:
+#    - it PUBLISHES a port (127.0.0.1:8088, this computer only) and makes its own network called "web" so the same aliases work;
+#    - APP_ENV=development and a plain http gateway at host.docker.internal (the fake gateway of scripts/loadtest, started by scripts/loadtest/run_docker.py),
+#      because production refuses an http gateway and a non-Secure cookie;
+#    - separate project, container, image and volume names (anatovision-lt-*, anatovision_localtest_data) so it can never touch the real ones.
+#  Use:  .venv/bin/python -m scripts.loadtest.run_docker <profile>      (it starts the fake gateway, loads a THROW-AWAY copy of the synthetic data into the local volume, creates the test professor with a one-off container BEFORE the app starts (so the
+#  development demo accounts are never seeded and no password is ever printed), runs the load, and tears the stack down)
+# ======================================================================================================================================================================
+name: anatovision-localtest
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: deploy/docker/backend.Dockerfile
+    image: anatovision-backend:localtest
+    container_name: anatovision-lt-backend
+    restart: "no"
+    environment:
+      APP_ENV: development
+      ANATOVISION_DEMO: "0"
+      LLM_PROVIDER: bullsai
+      BULLSAI_API_KEY: loadtest-fake-key
+      BULLSAI_BASE_URL: http://host.docker.internal:${LT_FAKE_PORT:-9101}/v1
+      BULLSAI_MODEL: google/gemma-4-31B-it
+      BULLSAI_GRADER_MODEL: openai/gpt-oss-120b
+      GRADER_MODE: label
+      RERANK: "on"
+      WEB_FALLBACK: "off"
+      INDEX_VERSIONING: "1"
+      LOGIN_IP_MAX: "1000"
+      GATEWAY_MAX_INFLIGHT: ${LT_GATEWAY_MAX_INFLIGHT:-8}
+      ASK_MAX_CONCURRENT: ${LT_ASK_MAX_CONCURRENT:-8}
+      GATEWAY_QUEUE_TIMEOUT_S: "15"
+      LLM_READ_TIMEOUT_S: "60"
+      ANSWER_CACHE: "off"            # cold caches: the planning numbers of docs/LOAD_TEST.md
+      GRADER_CACHE_DAYS: "0"
+      HELPER_CACHE_SECONDS: "0"
+      TZ: UTC
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - anatovision_localtest_data:/data
+    networks:
+      default: {}
+      web:
+        aliases: [anatovision-backend]
+    mem_limit: 3g
+    memswap_limit: 3g
+    pids_limit: 512
+    init: true
+    stop_grace_period: 40s
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+
+  frontend:
+    build:
+      context: .
+      dockerfile: deploy/docker/frontend.Dockerfile
+    image: anatovision-frontend:localtest
+    container_name: anatovision-lt-frontend
+    restart: "no"
+    depends_on:
+      backend:
+        condition: service_started
+    ports:
+      - "127.0.0.1:${LT_PORT:-8088}:8080"        # this computer only. The real compose file has NO ports.
+    networks:
+      default: {}
+      web:
+        aliases: [anatovision-frontend]
+    mem_limit: 128m
+    security_opt: ["no-new-privileges:true"]
+
+volumes:
+  anatovision_localtest_data:
+    name: anatovision_localtest_data
+
+networks:
+  default: {}
+  web:
+    name: anatovision_localtest_web             # created by this file (not external); the real file joins the instructor's existing network called "web"

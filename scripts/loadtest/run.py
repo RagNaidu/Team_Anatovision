@@ -33,6 +33,7 @@ N_STUDENTS = 120
 PROFILES = {
     "smoke": dict(scenario="smoke", seconds=70),
     "A": dict(scenario="A", seconds=1080),
+    "A10": dict(scenario="A10", seconds=780),                                    # Step 9-D: 100 students, ramp 3 min + 10 min steady (the Docker benchmark)
     "B": dict(scenario="B", seconds=1000),
     "C": dict(scenario="C", seconds=600, students=240),
     "C400": dict(scenario="C400", seconds=720, students=440),                   # 4x the class: where does the recommended setting degrade, and how
@@ -145,12 +146,17 @@ class Session:
         raise RuntimeError(f"{what} did not become ready in {seconds} s (see the logs in {self.out})")
 
     # ---- accounts through the real roster import
-    def make_accounts(self):
-        pw_prof = "Lt-prof-" + os.urandom(6).hex()
+    def create_professor(self, pw_prof):
         proc = subprocess.run([PY, "-c", "from src import auth; auth.create_professor('loadprof', __import__('os').environ['LT_PW'], 'Load Prof')"], cwd=ROOT,
                               env={**self.app_env(), "LT_PW": pw_prof}, capture_output=True, text=True)
         if proc.returncode:
             raise RuntimeError("could not create the professor: " + proc.stderr[-300:])
+
+    def make_accounts(self):
+        pw_prof = getattr(self, "pw_prof", None)                         # run_docker.py creates the professor before the container starts and sets this
+        if pw_prof is None:
+            pw_prof = "Lt-prof-" + os.urandom(6).hex()
+            self.create_professor(pw_prof)
         s, body, h = http("POST", self.url + "/api/auth/login", {"username": "loadprof", "password": pw_prof})
         cookie = h.get("Set-Cookie", "").split(";")[0]
         lectures = json.load(open(BASE / "base" / "questions.json"))["lecture_ids"]
