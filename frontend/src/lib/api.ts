@@ -101,8 +101,9 @@ export const api = {
     USE_MOCK ? mock().then((m) => m.login(username, password)) : http("POST", "/auth/login", { username, password }),
   logout: (): Promise<{ ok: true }> => (USE_MOCK ? mock().then((m) => m.logout()) : http("POST", "/auth/logout")),
   me: (): Promise<Me> => (USE_MOCK ? mock().then((m) => m.me()) : http("GET", "/auth/me")),
-  changePassword: (current: string, next: string): Promise<{ ok: true }> =>
-    USE_MOCK ? mock().then((m) => m.changePassword(current, next)) : http("POST", "/auth/change-password", { current_password: current, new_password: next }),
+  /** The forced first-login change sends ONLY the new password (the server allows that only for an account that has a temporary password); a voluntary change would pass `current` too. */
+  changePassword: (next: string, current?: string): Promise<{ ok: true }> =>
+    USE_MOCK ? mock().then((m) => m.changePassword(next, current)) : http("POST", "/auth/change-password", current ? { current_password: current, new_password: next } : { new_password: next }),
   /** GET /api/meta, parsed: what the backend offers (publish window, retention days, web fallback, voice note). null if it cannot be read. */
   meta: async (): Promise<Meta | null> => {
     if (USE_MOCK) return mock().then((m) => m.meta());

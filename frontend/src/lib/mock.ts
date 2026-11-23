@@ -276,10 +276,10 @@ export async function feedbackMessage(id: string, value: "up" | "down" | "none")
   if (value === "none") THUMBS.delete(id); else THUMBS.set(id, value);
   return { ok: true };
 }
-export async function changePassword(current: string, next: string): Promise<{ ok: true }> {
+export async function changePassword(next: string, current?: string): Promise<{ ok: true }> {
   await sleep(300);
   if (next.length < 10) throw new ApiError("The new password needs at least 10 characters.", 422);
-  if (next === current) throw new ApiError("The new password must be different from the current one.", 422);
+  if (current !== undefined && next === current) throw new ApiError("The new password must be different from the current one.", 422);
   return { ok: true };
 }
 export async function meta(): Promise<import("./meta").Meta> {

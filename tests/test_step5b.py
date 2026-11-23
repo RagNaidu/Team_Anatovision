@@ -5,6 +5,7 @@ import csv
 import io
 import json
 import os
+import re
 import sqlite3
 import sys
 import threading
@@ -865,7 +866,7 @@ def test_reset_password_is_for_students_and_for_instructors_only(world, prof):
 
 def test_the_auth_adapter_is_the_only_door_the_api_uses(world, monkeypatch):
     assert isinstance(auth.backend, auth.LocalAuth) and isinstance(auth.backend, auth.AuthBackend)
-    for method, n_args in (("authenticate", 2), ("get_user", 1), ("change_password", 3), ("reset_password", 1), ("create_students", 1)):
+    for method, n_args in (("authenticate", 2), ("get_user", 1), ("change_password", 3), ("set_password_forced", 2), ("reset_password", 1), ("create_students", 1)):
         assert callable(getattr(auth.AuthBackend, method))
         with pytest.raises(NotImplementedError):
             getattr(auth.AuthBackend(), method)(*([None] * n_args))
@@ -927,3 +928,117 @@ def test_edit_rollback_archive_and_restore_just_work_inside_the_window(api, monk
     monkeypatch.setattr(publish_window, "_now", lambda: at(12))
     monkeypatch.setenv("PUBLISH_WINDOW", "")
     assert api.post(f"/api/admin/notes/{doc}/archive").status_code == 200              # no window set: always allowed
+
+
+# ---- the forced first-login change: no current password, and only for an account that is waiting for it ----------------------------------------------------------
+
+def test_forced_first_login_change_needs_only_the_new_password_and_rotates_the_session(world, prof):
+    temp = new_student(prof)
+    a, r = login_as("ann.lee", temp)
+    old_cookie = a.cookies.get("av_session") or next(iter(a.cookies.values()))
+    try:
+        assert r.json()["user"]["must_change_password"] is True
+        assert a.get("/api/scope").status_code == 403                                                  # locked until the change
+        r = a.post("/api/auth/change-password", json={"new_password": "a-fresh-password"})
+        assert r.status_code == 200 and r.json() == {"ok": True}
+        assert "set-cookie" in {k.lower() for k in r.headers}                                          # a new session cookie came with the answer
+        new_cookie = next(iter(a.cookies.values()))
+        assert new_cookie != old_cookie
+        assert a.get("/api/auth/me").json()["user"]["must_change_password"] is False
+        assert a.get("/api/scope").status_code == 200                                                  # unlocked on the NEW session
+        stale = TestClient(create_app(warm_runtime=False), cookies={next(iter(a.cookies.keys())): old_cookie})
+        assert stale.get("/api/auth/me").status_code == 401                                            # the old token is dead
+        assert auth.authenticate("ann.lee", temp) is None and auth.authenticate("ann.lee", "a-fresh-password")
+        assert not auth.load_users()["ann.lee"].get("must_change_password")
+    finally:
+        a.__exit__(None, None, None)
+
+
+def test_forced_change_ends_every_other_session_of_the_account(world, prof):
+    temp = new_student(prof)
+    a, _ = login_as("ann.lee", temp)
+    b, _ = login_as("ann.lee", temp)
+    try:
+        assert a.post("/api/auth/change-password", json={"new_password": "a-fresh-password"}).status_code == 200
+        assert b.get("/api/auth/me").status_code == 401
+    finally:
+        a.__exit__(None, None, None)
+        b.__exit__(None, None, None)
+
+
+def test_a_voluntary_change_without_the_current_password_is_refused(world, stud):
+    r = stud.post("/api/auth/change-password", json={"new_password": "another-long-password"})
+    assert r.status_code == 422 and "current password" in r.json()["error"].lower()
+    assert r.status_code == stud.post("/api/auth/change-password", json={"current_password": "", "new_password": "another-long-password"}).status_code
+    assert auth.authenticate("stud", PW) and auth.authenticate("stud", "another-long-password") is None        # nothing changed
+    assert stud.post("/api/auth/change-password", json={"current_password": PW, "new_password": "another-long-password"}).status_code == 200   # with it, it works as before
+
+
+def test_the_shortcut_is_only_for_a_session_whose_account_has_the_flag(world, prof):
+    temp = new_student(prof)
+    a, _ = login_as("ann.lee", temp)
+    try:
+        assert a.post("/api/auth/change-password", json={"new_password": "a-fresh-password"}).status_code == 200      # the flag is now cleared
+        assert a.post("/api/auth/change-password", json={"new_password": "second-fresh-password"}).status_code == 422  # the same session cannot use the shortcut again
+        assert auth.authenticate("ann.lee", "a-fresh-password") and auth.authenticate("ann.lee", "second-fresh-password") is None
+    finally:
+        a.__exit__(None, None, None)
+
+
+def test_the_shortcut_is_refused_when_the_flag_was_cleared_while_the_session_was_open(world, prof):
+    temp = new_student(prof)
+    a, _ = login_as("ann.lee", temp)
+    try:
+        with appstate.txn() as con:
+            rec = appstate.user_get(con, "ann.lee")
+            rec.pop("must_change_password")
+            appstate.user_put(con, "ann.lee", rec)
+        assert a.post("/api/auth/change-password", json={"new_password": "a-fresh-password"}).status_code == 422
+        assert auth.authenticate("ann.lee", temp)                                                      # unchanged
+    finally:
+        a.__exit__(None, None, None)
+
+
+def test_the_forced_change_keeps_the_rules_and_the_lockout(world, prof):
+    temp = new_student(prof)
+    a, _ = login_as("ann.lee", temp)
+    try:
+        for bad in ("short", temp, "ann.lee", "Ann.Lee"):
+            assert a.post("/api/auth/change-password", json={"new_password": bad}).status_code == 422, bad
+        assert auth.load_users()["ann.lee"]["must_change_password"] is True and auth.authenticate("ann.lee", temp)      # nothing changed, still forced
+        for _ in range(auth.MAX_FAILS):
+            auth.record_fail("user:ann.lee", time.time())
+        assert a.post("/api/auth/change-password", json={"new_password": "a-fresh-password"}).status_code == 429       # the per-account lockout applies
+        assert auth.load_users()["ann.lee"]["must_change_password"] is True
+    finally:
+        a.__exit__(None, None, None)
+
+
+def test_the_forced_change_function_refuses_an_account_without_the_flag(world, stud):
+    with pytest.raises(auth.ForcedChangeNotAllowed):
+        auth.set_password_forced("stud", "a-fresh-password")
+    with pytest.raises(auth.ForcedChangeNotAllowed):
+        auth.set_password_forced("nobody-here", "a-fresh-password")
+
+
+def test_readable_temporary_passwords_use_an_unambiguous_alphabet(monkeypatch):
+    monkeypatch.setenv("TEMP_PASSWORD_STYLE", "readable")
+    seen = set()
+    for _ in range(300):
+        p = auth.new_temporary_password()
+        assert re.fullmatch(r"[a-km-np-z2-9]{5}-[a-km-np-z2-9]{5}", p), p                  # no l, o, 0, 1 and no _
+        assert len(p) == 11 and len(p) >= auth.MIN_PASSWORD
+        seen.add(p)
+    assert len(seen) == 300
+    for ch in "lLoO01I_":
+        assert all(ch not in p for p in seen), ch
+    monkeypatch.delenv("TEMP_PASSWORD_STYLE")
+    assert re.fullmatch(r"[A-Za-z0-9_-]{12}", auth.new_temporary_password())               # the default is unchanged
+
+
+def test_a_reset_with_the_readable_style_still_forces_a_change(world, prof, monkeypatch):
+    new_student(prof)
+    monkeypatch.setenv("TEMP_PASSWORD_STYLE", "readable")
+    temp = auth.reset_password("ann.lee")
+    assert re.fullmatch(r"[a-km-np-z2-9]{5}-[a-km-np-z2-9]{5}", temp)
+    assert auth.authenticate("ann.lee", temp)["must_change_password"] is True

@@ -10,7 +10,6 @@ import { MIN_PASSWORD, afterChange, passwordProblem } from "@/lib/password";
 /** Full-page screen for an account with a temporary password (a new student, or after a reset): nothing else is reachable until it is done. */
 export default function ChangePassword() {
   const { user, passwordChanged, signOut } = useAuth();
-  const [current, setCurrent] = useState("");
   const [next, setNext] = useState("");
   const [confirm, setConfirm] = useState("");
   const [show, setShow] = useState(false);
@@ -19,11 +18,11 @@ export default function ChangePassword() {
 
   async function submit(e: FormEvent) {
     e.preventDefault();
-    const problem = passwordProblem(current, next, confirm, user?.id);
+    const problem = passwordProblem(next, confirm, user?.id);
     if (problem) { setError(problem); return; }
     setBusy(true); setError(null);
     try {
-      await api.changePassword(current, next);
+      await api.changePassword(next);
       passwordChanged();
     } catch (err) {
       const status = err instanceof ApiError ? err.status : 0;
@@ -44,9 +43,8 @@ export default function ChangePassword() {
       <div className="w-full max-w-[420px] rounded-xl border border-line bg-surface p-8 shadow-soft">
         <h1 className="m-0"><Wordmark size={34} /></h1>
         <h2 className="mt-5 font-serif text-[22px] font-semibold text-ink">Choose a new password</h2>
-        <p className="mt-1 text-[14px] text-body-2">You signed in with a temporary password. Choose your own to continue.</p>
+        <p className="mt-1 text-[14px] text-body-2">You signed in with a temporary password. Choose your own to continue. You do not need to type the temporary one again.</p>
         <form onSubmit={submit} className="mt-6 space-y-4" noValidate>
-          {field("current-password", "Current (temporary) password", current, setCurrent, "current-password")}
           {field("new-password", "New password", next, setNext, "new-password", `At least ${MIN_PASSWORD} characters.`)}
           {field("confirm-password", "Confirm new password", confirm, setConfirm, "new-password")}
           <label className="flex items-center gap-2 text-[13px] text-muted">

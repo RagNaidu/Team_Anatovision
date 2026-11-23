@@ -134,7 +134,7 @@
           "auth"
         ],
         "summary": "Change Password",
-        "description": "The signed-in user chooses a new password: needs the current one, at least 10 characters. Clears must_change_password and ends this user's OTHER sessions\n(this one stays). 422 with the reason otherwise; a wrong current password counts as a failed sign-in (the same lockout).",
+        "description": "The signed-in user chooses a new password (at least 10 characters).\n- Voluntary change: needs the current password; a wrong one counts as a failed sign-in (the same lockout). Clears must_change_password and ends this user's OTHER sessions\n  (this one stays). 422 with the reason otherwise.\n- Forced first-login change: when THIS session's account has must_change_password (a temporary password from a roster, a reset or a bootstrap) the current password may be\n  left out. Any other account that leaves it out gets 422 \"Enter your current password.\" On success the flag is cleared and the session is ROTATED: every session of the\n  account is ended and a new cookie is set on this response. The per-account lockout and the password rules apply to both.",
         "operationId": "change_password_api_auth_change_password_post",
         "requestBody": {
           "content": {
@@ -5859,8 +5859,15 @@
       "ChangePasswordIn": {
         "properties": {
           "current_password": {
-            "type": "string",
-            "maxLength": 200,
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Current Password"
           },
           "new_password": {
@@ -5871,7 +5878,6 @@
         },
         "type": "object",
         "required": [
-          "current_password",
           "new_password"
         ],
         "title": "ChangePasswordIn"

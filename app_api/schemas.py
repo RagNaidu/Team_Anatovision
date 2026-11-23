@@ -896,7 +896,7 @@ class ExplainOut(Model):
 
 # ---- accounts without SSO (additive) ----
 class ChangePasswordIn(Model):
-    current_password: str = Field(max_length=200)
+    current_password: Optional[str] = Field(default=None, max_length=200)      # may be left out ONLY on the forced first-login change (the account has must_change_password)
     new_password: str = Field(max_length=200)
 
 

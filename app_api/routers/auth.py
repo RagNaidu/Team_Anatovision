@@ -46,14 +46,33 @@ def logout(request: Request, response: Response, store=Depends(deps.sessions)):
 
 
 @router.post("/auth/change-password", response_model=Ok, tags=["auth"])
-def change_password(body: ChangePasswordIn, request: Request, ctx: Ctx = Depends(deps.current)):
-    """The signed-in user chooses a new password: needs the current one, at least 10 characters. Clears must_change_password and ends this user's OTHER sessions
-    (this one stays). 422 with the reason otherwise; a wrong current password counts as a failed sign-in (the same lockout)."""
+def change_password(body: ChangePasswordIn, request: Request, response: Response, ctx: Ctx = Depends(deps.current)):
+    """The signed-in user chooses a new password (at least 10 characters).
+    - Voluntary change: needs the current password; a wrong one counts as a failed sign-in (the same lockout). Clears must_change_password and ends this user's OTHER sessions
+      (this one stays). 422 with the reason otherwise.
+    - Forced first-login change: when THIS session's account has must_change_password (a temporary password from a roster, a reset or a bootstrap) the current password may be
+      left out. Any other account that leaves it out gets 422 "Enter your current password." On success the flag is cleared and the session is ROTATED: every session of the
+      account is ended and a new cookie is set on this response. The per-account lockout and the password rules apply to both."""
+    username = ctx.real["username"]
+    if not body.current_password:
+        if not ctx.real.get("must_change_password"):
+            raise ApiError(422, "Enter your current password.")
+        try:
+            auth.backend.set_password_forced(username, body.new_password)
+        except auth.ForcedChangeNotAllowed as exc:
+            raise ApiError(422, str(exc))
+        except ValueError as exc:
+            raise ApiError(429 if "Too many" in str(exc) else 422, str(exc))
+        ctx.sessions.delete_user_sessions(username)                                   # rotate: the old token (and any other) is dead ...
+        token = ctx.sessions.create(username, time.time())                            # ... and this response carries the new one
+        response.set_cookie(config.COOKIE_NAME, token, max_age=config.SESSION_HOURS * 3600, httponly=True, samesite="lax",
+                            secure=config.cookie_secure(), path="/")
+        return {"ok": True}
     try:
-        auth.backend.change_password(ctx.real["username"], body.current_password, body.new_password)
+        auth.backend.change_password(username, body.current_password, body.new_password)
     except ValueError as exc:
         raise ApiError(429 if "Too many" in str(exc) else 422, str(exc))
-    ctx.sessions.delete_user_sessions(ctx.real["username"], keep_token=ctx.token)
+    ctx.sessions.delete_user_sessions(username, keep_token=ctx.token)
     return {"ok": True}
 
 

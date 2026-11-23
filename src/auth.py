@@ -293,9 +293,49 @@ def add_student(username, name, password, confirm=None):
 
 
 # ---- temporary passwords, the forced change, bulk creation ------------------------------------------------------------------------------------
+READABLE_ALPHABET = "abcdefghijkmnpqrstuvwxyz23456789"        # a-z without l and o, digits 2-9: nothing that looks like another character (no 0/O, 1/l/I, no _)
+READABLE_LENGTH = 10
+
+
 def new_temporary_password():
-    """A one-time password for a new or reset account (12 URL-safe characters; it meets the 10-character rule). Never stored, never logged."""
+    """A one-time password for a new or reset account. Never stored, never logged.
+    TEMP_PASSWORD_STYLE=urlsafe (default): 12 URL-safe characters.
+    TEMP_PASSWORD_STYLE=readable: 10 characters from READABLE_ALPHABET grouped xxxxx-xxxxx (11 typed characters; meets the 10-character rule), for passwords typed from a printed slip."""
+    if (os.environ.get("TEMP_PASSWORD_STYLE") or "urlsafe").strip().lower() == "readable":
+        chars = "".join(secrets.choice(READABLE_ALPHABET) for _ in range(READABLE_LENGTH))
+        return chars[:5] + "-" + chars[5:]
     return secrets.token_urlsafe(9)
+
+
+class ForcedChangeNotAllowed(ValueError):
+    """The account is not waiting for its first password change, so the shortcut (no current password) does not apply."""
+
+
+def set_password_forced(username, new, now=None):
+    """The forced first-login change: the account has must_change_password (a temporary password from a bootstrap, a class list or a reset), the user is signed in, and they
+    choose their own password WITHOUT typing the temporary one. Refused (ForcedChangeNotAllowed) when the flag is not set, so a voluntary change still needs the current
+    password. The per-account lockout applies, the password rules apply, and the new password must differ from the temporary one (compared with the stored hash).
+    The flag is cleared in the same transaction. The caller rotates the session."""
+    now = now if now is not None else time.time()
+    if locked(username, now):
+        raise ValueError("Too many attempts. Wait a few minutes and try again.")
+    with appstate.read() as con:
+        rec = appstate.user_get(con, username)
+    if rec is None or not rec.get("must_change_password"):
+        raise ForcedChangeNotAllowed("Enter your current password.")
+    check_password_rules(new, username=username)
+    if check_password(new, rec["salt"], rec["hash"]):
+        raise ValueError("The new password must be different from the temporary one.")
+    salt, digest = hash_password(new)                        # scrypt runs before the write transaction opens
+    with appstate.txn() as con:
+        cur = appstate.user_get(con, username)
+        if cur is None or not cur.get("must_change_password"):
+            raise ForcedChangeNotAllowed("Enter your current password.")
+        if cur["hash"] != rec["hash"]:
+            raise ValueError("The password was changed in the meantime. Sign in again.")
+        cur["salt"], cur["hash"] = salt, digest
+        cur.pop("must_change_password", None)
+        appstate.user_put(con, username, cur)
 
 
 def change_password(username, current, new, now=None):
@@ -366,6 +406,9 @@ class AuthBackend:
     def change_password(self, username, current, new):
         raise NotImplementedError
 
+    def set_password_forced(self, username, new):
+        raise NotImplementedError
+
     def reset_password(self, username):
         raise NotImplementedError
 
@@ -382,6 +425,9 @@ class LocalAuth(AuthBackend):
 
     def change_password(self, username, current, new):
         return change_password(username, current, new)
+
+    def set_password_forced(self, username, new):
+        return set_password_forced(username, new)
 
     def reset_password(self, username):
         return reset_password(username)

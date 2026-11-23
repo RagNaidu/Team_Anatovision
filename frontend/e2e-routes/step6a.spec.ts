@@ -66,7 +66,9 @@ test("403 password_change_required shows the forced screen, checks the rules, th
   await ask(page, "apex");
   await expect(page.getByTestId("change-password")).toBeVisible();
   await page.screenshot({ path: SHOTS + "forced-password-change.png" });
-  await page.fill("#current-password", "Temp-Pass-1234");
+  await expect(page.locator("#current-password")).toHaveCount(0);                      // the screen asks only for the new password and its confirmation
+  await expect(page.getByLabel("New password", { exact: true })).toBeVisible();
+  await expect(page.getByLabel("Confirm new password", { exact: true })).toBeVisible();
   await page.fill("#new-password", "short");
   await page.fill("#confirm-password", "short");
   await page.getByRole("button", { name: "Save and continue" }).click();
@@ -76,7 +78,7 @@ test("403 password_change_required shows the forced screen, checks the rules, th
   await page.fill("#confirm-password", "a-much-better-pw");
   await page.getByRole("button", { name: "Save and continue" }).click();
   await expect(page.getByTestId("change-password")).toHaveCount(0);
-  expect(api.last("POST /api/auth/change-password")?.body).toEqual({ current_password: "Temp-Pass-1234", new_password: "a-much-better-pw" });
+  expect(api.last("POST /api/auth/change-password")?.body).toEqual({ new_password: "a-much-better-pw" });             // no current_password is sent
 });
 
 test("an account that /auth/me says must change its password gets the screen at once", async ({ page }) => {
