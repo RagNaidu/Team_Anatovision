@@ -176,8 +176,8 @@ Prod = the value to use in production. "-" = no production value needed. Secrets
 | BULLSAI_REASONING_EFFORT | unset | unset | low / medium / high |
 | BULLSAI_RERANK_MODEL | BAAI/bge-reranker-v2-m3 | default | local reranker name |
 | RERANK | on | on | rerank the top passages |
-| WEB_FALLBACK | on (development) / **off when APP_ENV=production** | off unless you decide otherwise | trusted-web fallback when nothing is found; set `WEB_FALLBACK=on` to turn it on in production on purpose |
-| WEB_ALLOW_WIKIPEDIA | on | on | Wikipedia as a web source (the only site flag; `src/web_sources.py:33`, helper `_flag` at :47) |
+| WEB_FALLBACK | on (development) / **off when APP_ENV=production** | **on for the Nov 2026 class: requested by Dr. Inglis** (`deploy/docker/env.production.template` ships `on`); `off` for no outside traffic | trusted-web fallback (Wikipedia + NLM MeSH/MedlinePlus) when notes, guides and OpenStax found nothing; only anatomy keywords leave the server |
+| WEB_ALLOW_WIKIPEDIA | on | on (set explicitly) | Wikipedia as a web source (the only site flag; `src/web_sources.py:33`, helper `_flag` at :47) |
 | TAVILY_API_KEY | unset | **unset** | outside search service; production refuses it unless `WEB_FALLBACK_TAVILY_OK=1` |
 | WEB_FALLBACK_TAVILY_OK | unset | unset | explicit approval for Tavily |
 | NEW_REVISION_FLAGS | show | show | show or hide AI flags on revised notes |
@@ -199,7 +199,7 @@ Prod = the value to use in production. "-" = no production value needed. Secrets
 - [ ] `/api/ready` returns 200; `/api/docs` returns 404; a request shows `X-Request-ID`.
 - [ ] `API_TIMING_LOG` unset; the log is shipped or rotated.
 - [ ] Front end built with `npm run build` and no `VITE_USE_MOCK` (the build refuses otherwise); the last line of its output says `dist ok`.
-- [ ] `WEB_FALLBACK` is off by default in production. Turn it on only deliberately (it sends only anatomy keywords to Wikipedia / NCBI, never student names; set `off` if no outside traffic is wanted).
+- [ ] `WEB_FALLBACK` is off by default in production; the class template turns it ON because Dr. Inglis asked for it (Nov 2026), Tavily stays unset (it sends only anatomy keywords to Wikipedia / NCBI, never student names; set `off` if no outside traffic is wanted).
 
 ## To remove after launch (guarded now, not deleted)
 These are unreachable when `APP_ENV=production` (`src/llm.py`: `production()`, `provider()`):
@@ -216,7 +216,7 @@ These are unreachable when `APP_ENV=production` (`src/llm.py`: `production()`, `
   3. Whether to say that the instructors' question log shows the student's username (it does).
   4. The retention figures (the defaults are 90 and 90 days) and how a student can ask for earlier deletion beyond deleting a chat.
   5. Whether questions and chats count as education records (FERPA) and what that requires the notice to say.
-  6. The web fallback (Wikipedia keywords): default OFF in production; the sentence appears only when `web_fallback` is true.
+  6. The web fallback (Wikipedia / NLM keywords): code default OFF in production, ON in the class deployment (Dr. Inglis, Nov 2026); the sentence appears only when `web_fallback` is true.
   7. Voice: "recognised on your device" relies on the browser's on-device speech engine (Chrome's `processLocally`); Chrome may download a language pack first. Browsers without that API (Safari today) get no voice input.
   8. The contact line is a placeholder. The notice is remembered per browser, not server-side, so it shows again on a new browser.
 - **Voice input** is opt-in (off by default, switch on the Privacy page and next to the mic). It uses the Web Speech API with `processLocally`; if the browser cannot prove recognition runs on the device, the mic is disabled with "Voice input isn't available privately in this browser. Type your question instead." and nothing falls back to cloud recognition. No audio goes to the backend (a unit test greps the voice code for network calls).
@@ -225,7 +225,7 @@ These are unreachable when `APP_ENV=production` (`src/llm.py`: `production()`, `
   - the lecture notes themselves (`data/processed/sections.jsonl`, 618 sections): author Dr. Inglis, no licence field; confirm permission to deploy and the credit line;
   - the dissection guides and the pictures cropped from their slides (`data/processed/guide_chunks.jsonl`, `guide_images/`): no source or licence recorded for the figures; the guides may contain images from published atlases;
   - the notes' `readings` lines cite Netter's Clinical Anatomy and Moore (page and plate numbers only, not reproduced), and some say "Images - Netter, plates ...": check whether any Netter plate appears in the notes or guides;
-  - Wikipedia pages, when the web fallback is on: CC BY-SA 4.0 is shown with each source, but the production default is off.
+  - Wikipedia pages, when the web fallback is on: CC BY-SA 4.0 is shown with each source (the web fallback is on in the class deployment).
 
 ## Exam-secure check (Step 6B, read-only audit; no leak found)
 Checked by reading the code and locked in with `tests/test_exam_secure.py` (6 tests) next to the older `tests/test_question_bank.py` and `tests/test_notes_manager.py`:

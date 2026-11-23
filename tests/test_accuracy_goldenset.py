@@ -121,3 +121,12 @@ def test_adding_hand_items_never_moves_an_existing_one_and_keeps_categories_even
     assert {i["id"]: i["split"] for i in new if i["id"] in frozen} == frozen
     x = [i["split"] for i in new if i["category"] == "x"]
     assert abs(x.count("dev") - x.count("test")) <= 1
+
+
+def test_web_fallback_items_are_separate_from_the_golden_set():
+    from scripts.accuracy import hand_written
+    from scripts.accuracy.web_fallback_items import WEB_FALLBACK_ITEMS
+    assert len(WEB_FALLBACK_ITEMS) == 3 and len({i["id"] for i in WEB_FALLBACK_ITEMS}) == 3
+    asked = {q for _c, q, _e, _x in hand_written._ITEMS}
+    assert all(i["expected"] == "web_answer" and i["question"].strip() for i in WEB_FALLBACK_ITEMS)
+    assert not any(i["id"].startswith("hand-") for i in WEB_FALLBACK_ITEMS) and len(asked) >= 50

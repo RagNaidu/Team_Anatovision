@@ -225,7 +225,7 @@ def template_env():
 def test_template_sets_the_production_values_the_instructions_ask_for():
     e = template_env()
     assert e["APP_ENV"] == "production" and e["API_COOKIE_SECURE"] == "1" and e["ANATOVISION_DEMO"] == "0" and e["LLM_PROVIDER"] == "bullsai"
-    assert e["GATEWAY_MAX_INFLIGHT"] == "8" and e["ASK_MAX_CONCURRENT"] == "8" and e["WEB_FALLBACK"] == "off"
+    assert e["GATEWAY_MAX_INFLIGHT"] == "8" and e["ASK_MAX_CONCURRENT"] == "8" and e["WEB_FALLBACK"] == "on" and e["WEB_ALLOW_WIKIPEDIA"] == "on" and not e.get("TAVILY_API_KEY")
     assert e["BULLSAI_API_KEY"] == "" and e["BULLSAI_BASE_URL"] == "" and e["BULLSAI_ALLOWED_HOSTS"] == ""              # the three to fill in
     assert "TAVILY_API_KEY" not in e and "API_TIMING_LOG" not in e and "ANTHROPIC_API_KEY" not in e
     assert "BOOTSTRAP_PROFESSOR_PASSWORD" not in e
