@@ -40,6 +40,8 @@ export interface Message {
   /** the second-model check of this answer: "checked" | "not_supported" | "unverified" | "off" (absent in older stored answers = off) */
   grade?: "checked" | "not_supported" | "unverified" | "off";
   grade_note?: string;
+  /** what the answer's sources were: the badge wording follows it (older saved answers lack it: the app works it out from `sources`) */
+  grade_basis?: "notes" | "reference" | "web";
   /** this student's thumb on the answer (chat history only) */
   feedback?: "up" | "down" | null;
   /** slide image cards of the guide steps this answer used (only guides the student may open) */

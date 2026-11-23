@@ -6954,6 +6954,16 @@
             "title": "Grade Note",
             "default": ""
           },
+          "grade_basis": {
+            "type": "string",
+            "enum": [
+              "notes",
+              "reference",
+              "web"
+            ],
+            "title": "Grade Basis",
+            "default": "notes"
+          },
           "images": {
             "items": {
               "$ref": "#/components/schemas/ChatImage"

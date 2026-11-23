@@ -126,6 +126,7 @@ class Message(Model):
     timing_ms: int
     grade: Literal["checked", "not_supported", "unverified", "off"] = "off"     # additive: the second-model check of this answer (see "Answer grading")
     grade_note: str = ""                                                         # additive: one short sentence for the student; "" when grade is "off"
+    grade_basis: Literal["notes", "reference", "web"] = "notes"                  # additive: what the answer's sources were (notes / guides / verified fixes, OpenStax only, or web); the badge wording follows it
     images: List["ChatImage"] = []              # additive: slide image cards of the guide steps this answer used (only guides the student may open)
     feedback: Optional[Literal["up", "down"]] = None      # additive: this student's thumb on the answer (chat history only)
 

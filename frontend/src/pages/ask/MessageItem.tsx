@@ -7,6 +7,7 @@ import { AnswerMarkdown } from "./AnswerMarkdown";
 import { SourcesRow } from "./SourcesRow";
 import { AnswerFeedback } from "./AnswerFeedback";
 import { GradeBadge } from "@/components/GradeBadge";
+import { basisOf } from "@/lib/grade";
 import { ChatImages } from "@/components/guide/ChatImages";
 import { ProgressRow } from "@/components/ProgressRow";
 import { Button } from "@/components/ui/button";
@@ -58,7 +59,7 @@ export function AssistantMessage({
           {message.footer.access_note && <p>{message.footer.access_note}</p>}
         </div>
       )}
-      {!calm && !isError && <GradeBadge grade={message.grade} className="mt-3" />}
+      {!calm && !isError && <GradeBadge grade={message.grade} basis={message.grade_basis ?? basisOf(message.sources)} className="mt-3" />}
       {!calm && !isError && (
         <div className="mt-2 flex items-center gap-1 text-[13px] text-muted">
           <button type="button" onClick={() => void copy()} className="-ml-2 inline-flex items-center gap-1.5 rounded-md px-2 py-1 hover:bg-surface-2 hover:text-body-2">

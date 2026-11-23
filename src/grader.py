@@ -54,6 +54,22 @@ NOTES = {"checked": "Checked by AI against the passages this answer cites. Not r
          "not_supported": "Some of this may not be in the course notes. Check the sources before you rely on it.",
          "unverified": "This answer could not be checked against the course notes just now.",
          "off": ""}
+# What the grade note and the badge say depends on what the answer was built from: the course notes (and the dissection guides and Dr. Inglis's verified fixes),
+# the reference text (OpenStax only), or the web (Wikipedia / NLM). "course notes" is said only when the notes were a source.
+BASES = ("notes", "reference", "web")
+_NOTES_BY_BASIS = {
+    "reference": {"checked": "Checked by AI against the OpenStax passages this answer cites. Not course notes and not reviewed by Dr. Inglis.",
+                  "not_supported": "Some of this may not be in the reference text. Check the cited sections before you rely on it.",
+                  "unverified": "This answer could not be checked against the reference text just now."},
+    "web": {"checked": "Checked by AI against the web page this answer cites. Not course notes and not reviewed by Dr. Inglis.",
+            "not_supported": "Some of this may not be on the cited web page. Check the link before you rely on it.",
+            "unverified": "This answer could not be checked against the cited source just now."},
+}
+
+
+def note_for(grade, basis="notes"):
+    """The one-sentence grade note for a grade and the basis of the answer (notes | reference | web). Unknown basis = the course-notes wording."""
+    return _NOTES_BY_BASIS.get(basis, {}).get(grade) or NOTES.get(grade, "")
 
 
 def _env(name, default=""):

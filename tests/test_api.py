@@ -110,7 +110,7 @@ def ask(c, question, chat_id=None, **kw):
     return c.post("/api/ask", json={"chat_id": chat_id or new_chat(c), "question": question, "length": "brief", **kw})
 
 
-MESSAGE_KEYS = {"id", "role", "created_at", "kind", "markdown", "sources", "footer", "timing_ms", "images", "grade", "grade_note", "feedback"}
+MESSAGE_KEYS = {"id", "role", "created_at", "kind", "markdown", "sources", "footer", "timing_ms", "images", "grade", "grade_note", "grade_basis", "feedback"}
 SOURCE_KEYS = {"n", "type", "title", "subtitle", "lecture_id", "url", "snippet", "retrieved_at", "license", "revision"}
 
 

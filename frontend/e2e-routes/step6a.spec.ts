@@ -87,6 +87,24 @@ test("an account that /auth/me says must change its password gets the screen at 
   await expect(page.getByTestId("change-password")).toBeVisible();
 });
 
+test("the badge names what the answer was checked against: web page, reference text, or course notes", async ({ page }) => {
+  const src = (n: number, type: string) => ({ n, type, title: "T", subtitle: "S", lecture_id: null, url: null, snippet: "x", retrieved_at: null, license: null });
+  const msgs = [userMsg(0, "q0"), answer({ id: "c1:1", markdown: "Web answer.", grade: "checked", sources: [src(1, "wikipedia")], grade_basis: "web" }),
+    userMsg(2, "q2"), answer({ id: "c1:3", markdown: "Reference answer.", grade: "checked", sources: [src(1, "openstax")], grade_basis: "reference" }),
+    userMsg(4, "q4"), answer({ id: "c1:5", markdown: "Notes answer.", grade: "checked", sources: [src(1, "notes")], grade_basis: "notes" }),
+    userMsg(6, "q6"), answer({ id: "c1:7", markdown: "Old saved web answer.", grade: "checked", sources: [src(1, "wikipedia")] }),
+    userMsg(8, "q8"), answer({ id: "c1:9", markdown: "Web, not confirmed.", grade: "not_supported", sources: [src(1, "web")], grade_basis: "web" })];
+  await mockApi(page, { "GET /api/chats/c1": { id: "c1", title: "Bases", messages: msgs } });
+  await page.goto("/ask/c1");
+  const badges = page.getByTestId("grade-badge");
+  await expect(badges).toHaveCount(5);
+  await expect(badges.nth(0)).toHaveText("Checked against the cited source");
+  await expect(badges.nth(1)).toHaveText("Checked against the reference text");
+  await expect(badges.nth(2)).toHaveText("Checked against course notes");
+  await expect(badges.nth(3)).toHaveText("Checked against the cited source");      // no grade_basis in an older saved answer: worked out from its sources
+  await expect(badges.nth(4)).toHaveText("Couldn't fully confirm this from the cited source. Check the link.");
+});
+
 test("every grade has its words and an icon; grade off has no badge", async ({ page }) => {
   const msgs = [userMsg(0, "q0"), answer({ id: "c1:1", markdown: "Answer one." , grade: "checked" }), userMsg(2, "q2"), answer({ id: "c1:3", markdown: "Answer two.", grade: "not_supported" }),
     userMsg(4, "q4"), answer({ id: "c1:5", markdown: "Answer three.", grade: "unverified" }), userMsg(6, "q6"), answer({ id: "c1:7", markdown: "Answer four.", grade: "off" })];

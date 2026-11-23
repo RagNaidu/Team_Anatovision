@@ -10,6 +10,7 @@ import re
 from datetime import datetime, timezone
 
 from app_api import catalog
+from src import grader
 from src import student_view as sv
 
 BULLET = re.compile(r"^\s*[-*•]\s+")
@@ -149,6 +150,17 @@ def sources_of(view, current=None):
     return out
 
 
+def grade_basis_of(sources):
+    """What the grade is "against": notes (any course notes, guide or verified fix among the sources), else web (Wikipedia / NLM), else reference (OpenStax only).
+    No sources at all keeps the course-notes default (a refusal has no badge text about a source anyway)."""
+    types = {s["type"] for s in sources}
+    if types & {"notes", "guide", "verified_fix"}:
+        return "notes"
+    if types & {"wikipedia", "web"}:
+        return "web"
+    return "reference" if "openstax" in types else "notes"
+
+
 def footer_of(view):
     basis, note = view.get("footer") or None, view.get("notice") or None
     return {"basis_line": basis, "access_note": note} if (basis or note) else None
@@ -173,10 +185,13 @@ def assistant_message(view, *, id, created, timing_ms=0, current=None, allowed=_
             images = guide_media.chat_images(view, markdown, allowed)
         except Exception:                              # an image card is never worth failing an answer
             images = []
+    basis = grade_basis_of(sources)
+    graded = kind in ("answer", "term_lookup", "not_covered")
     return {"id": id, "role": "assistant", "created_at": iso(created), "kind": kind, "markdown": markdown, "sources": sources,
             "footer": footer_of(view) if kind in ("answer", "term_lookup", "not_covered") else None, "timing_ms": int(timing_ms or 0), "images": images,
-            "grade": view.get("grade", "off") if kind in ("answer", "term_lookup", "not_covered") else "off",
-            "grade_note": view.get("grade_note", "") if kind in ("answer", "term_lookup", "not_covered") else ""}
+            "grade": view.get("grade", "off") if graded else "off",
+            "grade_note": (grader.note_for(view.get("grade", "off"), basis) if view.get("grade", "off") != "off" else "") if graded else "",
+            "grade_basis": basis}
 
 
 def user_message(text, *, id, created):

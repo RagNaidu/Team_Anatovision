@@ -42,7 +42,8 @@ Message:
   footer: { basis_line, access_note } | null,
   timing_ms,
   grade: "checked" | "not_supported" | "unverified" | "off",   // additive: see "Answer grading"; "off" on user messages and older stored answers
-  grade_note: string                                           // additive: one short sentence for the student, "" when grade is "off"
+  grade_note: string                                           // additive: one short sentence for the student, "" when grade is "off"; its wording follows grade_basis
+  grade_basis: "notes" | "reference" | "web"                   // additive: what the sources were. notes = any course notes, dissection guide or verified fix among them; else web = Wikipedia / NLM; else reference = OpenStax only. The badge says "Checked against course notes" / "the cited source" / "the reference text" accordingly. Default "notes"; an older client works it out from `sources[].type` (same rule).
 }
 Source = {
   n,                              // the number used in the [n] markers
