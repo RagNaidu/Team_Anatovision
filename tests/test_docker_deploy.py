@@ -651,3 +651,28 @@ def test_the_guide_has_the_never_box_and_the_safe_habits():
     assert "dc() { echo" in d and "docker compose -p anatovision --env-file .env.production" in d
     assert "sudo ss -tlnp | grep 18082" in d and "docker network create web" in d and "only if it is missing" in d.lower() and "preflight_droplet.sh" in d
     assert not re.search(r"docker compose (up|down|build|stop|restart|start|exec|logs|ps|run)\b", d.split("## Part 0.")[1])       # every compose command in the guide goes through dc (project name + context line)
+
+
+# ---- class day on the laptop: the tunnel and the replacement nginx block --------------------------------------------------------------------------------------------
+
+def test_tunnel_script_has_the_agreed_ssh_options_and_stops_on_ctrl_c():
+    t = read("deploy/docker/tunnel_to_droplet.sh")
+    code = "\n".join(l for l in t.splitlines() if not l.lstrip().startswith("#"))
+    for needle in ("caffeinate -dimsu", "ssh -N", "ServerAliveInterval=30", "ServerAliveCountMax=3", "ExitOnForwardFailure=yes", "127.0.0.1:$REMOTE_PORT:127.0.0.1:$LOCAL_PORT",
+                   "REMOTE_PORT:-18083", "LOCAL_PORT:-18082", "trap stop INT TERM", "reconnecting"):
+        assert needle in code, needle
+    assert "0.0.0.0" not in code and "-L " not in code and "GatewayPorts" not in code           # loopback on both ends, nothing opened to the internet
+    assert subprocess.run(["bash", "-n", str(DOCKER / "tunnel_to_droplet.sh")]).returncode == 0
+    assert (DOCKER / "tunnel_to_droplet.sh").stat().st_mode & 0o111
+
+
+def test_tunnel_nginx_block_proxies_to_18083_and_keeps_the_certificate_lines():
+    c = read("deploy/docker/host_nginx_drstuart_tunnel.conf")
+    live = "\n".join(l for l in c.splitlines() if not l.lstrip().startswith("#"))
+    assert "proxy_pass http://127.0.0.1:18083;" in live and "client_max_body_size 64m" in live and "proxy_read_timeout 300s" in live and "proxy_buffering off" in live
+    assert "listen 443 ssl;" in live and "ssl_certificate /etc/letsencrypt/live/drstuart.gansonstreet.com/fullchain.pem;" in live and "ssl_certificate_key" in live
+    assert "return 302" not in live and "ask_inglis_professor" not in live and "18081" not in live          # the old redirect and the old upstream are gone
+    assert "proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for" in live and "proxy_set_header X-Real-IP $remote_addr" in live
+    assert "systemctl restart" not in c and c.index("sudo nginx -t") < c.index("sudo systemctl reload nginx")
+    guide = read("docs/CLASS_DAY_LAPTOP.md")
+    assert "tunnel_to_droplet.sh" in guide and "colima start" in guide and "18083" in guide and "18082" in guide

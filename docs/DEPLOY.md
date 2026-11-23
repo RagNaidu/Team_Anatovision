@@ -111,7 +111,7 @@ Prod = the value to use in production. "-" = no production value needed. Secrets
 | APP_ENV | development | **production** | production = startup checks, no CORS, no API docs, no Anthropic paths |
 | API_COOKIE_SECURE | 0 | **1** | `Secure` flag on the session cookie |
 | ANATOVISION_DEMO | 1 | **0** | 1 shows the "demo login" notice |
-| LOGIN_IP_MAX | 20 | 20 | failed logins per client address in 5 minutes (the counters are in app_state.db: shared by every worker and kept over a restart) |
+| LOGIN_IP_MAX | 20 | 300 | failed logins per client address in 5 minutes; only FAILED sign-ins count, correct ones never do. 300 because a class on one Wi-Fi shares one public address and mistypes one-time passwords (60 seats x a few tries); the 5-failures-per-username lockout still applies (the counters are in app_state.db: shared by every worker and kept over a restart) |
 | TRUSTED_PROXY_CIDRS | 172.16.0.0/12,10.0.0.0/8,192.168.0.0/16,fc00::/7 (unset) | unset | networks whose connections may tell the app the real client address in `X-Forwarded-For` / `X-Real-IP` (`app_api/clientip.py`; used for the login limit). Read from the right of `X-Forwarded-For`, skipping trusted proxies; a header from any other peer is ignored. Empty = trust nobody. Loopback is not trusted by default (use uvicorn `--proxy-headers` for a same-machine nginx). Docker: `docs/DEPLOY_DOCKER.md` |
 | BACKUP_HOUR_UTC, BACKUP_KEEP | 7, 14 | 7, 14 | Docker only (the backup container, `deploy/docker/tools/backup_loop.py`): the hour (UTC) of the nightly online-safe copy of every SQLite file into `/data/backups/`, and how many dated copies to keep |
 | BOOTSTRAP_PROFESSOR_USERNAME / _PASSWORD | unset | first start only | creates the first professor when there are no accounts; remove afterwards |
