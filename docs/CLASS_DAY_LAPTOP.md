@@ -10,3 +10,8 @@ Students open https://drstuart.gansonstreet.com; the droplet's nginx sends them 
 8. After class: Ctrl+C the tunnel; `docker --context colima compose -p anatovision --env-file .env.production stop` (not `down -v`). Back up: the volume `anatovision_data` is the data.
 9. Back to the droplet later (once UBIT allows its address 159.203.143.149): in the droplet's nginx block change `127.0.0.1:18083` to `127.0.0.1:18082` (deploy/docker/host_nginx_drstuart_tunnel.conf), `sudo nginx -t`, reload. Data made on the laptop does not move by itself.
 10. Never run the laptop stack and the droplet stack against the same students at once: they have separate databases.
+
+## If the tunnel never comes back ("tunnel could not start" in its log, public URL times out, but `curl http://127.0.0.1:18082/api/health` works here)
+The Mac's side noticed the break and keeps retrying, but the droplet's sshd may still hold port 18083 for the dead session (nothing has told it the Mac is gone), so every new connection is refused (`ExitOnForwardFailure`). Check from the Mac:
+`ssh deploy@159.203.143.149 'ss -tln | grep :18083; ps -o pid,etime,cmd -u deploy | grep "sshd: deploy" | grep -v notty'`
+A line for 18083 while the tunnel window says "could not start" means a stale session: end that one old `sshd: deploy` process (the oldest one without `@notty`, the one that was started for the tunnel) with `ssh deploy@159.203.143.149 'kill <pid>'`, and the tunnel script reconnects by itself within about a minute (its waits are 5 to 60 s). Do not touch any other process on the droplet.
