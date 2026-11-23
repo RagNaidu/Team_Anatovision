@@ -247,15 +247,15 @@ def test_timeout_or_error_falls_back_to_the_ordinary_not_covered_message():
     for lookup in (lambda q: web_fallback.WebResult(error="timeout"), lambda q: web_fallback.WebResult(passages=[], seconds=6.0)):
         runtime = rt([ref("r", "heart")], reply("x"), ["ANATOMY"], web=lookup, found=False, cosine=0.3)
         res = ask(runtime, "What is the circle of Willis?")
-        assert res["status"] == "not_found" and res["answer_text"] == service.NOT_FOUND_MSG and not res["web"]
-        assert runtime.client.answering() == []
+        assert res["status"] == "not_found" and res["answer_text"] == service.not_found_message(True) and not res["web"]      # the web WAS tried: the text says so
+        assert "Wikipedia" in res["answer_text"] and runtime.client.answering() == []
 
 
 def test_a_web_answer_the_passages_do_not_support_becomes_not_covered():
     unsupported = reply("The circle of Willis has seven branches [Web: Some Other Page (NLM MeSH)].\n" + CLOSING, basis="web")
     runtime, calls = web_runtime(answer=unsupported)
     res = ask(runtime, "What is the circle of Willis?")
-    assert res["status"] == "not_found" and res["answer_text"] == service.NOT_FOUND_MSG and not res["web"]
+    assert res["status"] == "not_found" and res["answer_text"] == service.not_found_message(True) and not res["web"]
     declined = reply("The pages do not cover it.", covered=False, basis="not_covered", decline_reason="not_in_sources")
     runtime, calls = web_runtime(answer=declined)
     assert ask(runtime, "What is the circle of Willis?")["status"] == "not_found"

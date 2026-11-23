@@ -27,10 +27,41 @@ LIST_RE = re.compile(
     r"|\ball (?:of )?the\b", re.I)
 
 REWRITE_SYSTEM = (
-    "You turn a student's follow-up question into ONE self-contained search query for a search over anatomy lecture notes. "
-    "Use the earlier turns only to fill in what the follow-up refers to (for example 'the inferior one', 'its contents', "
-    "'and the other nerve?'). Output ONLY the query: one line, under 30 words, no quotes, no explanation. If the question is "
-    "already self-contained, output it unchanged. Never answer the question.")
+    "You turn a student's follow-up question into ONE self-contained search query for a search over anatomy lecture notes, a textbook and encyclopedia pages. "
+    "Use the earlier turns (the question, the answer and the sources it used) only to fill in what the follow-up refers to (for example 'it', 'the inferior one', "
+    "'its contents', 'and the other nerve?', 'explain more about it', 'why?'): put the NAME of the structure or topic into the query. "
+    "A request for 'more' or 'more detail' keeps the same topic: output the topic's name (do not add words like 'detailed' or 'explanation'). "
+    "Output ONLY the query: one line, under 30 words, no quotes, no explanation. If the question is "
+    "already self-contained or is about a different topic than the earlier turns, output it unchanged. Never answer the question.")
+FOLLOWUP_WORDS = re.compile(r"\b(it|its|it's|this|that|these|those|they|them|their|he|she|his|her|there|here|more|further|another|other|same|again|also|too|"
+                            r"elaborate|expand|explain|detail|details|why|how|what about|the one|ones)\b", re.I)
+MORE_RE = re.compile(r"\b(more|further|elaborate|expand|in[- ]depth|deeper|detail(?:s|ed)?|tell me about)\b", re.I)
+SHORT_FOLLOWUP_WORDS = 8
+
+
+def looks_like_followup(question):
+    """A short message, or one with a pronoun / 'more' / 'why' / 'how' in it, may depend on the earlier turns. A long self-contained question does not
+    (no rewrite call, no risk of merging an unrelated question with the last topic)."""
+    q = (question or "").strip()
+    return len(q.split()) <= SHORT_FOLLOWUP_WORDS or bool(FOLLOWUP_WORDS.search(q))
+
+
+FILLER_WORDS = {"detailed", "detail", "details", "explanation", "explain", "explained", "more", "further", "overview", "information", "elaborate", "expand", "about",
+                "deeper", "depth", "tell", "describe", "description"}
+
+
+def topic_only(query):
+    """The query without the words that only ask for depth ('Lisfranc ligament detailed explanation' -> 'Lisfranc ligament'): the web search matches
+    page titles, so those words would only make a good page look irrelevant. Never returns an empty string."""
+    kept = [w for w in re.findall(r"[^\s]+", query or "") if re.sub(r"\W", "", w).lower() not in FILLER_WORDS]
+    return " ".join(kept) if kept else (query or "")
+
+
+def is_more_question(question):
+    """'Can you explain more about it', 'more detail', 'elaborate': the student wants a fuller explanation of the same topic."""
+    return bool(MORE_RE.search(question or ""))
+
+
 PROC_RE = re.compile(
     r"\bhow (?:do|can|should|would|to|did) (?:i|we|you|one)?\b|\bhow to\b|\bsteps?\b|\bprocedure\b|\bwhat (?:do|should) i do\b|"
     r"\b(?:reflect|incis\w+|cut|cutting|remove|removing|expose|exposing|dissect\w*|detach|transect|section|open|split|saw|"
@@ -102,6 +133,18 @@ def short_answer(text, limit=ANSWER_CHARS):
     return cut + " ..."
 
 
+def cited_titles(result, limit=3):
+    """The sources an earlier answer used, as short labels ('Lisfranc ligament (Wikipedia)', a lecture section, 'OpenStax A&P 2e §6.3'): the follow-up rewrite
+    reads them to know what 'it' was about, whatever the source was."""
+    out = []
+    for c in (result or {}).get("citations", []) or []:
+        cite = re.sub(r"^Web:\s*", "", str(c.get("cite", "")).strip())
+        cite = cite.split(" > ")[-1] if " > " in cite else cite
+        if cite and cite not in out:
+            out.append(cite[:80])
+    return out[:limit]
+
+
 def recent_turns(messages, n=MAX_TURNS):
     """messages: the chat so far [{"role": "user", "text"} | {"role": "assistant", "result": {...}}].
     -> up to n of the latest ANSWERED turns, oldest first: [{"question", "answer"}]."""
@@ -110,7 +153,7 @@ def recent_turns(messages, n=MAX_TURNS):
         if m["role"] == "user":
             question = m["text"]
         elif question is not None and m.get("result", {}).get("status") == "answered":
-            turns.append({"question": question, "answer": short_answer(m["result"]["answer_text"])})
+            turns.append({"question": question, "answer": short_answer(m["result"]["answer_text"]), "sources": cited_titles(m["result"])})
             question = None
         else:
             question = None
@@ -120,8 +163,9 @@ def recent_turns(messages, n=MAX_TURNS):
 
 
 def fallback_query(question, history):
-    """If the rewrite is unavailable: the previous question followed by the follow-up (the retrieval still sees both)."""
-    return f"{history[-1]['question']} {question}"[:300] if history else question
+    """If the rewrite is unavailable: the previous question followed by the follow-up (the retrieval still sees both). Only for a message that looks like a
+    follow-up; a self-contained question is never merged with the last topic."""
+    return f"{history[-1]['question']} {question}"[:300] if history and looks_like_followup(question) else question
 
 
 _REWRITE_CACHE = ttlcache.TTLCache()
@@ -129,9 +173,10 @@ _REWRITE_CACHE = ttlcache.TTLCache()
 
 def rewrite_query(client, question, history, model=None):
     """-> (query, usage, how). how = 'rewritten' | 'unchanged' | 'fallback' (the model call failed or gave nonsense)."""
-    if not history:
+    if not history or not looks_like_followup(question):
         return question, {"input_tokens": 0, "output_tokens": 0}, "unchanged"
-    turns = "\n".join(f"Student asked: {t['question']}\nAnswer given: {t['answer']}" for t in history)
+    turns = "\n".join(f"Student asked: {t['question']}\nAnswer given: {t['answer']}" + (f"\nSources used: {'; '.join(t['sources'])}" if t.get("sources") else "")
+                      for t in history)
     user = f"<earlier_turns>\n{turns}\n</earlier_turns>\n<follow_up>{question}</follow_up>"
     cache_key = ttlcache.key_of(model, REWRITE_SYSTEM, user)
     cached = _REWRITE_CACHE.get(cache_key)

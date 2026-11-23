@@ -46,6 +46,8 @@ CAP_MSG = ("This session has reached its spending cap, so I have stopped calling
            "Ask your instructor to raise the cap, or start a new session.")
 NOT_FOUND_MSG = ("I couldn't find that in Dr. Inglis's lecture notes or in the OpenStax textbook, so I won't answer it "
                  "from memory.")
+NOT_FOUND_WEB_MSG = ("I couldn't find that in Dr. Inglis's lecture notes, the OpenStax textbook or {web}, so I won't answer it "
+                     "from memory.")
 NOT_ANATOMY_MSG = ("That doesn't look like a question about anatomy or the lab, so I can't help with it here. "
                    "Ask about a structure, a region or a step from the lectures.")
 CLINICAL_MSG = ("This tool covers structure and function from the course material, not clinical advice such as treatment, "
@@ -53,6 +55,17 @@ CLINICAL_MSG = ("This tool covers structure and function from the course materia
 WEB_LABEL = "From the web, not in Dr. Inglis's notes or OpenStax. Check with your instructor."
 WIKI_LABEL = "From Wikipedia, not in Dr. Inglis's notes or OpenStax. Check with your instructor."
 MAX_ACCESS_TITLES = 2
+MORE_PASSAGES = 5      # web passages for a "tell me more" follow-up (an ordinary web answer gets 3)
+
+
+def not_found_message(web_tried):
+    """The "couldn't find it" text. When the web tier was tried too it says so (Wikipedia, or the NLM sources when Wikipedia is off); with the web off or not
+    tried it keeps the old text."""
+    if not web_tried:
+        return NOT_FOUND_MSG
+    ids = {x["id"] for x in web_sources.enabled_sites()}
+    web = "Wikipedia" if "wikipedia" in ids else "the NLM sources" if ids & {"mesh", "medlineplus"} else ""
+    return NOT_FOUND_WEB_MSG.format(web=web) if web else NOT_FOUND_MSG
 
 
 def access_message(titles):
@@ -284,7 +297,10 @@ def _ask(question, body_type="", brief=True, allowed_lectures=None, *, runtime, 
         procedural = False
     if explain:
         events.add("explain_question", "Plain-language request: answering with the concept only, not the lab steps")
-    k = qry.LIST_K if list_mode else qry.PROC_K if procedural else None
+    more = bool(history) and how != "unchanged" and qry.is_more_question(question)      # "explain more about it": a fuller read of the same topic, whatever the source
+    k = qry.LIST_K if list_mode else qry.PROC_K if procedural else qry.PROC_K if more else None
+    if more and not list_mode and not procedural:
+        events.add("more_question", f"Follow-up asked for more: retrieving up to {qry.PROC_K} passages instead of 5", k=qry.PROC_K)
     if list_mode:
         events.add("list_question", f"List question: retrieving up to {qry.LIST_K} passages instead of 5", k=qry.LIST_K)
     if procedural:
@@ -313,7 +329,7 @@ def _ask(question, body_type="", brief=True, allowed_lectures=None, *, runtime, 
             return None, []
         t0 = time.perf_counter()
         with stg.stage("coverage_check", "reading"):
-            covered, missing, u, sure = qry.coverage_check(runtime.client, question, [h.chunk["text"] for h in hits_], rewrite_model)
+            covered, missing, u, sure = qry.coverage_check(runtime.client, search_query, [h.chunk["text"] for h in hits_], rewrite_model)
         extra = _add_usage(extra, u)
         cov.update(checked=True, covered=covered, missing=missing, seconds=0.0)
         events.add("coverage_check", "OpenStax-only answer: checked that the textbook text answers every part of the question",
@@ -392,7 +408,7 @@ def _ask(question, body_type="", brief=True, allowed_lectures=None, *, runtime, 
         nonlocal extra
         if not scope:
             with stg.stage("scope_check", "reading"):
-                label, u, sure = qry.scope_check(runtime.client, question, rewrite_model)
+                label, u, sure = qry.scope_check(runtime.client, search_query, rewrite_model)
             scope.update(label=label, sure=sure)
             extra = _add_usage(extra, u)
             events.add("topic_check", "Nothing relevant found: checked whether this is an anatomy question",
@@ -402,13 +418,21 @@ def _ask(question, body_type="", brief=True, allowed_lectures=None, *, runtime, 
     # The web is the LAST tier: only when notes, guides and OpenStax found nothing (or the model found nothing usable in what
     # was found), nobody's access is the reason, and the question is clearly about anatomy.
     web_used = None
+    web_tried = False
     nothing = (not result.found) or (declined and decline in ("", "not_in_sources"))
     if nothing and mode == "normal" and not access_limited and web_sources.web_fallback_on():
         sc = get_scope()
         if sc["label"] == "anatomy" and sc["sure"]:
             lookup = runtime.web_lookup or web_fallback.lookup
+            web_tried = True
             with stg.stage("web_lookup", "reading"):
-                wr = lookup(search_query)
+                web_q = qry.topic_only(search_query) if more else search_query         # a "more" follow-up: search for the topic, not for the word "detailed"
+                wr = lookup(web_q)
+                if more and runtime.web_lookup is None and any(x["id"] == "wikipedia" for x in web_sources.enabled_sites()):
+                    deep = web_fallback.lookup_sections(web_q)
+                    if deep.passages:                      # the intro and the best sections of the best page(s), up to MORE_PASSAGES
+                        wr.passages, wr.cached, wr.seconds = deep.passages[:MORE_PASSAGES], deep.cached, round(wr.seconds + deep.seconds, 2)
+                        events.add("web_more", "A follow-up asked for more: read more sections of the same page(s)", n_passages=len(wr.passages))
             events.add("web_lookup", "Trusted web sites searched (last tier: nothing else covered this)",
                        n_passages=len(wr.passages), cached=wr.cached, seconds=wr.seconds, error=wr.error,
                        sites=sorted({p["site"] for p in wr.passages}), keywords=wr.keywords)
@@ -460,7 +484,7 @@ def _ask(question, body_type="", brief=True, allowed_lectures=None, *, runtime, 
     if not result.found or declined:
         status = "access_limited" if access_limited else "not_found" if not result.found else "out_of_scope"
         text = {"outside_access": access_message(access_titles), "not_anatomy": NOT_ANATOMY_MSG,
-                "nothing_relevant": NOT_FOUND_MSG}.get(reason, out["answer"])
+                "nothing_relevant": not_found_message(web_tried)}.get(reason, out["answer"])
         if reason == "clinical_advice" and not result.found:
             text = CLINICAL_MSG                          # nothing was retrieved, so the model never answered: our own words
         res = {**_empty(question, status, text, events), **base}
@@ -502,7 +526,7 @@ def _ask(question, body_type="", brief=True, allowed_lectures=None, *, runtime, 
             return prepare(o2, rewritten=True)
 
         with stg.stage("grader", "verifying"):
-            outcome = grader.check(question, prep, client=runtime.client, mode_=gmode, prepare=_grade_inputs, regen=regen)
+            outcome = grader.check(search_query, prep, client=runtime.client, mode_=gmode, prepare=_grade_inputs, regen=regen)
         for g in outcome.grades:
             extra = _add_usage(extra, g.usage)
         events.add("grader_check", "Answer checked against the passages it cites by a second model",
@@ -523,7 +547,7 @@ def _ask(question, body_type="", brief=True, allowed_lectures=None, *, runtime, 
     meta = _grade_meta(outcome)
     if outcome is not None and outcome.action == "replace":
         # block mode: the answer is not shown. The usual "couldn't find this" text, and the closest passages as links.
-        res = {**_empty(question, "not_found", NOT_FOUND_MSG, events), **base, "reason": "not_verified", "basis": "not_covered",
+        res = {**_empty(question, "not_found", not_found_message(web_tried or mode == "web"), events), **base, "reason": "not_verified", "basis": "not_covered",
                "retrieved_chunks": prep["chunks"][:CLOSEST_PASSAGES], "notes": [], "grade": outcome.grade, "grade_note": outcome.note,
                "grade_meta": meta, "grader": [g.as_json() for g in outcome.grades]}
         res["events"] = list(events)
