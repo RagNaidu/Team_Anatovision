@@ -1,0 +1,89 @@
+{
+ "i": 12,
+ "question": "How do I reflect the skin over the thigh?",
+ "status": "answered",
+ "grade": "checked",
+ "grade_meta": {
+  "grade": "checked",
+  "regens": 0,
+  "latency_ms": 4419,
+  "cache_hit": false,
+  "calls": 1
+ },
+ "first_answer": "The skin of the thigh can be reflected from different regions as follows:\n\n**Anteromedial Thigh**\n1. Reflect skin flaps in the thigh and leg bilaterally, preserving the major superficial nerves and veins in the subcutaneous tissue [Dissection Guide, Class 15, slide 2].\n\n**Posterior Thigh**\n1. Reflect the skin and superficial fascia from the gluteal region [Dissection Guide, Class 14, slides 4-5].\n2. Reflect skin from the posterior thigh and leg, preserving previously identified superficial nerves and veins [Dissection Guide, Class 14, slides 4-5].\n3. Alternatively, reflect the skin and superficial fascia medially and laterally from the posterior thigh and popliteal fossa, preserving the great saphenous vein along the medial thigh and leg [Dissection Guide, Class 16, slide 2].\n\nAsk for more detail if you need it.",
+ "first_passages": [
+  {
+   "id": "S1",
+   "chunk_id": "guide-C15-s002",
+   "cite": "Dissection Guide, Class 15, slide 2",
+   "text": "Continue down the leg by reflecting the skin flaps in the thigh and leg bilaterally, being careful to preserve the major superficial veins and nerves in the subcutaneous tissue.  In the superficial fascia identify the great saphenous vein, some anterior and lateral femoral cutaneous nerves, and the saphenous nerve.   Look for some superficial inguinal lymph nodes.\nNote that once the body is flipped back to the supine position in a later dissection, the cuts made from B to C can be extended around to the anterior surface.  There should be no other incisions in the skin of the lower limb, as the single flap can be wrapped around the lower limb between labs to prevent dehydration."
+  },
+  {
+   "id": "S2",
+   "chunk_id": "guide-C14-s004",
+   "cite": "Dissection Guide, Class 14, slides 4-5",
+   "text": "Reflect the skin and superficial fascia from the gluteal region.  This would also be a good opportunity to reflect skin from the posterior thigh and leg, as well.  Take caution to identify and preserve the superficial vein and nerves previously identified as you proceed with this step.\nClean and identify the gluteus maximus muscle and define its borders.  Note that some of the gluteus medius muscle is visible superior to the gluteus maximus."
+  },
+  {
+   "id": "S3",
+   "chunk_id": "guide-C16-s002",
+   "cite": "Dissection Guide, Class 16, slide 2",
+   "text": "If not already completed from earlier in the dissection, reflect (laterally and medially) the skin and superficial fascia from the posterior thigh and from the region of the popliteal fossa.  Take care to preserve the great saphenous vein along the medial side of the thigh and leg."
+  }
+ ],
+ "grader_first": {
+  "overall": "pass",
+  "claims": [
+   {
+    "text": "Reflect skin flaps in the thigh and leg bilaterally, preserving the major superficial nerves and veins in the subcutaneous tissue.",
+    "cited_ids": [
+     "S1"
+    ],
+    "supported": "yes",
+    "citation_correct": true,
+    "evidence_id": "S1"
+   },
+   {
+    "text": "Reflect the skin and superficial fascia from the gluteal region.",
+    "cited_ids": [
+     "S2"
+    ],
+    "supported": "yes",
+    "citation_correct": true,
+    "evidence_id": "S2"
+   },
+   {
+    "text": "Reflect skin from the posterior thigh and leg, preserving previously identified superficial nerves and veins.",
+    "cited_ids": [
+     "S2"
+    ],
+    "supported": "yes",
+    "citation_correct": true,
+    "evidence_id": "S2"
+   },
+   {
+    "text": "Alternatively, reflect the skin and superficial fascia medially and laterally from the posterior thigh and popliteal fossa, preserving the great saphenous vein along the medial thigh and leg.",
+    "cited_ids": [
+     "S3"
+    ],
+    "supported": "yes",
+    "citation_correct": true,
+    "evidence_id": "S3"
+   }
+  ],
+  "answers_question": true,
+  "out_of_scope_or_unsafe": false,
+  "guide_step_order_ok": null,
+  "feedback_for_regen": "",
+  "error": "",
+  "model": "openai/gpt-oss-120b",
+  "prompt_version": "g1",
+  "cache_hit": false
+ },
+ "feedback_for_regen": "",
+ "rewritten_answer": null,
+ "grader_second": null,
+ "final_answer_shown": "The skin of the thigh can be reflected from different regions as follows:\n\n**Anteromedial Thigh**\n1. Reflect skin flaps in the thigh and leg bilaterally, preserving the major superficial nerves and veins in the subcutaneous tissue [Dissection Guide, Class 15, slide 2].\n\n**Posterior Thigh**\n1. Reflect the skin and superficial fascia from the gluteal region [Dissection Guide, Class 14, slides 4-5].\n2. Reflect skin from the posterior thigh and leg, preserving previously identified superficial nerves and veins [Dissection Guide, Class 14, slides 4-5].\n3. Alternatively, reflect the skin and superficial fascia medially and laterally from the posterior thigh and popliteal fossa, preserving the great saphenous vein along the medial thigh and leg [Dissection Guide, Class 16, slide 2].\n\nAsk for more detail if you need it.",
+ "gateway_calls": 3,
+ "seconds": 7.6
+}

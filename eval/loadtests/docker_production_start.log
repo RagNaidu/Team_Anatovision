@@ -1,0 +1,27 @@
+{"api_timing_log": "off", "app_env": "production", "bullsai_api_key": "set", "chat_retention_days": "90", "cookie_secure": true, "demo": false, "event": "startup_config", "gateway_allowed_hosts": ["gateway.invalid"], "gateway_host": "gateway.invalid", "grader_max_regen": 1, "grader_mode": "label", "grader_model": "openai/gpt-oss-120b", "grader_on_error": "show_unverified", "grader_prompt_version": "g1", "grader_timeout_s": 20.0, "guide_judge_model": "openai/gpt-oss-120b", "helper_cache_seconds": "120", "llm_provider": "bullsai", "login_ip_max": 20, "model": "google/gemma-4-31B-it", "quiz_llm_provider": "bullsai", "ready_check_gateway": false, "request_log": "on", "rerank": "on", "rewrite_model": "google/gemma-4-31B-it", "tavily_api_key": "unset", "verifier_model": "openai/gpt-oss-120b", "web_allow_wikipedia": "on", "web_fallback": "off"}
+{"event": "cleanup", "chats": 0, "guide_sessions": 0, "quizzes": 0, "question_log": 0, "web_cache_files": 0, "timing_log_lines": 0}
+INFO:     127.0.0.1:53162 - "GET /api/health HTTP/1.1" 200 OK
+{"event": "request", "request_id": "ebbe39e7e9274137", "method": "GET", "path": "/api/health", "status": 200, "duration_ms": 1.1, "role": "anonymous"}
+INFO:     127.0.0.1:53164 - "GET /api/health HTTP/1.1" 200 OK
+{"event": "request", "request_id": "768518a4fcc14f46", "method": "GET", "path": "/api/health", "status": 200, "duration_ms": 0.5, "role": "anonymous"}
+INFO:     127.0.0.1:53180 - "GET /api/ready HTTP/1.1" 200 OK
+{"event": "request", "request_id": "6f4b4e520b0748e4", "method": "GET", "path": "/api/ready", "status": 200, "duration_ms": 1.8, "role": "anonymous"}
+INFO:     127.0.0.1:53186 - "GET /api/docs HTTP/1.1" 404 Not Found
+{"event": "request", "request_id": "38fbf8ef77f94d66", "method": "GET", "path": "(unmatched)", "status": 404, "duration_ms": 35.6, "role": "anonymous"}
+INFO:     127.0.0.1:53200 - "GET /api/redoc HTTP/1.1" 404 Not Found
+{"event": "request", "request_id": "f59356781c7943a1", "method": "GET", "path": "(unmatched)", "status": 404, "duration_ms": 0.3, "role": "anonymous"}
+INFO:     127.0.0.1:53204 - "GET /api/openapi.json HTTP/1.1" 404 Not Found
+{"event": "request", "request_id": "5306ff1e3e2746e7", "method": "GET", "path": "(unmatched)", "status": 404, "duration_ms": 0.3, "role": "anonymous"}
+INFO:     127.0.0.1:53218 - "GET /api/meta HTTP/1.1" 200 OK
+{"event": "request", "request_id": "4cd3811f8b074f07", "method": "GET", "path": "/api/meta", "status": 200, "duration_ms": 0.4, "role": "anonymous"}
+INFO:     127.0.0.1:53224 - "GET /api/auth/me HTTP/1.1" 401 Unauthorized
+{"event": "request", "request_id": "ec889f60761d4278", "method": "GET", "path": "/api/auth/me", "status": 401, "duration_ms": 0.6, "role": "anonymous"}
+INFO:     127.0.0.1:53238 - "POST /api/auth/login HTTP/1.1" 401 Unauthorized
+{"event": "request", "request_id": "e6c025db20534770", "method": "POST", "path": "/api/auth/login", "status": 401, "duration_ms": 31.2, "role": "anonymous"}
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 12187.05it/s]

@@ -1,0 +1,1208 @@
+id,question,reference_answer,key_points,source_passage_reference,source_passage_text,reasonable_student_question (Y/N),reference_answer_correct (Y/N/edit),edited_reference_answer,comments
+syn-0001,Define the pars interarticularis and state its location within a typical vertebra.,The pars interarticularis is the column of bone between the superior and inferior articulating processes of a typical vertebra.,It is a column of bone. | It lies between the superior and inferior articulating processes.,Lecture 01 - The Vertebral Column > Vertebral Column > General Structure of a “Typical” Vertebra > Arch [note-L01-the-vertebral-column-003-00],"- Posterior archway over vertebral foramen (location of spinal cord)
+- Responsible for spinal cord protection
+- Pedicles
+  - “Feet” of the arch; anchors arch to body
+  - Vertebral notches – concave superior/inferior surfaces of pedicles; form ½ of intervertebral foramen
+- Lamina
+  - Broad, angled plates of bone
+  - Bridge of the arch
+    - Provides protection from posterior surface
+    - Accepts anterior directed forces, dissipates away from vertebral foramen, towards pedicles
+  - Laminectomy – surgical resection of arch through transection of the lamina; used to widen vertebral foramen, decompress spinal cord (see spinal stenosis)
+- Spinous process
+  - Apex of the arch
+  - Point of fusion of bilateral lamina
+  - Protection, place for muscle attachment
+- Transverse processes
+  - Project posterolaterally from interface of pedicles and lamina; articulation with ribs (thoracic vertebrae only) and site of muscle attachment
+- Superior and inferior articulating processes
+  - Form the zygapophyseal joints between successive vertebrae
+    - Articulating surfaces (facets) covered with articular cartilage
+  - Pars interarticularis – column of bone between superior and inferior articulating processes",,,,
+syn-0002,"From where does the coracobrachialis originate and insert, and what movements does it produce at the shoulder?",The coracobrachialis originates from the coracoid process and inserts on the medial shaft of the humerus. It flexes and adducts the shoulder.,Origin: coracoid process | Insertion: medial shaft of humerus | Actions: flexes and adducts the shoulder,Lecture 06 - The Brachium > Anterior Compartment > Coracobrachialis [note-L06-the-brachium-003-00],"- Fusiform muscle running from coracoid process to medial shaft of humerus
+- Flexes, adducts shoulder
+  - Stabilizes shoulder joint by resisting inferior displacement of humerus (gravity, carried load)",,,,
+syn-0003,What structures are enclosed by the deep cervical fascia layer that lies anterior to the trachea?,"The pretracheal layer of deep cervical fascia envelops the infrahyoid muscles, the trachea, and the esophagus.",envelops the infrahyoid muscles | envelops the trachea | envelops the esophagus,Lecture 22 - Anterior Triangle of the Neck > Triangles of the Neck > Fascial Planes of the Neck [note-L22-anterior-triangle-of-the-neck-002-00],"- compartmentalize the neck
+- restrict and direct the spread of infection
+- superficial cervical fascia
+  - thin layer of subcutaneous connective tissue
+  - envelops the entire neck
+  - contains the platysma
+- deep cervical fascia
+  - supports the viscera
+  - forms the carotid sheath
+  - divided into 3 layers
+    - investing cervical layer
+      - most superficial of deep layers
+      - envelops the trapezius and sternocleidomastoid (“four corners”)
+    - pretracheal layer
+      - limited to anterior portion of the neck
+      - extends from hyoid to fibrous pericardium
+      - envelops infrahyoid muscles, trachea, esophagus
+    - prevertebral layer
+      - envelops the vertebral column and associated muscles
+      - lateral expansions contributes to the formation of the carotid sheath
+        - extends from base of the skull to root of the neck
+        - contains common/internal carotid arteries, internal jugular, vagus nerve, carotid sinus nerve, lymph nodes
+      - carotid sheaths joined by alar fascia
+        - defines retropharyngeal space
+        - allows movement of pharynx/esophagus over vertebral column during swallowing",,,,
+syn-0004,Why does the Vidian nerve travel through the pterygopalatine ganglion without synapsing?,"The Vidian nerve contains post‑ganglionic sympathetic fibers from the deep petrosal nerve, which pass through the pterygopalatine ganglion without synapsing and then follow parasympathetic fibers to the lacrimal, nasal, and oral glands to limit their secretions.","The Vidian nerve contains post‑ganglionic sympathetic fibers from the deep petrosal nerve. | These fibers pass through the pterygopalatine ganglion without synapsing. | They then travel with parasympathetic fibers to lacrimal, nasal, and oral glands to limit secretions.",Lecture 26 - The Infratemporal Fossa > Infratemporal Fossa > Pterygopalatine Fossa > Pterygopalatine Ganglion > Sympathetic Root [note-L26-the-infratemporal-fossa-014-00],"- Post-ganglionic fibers from carotid plexus form deep petrosal nerve
+- Deep petrosal nerve fuses with greater petrosal nerve to form nerve of the pterygoid canal (Vidian nerve), which enters pterygopalatine ganglion
+- Continue through pterygopalatine ganglion without synapsing; follow parasympathetic fibers to lacrimal, nasal, oral glands to limit secretions",,,,
+syn-0005,"Which lung's superior lobe contains more bronchopulmonary segments, and how many are in that lobe?","The left lung's superior lobe has more bronchopulmonary segments, containing four segments, whereas the right superior lobe contains three segments.",Left superior lobe has 4 bronchopulmonary segments | Right superior lobe has 3 bronchopulmonary segments | Left superior lobe contains more segments than right,Lecture 18 - Pleural Cavity and Lungs > The Pulmonary System > Lungs > Divisions of the Lung > part 1 of 2 [note-L18-pleural-cavity-and-lungs-004-00],"- Lung can be divided into lobes, separated by fissures
+  - 3 lobes on right
+    - Superior lobe separated from middle by horizontal fissure
+    - Inferior lobe separated from both superior, middle lobe by right oblique fissure
+  - 2 lobes on left
+    - Smaller size due to asymmetric positioning of heart to the left of the body
+    - Superior lobe separated from inferior lobe by left oblique fissure
+  - Each lobe supplied by secondary (lobar) bronchi and vessels
+- Lungs further subdivided into bronchopulmonary segments
+  - 10 in right lung
+    - 3 in superior lobe
+    - 2 in middle lobe
+    - 5 in inferior lobe
+  - 8 in left lung
+    - 4 in superior lobe
+    - 4 in inferior lobe
+  - Each BP segment gives rise 20 to 25 smaller bronchi/bronchioles
+- Lobules
+  - Terminal bronchioles surrounded by fibrous septa, forming bag-like lobule
+  - Within lobules, terminal bronchioles branch further into 20-30 respiratory bronchioles
+  - Each respiratory bronchiole supplies one acinus (alveolar sac cluster)
+    - Surrounded by small volume of interstitial fluid
+  - Pulmonary arteriole branches follow terminal bronchioles, branching into capillary network surrounding acini
+  - Capillary networks collect into pulmonary venules that enter interlobular septa, pass back towards hilum
+- In adults, approximately 300 million alveoli present for gas exchange
+- Lower respiratory tract infections
+  - General term for an infection below the larynx
+- Bronchitis
+  - Inflammation of the upper divisions of the bronchial tree
+  - Characterized by productive cough (mucus secretions)
+    - Fever is not a consistent finding
+  - Acute bronchitis (a.k.a chest cold)
+    - Common condition (>10 million/year in US; >5% of population each year)
+    - Typically viral in origin (>90% of cases)
+    - Typically resolves within 3 weeks
+  - Chronic bronchitis
+    - Symptoms last >3 months for at least 2 years",,,,
+syn-0006,Which types of nerve fibers travel in the pulmonary nerves within the lung root?,"The pulmonary nerves convey post‑synaptic sympathetic fibers that originate from the sympathetic trunk, presynaptic parasympathetic fibers from the vagus nerve, and visceral afferent fibers that detect pain.",Carry post‑synaptic sympathetic fibers from the sympathetic trunk | Carry presynaptic parasympathetic fibers from the vagus nerve | Carry visceral afferents for pain detection,Lecture 17 - Anterolateral Thoracoabdominal Wall > The Pulmonary System > Lungs > Nerves of the Lung [note-L17-anterolateral-thoracoabdominal-wall-007-00],"- Derived from the pulmonary plexus
+  - Run mainly posterior within root of lung
+- Convey
+  - Post-synaptic sympathetic fibers from sympathetic trunk
+  - Presynaptic parasympathetic fibers from vagus nerve
+  - Visceral afferents for pain detection",,,,
+syn-0007,Which portion of the vagus nerve runs along the posterior surface of the esophagus to the abdomen?,The inferior portion of the right vagal trunk runs along the posterior surface of the esophagus to the abdominal cavity.,Inferior portion of the right vagal trunk runs posterior to the esophagus | It continues to the abdominal cavity,Lecture 24 - Cranial Nerves > Vagus Nerve (X) > part 2 of 2 [note-L24-cranial-nerves-015-02],"parasympathetic motor branches help to control heart rate, strength of contraction; visceral afferents convey messages back to the brain on status of heart
+      - superior cervical cardiac branch passes medial to the common carotid artery
+      - inferior cervical cardiac branch passes lateral to the common carotid artery
+      - thoracic cardiac branch diverges from and lies lateral to the inferior cervical cardiac branch
+    - the left recurrent laryngeal branch supply fibers to the trachea and superior portion of the esophagus before entering the larynx
+    - inferior portions of the left and right vagal trunks run along the anterior and posterior surfaces of the esophagus, respectively, to the abdominal cavity; provides parasympathetic innervation to all the accessory organs and the majority of the GI tract, excluding the descending and sigmoid colons, the rectum, and the anus
+    - for visceral afferents returning from the periphery, cell bodies are primarily located in the inferior ganglion of the vagus nerve",,,,
+syn-0008,"Which cranial nerve supplies the levator palpebrae superioris, and which muscle further widens the palpebral fissure during sympathetic activation?",The levator palpebrae superioris is innervated by the oculomotor nerve. The superior tarsal (Müller’s) muscle provides additional widening of the palpebral fissure during sympathetic response.,Levator palpebrae superioris is innervated by the oculomotor nerve | Superior tarsal (Müller’s) muscle widens the palpebral fissure during sympathetic response,ANA407 Class 33 - The Orbit > Extraocular Muscles of Orbit > Levator Palpebrae Superioris [note-ANA407-C33-the-orbit-005-00],"- attaches to skin, superior tarsus
+- opposed most of time by gravity, superior half of orbicularis oculi
+- function continuously to keep eyelids open
+- Innervated by oculomotor nerve
+  - Superior tarsal muscle – smooth muscle originating off the inferior surface of levator palpebrae superioris to insert in superior tarsal plate
+    - produce additional widening of palpebral fissure, especially during sympathetic response
+    - Horner’s syndrome – loss of sympathetic tone to superior tarsal (Muller’s) muscle, results in ptosis (drooping of eyelid)",,,,
+syn-0009,What palpable thoracic landmarks are listed as reference lines in the objectives?,"The landmarks listed are the clavicle, sternum, suprasternal notch, sternal angle, xiphoid process, ribs, and costal margin.",clavicle | sternum | suprasternal notch | sternal angle | xiphoid process | ribs | costal margin,Lecture 16 - Anterolateral Thoracoabdominal Wall > The Thoracic Wall > Objectives [note-L16-anterolateral-thoracoabdominal-wall-002-00],"- Identify anatomical lines of reference and palpable landmarks of the thorax including, but not limited to the clavicle, sternum, suprasternal notch, sternal angle, xiphoid process, ribs, and costal margin
+- Name the parts of the thoracic cage. Explain how the ribs articulate with the thoracic vertebrae and aid respiratory function.
+- Name the three layers of intercostal muscles and explain their function in respiration.
+- Describe the position of the intercostal vessels and nerves with respect to the ribs.
+- Identify the sternum, ribs, and intercostal musculature on radiographs and axial images of the chest.
+- Explain the gross anatomical pathophysiology of a variety of clinical conditions including, but not limited to…
+  - rib fracture",,,,
+syn-0010,What are the drainage routes of cutaneous lymphatics that follow the great and small saphenous veins?,"Lymph vessels accompanying the great saphenous vein travel with superficial veins to the saphenous opening and drain into the superficial inguinal lymph nodes, which then communicate with deep lymphatic nodes and vessels in the pelvis and upper thigh. Lymph vessels accompanying the small saphenous vein follow it through the popliteal fossa to the deep lymphatics located there.",Great saphenous vein lymphatics drain to the saphenous opening and superficial inguinal lymph nodes | Superficial inguinal nodes communicate with deep lymph nodes/vessels in pelvis and upper thigh | Small saphenous vein lymphatics drain through the popliteal fossa to deep lymphatics there,Lecture 08 - Anterior and Medial Thigh > The Lower Limb > Subcutaneous Structures within the Lower Limb > Cutaneous Lymphatic Drainage [note-L08-anterior-and-medial-thigh-008-00],"- Lymph vessels typically accompany superficial veins towards the saphenous opening
+- Drain into the superficial inguinal lymph nodes surrounding the saphenous opening
+- Superficial inguinal lymph nodes drain through saphenous opening to communicate with deep lymphatic nodes/vessels within the pelvis, upper thigh
+- Lymph vessels accompanying small saphenous vein drain with it through the popliteal fossa and the deep lymphatics located there",,,,
+syn-0011,Which transversospinalis muscle inserts on the occipital bone?,Semispinalis capitis is the transversospinalis muscle that inserts on the occipital bone.,Semispinalis capitis is a transversospinalis muscle. | It inserts on the occipital bone.,Lecture 02 - Muscles of the Back > Intrinsic Back Muscles > Deep Group: [note-L02-muscles-of-the-back-008-00],"- Transversospinalis muscles
+  - Run from the tranverse process of inferior vertebrae to spinous process of superior vertebrae
+  - (semispinalis - superficial, multifidus - intermediate, rotatores - deep)
+  - Origin
+    - Transverse processes of vertebrae
+  - Insertion
+    - Spinous processes of more superior vertebrae
+      - Semispinalis (thoracis, cervicis, capitis) – 5-6 segments;
+        - semispinalis capitis inserts on occipital bone
+      - Multifidus - span 3-4 (2-4) segments
+      - Rotatores - span 1-2 segments
+  - Action
+    - Bilateral – Head/vertebral extension
+    - Unilateral – contralateral rotation
+    - Important role in proprioceptive feedback
+  - Innervation
+    - Dorsal rami of spinal nerves
+    - Notes
+      - Semispinal capitis is usually pierced by greater occipital nerve
+      - Multifidus is thick in lumbar region, semispinalis is thick in neck region
+- Minor muscles - proprioception
+  - Interspinales – inbetween spinous processes
+  - Intertransversarii – in between transverse processes
+  - Levatores costarum – transverse processes to ribs",,,,
+syn-0012,Why do the lower pharyngeal constrictor muscles overlap the upper ones?,The slight overlap of the lower constrictor muscles over the upper creates myofascial planes that allow passage of myotendonous and neurovascular structures between the external and internal pharyngeal spaces.,Lower constrictors overlap upper constrictors | Overlap creates myofascial planes | Planes allow passage of myotendonous and neurovascular structures between external and internal pharyngeal spaces,"ANA407 Class 34 - Nose, Mouth, Pharynx, and Larynx > The Pharynx > Pharyngeal Muscles > Pharyngeal Constrictor Muscles [note-ANA407-C34-nose-mouth-pharynx-and-larynx-027-00]","- external circular layer of skeletal muscle
+- Left and right sides fuse along pharyngeal raphe (Gr: seam) along midline
+  - superior pharyngeal constrictors
+    - Extensive origin off pterygoid medial pterygoid plate & hamulus, pterygomandibular raphe with buccinator muscle, mandible & tongue
+  - middle pharyngeal constrictors
+    - originates off posterior aspect of hyoid bone
+    - fibers fan out posteriorly (think: trapezius muscle)
+  - inferior pharyngeal constrictors
+    - thickest of the constrictor muscles
+    - originates off thyroid, cricoid cartilage
+    - muscle
+    - Cricopharyngeus; found inferior to inferior constrictor
+      - communicates inferiorly with esophagus
+      - circular muscle fibers rather than oblique
+- slight overlap of lower constrictor muscles over upper constrictor muscles
+  - think: stacked cups
+  - creates myofascial planes that allow passage of myotendonous, neurovascular structures between external, internal pharyngeal spaces",,,,
+syn-0013,How does the internal anal sphincter’s control differ from the external anal sphincter’s during defecation?,The internal anal sphincter is a circular smooth‑muscle layer under autonomic control that stays tonically contracted when the rectum is empty and relaxes when the rectum is distended. The external anal sphincter is a circular skeletal‑muscle layer under voluntary control that is activated after the internal sphincter relaxes to prevent untimely release of gas or feces.,Internal sphincter is under autonomic control | External sphincter is under voluntary control | Internal sphincter relaxes when rectum is distended | External sphincter contracts voluntarily after internal relaxation,Lecture 15 - The Perineum > Anal Triangle > Anal Canal [note-L15-the-perineum-011-00],"- Terminal portion of the digestive tract
+- Internal anal sphincter
+  - Circular smooth muscle layer surrounding superior portion of anal canal
+  - Under autonomic control
+    - Tonically contracted when rectum is empty to prevent leakage of fecal matter
+    - Relaxes when rectum is distended by gas, fecal matter to permit defecation
+- External anal sphincter
+  - Circular skeletal muscle surrounding inferior portion of anal canal
+  - Under voluntary control
+    - Voluntarily activated upon relaxation of internal anal sphincter to prevent untimely release of gas, fecal matter",,,,
+syn-0014,What is the function of the fibrous skeleton of the heart wall?,The fibrous skeleton is a connective tissue framework that provides support for the heart valves and electrically insulates the atria from the ventricles.,Provides support for valves | Provides electrical insulation between atria and ventricles,Lecture 19 - The Heart > Layers/Tissues of Heart Wall [note-L19-the-heart-004-00],"- Epicardium
+  - a.k.a visceral pericardium
+  - Smooth surface (limits friction)
+- myocardium
+  - Muscular layer
+  - Made up of interconnected cardiac muscle fibers
+    - Ensures functional syncytium – fibers contract in coordinated pattern to ensure effective blood pump
+  - Requires the most energy
+- Endocardium
+  - Simple squamous epithelium (similar to blood vessels)
+  - Endocarditis – inflammation of the endocardium, particularly around the valves; correlates with IV drug use, tongue piercing; may result in permanent scarring, death
+- Fibrous skeleton
+  - Connective tissue framework
+  - Provides support for valves (see below)
+  - Provides electrical insulation between atria and ventricles",,,,
+syn-0015,Which ligament holds the radial head in place at the radial notch?,The annular ligament holds the radial head in place at the radial notch.,Annular ligament holds the radial head | Radial head articulates with ulna in the radial notch,Lecture 07 - The Antebrachium > Bones of the Antebrachium > Radius [note-L07-the-antebrachium-003-00],"- Lies on the lateral aspect of the forearm
+- Much larger distally, making up most of the proximal surface of the wrist joint
+- Smooth round radial head articulates with ulna in the radial notch
+  - Rotates in spot, producing pronation/supination
+  - Held in place with annular ligament
+- Distal dorsal surface has numerous grooves which accommodate tendons of the posterior compartment of the antebrachium
+  - Styloid process increases concavity, surface area contact of wrist joint",,,,
+syn-0016,"Where is the axillary vein normally located relative to the axillary artery, and how variable are its branches?",The axillary vein normally lies anteromedial to the axillary artery and its branches show a great deal of variability in both position and number.,Axillary vein is most often anteromedial to the axillary artery | It has numerous branches that usually accompany the arteries | There is great variability in the position and number of its branches,Lecture 05 - The Axilla > Contents of the Axilla > Axillary Vein [note-L05-the-axilla-011-00],"- Accompanies axillary artery, most often lying anteromedial to it
+- Numerous branches that typically (though not always) accompany the arteries
+- Great deal of variability in position, number of branches",,,,
+syn-0017,What nerves are included in the posterior abdominal wall region described?,"The region includes the ilioinguinal nerve, the lateral femoral cutaneous nerve, the femoral nerve, and the genitofemoral nerve.",ilioinguinal nerve | lateral femoral cutaneous nerve | femoral nerve | genitofemoral nerve,Lecture 21 - The Posterior Abdominal Wall > Posterior Abdominal Wall > Nerves of the Posterior Abdominal Wall > part 1 of 2 [note-L21-the-posterior-abdominal-wall-003-01],"region
+- ilioinguinal nerve
+  - also arises from L1, and sometimes is fused posteriorly with iliohypogastric nerve
+  - runs along the iliac crest to pierce the transversus abdominis and internal oblique, then travels through the inguinal canal and exits the superficial inguinal ring
+  - supplies part of the scrotum
+- lateral femoral cutaneous nerve
+  - formed by the ventral rami of L2 and L3
+  - runs inferiorly along the greater pelvis to exit medial to the ASIS, deep to the inguinal canal
+  - as the name implies, supplies cutaneous innervation to the lateral aspect of the thigh
+- femoral nerve
+  - largest nerve of the lumbar plexus, arising from L2 through L4
+  - runs inferiorly lateral to the psoas major muscle to enter the thigh lateral to the femoral sheath
+  - supplies the iliopsoas and quadriceps femoris muscles, cutaneous innervation to anterior thigh
+- genitofemoral nerve
+  - named for its two branches and the regions they innervate
+  - normally arises as a common branch from L1 and L2
+  - pierces through the mid-point of the psoas major muscle and splits as it runs along the muscle’s anterior surface
+  - both branches pierce through the abdominal wall
+    - the genital",,,,
+syn-0018,What ligament attaches to the lateral margin of the medial meniscus?,The lateral margin of the medial meniscus is anchored to the medial collateral ligament (MCL).,Lateral margin of the medial meniscus | Anchored to the medial collateral ligament (MCL),Lecture 13 - The Hip and Knee Joints > The Knee Joint > Menisci [note-L13-the-hip-and-knee-joints-013-00],"- Fibrocartilagenous discs anchored to the tibia through coronary ligaments
+- Crescent wedge shape fits the contours of the femoral condyles
+  - Greater surface area contact between articulating surfaces
+    - Distributes pressure across a greater surface
+  - Distensibility/elasticity serve as shock absorption during foot strike with walking/running
+- Medial meniscus
+  - C-shape
+  - Broadest in posterior region
+  - Lateral margin anchored to MCL
+- Lateral meniscus
+  - Smaller, more mobile than medial meniscus
+  - Circular in appearance
+  - Anchored to popliteus tendon, posterior cruciate ligament (through posterior meniscofemoral ligament)",,,,
+syn-0019,Which muscle that originates from the inferior infraspinous fossa and receives axillary nerve innervation helps externally rotate the shoulder?,"The teres minor originates from the inferior aspect of the infraspinous fossa and is innervated by the axillary nerve, acting with infraspinatus to externally rotate the shoulder.",Origin is the inferior aspect of the infraspinous fossa | Innervated by the axillary nerve | Acts with infraspinatus to externally rotate the shoulder,Lecture 04 - The Shoulder > Scapular Region > The Rotator Cuff > Teres Minor [note-L04-the-shoulder-013-00],"- Round muscle originating off inferior aspect of infraspinous fossa
+- Inserts on inferior aspect of greater tubercle
+- Often difficult to differentiate from infraspinatus muscle
+- Acts with infraspinatus to fixate, externally rotate shoulder
+- Innervated by axillary nerve",,,,
+syn-0020,Which cranial nerves provide innervation to the external acoustic meatus?,"The external acoustic meatus receives nerve supply from cranial nerves V (auriculotemporal branch), VII, IX, and X.",CN V (auriculotemporal) supplies the external acoustic meatus | CN VII supplies the external acoustic meatus | CN IX supplies the external acoustic meatus | CN X supplies the external acoustic meatus,Lecture 25 - Middle Ear > II. External Ear > 6. The external acoustic meatus [note-L25-middle-ear-007-00],"6. The external acoustic meatus
+  a. Auditory passageway from the auricle to the tympanic membrane.
+  b. Lateral portion is cartilaginous and the medial portion is bone.
+  c. Contains follicles, sebaceous and ceruminous (wax producing) glands.
+  d. Nerve supply - CN V (auriculotemporal), CN VII, CN IX and CN X.",,,,
+syn-0021,What vessels enter the liver through the porta hepatis and what proportion of hepatic blood does each provide?,"The hepatic artery enters the porta hepatis and supplies about 25% of the liver's blood volume, and the portal vein enters the porta hepatis and supplies about 75% of the liver's blood volume.",Hepatic artery enters porta hepatis and provides ~25% of hepatic blood volume | Portal vein enters porta hepatis and provides ~75% of hepatic blood volume,Lecture 20 - The Digestive System > Accessory Digestive Organs > Liver > part 2 of 2 [note-L20-the-digestive-system-019-00],"- Porta hepatis arrangement allows liver to have “first pass” of all nutrients absorbed from digestion (excluding fats)
+  - Hepatic artery and portal vein enter through porta hepatis, branches travel together at the capillary level through connective tissue matrix along periphery of lobules
+    - Hepatic artery (25% of blood volume) – delivery of oxygen to hepatocytes
+    - Portal vein (75% of blood volume) – delivery of nutrient rich blood
+  - Both vessels drain into sinusoids, resulting in mixing of blood content
+  - All blood accumulates in central vein, which collect to form hepatic veins that drain into inferior vena cava
+  - Bile ductules collect bile from canaliculi, flows in countercurrent fashion towards hepatic duct in porta hepatis
+- Functions
+  - “metabolic center” for the body
+    - Plasma glucose concentration precisely maintained due to uptake/release of glucose by the liver when stimulated by insulin/glucagon, respectively
+    - Mechanism of action
+      - During digestion, pancreas triggered to release insulin hormone into circulation
+      - As insulin passes through sinusoids, signals hepatocytes to increase glucose uptake
+      - As blood drains from GI tract through liver, majority of glucose taken up by hepatocytes to limit amount of glucose returning to vena cava
+      - In fasted state, pancreas releases glucagon, which signals hepatocytes to release stored glucose back to circulation, augmenting hypoglycemia
+    - Porta hepatis arrangement allows liver to have “first pass” of all nutrients absorbed from digestion (excluding fats)
+  - Produces bile salts used in the digestion of fats
+    - Bile continuously produced, secreted by hepatocytes
+    - In postabsorptive state, bile is stored in the gall bladder until it is needed for emulsification of fats",,,,
+syn-0022,Where does the flexor pollicis longus tendon enter the hand and where does it attach?,"It enters the hand through the carpal tunnel lateral to the digital flexor tendons, curves laterally into the thenar compartment, and inserts at the base of the distal phalanx of the first digit (radial bursa).",Enters hand through carpal tunnel lateral to digital flexor tendons | Curves laterally into the thenar compartment | Inserts at base of distal phalanx of the 1st digit (radial bursa),Lecture 09 - The Hand > Long Tendons of the Hand > Flexor Pollicis Longus Tendon [note-L09-the-hand-028-00],"- Enters hand through carpal tunnel lateral to digital flexor tendons
+- Curves laterally to enter thenar compartment and continues on to base of distal phalanx of 1st digit
+- Constitutes a single tendon wrapped in a continuous tendonous sheath from carpal tunnel to distal insertion (radial bursa)",,,,
+syn-0023,When do secondary ossification centers develop in vertebrae and what growth process do they support?,Secondary ossification centers appear at puberty and they enable continued growth at the growth plates.,Secondary ossification centers appear at puberty | They allow continued growth at the growth plates,Lecture 01 - The Vertebral Column > Vertebral Column > Ossification of Vertebrae [note-L01-the-vertebral-column-004-00],"- Most vertebral bone growth occurs in predictable fashion
+- Primary ossification centers start at 8 weeks of gestation with calcification of a cartilaginous model
+- Secondary ossification centers appear at puberty with continued growth at growth plates",,,,
+syn-0024,How does the brachial artery keep blood flowing if it is compressed during elbow flexion?,"Several branches of the brachial artery form anastomoses with inferior forearm branches, creating collateral circulation that reroutes blood when the artery is compressed, such as during elbow flexion.","Branches anastomose with inferior forearm branches | Forms collateral circulation | Reroutes blood when brachial artery is compressed (e.g., elbow flexion)",Lecture 06 - The Brachium > Brachial Artery [note-L06-the-brachium-010-00],"- Principle artery of the brachium
+- Continuation of axillary artery past inferior border of teres major
+- Runs in large neurovascular compartment with veins, nerves, lymphatics
+  - Starts medially, crosses anterior to coracobrachialis, travels posterior to medial border of biceps brachii to reach cubital fossa
+- Terminates at cubital fossa, where it splits into radial, ulnar arteries
+- Gives off numerous branches
+  - Includes unnamed muscular branches
+- Several branches anastomose (merge with) inferior branches in the forearm
+  - Forms collateral circulation
+    - Think: collector lanes
+  - Allow rerouting of blood when brachial artery compressed (e.g. in elbow flexion)",,,,
+syn-0025,What branches arise from the mandibular (bony) portion of the maxillary artery in the infratemporal fossa?,"The mandibular (bony) portion gives off the deep auricular artery, anterior tympanic artery, middle meningeal artery, and inferior alveolar artery.",deep auricular artery | anterior tympanic artery | middle meningeal artery | inferior alveolar artery,Lecture 26 - The Infratemporal Fossa > Infratemporal Fossa > Maxillary Artery > Mandibular (bony) portion [note-L26-the-infratemporal-fossa-004-00],"- 1st region of artery
+- Courses medially along inferior border of lateral pterygoid muscles
+- Deep auricular artery
+  - Ascends within parotid gland to supply temporomandibular joint, outer surface of tympanic membrane
+- Anterior tympanic artery
+  - Passes deep to temporomandibular joint
+  - Pierces petrotympanic fissure, supplying inner surface of tympanic membrane
+- Middle meningeal artery
+  - Runs superiorly, passing through foramen spinosum and coursing along calvarium superficial to fibrous dura mater
+  - Runs superiorly deep to pterion to supply meningeal layers
+  - Pterion represent structural weak point in temple region susceptible to fractures; may result in lacerations in middle meningeal artery due to close approximation, resulting epidural bleeds
+- Inferior alveolar artery
+  - Descends with the inferior alveolar nerve to enter the mandibular foramen found along the deep surface of the ramus of the mandible
+  - Gives off mylohyoid branch to mylohyoid muscle just before passing into mandibular foramen
+  - Supplies the blood supply to the mandibular bone, pulp of inferior teeth
+  - Mental branch emerge through the mental foramen to supply the chin",,,,
+syn-0026,Why does the pleural cavity extend farther inferiorly than the lung in the anterolateral thoracoabdominal wall?,"The pleural cavity extends beyond the lung because its inferior border lies farther down the ribs than the lung's inferior border, creating pleural recesses. The lung ends at rib 6 anteriorly, rib 8 laterally, and rib 10 posteriorly, while the pleura continues to rib 8 anteriorly, rib 10 laterally, and rib 12 posteriorly.","Pleural boundaries extend past lung boundaries, creating pleural recesses. | Inferior-most extent of lung: rib 6 anterior, rib 8 lateral, rib 10 posterior. | Inferior-most extent of pleural cavity: rib 8 anterior, rib 10 lateral, rib 12 posterior.",Lecture 17 - Anterolateral Thoracoabdominal Wall > The Pulmonary System > Surface Anatomy [note-L17-anterolateral-thoracoabdominal-wall-008-00],"- Both lungs, pleural cavities have predictable boundaries related to surface anatomy through rib segments
+  - NB: pleural boundaries extend past lung boundaries, creating pleural recesses
+- Rule of 2’s
+  - Anterior border of pleura, lung project to sternum at rib 2
+  - Cardiac notch between rib segments 4 through 6 anteriorly
+  - Inferior-most extent of lung – rib 6 anterior, rib 8 laterally, rib 10 posterior
+  - Inferior-most extent of pleural cavity – rib 8 anterior, rib 10 laterally, rib 12 posterior
+  - 2 levels between lung, pleural cavity at each location
+- Thoracentesis
+  - Insertion of hypodermic needle through intercostal space
+    - Obtain sample, drain fluid, air
+  - In sitting position, fluid drains posteriorly into costodiaphragmatic recess
+  - Ultrasound-guided thoracentesis commonly targets an appropriate fluid pocket around the 7th–9th intercostal space, depending on the effusion.
+    - NB: from “rule of 2s”, costodiaphragmatic recess lies at midscapular line between ribs 10 and 12
+- Chest tube placement
+  - Used for removal of larger quantities of fluid, air
+    - e.g. severe, unresolved hemo/pneumothorax
+  - Standard placement for pleural drainage is generally around the 4th or 5th intercostal space, within the triangle of safety.
+  - Standard placement for pleural drainage is generally around the 4th or 5th intercostal space, within the triangle of safety.
+    - NB: from “rule of 2s”, costodiaphragmatic recess lies at midscapular line between ribs 10 and 12
+- Percussions
+  - Tapping on fingers pressed firmly on various regions of the thorax
+    - Resonating sound – air
+    - Dull sound – fluid
+    - Flat sound - air",,,,
+syn-0027,"Which muscle forms the inferolateral wall of the popliteal fossa, and how does the strong fascial roof influence the spread of an abscess?","The inferolateral wall is formed by the lateral head of the gastrocnemius (and the plantaris if present). The strong fascial covering of the roof limits expansion of the space, so abscesses cause significant pain, especially in full extension, and tend to spread superiorly and inferiorly.",Inferolateral wall formed by lateral head gastrocnemius (± plantaris) | Roof consists of strong fascial covering | Fascial roof limits expansion and causes pain in full extension | Abscesses spread superiorly and inferiorly,Lecture 12 - Posterior Leg and Plantar Surface of Foot > Popliteal Fossa > Walls and Borders [note-L12-posterior-leg-and-plantar-surface-of-foot-002-00],"- 4 oblique walls
+  - Superomedial – semimembranosus
+  - Superolateral – biceps femoris
+  - Inferomedial – medial head gastrocnemius
+  - Inferolateral – lateral head gastrocnemius (& plantaris, if present)
+- Floor made up of femur (between supracolndylar lines) superiorly, popliteus inferiorly
+- Roof made up of popliteal fascia and skin
+  - Strong fascial covering limits expansion of space; popliteal absesses, tumors, aneurisms generate significant pain (especially in full extension), spread superiorly and inferiorly",,,,
+syn-0028,From which bone surfaces does the tibialis anterior muscle arise?,It originates from the upper half of the tibia's lateral surface and the medial border of the interosseous membrane.,originates from the top half of the lateral surface of the tibia | originates from the medial margin of the interosseous membrane,Lecture 10 - Anterior and Lateral Leg > Anterior Compartment of the Leg > Muscles > Tibialis Anterior [note-L10-anterior-and-lateral-leg-007-00],"- Lies superficial, medial in compartment
+- Originates from top half of lateral surface of tibia, medial margin of interosseus membrane
+- Long tendon runs medial and inferior to cross anterior to ankle joint under retinacula
+  - Tendon projects anteriorly away from joint, giving TA significant mechanical advantage
+- Inserts on inferior surface of medial cuneiform, base of 1st metatarsal
+- Ankle inverter in addition to dorsiflexor",,,,
+syn-0029,Which muscle does the abducens (VI) nerve supply and through which opening do its fibers leave the skull?,The abducens nerve supplies the lateral rectus muscle of the eye and its fibers exit the cranial cavity through the superior orbital fissure.,supplies the lateral rectus muscle | exits via the superior orbital fissure,Lecture 24 - Cranial Nerves > Abducens (VI) [note-L24-cranial-nerves-009-00],"- somatic motor nerve supplying a single muscle in the orbital region
+- nucleus found in the pons, inferior to that for trigeminal
+- axons exit the brainstem between the pons and medulla oblongata; fibers run anteriorly to exit the cranial cavity through the superior orbital fissure
+- supplies the lateral rectus muscle of the eye (“cheater” muscle); muscle functions in abduction of the eye, hence the name given to the cranial nerve supplying it",,,,
+syn-0030,Which branch of the ophthalmic nerve carries autonomic fibers to the lacrimal gland?,"The lacrimal nerve, the smallest branch of the ophthalmic nerve, receives autonomic fibers from the facial nerve and the sympathetic trunk, and these fibers pass into the lacrimal gland.",lacrimal nerve is the smallest branch of the ophthalmic nerve | it receives autonomic fibers from the facial nerve and sympathetic trunk | the fibers travel to the lacrimal gland,ANA407 Class 33 - The Orbit > Nerves of Orbit > Ophthalmic Nerve (CN V₁) [note-ANA407-C33-the-orbit-016-00],"- Divides into 3 branches within orbit
+- frontal nerve
+  - largest branch
+  - runs along roof of orbit toward orbital opening
+  - splits into supra-orbital, supratrochlear nerves
+  - distributed to medial forehead, scalp
+- nasociliary nerve
+  - supplies sensory branches to eyeball
+  - further divides into 3 branches
+    - posterior ethmoidal
+      - pierces medial wall to supply ethmoidal cells
+    - anterior ethmoidal
+      - pierces medial wall
+      - passes through cranial, nasal cavities
+      - terminal branch, external nasal nerve, supplies external nose
+    - infratrochlear
+      - cutaneous branch to bridge of nose
+- lacrimal nerve
+  - smallest branch
+  - cutaneous branch to lateral forehead
+  - accepts autonomic fibers from facial nerve, sympathetic trunk, which pass into the lacrimal gland
+- ciliary ganglion
+  - structurally continuous with ophthalmic nerve
+  - located behind eye between optic nerve, lateral rectus
+  - contains small group of postsynaptic parasympathetic nerve cell bodies
+  - receives…
+    - sensory ﬁbers from nasociliary nerve
+    - presynaptic parasympathetic ﬁbers from oculomotor nerve (CNIII)
+    - postsynaptic sympathetic ﬁbers from internal carotid plexus
+  - short ciliary nerves project to posterior surface of eye
+    - carry sensory fibers to surface of eye
+    - carry parasympathetic, sympathetic fibers to ciliary body, iris
+  - long ciliary nerves bypass ciliary ganglion
+    - carry sympathetic ﬁbers to dilator pupillae
+    - carry sensory fibers to iris, cornea
+    - posterior, anterior ethmoidal nerves, branches of nasociliary nerve arising in orbit, exit via openings in medial wall of orbit to supply mucous membrane of sphenoidal, ethmoidal sinuses, nasal cavities as well as dura of anterior cranial fossa.",,,,
+syn-0031,Why is the pampiniform plexus arranged in a counter‑current fashion in the spermatic cord?,"The pampiniform plexus is a plexus of testicular venules that surround the testicular artery, and its counter‑current vascular arrangement allows absorption of heat from arterial blood entering the testicle, providing thermoregulation.",Pampiniform plexus consists of venules that envelop the testicular artery | It has a counter‑current vascular arrangement | This arrangement absorbs heat from arterial blood entering the testicle (thermoregulation),Lecture 16 - Anterolateral Thoracoabdominal Wall > Abdominal Wall > Deep Fascial Layers > Inguinal Canal and Scrotum > part 2 of 2 [note-L16-anterolateral-thoracoabdominal-wall-024-00],"- Spermatic cord terminates at ovoid testicle
+  - At termination point of testicle, processus vaginalis expands outward to form tunica vaginalis; parietal layer lies in contact with internal spermatic fascia, while visceral is in contact with testicle; testicle is anchored to scrotum by gubernaculum (scrotal ligament)
+  - Deep to visceral layer of tunica vaginalis is tunica albuginea; tough fibrous white coat which gives testicle rigidity
+  - segments of tunica albuginea invaginates, forming septa which divide testicle into 200–300 lobules, each generally containing 1–4 seminiferous tubules (convoluted tubule which is site of spermatogenesis
+  - Seminiferous tubules straighten superoposteriorly and merge in a network called rete testis; from rete testis, contents empty into epididymis through efferent ductules
+  - Epididymis lies on posterior surface of testicle, also covered by visceral tunica vaginalis
+    - Head of epididymis lies superiorly; contains convoluted lobule, which collects spermatozoa from efferent ducts
+    - Tubules of epididymis straighten as they continue posteriorly through narrower body and tail of epididymis
+  - Upon leaving inferior tail of epididymis, tubule is referred to as ductus (vas) deferens
+- Interior of spermatic cord contains following
+  - Ductus (vas) deferens – straight, thick, rigid tube exiting posterior aspect of epididymis to travel through inguinal canal to abdominopelvic cavity
+  - Testicular artery – arises from abdominal aorta and travels through inguinal canal to appear in spermatic cord
+  - Testicular venules – complex of venules envelop testicular artery in a complex called pampiniform plexus; counter-current vascular arrangement allows for absorption of heat from arterial blood entering testicle (mechanism of thermoregulation)
+  - Sympathetic nerve fibers to trigger ejaculation
+- In females, inguinal canal contains round ligament of uterus, which terminates in labia majora",,,,
+syn-0032,In which part of the femoral sheath are the deep lymphatic vessels found and which limb structures do they receive lymph from?,"The deep lymphatic vessels are situated in the most medial region of the femoral sheath. They drain lymph from the deep structures of the lower limb, passing it to deep pelvic nodes, and may occasionally drain superficial lymphatics.",Located in the most medial region of the femoral sheath | Drain lymph from deep structures of the lower limb | Pass lymph to deep nodes within the pelvis | Occasionally drain superficial lymphatics,Lecture 08 - Anterior and Medial Thigh > Anterior and Medial Thigh > The Femoral Triangle > Deep Lymphatic vessels/nodes [note-L08-anterior-and-medial-thigh-034-00],"- Found in most medial region of femoral sheath
+- Drain lymph from the deep structures in the lower limb, passing lymph to deep nodes within the pelvis
+- Occasionally drains lymph from superficial lymphatics",,,,
+syn-0033,What are the insertion points of splenius capitis and splenius cervicis?,Splenius capitis inserts onto the mastoid process and the lateral one‑third of the superior nuchal line. Splenius cervicis inserts onto the transverse processes of C1 through C3 (or C4).,Splenius capitis inserts onto the mastoid process and lateral 1/3 superior nuchal line | Splenius cervicis inserts onto transverse processes of C1‑C3 (or C4),Lecture 02 - Muscles of the Back > Intrinsic Back Muscles > Superficial Group [note-L02-muscles-of-the-back-006-00],"- Splenius (capitis and cervicis)
+  - Origin
+    - Nuchal ligament and spinous processes of C7 – T3 or 4
+  - Insertion
+    - Splenius capitis - mastoid process and lateral 1/3 superior nuchal line
+    - Splenius cervicis - transverse processes of C1 - C3 or 4
+  - Action
+    - Unilateral contraction – ipsilateral flexion, rotation of neck
+    - Bilateral contraction – extension of neck
+  - Innervation
+    - Dorsal rami of spinal nerves
+  - Notes
+    - Splenius = bandage
+    - Covers and holds deep neck muscles in position",,,,
+syn-0034,"What arteries supply the roof, walls, and floor of the nasal cavity?","The roof is supplied by the anterior and posterior ethmoidal arteries, the medial and lateral walls by the sphenopalatine artery, and the floor by the greater palatine artery.",Roof: anterior and posterior ethmoidal arteries | Medial/lateral walls: sphenopalatine artery | Floor: greater palatine artery,"ANA407 Class 34 - Nose, Mouth, Pharynx, and Larynx > The Nasal Cavities > Vascular Supply [note-ANA407-C34-nose-mouth-pharynx-and-larynx-018-00]","- roof supplied by anterior/posterior ethmoidal arteries
+- medial/lateral walls supplied by sphenopalatine artery
+- floor supplied by greater palatine artery
+- Kiesselbach’s area
+  - Site of arterial anastomosis of all nasal branches
+- submucosal venous plexus deep to nasal mucosa drains into sphenopalatine, facial, ophthalmic veins",,,,
+syn-0035,What structures pass through the anterior portion of the perineum in males and females?,The urethra passes through the anterior portion of the perineum in both sexes; in females the vagina also passes through this region.,Urethra passes through the anterior perineum in both sexes | Vagina passes through the anterior perineum in females,Lecture 15 - The Perineum > Urogenital Triangle [note-L15-the-perineum-004-00],"- Anterior portion of the perineum
+- Accommodates passage of the urethra, and, in females, the vagina
+- Divided into multiple layers, some of which are continuous with the anterolateral abdominal wall
+- Numerous differences between sexes",,,,
+syn-0036,Why does blood from the IVC preferentially pass through the foramen ovale in the fetal heart?,"The foramen ovale is a hole in the interatrial septum that bypasses the right ventricle and pulmonary circulation, and its position causes oxygen‑rich blood from the inferior vena cava to preferentially flow into the left atrium, providing higher oxygen concentration to the brain.",Foramen ovale is a hole in the interatrial septum | It allows blood to bypass the right ventricle and pulmonary circulation | It tends to favor passage of oxygenated blood from the IVC | This delivers greater oxygen concentration to the brain,Lecture 19 - The Heart > The Cardiac Cycle > Fetal Circulation [note-L19-the-heart-010-00],"- Modification in blood flow through developing fetal heart due to physiology of fetal circulation
+  - Fetal lungs not functional (filled with amniotic fluid); oxygen supplied by placenta
+  - Umbilical arteries travel to placenta from arteries in pelvis
+  - Oxygenated blood returns through umbilical vein; portion of blood travels through liver, another portion bypasses liver to enter inferior vena cava through ductus venosus
+    - Fuses after birth to form ligamentum venosum
+  - Oxygenated blood mixes with deoxygenated blood
+- 2 bypasses in place
+  - Foramen ovale
+    - Hole in interatrial septum
+    - Allows blood to bypass right ventricle, pulmonary circulation
+    - Tends to favor passage of oxygenated blood from IVC
+      - Greater oxygen concentration for arteries to brain
+    - Pressure differences (left atrium > right atrium) closes flap at birth; eventually fuses to wall to form fossa ovale
+      - Incomplete fusion results in “hole in heart”; continued mixing of oxygenated, deoxygenated blood puts greater stress on heart; often insidious, but may require surgical repair
+  - Ductus arteriosus
+    - Channel between pulmonary trunk, aorta
+    - Allows blood from right ventricle to avoid pulmonary circulation
+      - Less oxygen rich for other areas of the body
+    - Smooth muscle constriction at birth closes channel; lumen wall eventually fuses to form ligamentum arteriosum",,,,
+syn-0037,Which maxillary functions involve the piriform opening and the infra‑orbital edge?,The maxillae surround most of the piriform aperture and form the infra‑orbital margins medially.,maxillae surround most of the piriform aperture | maxillae form the infra‑orbital margins medially,"Lecture 23 - Skull, Scalp, and Face > The Head > Cranium > Maxillae [note-L23-skull-scalp-and-face-007-00]","- Bones of the upper jaw united at the intermaxillary suture in the median plane
+- alveolar processes include the alveoli
+- surround most of the piriform aperture
+- form the infra-orbital margins medially
+- articulate with the zygomatic bones laterally",,,,
+syn-0038,Where does the extensor carpi ulnaris originate in the forearm?,It originates from the lateral epicondyle of the humerus as part of the common extensor group.,Originates from the lateral epicondyle of the humerus | Is part of the common extensor group,Lecture 07 - The Antebrachium > Posterior Compartment > Superficial Muscle Layer > Extensor Carpi Ulnaris [note-L07-the-antebrachium-023-00],"- Originates as part of the common extensor group off the lateral epicondyle of the humerus
+- Tendon runs within groove between ulnar head and styloid process to reach wrist
+- Muscle passes under retinaculum to insert on the base on the 5th metacarpal
+- Produces wrist extension, ulnar deviation",,,,
+syn-0039,What three innervation categories are described and what does each refer to?,"Dermatome refers to cutaneous segments supplied by a single spinal cord segment, with some overlap between adjacent areas. Myotome denotes the portion of skeletal muscle innervated by a single spinal cord segment. Peripheral nerve distribution describes the regions of skin or muscle supplied by a given peripheral nerve, which may differ from dermatomes or myotomes.","Dermatome: cutaneous segments from one spinal segment (overlap possible) | Myotome: muscle portion from one spinal segment | Peripheral nerve distribution: skin/muscle regions supplied by a specific peripheral nerve, not always matching dermatomes or myotomes","Lecture 03 - Nerves, Spinal Cord and Meninges > Spinal Nerves > Dermatomes, Myotomes, and Peripheral Nerve Distribution [note-L03-nerves-spinal-cord-and-meninges-008-00]","- Importance in identifying/diagnosing neuropathies
+- Dermatome
+  - Cutaneous segments supplied by single spinal cord segment
+  - NB – some overlap between adjacent dermatomes
+- Myotome
+  - Portion of skeletal muscle innervated by single spinal cord segment
+- Peripheral nerve distribution
+  - Regions of skin/muscle supplied by a given peripheral nerve
+  - Not always identical to dermatome/myotome
+  - e.g. nerves fuse/split in brachial/lumbar/sacral plexus",,,,
+syn-0040,Which group of axillary lymph nodes receives lymph from the posterior thoracic wall?,The subscapular nodes receive lymph from the posterior thoracic wall.,Subscapular nodes are located posteriorly in the inferior portion of the axilla. | They receive lymph from the posterior thoracic wall.,Lecture 05 - The Axilla > Contents of the Axilla > Lymphatics [note-L05-the-axilla-015-00],"- 5 groups of lymph nodes situated through axilla
+- Organization reflects pyramidal shape of the axilla
+- Pectoral nodes
+  - Found along medial wall of axilla
+  - Receive lymph from anterior wall, breast tissue
+  - Metastasized breast cancer cells may pass from the subaerolear lymphatic plexus to the pectoral lymph nodes in the axilla
+    - If cells become lodges in nodes, they continue to replicate, resulting in enlargement of the nodes detectable upon palpation
+    - Cells may advance to the central, axial nodes resulting in further enlargments
+  - Biopsy of lymphatic tissue important in ascertaining spread of carcinoma in the breast
+- Subscapular nodes
+  - Found posteriorly in the inferior portion of the axilla
+  - Receive lymph from posterior thoracic wall
+- Humeral (lateral) nodes
+  - Found laterally in the inferior portion of the axilla
+  - Drain most lymph from the upper arm
+- Central nodes
+  - Found deep to the pectoralis minor
+  - Drain lymph from the 3 inferior groups
+- Apical nodes
+  - Found at the apex of the axilla
+  - Drain the central nodes and other regions in the area
+- Ultimately drains into subclavian nodes and back into venous circulation
+- Any infection of the upper limb, shoulder region may result in lymphangitis (inflammation of the lymphatics); resulting in swelling, tenderness; may be mistaken by lay person as an indication of breast cancer",,,,
+syn-0041,Why do squamous cell carcinomas of the anal canal drain into superficial inguinal lymph nodes?,"Squamous cell carcinomas typically develop below the pectinate line, and their lymphatic drainage empties into superficial inguinal lymph nodes.",Squamous cell carcinomas develop below the pectinate line | They drain into superficial inguinal lymph nodes | These nodes are easier to detect by palpation,Lecture 14 - The Pelvic Cavity > Neurovasculature of the Pelvic Cavity > Lymphatics [note-L14-the-pelvic-cavity-031-00],"- Lymphatic drainage also parallels vascular supply
+- Most lymphatic drainage is through internal iliac lymph nodes, which continues through common iliac nodes to aortic (lumbar) nodes
+- Lymphatic drainage from ovaries, uterine tubes, upper uterus in females and testes, scrotal structures in males flows directly back to aortic (lumbar) nodes of the midabdomen
+  - Metastasis of uterine cancer can be through both internal iliac nodes or directly through aortic nodes
+- Lymphatic drainage from inferior rectal, anal regions is through superficial inguinal lymph nodes
+  - Squamous cell carcinomas typically develop below the pectinate line, draining into superficial lymph nodes that are easier to detect through palpation; adenocarcinomas typically develop above the pectinate line, draining into internal iliac nodes, which can delay diagnosis due to insidious nature",,,,
+syn-0042,Which ligament of the hip joint is extremely strong and limits hyperextension by a corkscrew mechanism?,"The iliofemoral ligament is extremely strong, runs from the AIIS and acetabular rim to the intertrochanteric line, and resists hyperextension of the hip joint through a corkscrew mechanism.",Iliofemoral ligament is extremely strong | It resists hyperextension of the hip joint | It does so via a corkscrew mechanism | It runs from the AIIS and acetabular rim to the intertrochanteric line,Lecture 13 - The Hip and Knee Joints > The Hip Joint > Hip Joint [note-L13-the-hip-and-knee-joints-006-00],"- Synovial ball-and-socket joint between acetabulum of os coxae and head of femur
+  - Femoral head articulates with lunate surface within superior margin of acetabulum
+- Surface area of acetabulum increased by presence of acetabular labrum; continuous with transverse acetabular ligament
+  - Covers more than half of femoral head at a given position
+- Joint capsule anchored to acetabulum external to labrum, projects anteriorly in spiral fashion to attach to the intertrochanteric line anteriorly
+  - Strong resistance to hyperextension
+  - Lack of posterior anchor allows synovial membrane to protrude posteriorly, forming bursa to cushion overlying muscle
+- 3 thickenings form intercapsular ligaments
+  - Iliofemoral ligament
+    - Runs from AIIS, acetabular rim to intertochanteric line
+    - Extremely strong
+    - Resists hyperextension of the hip joint through corkscrew mechanism
+  - Ischiofemoral ligament
+    - Runs from posterior acetabular rim
+    - Relatively weak
+    - Resists hyperextension
+  - Pubofemoral ligament
+    - Originates inferiorly off obturator crest of pubic bone
+    - Prevents hyperabduction of joint (e.g. during splits)
+- Synovial membrane anchors to periphery of articular surface of femoral head, with numerous folds for increased mobility
+  - Surrounds the functionally weak ligamentum capitis femoris (ligament to the head of the femur)
+    - Runs from acetabular notch to fovea capitis on the head of the femur
+    - Conducts the artery to the head of the femur for vascular supply
+      - Disruption of this artery may lead to avascular necrosis, degeneration of the femoral head
+- Multi-axial joint
+  - Permits flexion/extension, abduction/adduction, circumduction, and rotation
+  - Ligaments limit extension through corkscrew mechanism
+  - Flexion only limited through soft tissue apposition (thigh against abdomen)
+  - NB: lateral rotators stronger than medial rotators; provide greater stabilization than ligaments posteriorly",,,,
+syn-0043,Which nerve provides motor innervation to the deltoid muscle of the shoulder?,"The deltoid muscle is innervated by the axillary nerve, which originates from the brachial plexus.",Deltoid muscle is innervated by the axillary nerve. | The axillary nerve arises from the brachial plexus.,Lecture 04 - The Shoulder > Deltoid Region > Deltoid Muscle [note-L04-the-shoulder-017-00],"- Strong, thick muscle responsible for the rounded nature of the shoulder
+- Broad origin off the lateral third of clavicle, acromion and spine of scapula
+- Fibers converge on the deltoid tuberosity of the humerus
+- Convergence results in different motions, depending on fibers contracting
+  - Anterior fibers flex shoulder
+  - Posterior fibers extend shoulder
+  - Intermediate fibers abduct at shoulder
+    - Anterior/posterior fibers assist with abduction (stabilizers)
+  - NB: deltoid unable to initiate abduction from anatomical position, due to 0 mechanical advantage (provides isometric resistance to gravitational sag in this position); supraspinatus, gravity required for first 15⁰ of abduction
+- Innervated by axillary nerve off of brachial plexus
+  - Axillary nerve closely associated with head, surgical neck of humerus; dislocations, breaks can result in acute nerve damage nerve, leading to deltoid paralysis; results in loss of ability to abduct shoulder past 15⁰, flat shoulder deformity; chronic injury can also result from improper use of crutches, but is generally reversible",,,,
+syn-0044,"What ligaments secure the spleen posteriorly and anteriorly, and which colon segment lies just below it?",The spleen is anchored posteriorly to the abdominal wall by the splenorenal ligament and anteriorly to the stomach by the gastrosplenic ligament; it rests above the splenic flexure of the colon.,Posteriorly attached by the splenorenal ligament | Anteriorly attached by the gastrosplenic ligament | Located above the splenic flexure of the colon,Lecture 20 - The Digestive System > Accessory Digestive Organs > Spleen [note-L20-the-digestive-system-022-00],"- Large lymphatic organ, which varies in size
+- Rests in the upper left quadrant above the splenic flexure of the colon
+- Anchored to the abdominal wall posteriorly by the splenorenal ligament, to the stomach anteriorly by the gastrosplenic ligament
+- Responsible for immune response, but not critical for immune function; also filters out damaged RBCs, recycles heme group",,,,
+syn-0045,How many fascial compartments are in the hand and on which surface are they located?,"The hand is divided into five distinct compartments, and all of them are associated with the palmar surface; there are no dorsal compartments.",The hand has five distinct compartments | All five compartments are on the palmar surface | No dorsal compartments are present,Lecture 09 - The Hand > Fascia and Compartments [note-L09-the-hand-006-00],"- Hand enveloped in single layer of superficial fascia continuous with the fascia of the forearm
+- Specialized in various regions, depending on function
+- Fascia helps to divide hand into 5 distinct compartments; each compartment houses different set of muscles
+  - NB: all 5 compartments associated with palmar surface; no dorsal compartments, intrinsic muscles",,,,
+syn-0046,Which ligaments are mentioned as components of the medial atlanto‑axial joint?,"The medial atlanto‑axial joint includes the transverse ligament, the cruciate ligament formed by longitudinal bands, and the alar ligaments.",Transverse ligament holds the dens in place | Longitudinal bands combine to form the cruciate ligament | Alar ligaments connect the dens to the occiput,Lecture 01 - The Vertebral Column > Vertebral Column > Joints and Articulations > Specialized Joints > Atlanto-axial Joints [note-L01-the-vertebral-column-020-00],"- Lateral zygapophyseal joints
+  - Planar orientation permits gliding between inferior articulating surface (atlas) and superior articulating surface (axis)
+- Medial joint
+  - Synovial pivot joint between dens and anterior arch of atlas; allows for rotation of atlas on axis
+  - Transverse ligament – holds dens in place; longitudinal bands combine to form cruciate ligament
+    - Steele’s rule of thirds – for space between anterior, posterior arches, ¹/₃ occupied by dens, ¹/₃ occupied by spinal cord, ¹/₃ occupied by “space”
+    - Rupture of transverse ligament typically results in anterior dislocation of C1 on C2; spinal cord compressed between dens and posterior arch, causing extensive damage
+  - Alar ligaments – connect dens to occiput; limit range of motion for rotation of skull",,,,
+syn-0047,Through which groove does the long head of the biceps brachii travel before attaching to the supraglenoid tubercle?,The long head runs through the intertubercular groove before attaching to the supraglenoid tubercle of the scapula.,Long head runs through intertubercular groove | Attaches to supraglenoid tubercle of scapula,Lecture 06 - The Brachium > Anterior Compartment > Biceps Brachii [note-L06-the-brachium-004-00],"- Fusiform muscle
+- 2 heads converge on a single insertion point
+  - Long head runs through intertubercular groove, curves medially at shoulder joint to attach to supraglenoid tubercle of scapula
+    - Tendon surrounded by synovial sheath to reduce friction in intertubercular groove
+    - Ruptured biceps tendon – tearing of tendon of long head of biceps muscle due to excessive wear; unopposed muscle bunches up in anterior compartment, resulting in “Popeye’s deformity”; minimal loss of function, due to continued action of short head; surgically repaired in young and athletic individuals, involving attaching the long head to the proximal shaft of the humerus
+  - Short head has more direct origin from coracoid process
+- Thick round tendon inserts on radial tuberosity
+  - Bicipital aponeurosis – broad, flat portion of tendon that curves medially
+    - Continuous with antebrachial fascia
+    - Provides protection for deep neurovascular structures
+- 3 joint muscle
+  - Flexion of shoulder joint
+  - Flexion of elbow joint
+  - Strong supinator of superior radioulnar joint",,,,
+syn-0048,Why does the digastric muscle elevate the hyoid bone while depressing the mandible?,"Because of its angle of pull, the digastric elevates the hyoid and depresses the mandible.",The digastric’s angle of pull causes it to elevate the hyoid bone. | The same angle of pull causes it to depress the mandible.,Lecture 22 - Anterior Triangle of the Neck > Triangles of the Neck > Muscles of the Neck [note-L22-anterior-triangle-of-the-neck-003-00],"- superficial muscles
+  - platysma
+    - shaver’s muscle
+    - broad, thin sheet in superficial fascial plane
+    - diffuses into subcutaneous fascia of thorax
+  - sternocleidomastoid
+    - contains sternal and clavicular heads
+    - inserts on mastoid process of head
+    - bilateral flexion, ipsilateral lateral flexion, contralateral rotation of neck
+  - trapezius
+    - triangular muscle of the posterolateral aspect of neck, thorax
+    - elevates, retracts, depresses scapula, depending on fibers
+- suprahyoid muscles – work to elevate the hyoid bone, depress the mandible
+  - mylohyoid
+    - fibers originate off broad origin point along internal surface of mandible
+    - insert onto body of hyoid bone; some fibers fuse along midline as median raphe
+    - forms the muscular floor of the oral cavity and supports the tongue
+  - geniohyoid muscle
+    - internal to mylohyoid
+    - fibers run anteroposterior from internal surface of mandible to hyoid bone
+  - stylohyoid
+    - as name implies, from styloid process to hyoid bone
+  - digastric
+    - name comes from presence of 2 muscle bellies
+    - originates off mastoid process to insert on mandible
+    - intertendon between bellies anchored to hyoid through fibrous sling from pretracheal fascia
+    - because of angle of pull, elevates hyoid, depresses mandible
+- infrahyoid muscles – depress hyoid
+- paravertebral – primarily in posterior triangle",,,,
+syn-0049,What three types of nerve fibers are carried by the pulmonary‑plexus derived nerves that run posteriorly in the lung root?,"They convey post‑synaptic sympathetic fibers from the sympathetic trunk, presynaptic parasympathetic fibers from the vagus nerve, and visceral afferent fibers for pain detection.",Post‑synaptic sympathetic fibers from the sympathetic trunk | Presynaptic parasympathetic fibers from the vagus nerve | Visceral afferents for pain detection,Lecture 18 - Pleural Cavity and Lungs > The Pulmonary System > Lungs > Nerves of the Lung [note-L18-pleural-cavity-and-lungs-007-00],"- Derived from the pulmonary plexus
+  - Run mainly posterior within root of lung
+- Convey
+  - Post-synaptic sympathetic fibers from sympathetic trunk
+  - Presynaptic parasympathetic fibers from vagus nerve
+  - Visceral afferents for pain detection",,,,
+syn-0050,Through which structure does the popliteal artery pass to enter the posterior compartment of the leg?,The popliteal artery passes through the tendinous arch of the soleus to enter the posterior compartment of the leg.,Popliteal artery passes through tendinous arch of the soleus | It then enters the posterior compartment of the leg,Lecture 12 - Posterior Leg and Plantar Surface of Foot > Popliteal Fossa > Contents > Popliteal Artery [note-L12-posterior-leg-and-plantar-surface-of-foot-006-00],"- Continuation of femoral artery past the adductor hiatus
+- Deepest component of the fossa, in close approximation to tibial nerve
+  - Aneurisms cause palpable pulsations, referred pain due to pressure on close lying tibial nerve
+- Supplies the 4 genicular branches that anastamose around the knee
+  - Additional anastomoses from proximal collateral branches
+    - Descending branch of lateral femoral circumflex artery
+    - Descending genicular artery off femoral
+  - Important in maintaining collateral circulation when knee bent, popliteal artery occluded
+  - Anastomosis encircles patella, which serves as protective shield with blunt force trauma (e.g. falling on knees)
+- Supplies numerous muscular branches to the muscles surrounding the popliteal fossa
+- Passes through tendinous arch of the soleus to enter posterior compartment of leg
+- Bifurcates distal to the popliteus muscle, forming anterior and posterior tibial arteries",,,,
+syn-0051,What muscles are housed in the anterior compartment and what is their function?,The anterior compartment contains the dorsiflexors (ankle extensors) and the digital extensors.,Contains dorsiflexors (ankle extensors) | Contains digital extensors,Lecture 10 - Anterior and Lateral Leg > The Leg > Overview [note-L10-anterior-and-lateral-leg-001-00],"- Region between thigh and foot
+  - Continuous proximally with the thigh at the knee joint
+  - Continuous distally with the foot at the ankle joint
+- Tibia, fibula, interosseus membrane, and deep projections of the crural fascia (intermuscular septa) divide the leg into 4 separate compartments
+  - Anterior compartment
+    - Houses the dorsiflexors (ankle extensors), digital extensors
+    - Vascular supply by anterior tibial a.
+    - Innervated by the deep fibular nerve
+  - Lateral compartment
+    - Houses the everters of the ankle
+    - Vascular supply by fibular a.
+    - Innervated by the superficial fibular nerve
+  - Superficial posterior compartment
+    - Houses the plantar flexors (ankle flexors)
+    - Vascular supply by posterior tibial a., fibular a.
+    - Innervated by tibial n.
+  - Deep posterior compartment
+    - Houses both plantar flexors and digital flexors
+    - Vascular supply by posterior tibial a., fibular a.
+    - Innervated by tibial n.",,,,
+syn-0052,How do parasympathetic fibers of the glossopharyngeal nerve reach the parotid gland and what effect do they have?,"Preganglionic fibers travel with the tympanic nerve, exit the middle ear as the lesser petrosal nerve, and synapse in the otic ganglion; the postganglionic fibers then run with the mandibular division of the trigeminal nerve to the parotid gland, where they stimulate salivation.",Preganglionic fibers travel via the tympanic nerve and lesser petrosal nerve to the otic ganglion | Postganglionic fibers follow the mandibular branch of the trigeminal nerve to the parotid gland | They stimulate salivation in the parotid gland,Lecture 24 - Cranial Nerves > Glossopharyngeal Nerve (IX) [note-L24-cranial-nerves-013-02],"axons travel through proximal portion of glossopharyngeal nerve, then follow the course of the tympanic nerve to tympanic cavity; exit the tympanic cavity anteriorly through the lesser petrosal nerve and run to the otic ganglion, where they synapse with the postganglionic cell bodies; postganglionic axons follow the course of the mandibular branch of the trigeminal nerve to the parotid gland anterior to the external ear; neural outflow stimulates salivation in the parotid gland",,,,
+syn-0053,Which two structures from the abdominal wall continue into the scrotum?,"The transversalis fascia continues as the internal spermatic fascia, and the parietal peritoneum invaginates and fuses to become the processus vaginalis.",transversalis fascia continues as internal spermatic fascia | parietal peritoneum invaginates to form processus vaginalis,Lecture 16 - Anterolateral Thoracoabdominal Wall > Abdominal Wall > Deep Fascial Layers > Inguinal Canal and Scrotum > part 1 of 2 [note-L16-anterolateral-thoracoabdominal-wall-023-02],"wall, forming arch associated with internal inguinal ring, which opens into abdominal cavity; no fibers contribute to scrotum/spermatic cord
+- transversalis fascia continues into scrotum as internal spermatic fascia, innermost layer of wall for spermatic cord
+- Parietal layer of peritoneum invaginates, fuses as it enters spermatic cord, forming processus vaginalis; improper fusion results in a patent processus, often cause of inguinal hernias in infant males",,,,
+syn-0054,"When the arytenoid cartilages rotate, what happens to the spacing of the vocal processes?","During arytenoid rotation the paired vocal processes are drawn nearer together, and with further rotation they move farther apart.",Arytenoid rotation allows movement of the vocal processes | Bilateral vocal processes are pulled closer together during rotation | Further rotation separates the vocal processes,"ANA407 Class 34 - Nose, Mouth, Pharynx, and Larynx > The Larynx > Laryngeal Skeleton > Arytenoid Cartilages [note-ANA407-C34-nose-mouth-pharynx-and-larynx-035-00]","- paired triangular cartilages
+- articulate with superior border of cricoid cartilage
+  - allow anteroposterior tilt, rotation of arytenoid cartilages
+- superior apex
+  - supports corniculate cartilage
+  - attaches to aryepiglottic fold
+- anterior vocal process anteriorly
+  - attachment for vocal ligament
+  - bilateral processes pulled closer together, further apart during arytenoid rotation
+- lateral muscular process
+  - lever for muscular pull of posterior/lateral cricoarytenoid muscles",,,,
+syn-0055,What are the two features described for the left atrium wall lining?,"The wall lining is generally smooth, except for some pectinate muscle in the left auricle.",Wall lining generally smooth | Some pectinate muscle in left auricle,Lecture 19 - The Heart > The Heart Chambers > part 1 of 2 [note-L19-the-heart-005-02],"contraction
+  - during ventricular contraction, blood ejected into pulmonary trunk through semilunar pulmonary valve; prevents backflow of blood during ventricular relaxation
+  - separated from left ventricle by thick interventricular septum
+- left atrium – receives blood from pulmonary circulation for passage into left ventricle
+  - blood enters left atrium through 2 pairs of pulmonary veins
+  - wall lining generally smooth, except from some pectinate muscle in left auricle",,,,
+syn-0056,Which facial nerve branch exits at the lower edge of the parotid gland and runs beneath the platysma over the mandible?,"The marginal mandibular branch of the facial nerve emerges from the inferior border of the parotid gland, crosses the inferior border of the mandible deep to the platysma, and supplies the risorius and the muscles of the lower lip and chin.",emerges from the inferior border of the parotid gland | crosses the inferior border of the mandible deep to the platysma | supplies the risorius and muscles of the lower lip and chin,"Lecture 23 - Skull, Scalp, and Face > The Face and Scalp > Nerves of Face and Scalp > Facial Nerve [note-L23-skull-scalp-and-face-023-00]","- Motor root supplies the muscles of facial expression
+- emerges from the cranium through the stylomastoid foramen
+- gives off the posterior auricular nerve
+  - supplies the auricularis posterior and occipital belly of the occipitofrontalis muscle
+- Main trunk passes through parotid gland
+- Supplies 5 branches
+  - temporal branch
+    - emerges from the superior border of the parotid gland
+    - crosses the zygomatic arch to supply the auricularis superior and auricularis anterior, the frontal belly of the occipitofrontalis, superior part of the orbicularis oculi.
+  - zygomatic branch
+    - passes inferior to the eye
+    - Supplies inferior part of the orbicularis oculi and other facial muscles
+  - buccal branch
+    - passes external to the buccinator
+    - supplies buccinator, upper parts of orbicularis oris and inferior ﬁbers of levator labii superioris
+  - marginal mandibular branch
+    - emerges from the inferior border of the parotid gland
+    - crosses the inferior border of the mandible deep to the platysma
+    - supplies the risorius and muscles of the lower lip and chin.
+  - cervical branch
+    - passes inferiorly from the inferior border of the parotid gland
+    - runs posterior to the mandible
+    - supplies the platysma",,,,
+syn-0057,Why does the radial nerve run between the brachioradialis muscle and the extensor carpi radialis longus muscle as it enters the forearm?,"It passes anterior to the lateral epicondyle, lies between the brachioradialis and extensor carpi radialis longus, and gives those muscles muscular branches before shortly dividing into two distinct branches.",Enters anterior to the lateral epicondyle | Lies between brachioradialis and extensor carpi radialis longus muscles | Supplies those muscles with muscular branches | Soon splits into two distinct branches,Lecture 07 - The Antebrachium > Nerves of the Antebrachium > Radial Nerve [note-L07-the-antebrachium-049-00],"- Enters the antebrachium by passing anterior to lateral epicondyle, lying between brachioradialis and extensor carpi radialis longus muscles, supplying them with muscular branches
+- Shortly splits into 2 distinct branches",,,,
+syn-0058,"In which spinal cord regions are the lateral horns found, and what type of neurons' cell bodies do they contain?",Lateral horns are present in the thoracic and upper lumbar regions of the spinal cord and contain the cell bodies for the autonomic nervous system.,Lateral horns are present in thoracic and upper lumbar regions | They contain cell bodies for the autonomic nervous system,"Lecture 03 - Nerves, Spinal Cord and Meninges > Spinal Cord > Spinal Cord in Cross Section [note-L03-nerves-spinal-cord-and-meninges-005-00]","- White matter (myelinated neural tissue) along cord’s periphery
+  - Axons extending to/from PNS
+- Grey matter (non-myelinated neural tissue) makes up central core
+  - Cell bodies and non-myelinated interneurons
+  - Butterfly shape
+    - Ventral horns – project anteriorly; cell bodies for lower motor neurons
+    - Dorsal horns – project posteriorly
+    - Lateral horns – present in thoracic, upper lumbar regions; cell bodies for autonomic nervous system
+- Cord incompletely divided by ventral median fissure anteriorly, dorsal median sulcus posteriorly
+  - 4 smaller sulci on posterior surface
+- Hollow central canal contains cerebrospinal fluid",,,,
+syn-0059,Which muscle makes up the superficial part of the axilla's medial wall?,The serratus anterior muscle forms the most superficial portion of the medial wall of the axilla. It is innervated by the long thoracic nerve.,Forms the most superficial portion of the medial wall of the axilla | Innervated by the long thoracic nerve,Lecture 05 - The Axilla > Boundaries of the Axilla > Medial > Serratus Anterior Muscle [note-L05-the-axilla-006-00],"- Most superficial portion of the medial wall of the axilla
+- Broad origin off of ribs 1 through 8
+  - Named for serrated appearance of muscle origin
+- Wraps posteriorly to insert on the medial border of the scapula
+- Contracts to protract the scapula (pull arm forward)
+  - Important muscle in quadrupeds to elevate thorax while walking
+- Innervated by long thoracic nerve
+  - Long thoracic nerve can be injured during axillary surgeries, trauma (object gets jammed in axilla), resulting in paralysis of serratus anterior; results in scapular winging in push-up position (unable to hold scapula against body wall)",,,,
+syn-0060,What three general skeletal characteristics of the female pelvis are described?,"The female pelvis is described as smaller and thinner, having a wider true pelvis and pelvic outlet, and possessing a wider pubic arch.",smaller and thinner | wider true pelvis and pelvic outlet | wider pubic arch,Lecture 14 - The Pelvic Cavity > Osteology > Gender Differences in Osteology [note-L14-the-pelvic-cavity-014-00],"- Numerous differences between male and female pelvic girdle
+  - Mostly reflect adaptations in accommodating childbirth
+- In general, female pelves …
+  - Are smaller and thinner
+  - Have a wider true pelvis and pelvic outlet
+  - Have a wider pubic arch",,,,
+syn-0061,What structures anchor the median arcuate ligament that forms the aortic hiatus?,The median arcuate ligament is anchored to the anterior bodies of L2‑L4 on the left by the left crus of the diaphragm and on the right by the right crus.,Anchored to the anterior bodies of L2‑L4 | Left side anchored by left crus of the diaphragm | Right side anchored by right crus of the diaphragm,Lecture 21 - The Posterior Abdominal Wall > Posterior Abdominal Wall > Diaphragm > part 1 of 2 [note-L21-the-posterior-abdominal-wall-005-02],"second major aortic hiatus
+    - tendinous fibers which form the arch called the median arcuate ligament
+    - anchored to the anterior body of L2-L4 on the left side by the left crus of the diaphragm and on the right side by the right crus of the diaphragm
+  - additionally, fibers from the right crus extend superiorly and medially
+    - fibers form a loop which forms the third major esophageal hiatus of the diaphragm at the level of T10
+    - fibers continue to wrap around the hiatus and project inferiorly as the suspensory ligament of the duodenum",,,,
+syn-0062,Which sacral ligament runs to the ischial spine and what sciatic foramen does it create?,The sacrospinous ligament extends from the sacrum to the ischial spine and it forms the greater sciatic foramen.,The sacrospinous ligament connects the sacrum to the ischial spine. | It demarcates (forms) the greater sciatic foramen.,Lecture 11 - Gluteal Region and Posterior Thigh > Gluteal Region > Overview [note-L11-gluteal-region-and-posterior-thigh-001-00],"- Transitional region between the trunk and lower limb
+  - Anatomically part of the trunk
+  - Muscles act on hip joint
+- Boundaries
+  - Superior – level of iliac crest
+  - Inferiorly – gluteal folds
+  - Laterally – greater trochanter
+- Bound to sacrum by incredibly strong ligaments
+  - Sacrospinous – sacrum to ischial spine
+    - Demarcates greater sciatic foramen
+  - Sacrotuberous ligament – sacrum to ischial tuberosity
+    - Demarchates lesser sciatic foramen",,,,
+syn-0063,What is the space just below the acromial ridge that allows the supraspinatus tendon to pass?,The subacromial tunnel is the space immediately inferior to the acromial ridge; it permits passage of the supraspinatus tendon and contains a bursa.,Located immediately inferior to the acromial ridge | Allows passage of the supraspinatus tendon | Contains a bursa,Lecture 04 - The Shoulder > Deltoid Region [note-L04-the-shoulder-016-00],"- Lateral aspect of the shoulder
+- Primarily consists of bone, muscle
+- Superior margin delineated by boney ridge formed by acromion process, lateral aspect of clavicle
+- Subacromial tunnel - space immediately inferior to acromial ridge
+  - Permits passage of supraspinatus tendon
+  - Contains bursa to reduce friction during shoulder abduction
+  - Bony frame prevents expansion of subacromial tunnel; inflammatory conditions (supraspinatus tendinitis, subacromial bursitis) results in increased pressure, pain in region; also results in greater wear on supraspinatus tendon, especially in full abducted position",,,,
+syn-0064,Which two openings are found in the tympanic cavity of the middle ear?,The tympanic cavity contains an opening for the auditory (Eustachian or pharyngotympanic) tube and an opening for the tensor tympani muscle‑tendon.,Opening for auditory tube (Eustachian/pharyngotympanic tube) | Opening for tensor tympani muscle‑tendon,Lecture 25 - Middle Ear > III. Middle Ear (Tympanic Cavity) > i. Opening for auditory tube (also referred to as the eustachian tube or… [note-L25-middle-ear-018-00],"i. Opening for auditory tube (also referred to as the eustachian tube or pharyngotympanic tube), which is a passageway between the nasopharynx and tympanic cavity (middle ear space) (N98).
+ii. Opening for tensor tympani muscle-tendon inserts into the handle of the malleus bone (increases tension and dampens vibration of the tympanic membrane). The muscle originates from the cartilaginous part of the Eustachian tube and is innervated by CN V.",,,,
+syn-0065,Why does the lumbrical insertion cause flexion at the MCP joints and extension at the IP joints?,"The lumbricals insert on the lateral bands of the extensor hood, and this unique insertion results in flexion of the MCP joints while extending the interphalangeal joints.",Lumbricals insert on the lateral bands of the extensor hood | Insertion causes flexion of MCP joint | Insertion causes extension of interphalangeal joints,Lecture 09 - The Hand > Muscles of the Hand > Lumbricals [note-L09-the-hand-023-00],"- Four small cylindrical muscles
+  - NB: lumbrical – earthworm
+- Originate off FDP tendon
+  - Two lateral lumbricals (1 and 2) have single origin off lateral border of tendons to 2nd and 3rd digit
+  - Two medial lumbricals (3 and 4) bipennate, originating off medial and lateral borders of adjacent tendons to digits 3 through 5
+- Tendon cross anterior to MCP joints on their lateral sides, project posteriorly to insert on lateral bands of extensor hood
+- Unique insertion results in flexion of MCP joint, extension of interphalangeal joints
+  - Commonly paralyzed following nerve damage to brachial plexus (Klumpke’s palsy), medial nerve, or ulnar nerve; loss of intrinsic function (MCP flexion, IP extension) results in unopposed pull of antagonistic muscles leading to claw finger deformity (MCP extension, IP flexion); variability in specific lumbrical muscles paralyzed, depending on site of nerve damage (due to innervation by different nerves) results in different deformity presentations",,,,
+syn-0066,Why are the lower vertebral bodies larger than the upper ones in a typical vertebra?,"Each vertebral body accepts the weight of the bodies above it. Consequently, the lower vertebrae are larger to provide a greater base of support.",Each body accepts weight of superior vertebral bodies | Lower vertebrae are larger to provide a greater base of support,Lecture 01 - The Vertebral Column > Vertebral Column > General Structure of a “Typical” Vertebra > Body [note-L01-the-vertebral-column-002-00],"- Anterior segment of vertebrae
+- Cylindrical block shape
+  - Regional differences in cross sectional shape
+  - Regional differences in block height from anterior to posterior
+    - Responsible for normal spinal curvatures (see spinal curvatures)
+- Main support for column
+  - Each body accepts weight of superior vertebral bodies
+  - Reason for increased size of lower vertebrae; greater base of support
+- Composed of
+  - Outer shell of dense, compact bone
+    - Rigid support
+  - Inner core of spongy trabecular (cancellous) bone
+    - Think: sponge toffee
+    - Lightweight support
+      - Trabeculae oriented in vertical/horizontal latticework
+        - Osteoporosis – loss of bone mineral content, bone density
+          - Selective loss in horizontal trabeculae results in decreased support, collapse of vertical trabeculae
+          - Appears radiographically as vertical striations, with central column collapse due to central weakness (compact bone remains relatively strong)
+    - Highly vascular; contains large quantities of hematopoietic red bone marrow
+- Different regions of ossification
+  - Centrum – primary ossification center; inner core
+  - Epiphysial ring – secondary ossification center located on circumference of superior/inferior surface",,,,
+syn-0067,Which head of the triceps brachii is the strongest extensor of the elbow?,The lateral head of the triceps brachii is the strongest extensor of the elbow.,Lateral head originates from the proximal posterior shaft of the humerus | Lateral head is the strongest extensor of the elbow,Lecture 06 - The Brachium > Posterior Compartment > Triceps Brachii [note-L06-the-brachium-007-00],"- Fusiform muscle composed of 3 heads converging on a single insertion point
+  - Long head originates off infraglenoid tubercle
+    - 2 joint muscle – extension of shoulder, elbow
+    - Stabilizes shoulder joint by resisting inferior displacement of humerus (gravity, carried load)
+  - Lateral head originates off proximal posterior shaft of humerus
+    - Strongest extensor of elbow
+  - Medial head originates off distal posterior shaft of humerus; proximal portion lies deep to long head
+    - Most active extensor of elbow",,,,
+syn-0068,What are the three cranial nerves found in the neck?,"The neck contains the vagus nerve, the accessory nerve, and the hypoglossal nerve.",vagus nerve | accessory nerve | hypoglossal nerve,Lecture 22 - Anterior Triangle of the Neck > Triangles of the Neck > Nerves of the Neck [note-L22-anterior-triangle-of-the-neck-005-00],"- neck contains 3 of the cranial nerves
+  - vagus nerve – contained in carotid sheath of carotid triangle, between carotid artery and internal jugular vein
+  - accessory nerve – found in occipital triangle; accepts branches from C2-C4
+  - hypoglossal nerve – found in submandibular triangle, along with branch of C1
+- cervical plexus (C1 – C4)
+  - nerve point of the neck
+    - great auricular nerve
+    - lesser occipital nerve
+    - transverse cervical nerve
+    - supraclavicular nerves
+  - ansa cervicalis (C1 – C3)",,,,
+syn-0069,What type of ganglion located in the pterygopalatine fossa serves as a crossroad for many branches?,The pterygopalatine ganglion is a parasympathetic ganglion embedded in the pterygopalatine fossa and acts as a crossroad with numerous branches passing through to various destinations.,Parasympathetic ganglion embedded in the pterygopalatine fossa | Acts as a crossroad with many branches passing through,Lecture 26 - The Infratemporal Fossa > Infratemporal Fossa > Pterygopalatine Fossa > Pterygopalatine Ganglion [note-L26-the-infratemporal-fossa-011-00],"- Parasympathetic ganglion embedded in pterygopalatine fossa
+- Represents a “crossroad” with numerous branches passing through to various destinations
+  - Think: O’Hare airport or Grand Central Station",,,,
+syn-0070,What purpose does the serous fluid in the pleural cavity serve?,The serous fluid in the pleural cavity limits friction between the lung surface and the thoracic wall.,Pleural cavity contains a small volume of serous fluid | The fluid limits friction,Lecture 18 - Pleural Cavity and Lungs > The Pulmonary System > Pleural Cavity > part 1 of 2 [note-L18-pleural-cavity-and-lungs-001-00],"- Bilateral regions of the thoracic cavity surrounding the lungs
+- Pleural cavity considered the region between external surface of lung and internal surface of thoracic wall
+  - Mostly a potential space
+    - Contains small volume of serous fluid to limit friction
+- Bordered by pleural sac
+  - Double layer of serous pleural membrane, continuous at hilum of lung
+  - Forms during embryonic period, with lung growing into pericardioperitoneal canals,
+    - Formation resembles fist pushing into balloon
+      - As lung grows into cavity, pushes in on serous membrane
+      - Excess fluid in pleural cavity resorbed as lung expands
+  - Results in 2 layers of pleura
+    - Visceral pleura
+      - Portion of serous membrane which adheres to surface of lung
+    - Parietal pleura
+      - Internal covering of pleural cavity
+      - Anchored to wall through endothoracic fascia
+        - Think: “wallpaper glue”
+      - Divided into costal, cervical, mediastinal, diaphragmatic portions, according to respective locations
+        - Cervical portion extends superior to clavicle, posterior to sternocleidomastoid muscle; susceptible to injury (breaks, subclavian lines)
+  - Pleural Recesses
+    - During",,,,
+syn-0071,What structural features of the right main bronchus cause most aspirated objects to lodge there?,"The right main bronchus is wider, shorter, and more vertical than the left, which makes it the preferred pathway for aspirated objects.",Right bronchus is wider | Right bronchus is shorter | Right bronchus is more vertical | Aspirated objects tend to lodge in the right main bronchus,Lecture 17 - Anterolateral Thoracoabdominal Wall > The Pulmonary System > Lungs [note-L17-anterolateral-thoracoabdominal-wall-003-00],"- Organs of gas exchange (air-blood interface)
+- Highly pliable, elastic
+  - Natural recoil sufficient to retract pleural cavity during passive ventilation
+  - NB – in embalmed cadaver, lungs turn rigid; distinct impressions left on medial surface
+    - Ridges from alternating ribs, intercostal spaces
+    - Right lung – grooves for vena cava, esophagus
+    - Left lung – cardiac notch for heart, groove for arch of aorta
+- Concave mediastinal, diaphragmatic surfaces, convex costal surface
+- Hilum – region of pleural reflection (transition from visceral to parietal)
+  - Encapulates root of lung (passage of numerous structures into/out of lung
+    - Pulmonary artery
+      - Most superior portion of root
+      - Carries deoxygenated blood to lung for gas exchange
+    - Pulmonary vein
+      - Lie anteroinferior in root
+      - Paired vessels carrying reoxygenated blood back to heart for circulation throughout body
+    - Primary bronchus
+      - Lies posteroinferior in root
+      - Bifurcation of trachea; allows atmospheric air into lungs for gas exchange
+        - Right bronchus wider, shorter, more vertical
+        - Due to this structural difference, most aspirated objects that pass into trachea tend to lodge into right main bronchus, instead of left
+      - Splits almost immediately into secondary bronchi
+    - Bronchiole artery/vein
+      - Small vessels lying on surface of bronchus
+      - Arteries branch from thoracic aorta, delivers oxygen rich blood to regions of lung for nutrient, oxygen delivery
+      - Veins drain into the azygous/hemiazygous system for return to the heart",,,,
+syn-0072,Where does the plantaris muscle originate and what is unique about its tendon?,The plantaris originates from the supracondylar ridge superior to the lateral gastrocnemius and has an exceptionally long tendon that fuses with the calcaneal tendon inferiorly.,Originates off supracondylar ridge superior to lateral gastrocnemius | Exceptionally long tendon fuses with calcaneal tendon inferiorly,Lecture 12 - Posterior Leg and Plantar Surface of Foot > Posterior Leg > Superficial Compartment > Plantaris [note-L12-posterior-leg-and-plantar-surface-of-foot-013-00],"- Small, fusiform, vestigial muscle that contributes to posteroinferior wall of popliteal fossa, when present
+- Originates off supracondylar ridge superior to lateral gastrocnemius
+- Exceptionally long tendon that fuses with calcaneal tendon inferiorly
+- Thought to be more important as proprioceptor than as plantar flexor
+  - High density of muscle spindles (stretch reflex)",,,,
+syn-0073,"What are the origin, course, and insertion sites of the fibularis longus muscle?","It originates from the lateral surface of the proximal fibular shaft; its tendon runs superficial to fibularis brevis, crosses posterior to the lateral malleolus, then curves medially into the deep plantar compartment of the foot; it inserts on the lateral margin of the medial cuneiform and the first metatarsal.","Originates from the lateral surface of the proximal fibular shaft | Tendon runs superficial to fibularis brevis, crosses posterior to the lateral malleolus, and curves medially into the deep plantar compartment of the foot | Inserts on the lateral margin of the medial cuneiform and the first metatarsal",Lecture 10 - Anterior and Lateral Leg > Lateral Compartment of the Leg > Muscles > Fibularis Longus [note-L10-anterior-and-lateral-leg-013-00],"- Originates off lateral surface of proximal fibular shaft
+- Tendon runs superficial to fibularis brevis; crosses posterior to lateral malleolus, curves medially to run obliquely in deep plantar compartment of foot
+- Inserts on lateral margin of medial cuneiform, 1st metatarsal",,,,
+syn-0074,What structure is located immediately behind the blind spot of the retina?,The optic nerve lies immediately behind the blind spot (optic disk) of the retina.,Optic nerve lies behind the blind spot | Blind spot corresponds to the optic disk,Lecture 24 - Cranial Nerves > Optic Nerve (II) [note-L24-cranial-nerves-004-00],"- sensory nerve containing special somatic afferent fibers for the special sense of vision
+- nerve is continuous with the eye anteriorly; lies just posterior to the optic disk (blind spot); optic nerve begins where the nerve axons pierce the sclera posteriorly
+- retina is the light sensitive region along the posterior surface of the eye; made up of photosensitive rod and cone cells
+  - rods primarily sensitive to intensity of light; helps to decipher shades for vision under dark conditions
+  - cones more sensitive to varying frequencies of photoemissions; determines differences in colors under well lit conditions
+- cell bodies lie along the deep surface of the retina, axons communicating with photosensitive neurons start superficial, then run medially towards optic disk
+- at optic disk, axons continue posterior; pass sclera of eye to enter the optic nerve
+- paired optic nerves run posteromedially to enter optic canal; continue to run posteromedially to fuse at the optic chiasm in the middle cranial fossa; continues posteriorly past the optic chiasm as the left and right optic tracts
+  - at the optic chiasm; optical information from nasal half of retina on either side decussates (crosses over to contralateral side); as a result, information from left visual field carried to visual centers along right optic tract and vice versa
+  - decussation essential for proper binocular vision and depth perception
+- optic tracts terminate in paired lateral geniculate bodies in the thalamus; synapse with nuclei which continue to the visual centers in the occipital lobes of the brain",,,,
+syn-0075,How does the fascial sheath contribute to eyelid movement and muscle attachment in the orbit?,The fascial sheath is pierced by the tendons of the extraocular muscles and it passively elevates the superior eyelid and depresses the inferior eyelid during upward and downward gaze.,The sheath is pierced by extraocular muscle tendons. | It passively elevates the superior eyelid during upward gaze. | It passively depresses the inferior eyelid during downward gaze.,ANA407 Class 33 - The Orbit > Supporting Apparatus [note-ANA407-C33-the-orbit-002-00],"- fascial sheath envelops eyeball
+  - extends posteriorly from conjunctival fornices to optic nerve
+  - forms actual socket for eyeball
+  - pierced by tendons of extraocular muscles
+  - serves to passively elevate/depress superior/inferior eyelids during upward/downward gaze
+- check ligaments stabilize eye
+  - limit abduction, adduction
+- retrobulbar fat
+  - very dense fat tissue
+  - provides padding, support to resist posterior movement of eye during compression, muscle contraction
+  - enophthalmos – retraction of eyeball into orbit during periods of starvation, due to shrinking of retrobulbar fat",,,,
+syn-0076,What distinguishes true thoracic wall muscles from other thoracic wall muscles regarding their location and primary action?,"True thoracic wall muscles stay within the thoracic cage and act upon it, primarily for breathing, whereas other thoracic wall muscles use the thoracic wall as an anchoring point for muscles that act on the upper and lower limbs and the vertebral column.",True muscles stay within the thoracic cage | They act upon the thoracic cage | They are primarily involved in breathing | Other muscles use the thoracic wall as an anchoring point for limb and vertebral column muscles,Lecture 16 - Anterolateral Thoracoabdominal Wall > The Thoracic Wall > Muscles of Thoracic Wall [note-L16-anterolateral-thoracoabdominal-wall-008-00],"- Thoracic walls serves as anchoring point for many muscles acting on upper/lower limb, vertebral column (discussed elsewhere)
+- True muscles of thoracic wall stay within, act upon thoracic cage
+  - Primarily involved in breathing",,,,
+syn-0077,List the origin points for each of the four suboccipital muscles.,Rectus capitis posterior major originates from the spinous process of C2; rectus capitis posterior minor originates from the posterior arch (tubercle) of C1; the inferior oblique originates from the spinous process of C2; the superior oblique originates from the transverse process of C1.,Rectus capitis posterior major origin: spinous process of C2 | Rectus capitis posterior minor origin: posterior arch (tubercle) of C1 | Inferior oblique origin: spinous process of C2 | Superior oblique origin: transverse process of C1,Lecture 02 - Muscles of the Back > Suboccipital Muscles [note-L02-muscles-of-the-back-011-00],"- Small group of muscles at the base of the skull
+- Responsible for balance of skull on C1, movements of the occiput, C1, and C2 relative to one another
+- Large amount of proprioceptive feedback
+- Rectus capitis posterior major
+  - Origin
+    - Spinous process of C2
+  - Insertion
+    - Lateral inferior nuchal line
+  - Action
+    - Extension of skull
+  - Innervation
+    - Suboccipital nerve (dorsal ramus of C1)
+- Rectus capitis posterior minor
+  - Origin
+    - Posterior arch (tubercle) of C1
+  - Insertion
+    - Medial inferior nuchal line
+  - Action
+    - Extension of skull
+  - Innervation
+    - Suboccipital nerve
+- Inferior oblique (obliquus capitis inferior) - doesn’t attach to skull
+  - Origin
+    - Spinous process of C2
+  - Insertion
+    - Transverse process of C1
+  - Action
+    - Rotation of C1 on C2
+  - Innervation
+    - Suboccipital nerve
+- Superior oblique (obliquus capitis superior)
+  - Origin
+    - Transverse process of C1
+  - Insertion
+    - Occipital bone between superior and inferior nuchal lines
+  - Action
+    - Extension of skull?
+  - Innervation
+    - Suboccipital nerve
+- Suboccipital muscle tension (typically stress related) common cause of head/neck pain
+  - Suboccipital release – manual therapy technique to massage suboccipital muscles, relieve pain",,,,
+syn-0078,Which chambers of the heart power the pulmonary circuit versus the systemic circuit?,"The pulmonary circuit is driven by the right chambers of the heart, while the systemic circuit is driven by the left chambers.",Pulmonary circuit driven by right chambers of heart | Systemic circuit driven by left chambers of heart,Lecture 19 - The Heart > Overview of Heart [note-L19-the-heart-001-00],"- Historical view – chamber for the soul; site of emotion; remains today
+- The facts – heart is a mechanical pump
+  - Cells consume oxygen/nutrients, release carbon dioxide/waste
+  - In multicellular organisms, circulatory system required to efficiently achieve this goal
+    - All cells in close approximation with capillary network
+  - To function, 1 way flow of medium (blood) necessary
+  - Achieved through structure/function of heart
+- Blood flows in a closed continuous loop
+  - 2 circuits…
+  - Pulmonary circuit
+    - Vessels supplying the alveoli (lungs)
+    - Blood absorbs O₂, eliminates CO₂
+    - Driven by right chambers of heart
+  - Systemic circuit
+    - Includes all other tissues of body
+    - Oxygen/nutrient delivery to tissue, carbon dioxide/waste pick-up
+    - Driven by left chambers of heart",,,,
+syn-0079,"Which artery is the main blood supply to the face, originating from the external carotid and running over the mandible?","The facial artery is the major arterial supply to the face; it arises from the external carotid artery and winds its way to the inferior border of the mandible, crossing the mandible, buccinator, and maxilla as it courses over the face.","major arterial supply to the face | arises from the external carotid artery | winds to the inferior border of the mandible and crosses the mandible, buccinator, and maxilla","Lecture 23 - Skull, Scalp, and Face > The Face and Scalp > Superﬁcial Vasculature of Face and Scalp > Facial Artery [note-L23-skull-scalp-and-face-024-00]","- major arterial supply to the face
+- arises from the external carotid artery
+- winds its way to the inferior border of the mandible
+- crosses the mandible, buccinator, and maxilla as it courses over the face to eye
+- lies deep to the zygomaticus major and levator labii superioris muscles.
+- sends superior and inferior labial branches to the upper and lower lips",,,,
+syn-0080,"What are the two origins, insertion site, and nerve that travels between the heads of pronator teres?","Pronator teres originates from the humeral head of the common flexor tendon and from the coronoid process of the ulna, inserts on the lateral surface of the radius, and the median nerve passes between its heads.",origin: humeral head of common flexor tendon | origin: coronoid process of the ulna | insertion: lateral surface of the radius | median nerve passes between the heads,Lecture 07 - The Antebrachium > Anterior Compartment > Superficial Muscle Layer > Pronator Teres [note-L07-the-antebrachium-009-00],"- Most lateral of the superficial compartment
+- In addition to common flexor tendon origin (humeral head), second attachment to coronoid process (ulnar head)
+  - Median nerve passes between these muscles
+- Round muscle that runs obliquely to insert on lateral surface of radius
+- Pronator of the forearm",,,,
+syn-0081,What structures form the floor of the axilla?,The floor is marked by the axillary fascia and overlying skin; the axillary fascia is continuous with the pectoral fascia and the suspensory ligament of the axilla anteriorly and with the fascia surrounding the latissimus dorsi posteriorly.,Floor marked by axillary fascia and skin | Axillary fascia continuous with pectoral fascia and suspensory ligament anteriorly | Axillary fascia continuous with fascia of latissimus dorsi posteriorly,Lecture 05 - The Axilla > Boundaries of the Axilla > Floor [note-L05-the-axilla-009-00],"- Marked by the axillary fascia and overlying skin
+- Axillary fascial is continuous with pectoral fascia, suspensory ligament of the axilla anteriorly and with the fascia surrounding the latissimus dorsi posteriorly",,,,
+syn-0082,What effect does the venous plexus surrounding the testicular artery have on temperature regulation in the testicle?,"The venules form the pampiniform plexus that envelops the testicular artery, creating a counter‑current arrangement that absorbs heat from the arterial blood, thereby thermoregulating the testis.","Venules form the pampiniform plexus that envelops the testicular artery. | The arrangement is counter‑current, allowing heat absorption from arterial blood. | This mechanism provides thermoregulation of the testicle.",Lecture 14 - The Pelvic Cavity > Visceral Components of the Pelvic Cavity > Male Reproductive Organs > Testicles and Ductile Network [note-L14-the-pelvic-cavity-024-02],"through inguinal canal to appear in spermatic cord
+  - Testicular venules – complex of venules envelop testicular artery in a complex called pampiniform plexus; counter-current vascular arrangement allows for absorption of heat from arterial blood entering testicle (mechanism of thermoregulation)
+  - Sympathetic nerve fibers to trigger ejaculation",,,,
+syn-0083,Which structures pass through the renal hilum of a kidney?,"The renal artery enters the kidney at the hilum, while the renal vein and the ureter (as the renal pelvis) exit there.",renal artery enters at the renal hilum | renal vein exits at the renal hilum | ureter (renal pelvis) exits at the renal hilum,Lecture 21 - The Posterior Abdominal Wall > Posterior Abdominal Wall > Kidneys > part 1 of 2 [note-L21-the-posterior-abdominal-wall-007-00],"- retroperitoneal organs
+- part of the urinary system
+  - controls the hydration state of the body, filters waste products from the blood
+  - excess fluid, waste products collected as urine
+  - pass through ureters to urinary bladder for temporary storage
+  - ultimately eliminated from the body through urethra
+- kidneys and suprarenal glands retroperitoneal
+  - lie against the back of the abdominal wall
+  - right kidney is normally inferior to left, due to liver
+  - both kidneys show slight mobility during breathing (approx. 3 cm)
+- kidneys lie very close to posterior abdominal wall, receive little protection from thoracic cage
+  - protection comes from multiple layers of fascia and fat, which serve to absorb blunt trauma
+  - deep to the transversalis fascia posteriorly is a thin layer of fat, the pararenal fat
+  - encases the entire kidney retroperitoneally, but does not extend past the ascending/descending colons
+  - renal fascia lies deep to pararenal fat
+  - continuous with the psoas major fascia posteriorly, terminates anteriorly near the renal vessels
+  - deep to the renal fascia is the perirenal fat, a second layer of adipose tissue
+  - completely envelops the kidney, comprising the major bulk of the renal sinus
+  - surface of kidney covered with tough, fibrous connective tissue, the renal capsule
+- superior and medial to each kidney is a suprarenal, or adrenal gland
+  - normally cushy and glandular, it has little more structure than the surrounding perirenal fat covering
+  - outer cortex produces and secretes corticosteroids and androgens
+  - inner medulla is the site for production of catecholamines (epinephrine and norepinephrine, also called adrenaline and noradrenaline)
+- concave medial surface of the kidney is the renal hilum
+  - site of entrance of renal artery, exit of renal vein and ureter (as renal pelvis)",,,,
+syn-0084,How does ligament tightness change from knee flexion to full extension?,"During flexion the collateral ligaments and posterior joint capsule become loose, while the cruciate ligaments stay somewhat taut; during extension all ligaments become taut.",Collateral ligaments and posterior capsule are loose in flexion | Cruciate ligaments retain some tautness in flexion | All ligaments become taut in extension,Lecture 13 - The Hip and Knee Joints > The Knee Joint > Joint Stability [note-L13-the-hip-and-knee-joints-014-00],"- In flexion
+  - Collaterals, posterior joint capsule become loose
+    - Due to glide of femoral condyles on tibia decreasing distance between attachment points
+  - Cruciate ligaments maintain some level of taughtness
+    - Due to oblique course of ligaments
+- In extension
+  - All ligaments become taught
+  - Lateral rotation of tibia on femur
+    - Primarily due greater rolling of smaller medial femoral condyle
+    - Generates further tension in collateral ligaments
+      - Due to very slight oblique angles of fibers
+      - Results in greater pull of tibia towards femur
+      - Known as the “screwing home” mechanism
+  - Taughtness allows “locking” of knee
+    - Minimizes energy expenditure from muscular stabilization
+    - Tension in ligaments, rigidity of knee joint in extension means greater susceptibility to ligament sprains",,,,
+syn-0085,Why does the clavicle function as a strut that increases shoulder range of motion?,"The clavicle acts as a strut; subtle movements at its joints translate into larger movements of the clavicular end, increasing shoulder range of motion.",Clavicle acts as a strut | Subtle movements translate into larger movements of clavicular end | Increases shoulder range of motion,Lecture 04 - The Shoulder > Pectoral Region > Clavicle [note-L04-the-shoulder-003-00],"- Part of the pectoral girdle – bones that connect the axial and appendicular skeletons
+- Superior margin of pectoral region
+  - Gives degree of protection to vital neurovascular structures beneath
+- “S” shaped bone that articulates with the sternum medially and anteriorly and with the scapula lateral and posteriorly
+  - The clavicular shaft develops predominantly by intramembranous ossification; cartilaginous end regions undergo endochondral ossification. Its curvature and cross-sectional geometry contribute to fracture vulnerability.
+- Smooth superior surface; easily palpated through thin cutaneous tissue
+- Rough inferior surface due to muscle/ligament attachments
+- Triangular shaped sternal head articulates with manubrium, forming the sternoclavicular joint
+  - Only direct articulation between axial and appendicular skeleton
+  - Contains articular disc to assist with multiplanar motions
+  - Joint reinforced, motion limited by strong ligaments
+  - Acts as strut; subtle movements translate into larger movements of clavicular end, increasing shoulder range of motion
+    - Think: boom arm of a crane
+- Broad, flat lateral end articulates with acromion process of scapula through acromioclavicular joint
+  - Indirectly links scapula to axial skeleton
+  - Minimal motions permitted, due to strong reinforcing ligaments
+    - Shoulder separation – separation of the acromion process from the clavicle as a result of ligament tearing; not to be confused with shoulder dislocation; varying degrees, depending on severity; results in point tenderness; visible upon X-ray",,,,
+syn-0086,Which middle ear muscle originates from the pyramidal eminence and is innervated by CN VII?,The stapedius muscle originates from the pyramidal eminence and is innervated by CN VII.,Stapedius muscle originates from pyramidal eminence | Stapedius muscle is innervated by CN VII (facial nerve),Lecture 25 - Middle Ear > III. Middle Ear (Tympanic Cavity) > c. Two small muscles [note-L25-middle-ear-014-00],"c. Two small muscles – the stapedius (innervated by CN VII) and tensor
+tympani muscle (innervated by CN V). Both dampen vibration (sound) (especially tensor) and stabilize the bones. Help control amplitude of sound waves and protect inner ear from excessive sound waves. The stapedius muscle (smallest skeletal muscle in the human body) arises from pyramidal eminence and inserts on staped bone. The tensor tympani arises from canal above eustachian tube and inserts into malleus bone.
+  -   Walls of the Middle Ear:
+  a. Lateral wall
+  i. Tympanic Membrane.
+  ii. Chorda tympani nerve.
+  iii. Malleus.
+  b. Posterior wall:
+  i. Aditus- entrance to the mastoid antrum (the largest and most superior cavity (e.g. room) in the mastoid region, which opens into the mastoid air cells.
+  ii. Posterior canaliculus for the chorda tympani nerve.
+  iii. Stapedius muscle – attaches to stapes bone (increases tension and dampens vibration of the oval window membrane).
+  c. Inferior wall:
+  i. Tympanic canaliculus for the tympanic nerve of CN IX.
+  ii. Vascular structures (Jugular vein and internal carotid artery).",,,,
+syn-0087,What does the hepatoduodenal ligament contain?,The hepatoduodenal ligament contains the vascular structures of the portal triad.,The hepatoduodenal ligament is a part of the lesser omentus connecting liver to duodenum | It contains vascular structures (portal triad),Lecture 20 - The Digestive System > Peritoneum and Peritoneal Cavity > part 2 of 2 [note-L20-the-digestive-system-004-00],"- In addition to primary projections from the posterior abdominal wall, secondary projections of visceral peritoneal double layers interconnect different organs
+  - Lesser Omentum – mesenteric connection between liver, GI tract; indistinctly divided into…
+    - Hepatogastric ligament – connecting liver to stomach
+    - Hepatoduodenal ligament – connecting liver to duodenum
+      - Contains vascular structures (portal triad)
+  - Greater Omentum – mesenteric connection between stomach, transverse colon
+    - Double peritoneal layer folds upon itself, forming quadruple layer that hangs loosely just dorsal to anterior abdominal wall
+    - May be adherent to intestinal organs; assists in containing infection
+  - Gastrosplenic ligament – mesenteric connection between stomach, spleen
+  - Splenorenal ligament – mesenteric connection between spleen, L kidney along posterior abdominal wall
+- Peritoneal cavity represents potential space; exists between parietal and visceral peritoneal layers; contains small amount of fluid to allow for movement of organs during digestion, movement; abdominal organs considered external to the peritoneal cavity",,,,
+syn-0088,Which two arteries form the extensive anastomoses that supply the hand?,The hand receives arterial supply from extensive anastomoses of the radial and ulnar arteries.,radial artery | ulnar artery,Lecture 09 - The Hand > Vasculature of the Hand [note-L09-the-hand-030-00],"- Arterial supply from extensive anastomoses of radial, ulnar arteries
+- Poses difficulties with severe lacerations to arteries of the hand; often the brachial artery is compressed to prevent excessive bleeding during surgical repair",,,,
+syn-0089,Which nerves exit through the sacral foramina located anteriorly on the sacrum?,The ventral rami exit through the anterior sacral foramina.,ventral rami exit | anterior sacral foramina,Lecture 01 - The Vertebral Column > Vertebral Column > Vertebral Morphology > Sacral Vertebrae [note-L01-the-vertebral-column-012-00],"- 5 fused vertebrae; no IV disks
+- Triangular shape – due to inferolateral dissipation of force through auricular surface to ilium
+  - Think: keystone to archway
+- Auricular surface – roughened lateral surface for articulation with ilium of hip
+  - Greatly limits shifting of lumbosacral joint
+- Pelvic surface smooth, concave, dorsal surface rough, convex
+  - Forms bony posterior wall of pelvis
+- 4 paired anterior/posterior sacral foramen – exit of ventral and dorsal rami, respectively
+- Promontory – anterior extension of sacrum at level of lumbosacral angle, supports vertebral column
+- Posterior sacral crests
+  - Median crest – formed by fusion of spinous processes
+  - Medial crests – formed by fusion of articular processes
+  - Lateral crests – formed by fusion of transverse processes
+- Sacral hiatus – posterior opening of terminal portion of vertebral canal
+  - Due to absence of (S4)S5 laminae, spinous processes
+  - Landmarked using sacral cornue (extension of medial sacral crest)",,,,
+syn-0090,"Which nerve passes inferior to the lateral pterygoid, gives off the mylohyoid branch before the mandibular foramen, and later supplies chin sensation?","The inferior alveolar nerve passes inferior to the lateral pterygoid muscle, gives off the nerve to mylohyoid before entering the mandibular foramen, and continues through the mental foramen to supply sensation to the chin.",Inferior alveolar nerve passes inferior to the lateral pterygoid muscle | It gives off the nerve to mylohyoid prior to entering the mandibular foramen | It supplies sensation to the chin via the mental foramen,Lecture 26 - The Infratemporal Fossa > Infratemporal Fossa > Mandibular Nerve [note-L26-the-infratemporal-fossa-007-02],"from facial nerve for taste, salivation
+  - Inferior alveolar nerve
+    - Passes inferior to lateral pterygoid muscle to enter mandibular foramen
+    - Supplies sensation to the lower teeth
+    - Continues through mental foramen to supply sensation to chin
+    - Gives off nerve to mylohyoid prior to entering mandibular foramen
+      - Innervates mylohyoid, anterior belly of digastric muscle",,,,
+syn-0091,What factors create the pull of the visceral pleura toward the parietal pleura?,Negative intrapleural pressure and pleural fluid surface tension produce the pull on the visceral pleura by the parietal pleura.,Negative intrapleural pressure creates a pull on the visceral pleura | Pleural fluid surface tension contributes to the pull | The pull is exerted by the parietal pleura on the visceral pleura,Lecture 18 - Pleural Cavity and Lungs > The Pulmonary System > Pleural Cavity > part 1 of 2 [note-L18-pleural-cavity-and-lungs-001-02],"- Negative intrapleural pressure and pleural fluid surface tension results in pull on visceral pleura by parietal pleura
+  - When diaphragm relaxes, elastic recoil of lung
+    - Hydrostatic tension results in pull on parietal pleura by visceral pleura
+    - Assisted by passive expansion of abdominal contents, following compression
+  - Also allows surfaces to slide smoothly along one another",,,,
+syn-0092,What are the numbers of bronchopulmonary segments in each right‑lung lobe?,"The superior lobe has 3 segments, the middle lobe has 2, and the inferior lobe has 5.",Superior lobe: 3 segments | Middle lobe: 2 segments | Inferior lobe: 5 segments,Lecture 17 - Anterolateral Thoracoabdominal Wall > The Pulmonary System > Lungs > Divisions of the Lung > part 1 of 2 [note-L17-anterolateral-thoracoabdominal-wall-004-00],"- Lung can be divided into lobes, separated by fissures
+  - 3 lobes on right
+    - Superior lobe separated from middle by horizontal fissure
+    - Inferior lobe separated from both superior, middle lobe by right oblique fissure
+  - 2 lobes on left
+    - Smaller size due to asymmetric positioning of heart to the left of the body
+    - Superior lobe separated from inferior lobe by left oblique fissure
+  - Each lobe supplied by secondary (lobar) bronchi and vessels
+- Lungs further subdivided into bronchopulmonary segments
+  - 10 in right lung
+    - 3 in superior lobe
+    - 2 in middle lobe
+    - 5 in inferior lobe
+  - 8 in left lung
+    - 4 in superior lobe
+    - 4 in inferior lobe
+  - Each BP segment gives rise 20 to 25 smaller bronchi/bronchioles
+- Lobules
+  - Terminal bronchioles surrounded by fibrous septa, forming bag-like lobule
+  - Within lobules, terminal bronchioles branch further into 20-30 respiratory bronchioles
+  - Each respiratory bronchiole supplies one acinus (alveolar sac cluster)
+    - Surrounded by small volume of interstitial fluid
+  - Pulmonary arteriole branches follow terminal bronchioles, branching into capillary network surrounding acini
+  - Capillary networks collect into pulmonary venules that enter interlobular septa, pass back towards hilum
+- In adults, approximately 300 million alveoli present for gas exchange
+- Lower respiratory tract infections
+  - General term for an infection below the larynx
+- Bronchitis
+  - Inflammation of the upper divisions of the bronchial tree
+  - Characterized by productive cough (mucous secretions)
+    - Fever is not a consistent finding
+  - Acute bronchitis (a.k.a chest cold)
+    - Common condition (>10 million/year in US; >5% of population each year)
+    - Typically viral in origin (>90% of cases)
+    - Typically resolves within 3 weeks
+  - Chronic bronchitis
+    - Symptoms last >3 months for at least 2 years",,,,
+syn-0093,What nerve runs beneath the abductor hallucis and gives a deep branch to the interossei and adductor hallucis?,The lateral plantar nerve runs beneath the abductor hallucis; its deep branch supplies the interossei and adductor hallucis.,Lateral plantar nerve passes deep to abductor hallucis | Its deep branch innervates the interossei | Its deep branch innervates the adductor hallucis,Lecture 12 - Posterior Leg and Plantar Surface of Foot > The Foot > Innervation > Lateral Plantar Nerve [note-L12-posterior-leg-and-plantar-surface-of-foot-043-00],"- Second terminal branch of the tibial nerve
+- Supplies muscles not innervated by medial plantar nerve
+- Passes deep to abductor hallucis, running to lateral compartment
+  - Deep branch supplies interossei, adductor hallucis
+  - Superficial branch supplies flexor digiti minimi brevis, skin over lateral 1.5 digits
+- Greater muscular innervation, less cutaneous distribution than medial branch",,,,
+syn-0094,How do the destinations and functions of the lateral and medial olfactory striae differ after the mitral cell axons form the olfactory tract?,The lateral olfactory stria terminates in the anterior portion of the temporal lobe where processing of olfactory stimuli begins. The medial olfactory stria passes through the anterior commissure to reach contralateral olfactory centers and also sends a small number of efferent fibers to the opposite olfactory bulbs to down‑regulate firing of constitutively activated fibers.,Lateral olfactory stria ends in anterior temporal lobe for stimulus processing | Medial olfactory stria passes through anterior commissure to contralateral centers | Medial stria sends efferent fibers to contralateral bulbs to down‑regulate firing,Lecture 24 - Cranial Nerves > Olfactory Nerve (I) [note-L24-cranial-nerves-003-00],"- sensory nerve containing special visceral afferent fibers for the special sense of smell
+- system is made up of primary olfactory neurons embedded in the olfactory epithelium lining the roof of the nasal cavity, nasal septum, and medial wall of superior nasal conchae
+  - dendrites project into the nasal cavity, specialized to synapse after detecting a specific chemical aerosol
+  - axons collect into approx. 20 bundles of olfactory nerve fibers, which project superiorly through the cribriform plate and pierce the dura/arachnoid mater to enter the olfactory bulb
+- olfactory bulb contains the cell bodies for mitral cells; synapse between primary olfactory neurons and mitral cells occurs in the olfactory bulb
+- axons of mitral cells project posteriorly, forming the olfactory tract; divides posteriorly into lateral and medial olfactory striae
+  - lateral olfactory stria terminate in the anterior portion of the temporal lobe; processing of olfactory stimuli begins in this region, determination made about the type/intensity of chemical aerosols present based on the primary olfactory neurons stimulated and their firing frequency
+  - medial olfactory stria pass through the anterior commissure to contralateral olfactory centers
+    - medial olfactory stria also send small number of efferent fibers from olfactory centers to contralateral olfactory bulbs; work to down-regulate firing pattern of constitutively activated olfactory nerve fibers (phasic stimulus)",,,,
+syn-0095,In which orbital fossa is the almond-shaped lacrimal gland located?,The lacrimal gland is an almond‑shaped gland situated in the superolateral lacrimal fossa of the orbit.,Almond‑shaped lacrimal gland | Located in the superolateral lacrimal fossa,ANA407 Class 33 - The Orbit > Lacrimal Apparatus [note-ANA407-C33-the-orbit-003-00],"- Complex involved in lacrimal fluid (tear) production and drainage
+- consists of
+  - Lacrimal gland
+    - Almond shaped gland tucked in superolateral lacrimal fossa
+    - secretes lacrimal ﬂuid
+      - watery physiological saline
+      - contains bactericidal enzyme lysozyme
+      - moistens, lubricates surfaces of conjunctiva, cornea
+    - Excretory ducts convey lacrimal ﬂuid to conjunctival sac
+  - Lacrimal canaliculi
+    - commence at a lacrimal punctum (opening) on lacrimal papilla near medial angle of eye
+    - drain lacrimal ﬂuid to lacrimal sac (dilated superior part of nasolacrimal duct)
+  - Nasolacrimal duct
+    - conveys lacrimal ﬂuid to inferior nasal meatus in nasal cavity
+- flow
+  - ﬂuid production stimulated by parasympathetic impulses from facial nerve (CNVII)
+  - eyelids come together in lateral-to-medial sequence, pushing ﬂuid medially over cornea
+  - drains by capillary action through lacrimal puncta, lacrimal canaliculi to lacrimal sac
+  - fluid passes to inferior nasal meatus of nasal cavity through nasolacrimal duct.
+  - drain posteriorly across ﬂoor of nasal cavity to nasopharynx, are eventually swallowed",,,,
+syn-0096,Which layers of the anterior abdominal wall are modified to become the scrotum and spermatic cord?,"The skin, Camper’s fascia, Scarpa’s fascia (as dartos fascia), and the external oblique aponeurosis (which thickens to form the superficial inguinal ring) are modified.",Skin continues into the scrotal sac | Camper’s fascia becomes extremely thin in the scrotum | Scarpa’s fascia continues as dartos fascia containing smooth muscle | External oblique aponeurosis thickens to form the superficial inguinal ring,Lecture 16 - Anterolateral Thoracoabdominal Wall > Abdominal Wall > Deep Fascial Layers > Inguinal Canal and Scrotum > part 1 of 2 [note-L16-anterolateral-thoracoabdominal-wall-023-00],"- Scrotum and spermatic cord are modified layers of anterior abdominal wall
+- Spermatozoa require a temperature of ~3⁰C lower than normal body temperature; consequently, evolution favored gradual descent of testicular tissue external to abdominopelvic region; during descent, layers of anterior abdominal wall are taken with testicle and modified to give scrotum and spermatic cord
+- Superficial region of skin continues into scrotal sac
+- Camper’s fascia becomes extremely thin in region of scrotum (not noticeable on a gross level); modification allows for improved heat dissipation
+- Scarpa’s fascia continuous with scrotal sac as dartos fascia; contains meshwork of smooth muscle fibers (dartos muscle); contraction of dartos muscle occurs in cold external environments; responsible for wrinkled appearance of scrotal sac; increases fascial thickness and decreases surface area to prevent excessive loss of heat
+- Aponeurosis of external oblique thickens to form superficial inguinal ring (medial termination point of inguinal canal); ring anchored to pubic crest by medial crus, while lateral crus blends with inguinal ligament to insert on pubic tubercle; apex of ring formed by intracrural",,,,
+syn-0097,Through which structure does the femoral artery pass to reach the popliteal fossa?,The femoral artery passes through the adductor hiatus to reach the popliteal fossa.,Passes through the adductor hiatus | Enters the popliteal fossa,Lecture 08 - Anterior and Medial Thigh > Anterior and Medial Thigh > The Femoral Triangle > Femoral Artery [note-L08-anterior-and-medial-thigh-030-00],"- Most lateral structure within the femoral sheath
+  - Found at midway point of subinguinal canal
+- Primary artery supply of the lower limb
+  - Injury to the proximal region of the femoral artery can result in extensive blood loss, death within minutes; artery can be compressed by landmarking mid-region of femoral triangle cutaneously and applying pressure
+- Projects down the adductor canal with saphenous nerve
+- Passes through the adductor hiatus to access the popliteal fossa, where it becomes the popliteal artery",,,,
+syn-0098,What actions does the trapezius muscle perform on the scapula?,"The trapezius elevates, retracts, depresses, and rotates the scapula.",Elevates the scapula | Retracts the scapula | Depresses the scapula | Rotates the scapula,Lecture 02 - Muscles of the Back > Extrinsic Back Muscles > Superficial Group [note-L02-muscles-of-the-back-003-00],"- a.k.a posterior axioappendicular muscles
+- Act on shoulder girdle
+  - move scapula, humerus relative to vertebral column
+- Trapezius
+  - Origin
+    - Superior nuchal line, external occipital protuberance, nuchal ligament, spinous processes of C7 - T12
+  - Insertion
+    - Lateral 1/3 of clavicle, acromion, and spine of scapula
+  - Action
+    - Elevates, retracts, depresses, and rotates scapula
+  - Innervation
+    - Accessory nerve (CN XI)
+  - Notes
+    - Attaches pectoral (shoulder) girdle to skull and vertebral column - assists in suspending upper limb
+      - Dropped shoulder syndrome – weakness/paralysis of trapezius results in chronic depression of scapula; can lead to further strain on cervical vertebrae, cervical nerves
+    - Superior, middle, and inferior fibers have different effects on scapula
+    - Supplied by transverse cervical and dorsal scapular arteries
+- Latissimus dorsi
+  - Origin
+    - Spinous processes of T7 - T12, thoracolumbar fascia, iliac crest, inferior 3-4 ribs
+  - Insertion
+    - Floor of intertubercular groove of humerus
+  - Action
+    - Extends, adducts, and medially rotates humerus
+    - Raises body toward arms during climbing
+  - Innervation
+    -",,,,
+syn-0099,"What nerve innervates the front of the hard palate, and into which venous plexus do palate veins empty?","The nasopalatine nerve supplies the anterior-most portion of the hard palate, and the veins from the palate drain into the pterygoid venous plexus.",Nasopalatine nerve supplies the anterior portion of the hard palate | Palate veins drain into the pterygoid venous plexus,"ANA407 Class 34 - Nose, Mouth, Pharynx, and Larynx > The Oral Region > Palate > Neurovascular supply [note-ANA407-C34-nose-mouth-pharynx-and-larynx-005-00]","- Hard palate supplied by greater palatine artery/nerve
+  - Nasopalatine nerve supplies anterior-most portion
+- Soft palate supplied by lesser palatine artery/nerve
+- Veins drain into pterygoid venous plexus",,,,
+syn-0100,Which posterior perineal region is a fat‑filled space that cushions and protects soft tissues during anal canal expansion?,The Anal triangle is the posterior half of the perineum; it is a fat‑filled space that cushions and protects soft tissue structures and accommodates expansion of the anal canal during defecation.,Posterior half of the perineum is the Anal triangle | It is a fat‑filled space | Provides cushioning and protection of soft tissue structures | Accommodates expansion of the anal canal during defecation,Lecture 15 - The Perineum > Anal Triangle [note-L15-the-perineum-009-00],"- Posterior half of the perineum
+- Bordered laterally by fascial covering of obturator internus muscle
+  - Fascia bound neurovascular structures entering perineum through lesser sciatic foramen, forming pudendal canal
+- Open inferiorly posterior to transverse perineal muscles
+  - Space is continuous with deep perineal pouch of urogenital triangle
+- Fat-filled space
+  - Provides cushioning, protection of soft tissue structures
+  - Accommodates expansion of anal canal during defecation",,,,
+syn-0101,Where do I make the second cut on the zygomatic arch during the infratemporal fossa dissection?,The second cut is made through the zygomatic arch just anterior to the head of the mandible.,Second cut location: just anterior to the head of the mandible | Cut through the zygomatic arch,Dissection Guide > Class 32: Temporal and Infratemporal Regions > Slide 4 [guide-C32-s004],"Cut the temporal fascia superior to the zygomatic arch and Remove the fascia and fat to expose the lower part of the temporalis muscle.  Clean the temporalis muscle and notice its attachment to the coronoid process of the mandible.  Insert a probe deep to the zygomatic arch as close to the orbit as possible.  Using a Stryker saw, cut (1) through the zygomatic arch to the probe.  Move the probe posteriorly and cut (2) through the zygomatic arch just anterior to the head of the mandible.  Remove the cut piece of the zygomatic arch.
+Class 32 Dissection Session",,,,
+syn-0102,How should I locate where the internal laryngeal nerve joins the external laryngeal nerve in the anterior triangle dissection?,"Identify the internal laryngeal nerve as it enters the thyrohyoid membrane alongside the superior laryngeal artery, then trace it proximally until it merges with the external laryngeal nerve, which typically runs with the superior thyroid artery.",Internal laryngeal nerve enters thyrohyoid membrane with superior laryngeal artery | Follow the internal laryngeal nerve proximally | It merges with the external laryngeal nerve that usually runs with superior thyroid artery,Dissection Guide > Class 29: The Triangles of the Neck > Slide 19 [guide-C29-s019],"Find the internal laryngeal nerve entering the thyrohyoid membrane with the superior laryngeal artery.  Follow the internal laryngeal nerve proximally and attempt to find where it merges with the external laryngeal nerve, a small nerve which innervates the cricothyroid muscle and which usually runs with the superior thyroid artery.  Both nerves are branches of the superior laryngeal nerve, which is a branch of the vagus.
+Class 29 Laboratory Session",,,,
+syn-0103,"After locating the frontal and sphenoid sinuses, where should I cut to see the ethmoid air cells?","Break into the lateral wall of the nasal cavity under the superior turbinate to view the ethmoid air cells, having first identified the frontal and sphenoid sinuses.",Identify the frontal sinus | Identify the sphenoid sinus | Ethmoid air cells are seen by breaking into the lateral wall under the superior turbinate,Dissection Guide > Class 34: The Oronasal Cavities > Slide 16 [guide-C34-s016],"Identify the frontal sinus and the sphenoid sinus.  Some ethmoid air cells may be seen by breaking into the lateral wall under the superior turbinate.  You should have seen some of these air cells during dissection of the orbit.
+Class 34 Laboratory Session",,,,
+syn-0104,Where do I cut the thoracolumbar fascia to reveal the lowest parts of the erector spinae?,Cut the thoracolumbar fascia along its attachments to the spinous processes and iliac crest and reflect it to see the lowest parts of erector spinae.,Cut the thoracolumbar fascia along its attachments to the spinous processes. | Cut the thoracolumbar fascia along its attachments to the iliac crest. | Reflect the fascia to expose the lowest parts of the erector spinae.,Dissection Guide > Class 3: Muscles of the Back > Slides 15-17 [guide-C03-s015],"Identify the erector spinae muscle and distinguish its three parts:  iliocostalis (lateral), longissimus (intermediate), and spinalis (medial).
+Cut the thoracolumbar fascia along its attachments to the spinous processes and iliac crest and reflect it to see the lowest parts of erector spinae.
+Recall the transversospinal muscles (deep to erector spinae) and the three parts:  semispinalis (most superficial), multifidus (deeper), and rotatores (deepest).
+Ask an instructor for help if you want to try to identify the rotatores muscles.",,,,
+syn-0105,How do I locate the superficial fibular nerve after retracting the proximal fibularis longus in the leg dissection?,"Retract the proximal portion of the fibularis longus muscle, expose the superficial fibular nerve, and trace it proximally to where it branches from the common fibular nerve.",Retract the proximal fibularis longus muscle | Expose the superficial fibular nerve | Trace it proximally to its branch from the common fibular nerve,Dissection Guide > Class 19: The Anterolateral Leg and Ankle > Slide 9 [guide-C19-s009],Retract the proximal portion of the fibularis longus muscle and Expose the superficial fibular nerve.  Trace the nerve proximally to where it branches from the common fibular nerve.  Note that the common fibular nerve wraps around the fibular head and neck superficially before piercing the fibularis longus muscle so is quite vulnerable to injury.,,,,
+syn-0106,"Where should I make scoring cuts with the reciprocating saw during a laminectomy, and how deep can they be?","Make scoring cuts into the vertebral arch on the cleaned side only, and do not cut too deep to avoid damaging the spinal cord.",Scoring cuts are made into the vertebral arch on the cleaned side only | Cuts must not be too deep to prevent spinal cord damage,Dissection Guide > Class 4: Laminectomy > Slide 17 [guide-C04-s017],"Use a reciprocating saw with chisel blade to make a midsagittal cut through the spinous processes of the cleaned vertebrae.
+Use a reciprocating saw to make scoring cuts into the vertebral arch on the cleaned side only.  Be careful not to make the cuts too deep, or you will damage the spinal cord.",,,,
+syn-0107,"During the lab, how do I expose the left colic artery and trace it to its source?","First move the coils of the jejunum and ileum to the right side of the abdomen to make the descending colon visible. Then remove some peritoneum, find the left colic artery, and trace it back to its origin from the inferior mesenteric artery, which arises from the abdominal aorta.",Move the jejunum and ileum right to reveal the descending colon | Remove peritoneum to locate the left colic artery | Trace the left colic artery to the inferior mesenteric artery | The inferior mesenteric artery arises from the abdominal aorta,Dissection Guide > Class 27: The Digestive Tract > Slides 25-26 [guide-C27-s025],"Move the coils of the jejunum and ileum to the right side of the abdomen so that the descending colon and sigmoid colon are visible.  Remove some of the peritoneum and find the left colic artery and sigmoidal arteries.  Trace them back to their origin from the inferior mesenteric artery, which arises from the abdominal aorta.  Attempt to find the superior rectal artery.
+Class 27 Laboratory Session
+Note the presence of the marginal artery, which consists of anastomotic loops between branches of the SMA and IMA along the margin of the colon.
+Class 27 Laboratory Session",,,,
+syn-0108,"During dissection, how should I trace the main bronchi to locate the secondary bronchi in each lung?",Bluntly separate the main bronchi and follow them into each lung; you will find three secondary bronchi on the right and two on the left.,Three secondary (lobar) bronchi are in the right lung | Two secondary (lobar) bronchi are in the left lung | Identify them by tracing the main bronchi into each lung,Dissection Guide > Class 25: The Pleural Cavities and Lungs > Slides 10-11 [guide-C25-s010],"Blunt dissect the main bronchi and follow them into each lung to identify the three lobar (secondary) bronchi in the right lung and the two in the left lung.  Use blunt dissection to follow one lobar bronchus into the lung tissue until it branches into several segmental (tertiary) bronchi.
+Class 25 Laboratory Session
+End of Dissection
+Class 25 Laboratory Session",,,,
+syn-0109,"After cutting and reflecting the dura, what should I do to view the pia mater?","Pierce the arachnoid mater with a needle attached to a water‑filled syringe, inject a bolus of fluid into the subarachnoid space, then remove a small piece of arachnoid mater to see the pia mater tightly adhered to the brain.",Pierce the arachnoid mater with a needle and water‑filled syringe | Inject fluid into the subarachnoid space | Remove a bit of arachnoid mater to observe the tightly adhered pia mater,Dissection Guide > Class 31: Craniectomy and Brain > Slide 8 [guide-C31-s008],"If the dura has not already been cut with the saw, Cut it along the saw lines and reflect it to expose the cerebral and cerebellar hemispheres.  Identify the cobweb-like arachnoid mater.  Using a needle and water filled syringe, carefully pierce the arachnoid mater and attempt to inject a bolus of fluid into the subarachnoid space.  Remove a bit of the arachnoid mater to observe the underlying pia mater tightly adhered to the brain.
+Class 30 Laboratory Session",,,,
+syn-0110,Which tendons should I cut on the medial knee to expose the tibial collateral ligament?,"Transect the distal tendons of the sartorius, gracilis, and semitendinosus at the pes anserinus with a sharp scalpel, then reflect those muscles superiorly to identify the tibial collateral ligament.","Cut the distal tendons of sartorius, gracilis, and semitendinosus at the pes anserinus | Use a sharp scalpel for the transection | Reflect the muscles superiorly | Identify the tibial collateral ligament",Dissection Guide > Class 17: The Hip and Knee > Slide 6 [guide-C17-s006],"Review the bony architecture and ligament of the knee on an articulated skeleton.
+On the medial side of the knee, use sharp scalpel dissection to transect the tendons of the sartorius, gracilis, and semitendinosus muscles from their distal attachments (pes anserinus).
+Reflect the muscles superiorly and identify the tibial collateral ligament of the knee. Note that the tibial collateral ligament is attached to the medial meniscus through the joint capsule.
+Pes anserinus
+Medial Collateral Ligament",,,,
+syn-0111,What incision should I make to expose the elbow joint capsule between the collateral ligaments?,Use a sharp scalpel to cut a large rectangular window into the anterior surface of the joint capsule between the ulnar collateral ligament and the radial collateral ligament.,Cut a large rectangular window into the joint capsule | Incision is on the anterior surface | Located between the ulnar collateral ligament and the radial collateral ligament | Use a sharp scalpel,Dissection Guide > Class 8: Posterior Arm and Forearm > Slide 15 [guide-C08-s015],"Use sharp scalpel dissection to cut a large rectangular window into the anterior surface of the joint capsule between the ulnar collateral ligament and the radial collateral ligament.
+  Use a probe to explore the extent of the synovial cavity. Observe the smooth articular surfaces of the humerus, ulna, and radius.
+PAS500 Laboratory 7 – Arm and Cubital Fossa; Elbow",,,,
+syn-0112,What should I do to expose the deep anterior forearm muscles during dissection?,"Retract or cut the flexor digitorum superficialis proximal to its tendons, which then reveals the flexor digitorum profundus, flexor pollicis longus, and pronator quadratus.","Retract or cut the flexor digitorum superficialis | Make the cut proximal to the tendons | Deep muscles identified are flexor digitorum profundus, flexor pollicis longus, and pronator quadratus",Dissection Guide > Class 7: Anterior Arm and Forearm > Slide 17 [guide-C07-s017],"Retract or cut (proximal to the tendons) the flexor digitorum superficialis to identify the deep muscles of the anterior forearm:  the flexor digitorum profundus, flexor pollicis longus, and pronator quadratus.",,,,
+syn-0113,"During blunt dissection of the inguinal region, how does the external oblique aponeurosis contribute to the inguinal ligament?","The lower border of the external oblique aponeurosis rolls under on itself in the inguinal region, forming the inguinal ligament.",lower border of external oblique aponeurosis rolls under on itself | forms the inguinal ligament | located in the inguinal region,Dissection Guide > Class 24: The Anterolateral Thoracoabdominal Wall > Slide 6 [guide-C24-s006],"Clean and identify the external oblique muscle, its aponeurosis, and the linea alba.
+In the inguinal region, use blunt dissection and note that the lower border of the aponeurosis of the external oblique rolls under on itself and forms the inguinal ligament.
+Class 24 Laboratory Session",,,,
+syn-0114,What tissue must I remove to see the buccinator muscle and locate the parotid duct after finding the parotid gland?,You need to remove the buccal fat pad to expose the buccinator muscle; the parotid duct then can be seen crossing the masseter muscle to enter the buccinator.,Remove the buccal fat pad to see the buccinator muscle | Parotid duct crosses the masseter muscle to enter the buccinator muscle | Identify the parotid gland and parotid duct,"Dissection Guide > Class 30: The Skull, Scalp, and Face > Slide 5 [guide-C30-s005]","Identify the parotid gland and the parotid duct, which crosses the masseter muscle to enter the buccinator muscle.  You will need to remove the buccal fat pad to see the buccinator muscle.
+Class 31 Laboratory Session",,,,
+syn-0115,Which part of the bone should I remove to improve visibility of the orbital structures during dissection?,You should remove the portion of the frontal bone that forms the superior orbital margin.,Remove portion of frontal bone | It forms the superior orbital margin,Dissection Guide > Class 33: The Orbit > Slide 5 [guide-C33-s005],"Identify the frontal nerve (CN V1) and note its division into the supraorbital and supratrochlear nerves.  Follow the lacrimal nerve (CN V1) laterally toward the lacrimal gland.
+Follow the small trochlear nerve (CN IV) medially to the superior oblique muscle.
+You may want to remove the portion of the frontal bone that forms the superior orbital margin.  This will enable you to better see orbital structures.
+Class 33 Dissection Guide",,,,
+syn-0116,"After moving the deltoid aside, where exactly should I cut to open the shoulder capsule and see the joint?","First, reflect the deltoid and infraspinatus laterally to expose the capsule. Then cut a quadrangular window in the posterior capsule with a sharp scalpel and remove the flap to reveal the glenohumeral joint.",Reflect the deltoid and infraspinatus laterally to expose the shoulder joint capsule. | Cut a quadrangular window in the posterior capsule using a sharp scalpel. | Remove the window flap to expose the glenohumeral joint.,Dissection Guide > Class 5: Scapular and Deltoid Regions > Slide 16 [guide-C05-s016],"ON THE RIGHT SIDE ONLY!!!
+Reflect the deltoid and infraspinatus laterally to expose the shoulder joint capsule.
+Use sharp scalpel dissection to cut a quadrangular window in the posterior capsule.  Remove the window flap to expose the glenohumeral joint.
+  Observe the viscous synovial fluid (viscosity is greater due to embalming)
+  Grasp the humerus and rotate the shoulder joint to observe the movements of the joint.",,,,
+syn-0117,Which nerves should I locate that arise from the lateral cord and what are their key connections?,"Identify the musculocutaneous nerve, which enters the coracobrachialis; the median nerve, which receives contributions from both the lateral and medial cords; and the lateral pectoral nerve, all of which arise from the lateral cord.",Musculocutaneous nerve enters coracobrachialis | Median nerve receives contributions from both lateral and medial cords | Lateral pectoral nerve comes from the lateral cord,Dissection Guide > Class 6: Axilla and Brachial Plexus > Slide 15 [guide-C06-s015],"Identify the musculocutaneous nerve (which enters coracobrachialis), the median nerve (which receives contributions from both the lateral and medial cord), and the lateral pectoral nerve, all of which come from the lateral cord.",,,,
+syn-0118,How do I locate the quadratus plantae and its insertion during foot dissection?,The quadratus plantae inserts into the tendon of the flexor digitorum longus muscle. The four lumbrical muscles arise from the flexor digitorum longus tendons.,Quadratus plantae inserts into the flexor digitorum longus tendon | Four lumbrical muscles arise from the flexor digitorum longus tendons,Dissection Guide > Class 20: The Foot > Slide 5 [guide-C20-s005],Identify the quadratus plantae muscle and Note its insertion into the tendon of the flexor digitorum longus muscle.  Identify the four delicate lumbrical muscles which arise from the tendons of the FDL.,,,,
+syn-0119,How can I expose the origin of the transverse cervical artery during the neck dissection?,"Cut and reflect the internal jugular vein, then trace the transverse cervical artery back to its origin from the thyrocervical trunk, which branches from the subclavian artery.",Cut and reflect the internal jugular vein | Trace the transverse cervical artery to its origin | The origin is the thyrocervical trunk | The thyrocervical trunk is a branch of the subclavian artery,Dissection Guide > Class 29: The Triangles of the Neck > Slide 21 [guide-C29-s021],"Find the transverse cervical and suprascapular arteries again and trace them to their origin from the thyrocervical trunk, which is a branch of the subclavian artery.  You may need to cut and reflect the internal jugular vein to see this.
+Class 29 Laboratory Session",,,,
+syn-0120,"After identifying the piriformis through the greater sciatic foramen, which structures lie inferior to it that I should locate next?","Inferior to the piriformis are the sciatic nerve, the inferior gluteal vessels and nerves, the posterior femoral cutaneous nerve, the pudendal nerve, and the internal pudendal vessels.",Sciatic nerve lies inferior to piriformis | Inferior gluteal vessels and nerves lie inferior to piriformis | Posterior femoral cutaneous nerve lies inferior to piriformis | Pudendal nerve and internal pudendal vessels lie inferior to piriformis,Dissection Guide > Class 14: The Gluteal Region > Slides 7-8 [guide-C14-s007],"Identify the piriformis muscle as it passes through the greater sciatic foramen.  Inferior to piriformis identify the sciatic nerve, inferior gluteal vessels and nerves, posterior femoral cutaneous nerve, pudendal nerve, and internal pudendal vessels.  Note that the pudendal neurovascular bundle passes around the sacrospinous ligament and enters the lesser sciatic foramen to travel to the perineum.
+Identify the obturator internus muscle/tendon and the superior and inferior gemellus muscles on either side of it.  Find the quadratus femoris muscle inferior to the inferior gemellus muscle.",,,,

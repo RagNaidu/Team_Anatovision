@@ -1,0 +1,262 @@
+{
+ "class-02": {
+  "slides": {
+   "auto": 1,
+   "review": 0,
+   "none": 11
+  },
+  "crops": 1,
+  "skipped": "",
+  "seconds": 2.1
+ },
+ "class-03": {
+  "slides": {
+   "auto": 7,
+   "review": 0,
+   "none": 14
+  },
+  "crops": 7,
+  "skipped": "",
+  "seconds": 2.8
+ },
+ "class-04": {
+  "slides": {
+   "auto": 11,
+   "review": 0,
+   "none": 15
+  },
+  "crops": 11,
+  "skipped": "",
+  "seconds": 3.6
+ },
+ "class-05": {
+  "slides": {
+   "auto": 8,
+   "review": 0,
+   "none": 11
+  },
+  "crops": 8,
+  "skipped": "",
+  "seconds": 3.4
+ },
+ "class-06": {
+  "slides": {
+   "auto": 10,
+   "review": 0,
+   "none": 10
+  },
+  "crops": 10,
+  "skipped": "",
+  "seconds": 3.8
+ },
+ "class-07": {
+  "slides": {
+   "auto": 12,
+   "review": 0,
+   "none": 7
+  },
+  "crops": 12,
+  "skipped": "",
+  "seconds": 3.9
+ },
+ "class-08": {
+  "slides": {
+   "auto": 8,
+   "review": 0,
+   "none": 9
+  },
+  "crops": 9,
+  "skipped": "",
+  "seconds": 3.1
+ },
+ "class-10": {
+  "slides": {
+   "auto": 21,
+   "review": 0,
+   "none": 11
+  },
+  "crops": 21,
+  "skipped": "",
+  "seconds": 7.2
+ },
+ "class-14": {
+  "slides": {
+   "auto": 5,
+   "review": 0,
+   "none": 6
+  },
+  "crops": 5,
+  "skipped": "",
+  "seconds": 2.5
+ },
+ "class-15": {
+  "slides": {
+   "auto": 9,
+   "review": 0,
+   "none": 7
+  },
+  "crops": 10,
+  "skipped": "",
+  "seconds": 3.4
+ },
+ "class-16": {
+  "slides": {
+   "auto": 5,
+   "review": 0,
+   "none": 5
+  },
+  "crops": 5,
+  "skipped": "",
+  "seconds": 2.2
+ },
+ "class-17": {
+  "slides": {
+   "auto": 18,
+   "review": 0,
+   "none": 7
+  },
+  "crops": 18,
+  "skipped": "",
+  "seconds": 6.9
+ },
+ "class-18": {
+  "slides": {
+   "auto": 6,
+   "review": 0,
+   "none": 3
+  },
+  "crops": 6,
+  "skipped": "",
+  "seconds": 2.1
+ },
+ "class-19": {
+  "slides": {
+   "auto": 11,
+   "review": 0,
+   "none": 4
+  },
+  "crops": 11,
+  "skipped": "",
+  "seconds": 3.6
+ },
+ "class-20": {
+  "slides": {
+   "auto": 6,
+   "review": 0,
+   "none": 3
+  },
+  "crops": 6,
+  "skipped": "",
+  "seconds": 2.2
+ },
+ "class-24": {
+  "slides": {
+   "auto": 12,
+   "review": 0,
+   "none": 5
+  },
+  "crops": 12,
+  "skipped": "",
+  "seconds": 3.6
+ },
+ "class-25": {
+  "slides": {
+   "auto": 8,
+   "review": 0,
+   "none": 3
+  },
+  "crops": 8,
+  "skipped": "",
+  "seconds": 3.1
+ },
+ "class-26": {
+  "slides": {
+   "auto": 21,
+   "review": 0,
+   "none": 3
+  },
+  "crops": 21,
+  "skipped": "",
+  "seconds": 5.7
+ },
+ "class-27": {
+  "slides": {
+   "auto": 29,
+   "review": 0,
+   "none": 2
+  },
+  "crops": 29,
+  "skipped": "",
+  "seconds": 7.3
+ },
+ "class-28": {
+  "slides": {
+   "auto": 23,
+   "review": 0,
+   "none": 7
+  },
+  "crops": 23,
+  "skipped": "",
+  "seconds": 7.6
+ },
+ "class-29": {
+  "slides": {
+   "auto": 20,
+   "review": 0,
+   "none": 2
+  },
+  "crops": 20,
+  "skipped": "",
+  "seconds": 5.5
+ },
+ "class-30": {
+  "slides": {
+   "auto": 10,
+   "review": 0,
+   "none": 2
+  },
+  "crops": 10,
+  "skipped": "",
+  "seconds": 3.4
+ },
+ "class-31": {
+  "slides": {
+   "auto": 13,
+   "review": 0,
+   "none": 4
+  },
+  "crops": 13,
+  "skipped": "",
+  "seconds": 4.5
+ },
+ "class-32": {
+  "slides": {
+   "auto": 12,
+   "review": 0,
+   "none": 2
+  },
+  "crops": 12,
+  "skipped": "",
+  "seconds": 3.9
+ },
+ "class-33": {
+  "slides": {
+   "auto": 11,
+   "review": 0,
+   "none": 3
+  },
+  "crops": 12,
+  "skipped": "",
+  "seconds": 3.8
+ },
+ "class-34": {
+  "slides": {
+   "auto": 27,
+   "review": 0,
+   "none": 5
+  },
+  "crops": 27,
+  "skipped": "",
+  "seconds": 7.4
+ }
+}

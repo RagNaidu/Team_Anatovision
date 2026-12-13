@@ -1,0 +1,208 @@
+{
+ "i": 2,
+ "question": "What are the boundaries and contents of the femoral triangle?",
+ "status": "answered",
+ "grade": "not_supported",
+ "grade_meta": {
+  "grade": "not_supported",
+  "regens": 1,
+  "latency_ms": 14658,
+  "cache_hit": false,
+  "calls": 2
+ },
+ "first_answer": "The femoral triangle is a triangular landmark in the anterior thigh [Lecture 08 - Anterior and Medial Thigh > Anterior and Medial Thigh > The Femoral Triangle].\n\n**Boundaries**\n- Superior: inguinal ligament; Medial: adductor longus muscle; Lateral: sartorius muscle [Lecture 08 - Anterior and Medial Thigh > Anterior and Medial Thigh > The Femoral Triangle].\n- Floor: iliopsoas and pectineus muscles [Lecture 08 - Anterior and Medial Thigh > Anterior and Medial Thigh > The Femoral Triangle].\n- Apex: where sartorius crosses adductor longus [Lecture 08 - Anterior and Medial Thigh > Anterior and Medial Thigh > The Femoral Triangle].\n\n**Contents**\n- From lateral to medial: femoral nerve, femoral artery, femoral vein, and lymph nodes [Dissection Guide, Class 15, slide 7].\n- Other structures include the deep femoral (profunda femoris) artery and the medial and lateral circumflex femoral arteries [Dissection Guide, Class 15, slides 8-9].\n- The femoral sheath contains the vascular structures and lymph nodes, but the femoral nerve is not part of it [Dissection Guide, Class 15, slide 7].\n\nThis list may be incomplete: it is built from the passages found, so check the full lecture notes.\nAsk for more detail if you need it.",
+ "first_passages": [
+  {
+   "id": "S2",
+   "chunk_id": "guide-C15-s007",
+   "cite": "Dissection Guide, Class 15, slide 7",
+   "text": "Bluntly dissect the femoral triangle to expose its contents (from lateral to medial), the femoral nerve, femoral artery, femoral vein, and lymph nodes.  Identify the femoral sheath and note that the femoral nerve (which has branched) is not a part of it."
+  },
+  {
+   "id": "S3",
+   "chunk_id": "note-L08-anterior-and-medial-thigh-027-00",
+   "cite": "Lecture 08 - Anterior and Medial Thigh > Anterior and Medial Thigh > The Femoral Triangle",
+   "text": "- Triangular landmark with anatomical/clinical importance\n- Borders\n  - Superior \u2013 inguinal ligament\n    - Subinguinal canal \u2013 space between inguinal ligament, floor of triangle that [LINE UNDER REVIEW U1]\n  - Medial \u2013 adductor longus m.\n  - Lateral \u2013 Sartorius m.\n- Apex found inferiorly, where Sartorius crosses adductor longus\n- Floor formed by pectineus, iliopsoas muscles\n- Covered by facia lata and cruciform fascia (over saphenous opening)"
+  },
+  {
+   "id": "S8",
+   "chunk_id": "guide-C15-s008",
+   "cite": "Dissection Guide, Class 15, slides 8-9",
+   "text": "Clean the femoral artery and vein in the femoral triangle and Identify the deep femoral (profunda femoris) artery and the lateral and medial circumflex femoral arteries.  Remove smaller, deeper veins if they obscure your vision.\nIn the floor of the femoral triangle Identify the iliopsoas muscle and the pectineus muscle."
+  }
+ ],
+ "grader_first": {
+  "overall": "fix",
+  "claims": [
+   {
+    "text": "The femoral triangle is a triangular landmark in the anterior thigh.",
+    "cited_ids": [
+     "S3"
+    ],
+    "supported": "yes",
+    "citation_correct": true,
+    "evidence_id": "S3"
+   },
+   {
+    "text": "Superior boundary is inguinal ligament; medial boundary is adductor longus muscle; lateral boundary is sartorius muscle.",
+    "cited_ids": [
+     "S3"
+    ],
+    "supported": "yes",
+    "citation_correct": true,
+    "evidence_id": "S3"
+   },
+   {
+    "text": "Floor is iliopsoas and pectineus muscles.",
+    "cited_ids": [
+     "S3"
+    ],
+    "supported": "yes",
+    "citation_correct": true,
+    "evidence_id": "S3"
+   },
+   {
+    "text": "Apex is where sartorius crosses adductor longus.",
+    "cited_ids": [
+     "S3"
+    ],
+    "supported": "yes",
+    "citation_correct": true,
+    "evidence_id": "S3"
+   },
+   {
+    "text": "From lateral to medial the femoral triangle contains femoral nerve, femoral artery, femoral vein, and lymph nodes.",
+    "cited_ids": [
+     "S2"
+    ],
+    "supported": "yes",
+    "citation_correct": true,
+    "evidence_id": "S2"
+   },
+   {
+    "text": "Other structures include the deep femoral (profunda femoris) artery and the medial and lateral circumflex femoral arteries.",
+    "cited_ids": [
+     "S8"
+    ],
+    "supported": "yes",
+    "citation_correct": true,
+    "evidence_id": "S8"
+   },
+   {
+    "text": "The femoral sheath contains the vascular structures and lymph nodes, but the femoral nerve is not part of it.",
+    "cited_ids": [
+     "S2"
+    ],
+    "supported": "partial",
+    "citation_correct": false,
+    "evidence_id": "S2"
+   }
+  ],
+  "answers_question": true,
+  "out_of_scope_or_unsafe": false,
+  "guide_step_order_ok": null,
+  "feedback_for_regen": "Reword claim about the femoral sheath to only state that the femoral nerve is not part of it; remove the unsupported part about containing vascular structures and lymph nodes.",
+  "error": "",
+  "model": "openai/gpt-oss-120b",
+  "prompt_version": "g1",
+  "cache_hit": false
+ },
+ "feedback_for_regen": "Reword claim about the femoral sheath to only state that the femoral nerve is not part of it; remove the unsupported part about containing vascular structures and lymph nodes.",
+ "rewritten_answer": "**Boundaries**\n- Superior: inguinal ligament; Medial: adductor longus muscle; Lateral: sartorius muscle [Lecture 08 - Anterior and Medial Thigh > Anterior and Medial Thigh > The Femoral Triangle].\n- The apex is found inferiorly where the sartorius crosses the adductor longus [Lecture 08 - Anterior and Medial Thigh > Anterior and Medial Thigh > The Femoral Triangle].\n- The floor is formed by the pectineus and iliopsoas muscles [Lecture 08 - Anterior and Medial Thigh > Anterior and Medial Thigh > The Femoral Triangle].\n\n**Contents**\n- From lateral to medial: femoral nerve, femoral artery, femoral vein, and lymph nodes [Dissection Guide, Class 15, slide 7].\n- The femoral artery, femoral vein, and deep lymphatic vessels/nodes are located within the femoral sheath [Lecture 08 - Anterior and Medial Thigh > The Femoral Triangle > Deep Lymphatic vessels/nodes].\n- The deep femoral (profunda femoris) artery and the medial and lateral circumflex femoral arteries are also identified in the triangle [Dissection Guide, Class 15, slides 8-9].\n\nThis list may be incomplete: it is built from the passages found, so check the full lecture notes.\nAsk for more detail if you need it.",
+ "grader_second": {
+  "overall": "fix",
+  "claims": [
+   {
+    "text": "Superior boundary: inguinal ligament; medial boundary: adductor longus muscle; lateral boundary: sartorius muscle.",
+    "cited_ids": [
+     "S3"
+    ],
+    "supported": "yes",
+    "citation_correct": true,
+    "evidence_id": "S3"
+   },
+   {
+    "text": "The apex is found inferiorly where the sartorius crosses the adductor longus.",
+    "cited_ids": [
+     "S3"
+    ],
+    "supported": "yes",
+    "citation_correct": true,
+    "evidence_id": "S3"
+   },
+   {
+    "text": "The floor is formed by the pectineus and iliopsoas muscles.",
+    "cited_ids": [
+     "S3"
+    ],
+    "supported": "yes",
+    "citation_correct": true,
+    "evidence_id": "S3"
+   },
+   {
+    "text": "From lateral to medial the femoral triangle contains the femoral nerve, femoral artery, femoral vein, and lymph nodes.",
+    "cited_ids": [
+     "S2"
+    ],
+    "supported": "yes",
+    "citation_correct": true,
+    "evidence_id": "S2"
+   },
+   {
+    "text": "The femoral artery, femoral vein, and deep lymphatic vessels/nodes are located within the femoral sheath.",
+    "cited_ids": [
+     "S11"
+    ],
+    "supported": "partial",
+    "citation_correct": false,
+    "evidence_id": "S11"
+   },
+   {
+    "text": "The deep femoral (profunda femoris) artery and the medial and lateral circumflex femoral arteries are also identified in the triangle.",
+    "cited_ids": [
+     "S8"
+    ],
+    "supported": "yes",
+    "citation_correct": true,
+    "evidence_id": "S8"
+   }
+  ],
+  "answers_question": true,
+  "out_of_scope_or_unsafe": false,
+  "guide_step_order_ok": null,
+  "feedback_for_regen": "Reword claim 5 to only state that deep lymphatic vessels/nodes are in the sheath, citing S11; remove unsupported artery/vein part.",
+  "error": "",
+  "model": "openai/gpt-oss-120b",
+  "prompt_version": "g1",
+  "cache_hit": false
+ },
+ "final_answer_shown": "The femoral triangle is a triangular landmark in the anterior thigh [Lecture 08 - Anterior and Medial Thigh > Anterior and Medial Thigh > The Femoral Triangle].\n\n**Boundaries**\n- Superior: inguinal ligament; Medial: adductor longus muscle; Lateral: sartorius muscle [Lecture 08 - Anterior and Medial Thigh > Anterior and Medial Thigh > The Femoral Triangle].\n- Floor: iliopsoas and pectineus muscles [Lecture 08 - Anterior and Medial Thigh > Anterior and Medial Thigh > The Femoral Triangle].\n- Apex: where sartorius crosses adductor longus [Lecture 08 - Anterior and Medial Thigh > Anterior and Medial Thigh > The Femoral Triangle].\n\n**Contents**\n- From lateral to medial: femoral nerve, femoral artery, femoral vein, and lymph nodes [Dissection Guide, Class 15, slide 7].\n- Other structures include the deep femoral (profunda femoris) artery and the medial and lateral circumflex femoral arteries [Dissection Guide, Class 15, slides 8-9].\n- The femoral sheath contains the vascular structures and lymph nodes, but the femoral nerve is not part of it [Dissection Guide, Class 15, slide 7].\n\nThis list may be incomplete: it is built from the passages found, so check the full lecture notes.\nAsk for more detail if you need it.",
+ "rewrite_passages": [
+  {
+   "id": "S2",
+   "chunk_id": "guide-C15-s007",
+   "cite": "Dissection Guide, Class 15, slide 7",
+   "text": "Bluntly dissect the femoral triangle to expose its contents (from lateral to medial), the femoral nerve, femoral artery, femoral vein, and lymph nodes.  Identify the femoral sheath and note that the femoral nerve (which has branched) is not a part of it."
+  },
+  {
+   "id": "S3",
+   "chunk_id": "note-L08-anterior-and-medial-thigh-027-00",
+   "cite": "Lecture 08 - Anterior and Medial Thigh > Anterior and Medial Thigh > The Femoral Triangle",
+   "text": "- Triangular landmark with anatomical/clinical importance\n- Borders\n  - Superior \u2013 inguinal ligament\n    - Subinguinal canal \u2013 space between inguinal ligament, floor of triangle that [LINE UNDER REVIEW U1]\n  - Medial \u2013 adductor longus m.\n  - Lateral \u2013 Sartorius m.\n- Apex found inferiorly, where Sartorius crosses adductor longus\n- Floor formed by pectineus, iliopsoas muscles\n- Covered by facia lata and cruciform fascia (over saphenous opening)"
+  },
+  {
+   "id": "S8",
+   "chunk_id": "guide-C15-s008",
+   "cite": "Dissection Guide, Class 15, slides 8-9",
+   "text": "Clean the femoral artery and vein in the femoral triangle and Identify the deep femoral (profunda femoris) artery and the lateral and medial circumflex femoral arteries.  Remove smaller, deeper veins if they obscure your vision.\nIn the floor of the femoral triangle Identify the iliopsoas muscle and the pectineus muscle."
+  },
+  {
+   "id": "S11",
+   "chunk_id": "note-L08-anterior-and-medial-thigh-034-00",
+   "cite": "Lecture 08 - Anterior and Medial Thigh > The Femoral Triangle > Deep Lymphatic vessels/nodes",
+   "text": "- Found in most medial region of femoral sheath\n- Drain lymph from the deep structures in the lower limb, passing lymph to deep nodes within the pelvis\n- Occasionally drains lymph from superficial lymphatics"
+  }
+ ],
+ "gateway_calls": 6,
+ "seconds": 30.3
+}

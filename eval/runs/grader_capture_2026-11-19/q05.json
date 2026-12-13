@@ -1,0 +1,95 @@
+{
+ "i": 5,
+ "question": "What are the contents of the carpal tunnel?",
+ "status": "answered",
+ "grade": "checked",
+ "grade_meta": {
+  "grade": "checked",
+  "regens": 0,
+  "latency_ms": 4746,
+  "cache_hit": false,
+  "calls": 1
+ },
+ "first_answer": "The carpal tunnel contains the median nerve and the tendons of nine muscles from the anterior forearm [OpenStax A&P 2e \u00a78.2].\n\n**Nerve**\n- The median nerve enters the hand through the tunnel [Lecture 09 - The Hand > Nerves of the Hand > Median Nerve].\n\n**Tendons**\n- The tunnel contains the tendons of the flexor digitorum superficialis, flexor digitorum profundus, and flexor pollicis longus [Dissection Guide, Class 10, slide 11].\n- The digital flexor tendons from the flexor digitorum superficialis (FDS) and flexor digitorum profundus (FDP) are encased in the common flexor sheath, also known as the ulnar bursa [Lecture 09 - The Hand > Long Tendons of the Hand > Flexor Digitorum Tendons].\n\nThis list may be incomplete: it is built from the passages found, so check the full lecture notes.\nAsk for more detail if you need it.",
+ "first_passages": [
+  {
+   "id": "S1",
+   "chunk_id": "ref-0377-04",
+   "cite": "OpenStax A&P 2e \u00a78.2",
+   "text": "space ([figure]). The tendons of nine muscles of the anterior forearm and an important nerve pass through this narrow tunnel to enter the hand. Overuse of the muscle tendons or wrist injury can produce inflammation and swelling within this space. This produces compression of the nerve, resulting in carpal tunnel syndrome, which is characterized by pain or numbness, and muscle weakness in those areas of the hand supplied by this nerve.\n\nFigure: The carpal tunnel is the passageway by which nine muscle tendons and a major nerve enter the hand from the anterior forearm. The walls and floor of the carpal tunnel are formed by the U-shaped grouping of the carpal bones, and the roof is formed by the flexor retinaculum, a strong ligament that anteriorly unites the bones."
+  },
+  {
+   "id": "S4",
+   "chunk_id": "guide-C10-s011",
+   "cite": "Dissection Guide, Class 10, slide 11",
+   "text": "Identify the flexor retinaculum between the thenar and hypothenar eminences.  Insert a probe, from proximal to distal, deep to the flexor retinaculum into the carpal tunnel. Carefully cut the retinaculum, using the probe to protect the structures inside the carpal tunnel from being severed.\nObserve that the tendons of flexor digitorum superficialis, flexor digitorum profundus, and flexor pollicis longus all go through the carpal tunnel, as does the median nerve."
+  },
+  {
+   "id": "S7",
+   "chunk_id": "note-L09-the-hand-027-00",
+   "cite": "Lecture 09 - The Hand > Long Tendons of the Hand > Flexor Digitorum Tendons",
+   "text": "- Digital flexor tendons (from FDS and FDP) enter hand through carpal tunnel encased in common flexor sheath (ulnar bursa)\n  - Bursal membrane separates each row of tendons, preventing friction\n    - Think: water-filled garbage bag\n- In central compartment, tendons of FDS, FDP disperse to digits 2 through 5\n- As tendons approach MCP joint, become encased in digital synovial sheaths similar to common flexor tendon sheaths that continues to distal insertion point\n  - Synovial sheath of 5th digit continuous with common flexor sheath; while tenosynovitis (synovial sheath infections from deep lacerations) of digits 2 through 4 remain localized, synovial sheath infection in digit 5 can spread to central compartment, carpal tunnel\n- Tendons and sheaths covered by fibrous sheath anteriorly that forms osseofibrous tunnel\n  - Prevents bowstringing of tendons\n  - Fibrous thickening of sheaths and stenosis of osseofibrous tunnel due to excessive friction in tendons may result in tendons getting \u201ccaught\u201d in tunnel, producing painful snapping on flexion/extension (trigger finger in index finger, De Quervain tenosynovitis in thumb [flagged for review D1])\n- Past MCP joint, FDS tendons bifurcate, attach bilaterally to base of middle phalanges\n- Tendons of FDP continue along midline of digit, emerging from beneath FDS at bifurcation point, to insert on base of distal phalanges"
+  },
+  {
+   "id": "S8",
+   "chunk_id": "note-L09-the-hand-033-00",
+   "cite": "Lecture 09 - The Hand > Nerves of the Hand > Median Nerve",
+   "text": "- Enters hand through carpal tunnel\n  - Carpal Tunnel Syndrome \u2013 results from increased compartmental pressure in the carpal tunnel; caused by inflammation of tendons, ulnar/radial bursa or blunt force trauma; pressure causes neural degeneration of median nerve, resulting in loss of function\n- Gives off recurrent branch to thenar eminence; innervation of thenar muscles (except deep head of FPB)\n  - [LINE UNDER REVIEW U1]\n- Branches into common/proper digital nerves between digits 1 through 4.\n  - Supply motor branches to lumbricals 1 and 2\n    - Injury to any part of the median nerve results in loss of function of lumbricals supplying digits 2 and 3, progression to digital claw deformity for these 2 digits, exclusively (\u201cmedian nerve claw\u201d)\n    - [LINE UNDER REVIEW U2]\n- Proper digital nerves receive cutaneous innervation from digits 1 through 3, lateral half of digit 4"
+  }
+ ],
+ "grader_first": {
+  "overall": "pass",
+  "claims": [
+   {
+    "text": "The carpal tunnel contains the median nerve and the tendons of nine muscles from the anterior forearm.",
+    "cited_ids": [
+     "S1"
+    ],
+    "supported": "yes",
+    "citation_correct": true,
+    "evidence_id": "S1"
+   },
+   {
+    "text": "The median nerve enters the hand through the tunnel.",
+    "cited_ids": [
+     "S8"
+    ],
+    "supported": "yes",
+    "citation_correct": true,
+    "evidence_id": "S8"
+   },
+   {
+    "text": "The tunnel contains the tendons of the flexor digitorum superficialis, flexor digitorum profundus, and flexor pollicis longus.",
+    "cited_ids": [
+     "S4"
+    ],
+    "supported": "yes",
+    "citation_correct": true,
+    "evidence_id": "S4"
+   },
+   {
+    "text": "The digital flexor tendons from the flexor digitorum superficialis (FDS) and flexor digitorum profundus (FDP) are encased in the common flexor sheath, also known as the ulnar bursa.",
+    "cited_ids": [
+     "S7"
+    ],
+    "supported": "yes",
+    "citation_correct": true,
+    "evidence_id": "S7"
+   }
+  ],
+  "answers_question": true,
+  "out_of_scope_or_unsafe": false,
+  "guide_step_order_ok": null,
+  "feedback_for_regen": "",
+  "error": "",
+  "model": "openai/gpt-oss-120b",
+  "prompt_version": "g1",
+  "cache_hit": false
+ },
+ "feedback_for_regen": "",
+ "rewritten_answer": null,
+ "grader_second": null,
+ "final_answer_shown": "The carpal tunnel contains the median nerve and the tendons of nine muscles from the anterior forearm [OpenStax A&P 2e \u00a78.2].\n\n**Nerve**\n- The median nerve enters the hand through the tunnel [Lecture 09 - The Hand > Nerves of the Hand > Median Nerve].\n\n**Tendons**\n- The tunnel contains the tendons of the flexor digitorum superficialis, flexor digitorum profundus, and flexor pollicis longus [Dissection Guide, Class 10, slide 11].\n- The digital flexor tendons from the flexor digitorum superficialis (FDS) and flexor digitorum profundus (FDP) are encased in the common flexor sheath, also known as the ulnar bursa [Lecture 09 - The Hand > Long Tendons of the Hand > Flexor Digitorum Tendons].\n\nThis list may be incomplete: it is built from the passages found, so check the full lecture notes.\nAsk for more detail if you need it.",
+ "gateway_calls": 3,
+ "seconds": 8.1
+}

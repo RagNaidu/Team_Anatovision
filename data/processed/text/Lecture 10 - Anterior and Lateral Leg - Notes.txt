@@ -1,0 +1,269 @@
+The Leg
+
+Overview 
+
+-   Region between thigh and foot
+
+    -   Continuous proximally with the thigh at the knee joint
+
+    -   Continuous distally with the foot at the ankle joint
+
+-   Tibia, fibula, interosseus membrane, and deep projections of the crural fascia (intermuscular septa) divide the leg into 4 separate compartments
+
+    -   Anterior compartment
+
+        -   Houses the dorsiflexors (ankle extensors), digital extensors
+
+        -   Vascular supply by anterior tibial a.
+
+        -   Innervated by the deep fibular nerve
+
+    -   Lateral compartment
+
+        -   Houses the everters of the ankle
+
+        -   Vascular supply by fibular a.
+
+        -   Innervated by the superficial fibular nerve
+
+    -   Superficial posterior compartment
+
+        -   Houses the plantar flexors (ankle flexors)
+
+        -   Vascular supply by posterior tibial a., fibular a.
+
+        -   Innervated by tibial n.
+
+    -   Deep posterior compartment
+
+        -   Houses both plantar flexors and digital flexors
+
+        -   Vascular supply by posterior tibial a., fibular a.
+
+        -   Innervated by tibial n.
+
+Vascular Supply
+
+-   Lower leg almost entirely supplied by popliteal artery
+
+    -   Continuation of femoral artery past adductor hiatus
+
+    -   Runs posterior to knee joint (protection)
+
+    -   Gives of superior (medial & lateral) and inferior (medial & lateral) genicular branches that anastamose around knee
+
+-   Just distal to proximal tibiofibular joint, divides into…
+
+    -   Anterior tibial artery
+
+        -   Passes between tibia, fibula, courses along anterior surface of interosseus membrane
+
+        -   Supplies blood to anterior compartment
+
+        -   Continues distal to ankle as dorsalis pedis
+
+            -   Runs between tendons of EDL and EHL (palpable pulse) to supply dorsal arch
+
+    -   Posterior tibial artery
+
+        -   Continues medially in deep posterior compartment behind tibia, supplying posterior compartments
+
+        -   Gives off fibular artery
+
+            -   Runs laterally in deep posterior compartment, supplying posterior, lateral compartments
+
+        -   Posterior tibial artery passes posterior to medial malleolus to enter plantar surface of foot, branching into medial and lateral plantar arteries
+
+Innervation
+
+-   Most sensory, all motor innervation from sciatic nerve
+
+    -   Travels through posterior compartment of thigh
+
+    -   Made up of 2 distinct nerves bundled together, functionally separate throughout path
+
+-   At variable level sciatic divides into…
+
+    -   Tibial nerve
+
+        -   Runs posterior to knee to course through septum separating superficial, deep posterior compartments
+
+            -   Supplies both posterior compartment
+
+        -   Passes posterior to medial malleolus to enter plantar surface of foot, branching into medal and lateral plantar nerves
+
+            -   Supplies intrinsic muscles of plantar surface of foot
+
+    -   Common fibular nerve
+
+        -   Courses superficially around head of fibula
+
+            -   Susceptible to injury due to superficial location; nerve lesion would result in loss of dorsiflexion, eversion
+
+        -   Divides into…
+
+            -   Superficial fibular nerve
+
+                -   Supplies the lateral compartment of the leg
+
+            -   Deep fibular nerve
+
+                -   Supplies the anterior compartment of the leg
+
+                -   Continues into dorsum of foot to supply intrinsic dorsal muscles
+
+Joints of the Foot
+
+The Ankle Joint
+
+-   Synovial hinge-type joint
+
+-   Articulation between tibia/fibula and talus
+
+    -   Mortois shape
+
+Anterior Compartment of the Leg
+
+Readings – Moore, pgs. 587-595
+
+Images – Netter, plates 507-510
+
+Overview 
+
+-   One of 4 recognized compartments of the leg
+
+    -   Lateral to tibia
+
+    -   Anterior to fibula, interosseus membrane
+
+        -   Divides anterior from deep posterior compartment
+
+    -   Medial to anterior intermuscular septum
+
+        -   Divides anterior from lateral compartment
+
+-   Superficial muscles of compartment partially attached to overlying thickening of crural fascia for stronger anchoring
+
+    -   Anterior Compartment Syndrome
+
+        -   Thickness of investing fascia, combined with relatively confined space, prevents any large degree of expansion
+
+        -   Chronic inflammation or progressive enlargement of muscles in compartment can lead to gradual increase in compartmental pressure
+
+            -   Results in neuropathy, muscle weakness, inability to dorsiflex against gravity (drop foot)
+
+            -   Characteristic change in gait to compensate
+
+        -   Acute swelling from trauma may compromise circulation to lower leg
+
+            -   Can lead to tissue necrosis, gangrene, amputation if left untreated
+
+        -   Fascial release – condition sometimes treated with incision through overlying crural fascia, allowing expansion of compartment and decrease of pressure
+
+-   Extensor retinaculum
+
+    -   Superior – straight band found proximal to ankle joint
+
+    -   Inferior – Y-band found inferior to ankle joint
+
+Muscles
+
+-   All muscles assist with dorsiflexion
+
+-   All muscles innervated by deep fibular nerve
+
+Tibialis Anterior
+
+-   Lies superficial, medial in compartment
+
+-   Originates from top half of lateral surface of tibia, medial margin of interosseus membrane
+
+-   Long tendon runs medial and inferior to cross anterior to ankle joint under retinacula
+
+    -   Tendon projects anteriorly away from joint, giving TA significant mechanical advantage
+
+-   Inserts on inferior surface of medial cuneiform, base of 1^(st) metatarsal
+
+-   Ankle inverter in addition to dorsiflexor
+
+Extensor Digitorum Longus
+
+-   Lies superficial, lateral in compartment
+
+-   Originates off medial surface of fibula, part of lateral margin of interosseus membrane proximally
+
+-   Generates four tendons encased in common synovial sheath that pass under retinacula directly anterior to ankle joint
+
+-   Insert on dorsal surface of phalanges
+
+    -   Form extensor hood identical to ED of antebrachium, but less developed
+
+-   Digital extensor in addition to dorsiflexor
+
+Fibularis Tertius Muscle
+
+-   Vestigial muscle (not always present)
+
+-   Originates off medial surface of fibula, just distal to EDL
+
+-   Fibers blend with EDL, crosses ankle in same synovial sheath
+
+-   Tendon projects laterally to insert on dorsal surface of 5^(th) metatarsal
+
+-   Weak dorsiflexor, evertor of ankle
+
+    -   Potential role in proprioception – stretch reflex during sudden inversion (ankle rolling) to trigger evertors to protect ligaments
+
+-   NB: despite name, not to be confused for a lateral compartment muscle
+
+Extensor Hallucis Longus
+
+-   Lies deep, central in compartment
+
+-   Originates off medial surface of fibula, lateral margin of interosseus membrane distal and medial to EDL
+
+-   Tendon protrudes between TA, EDL as it crosses ankle to insert on distal phalanx of great toe
+
+-   Extensor of 1^(st) digit
+
+Lateral Compartment of the Leg
+
+Readings – Moore, pgs. 595-596
+
+Images – Netter, plates 507-510
+
+Overview 
+
+-   One of 4 recognized compartments of the leg
+
+    -   Lateral to fibula, anterior intermuscular septum
+
+        -   Divides lateral from anterior compartment
+
+    -   Anterior to posterior intermuscular septum
+
+        -   Divides lateral from posterior compartments
+
+-   Ends inferiorly at the superior fibular retinaculum
+
+Muscles
+
+-   Evertors, plantar flexors of the ankle
+
+-   Innervated by superficial fibular nerve
+
+Fibularis Longus
+
+-   Originates off lateral surface of proximal fibular shaft
+
+-   Tendon runs superficial to fibularis brevis; crosses posterior to lateral malleolus, curves medially to run obliquely in deep plantar compartment of foot
+
+-   Inserts on lateral margin of medial cuneiform, 1^(st) metatarsal
+
+Fibularis Brevis
+
+-   Originates off lateral surface of distal fibular shaft
+
+-   Tendon runs deep to fibularis longus; crosses posterior to lateral malleolus, runs anteriorly to insert on base of 5^(th) metatarsal
+
+-   Forceful plantar flexion can result in avulsion fractures; tendon of fibularis brevis pulls segment of base of 5^(th) metatarsal bone off

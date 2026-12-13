@@ -1,0 +1,275 @@
+The Digestive System
+Overview
+-   System responsible for…
+    -   Mechanical/chemical breakdown of food
+    -   Absorption of nutrients
+    -   Elimination of waste
+-   Stages of digestion (not mutually exclusive)
+    -   Ingestion of food
+    -   Propulsion of ingested material along GI tract
+    -   Digestion – both mechanical and chemical
+    -   Absorption of nutrients
+    -   Elimination of waste (defecation)
+-   Consists of…
+    -   Gastrointestinal (GI) tract
+        -   a.k.a alimentary canal
+        -   Convoluted cylindrical tube
+        -   Allows passage of food material as it is progressively digested
+        -   Lumen of tract considered external to body
+            -   Think: donut hole
+    -   Accessory organs
+        -   Attached through ducts to GI tract
+        -   Secrete substances into lumen that assist with digestion
+Embryological Development of the Abdominal Cavity
+-   At 4 weeks of development, the primordial gut starts as an undifferentiated tube lined with endoderm
+    -   Anchored to posterior wall by projection of membrane lining called mesentery
+    -   Gut tube develops into 3 parts
+        -   Foregut
+            -   Develops into proximal portion of GI tract (esophagus, stomach, duodenum), liver, pancreas, spleen
+            -   Many portions supplied by the celiac trunk
+        -   Midgut
+            -   Develops into midportion of GI tract (jejunum, ileum, ascending/transverse colon)
+            -   Supplied by the superior mesenteric artery
+        -   Hindgut
+            -   Develops into distal portion of GI tract (descending/sigmoid colon, rectum)
+            -   Supplied by the inferior mesenteric artery
+-   Liver develops as budding from duodenum
+    -   Projects ventrally within double layer of mesentery
+    -   Connected to the ventral part of the abdominal cavity via the falciform ligament
+-   Stomach forms as a bulge between the esophagus and duodenum within same double layer of mesentery
+    -   Peritoneum between the stomach and liver becomes the lesser omentum
+-   Early in embryology (approx. 6 weeks), the midgut projects out from the posterior abdominal wall; remains connected to the posterior wall through a double layer of peritoneum called mesentery
+    -   Midgut protrudes through the umbilicus, continuous with the yolk sac
+    -   Midgut increases in length, projects backwards into the abdominal cavity, generating intestinal loops
+    -   Yolk stalk degenerates, midgut is no longer connected to the anterior abdominal wall
+-   Hindgut also increases in length, fills up the region between the foregut and midgut
+    -   Rotates the foregut 2700 in a counter clockwise direction, resulting in the orientation of abdominal organs found in the fully developed human
+    -   Transverse colon remains anchored to the posterior abdominal wall through double layer of mesentery, the transverse mesocolon
+    -   Double layer of peritoneum between the stomach and transverse colon folds in upon itself, creating a quadruple layer of peritoneum, the greater omentum
+-   Retroperitoneal organs remain anchored to the abdominal wall, covered on their anterior surface by the parietal peritoneum of the posterior abdominal wall
+-   Certain peritoneal organs (ascending, descending colon), are pressed against and absorbed by the posterior abdominal wall to become secondarily retroperitoneal
+Peritoneum and Peritoneal Cavity
+-   Peritoneum is a serous membrane that lines the abdominal cavity; analogous to the pleural lining of the pleural cavity
+    -   Parietal peritoneum - lines the entire internal surface of the abdominopelvic wall
+        -   In contact with the transversalis fascia on the anterolateral surface and the muscles and organs that make up the inferior and posterior walls
+    -   Visceral peritoneum - lines many of the abdominal organs located in the anterior and middle portion of the abdominal cavity
+    -   Intraperitoneal organs - organs of the abdominal cavity completely enveloped by visceral peritoneum
+    -   Retroperitoneal organs - organs situated against the posterior abdominal wall that are only lined by parietal peritoneum along their anterior surface
+-   Parietal and visceral peritoneum continuous
+    -   Parietal peritoneum “jumps” off the posterior abdominal wall at separate points to reach the organs of interest; arteries, veins and nerves travel within membrane projection
+    -   Mesentery – double layer of peritoneum projecting from the posterior abdominal wall to majority of small intestine
+        -   Completely envelops jejunum and ileum
+        -   Provides neurovascular plane for superior mesenteric artery/vein, vagus nerve
+    -   Transverse mesocolon – mesenteric projection to transverse
+        -   Provides a neurovascular plane to the transverse colon
+    -   Coronary ligament – Projection of peritoneum from abdominal surface of diaphragm to superior surface of liver
+        -   Layers of peritoneum do not meet up before extending from the liver
+        -   Results in small, rounded bare area of liver
+            -   Contains no peritoneum and is in direct contact with diaphragmatic epimysium
+-   In addition to primary projections from the posterior abdominal wall, secondary projections of visceral peritoneal double layers interconnect different organs
+    -   Lesser Omentum – mesenteric connection between liver, GI tract; indistinctly divided into…
+        -   Hepatogastric ligament – connecting liver to stomach
+        -   Hepatoduodenal ligament – connecting liver to duodenum
+            -   Contains vascular structures (portal triad)
+    -   Greater Omentum – mesenteric connection between stomach, transverse colon
+        -   Double peritoneal layer folds upon itself, forming quadruple layer that hangs loosely just dorsal to anterior abdominal wall
+        -   May be adherent to intestinal organs; assists in containing infection
+    -   Gastrosplenic ligament – mesenteric connection between stomach, spleen
+    -   Splenorenal ligament – mesenteric connection between spleen, L kidney along posterior abdominal wall
+-   Peritoneal cavity represents potential space; exists between parietal and visceral peritoneal layers; contains small amount of fluid to allow for movement of organs during digestion, movement; abdominal organs considered external to the peritoneal cavity
+The Gastrointestinal Tract
+-   Convoluted cylindrical tube that allows the passage of ingested material
+-   Divided into different regions, based on differences in gross anatomical, histological structure
+General Histology
+-   Most regions of GI tract have similar pattern of histological layers
+-   Differences reflect modifications of the 4 standard layers
+Mucosa
+-   Innermost layer surrounding lumen
+-   Divided into 3 components…
+    -   Epithelium – variable types depending on location, physiological needs
+    -   Lamina propria – consists of areolar connective tissue
+    -   Muscularis mucosa – thin layer of smooth muscle
+Submucosa
+-   Composed of areolar, dense irregular connective tissue
+-   Large concentration of…
+    -   Vasculature
+    -   Autonomic nerve supply – Meissner’s plexus
+    -   Lymphatic tissue – mucosa-associated lymphatic tissue (MALT) found in small intestine, appendix
+Muscularis
+-   Thick layers of smooth muscle
+-   Produce the contractions that generate peristalsis (movement of ingested material)
+-   Divide into…
+    -   Inner circular layer – contract proximal to ingested material to prevent backflow
+    -   Outer longitudinal layer – contract distal to ingested material to shorten GI tract proximally
+-   Autonomic myenteric nerve plexus sandwiched between layers
+Adventitia
+-   Outer covering of areolar connective tissue
+-   Intraperitoneal organs – adventitia covered in visceral peritoneum, forming a serosa
+Esophagus
+-   25 cm tube connecting the oral cavity to the stomach; only the bottom 3 cm emerge in the abdominal cavity
+-   Enters the abdominal cavity through the esophageal hiatus in the diaphragm
+    -   Passage through diaphragm marked by lower esophageal sphincter at the level of T10; constricted region prevents acid reflux into esophagus (pyrosis; heart burn)
+-   Histological features
+    -   Non-keratinized stratified squamous epithelium
+    -   Gradual transition from skeletal to smooth muscle along muscularis
+        -   Upper 1/3 – 100% skeletal
+            -   Rapid contraction – quick emptying of pharynx to accommodate breathing
+        -   Middle 1/3 – skeletal/smooth muscle blend
+        -   Lower 1/3 – 100% smooth
+            -   Slow contraction – can take 5 – 8 seconds for swallowed food to enter stomach
+-   Controlled autonomic contractions generates peristalsis
+    -   Moves food and fluids through esophagus, even against gravity
+-   Terminates at the cardiac orifice to become the stomach
+    -   Abrupt change in mucosa occurs at the Z-line
+-   Esophageal phase of swallowing
+    -   Peristaltic contractions project bolus towards stomach
+    -   Once bolus reaches hiatus, cardiac sphincter relaxes to allow passage into stomach
+Stomach
+-   J-shaped organ; superior concave surface called the lesser curvature (site of attachment for the lesser omentum); inferior convex surface called the greater curvature (site of attachment of greater omentum)
+-   Stomach divided into four regions
+    -   Cardiac region - continuous with the esophagus
+        -   Impression on superior surface called the cardiac notch; marks the beginning of fundus
+    -   Fundus - superior region of stomach; may be compacted in fasted state, but enlarges after feeding to accommodate yet-to-be digested food
+    -   Body - largest portion of the stomach; diameter of tube decreases and gastric rugae increase; main propulsion area
+    -   Pylorus - narrow terminal portion of the stomach
+        -   Initial portion sags inferiorly as the pyloric antrum
+        -   Distal portion the pyloric canal; circular muscular layer hypertrophied to form pyloric sphincter; normally closed; opens intermittently to allow a small portion of food (bolus) into the proximal duodenum
+-   Schematically represents a bulge between the esophagus and duodenum; responsible for mixing food with digestive enzymes
+-   internal surface made up of gastric or longitudinal folds (rugae); assist with mixing of food; more pronounced along greater curvature, body and pylorus
+-   Histological features
+    -   Internal mucosal layer made up of columns (folds) of cells
+        -   Decreases amount of contact with digestive juices)
+    -   Cells lining folds secrete products into gastric pits, which then progress towards lumen
+        -   protective mucous covering, HCl, pepsinogen (becomes pepsin); mucosal layer surrounded by muscularis mucosae and submucosa
+-   surrounded externally by 3 layers of smooth muscle
+    -   outer longitudinal layer
+    -   intermediate circular layer
+    -   innermost oblique layer
+Duodenum
+-   first and shortest segment of the small intestine; receives partially digested food from the stomach and continues the digestion process
+-   begins at the pylorus and ends at the duodenojejunal junction
+-   the majority of the duodenal segment lies against the posterior abdominal wall; relatively immobile
+-   can be divided into four parts
+    -   superior region - first segment of the duodenum; contains a small branch of mesentery and is the only part of the duodenum considered intraperitoneal; also the attachment point for the hepatoduodenal ligament
+    -   descending region - curves posteriorly to become retroperitoneal, descends down along the head of the pancreas
+        -   as it runs posteriorly, the descending segment receives the common bile and pancreatic ducts, which normally merge to form the hepatopancreatic ampulla before emptying into the duodenum; creates an indentation on the internal surface of the duodenum called the duodenal papilla
+        -   circular muscle fibers in wall form sphincter of Oddi; remains contracted in fasted state to restrict movement of bile, pancreatic digestive enzymes into small intestine
+    -   horizontal region - curves along the underside of the pancreatic head
+    -   ascending region - runs superiorly along the left margin of the head of the pancreas; tube becomes intraperitoneal again at the junction of the duodenum with the jejunum
+        -   terminal portion of the ascending segment fixed in place by suspensory ligament (of Treitz) of the duodenum, formed from fibers running from the right crus of the diaphragm
+Jejunum and Ileum
+-   jejunum begins at the duodenojejunal junction; located primarily in the left upper portion of the infracolic cavity
+-   ileum ends at the ileocecal valve to empty contents into the large intestine; located primarily in the right lower portion of the infracolic region
+-   represent the longest part of the small intestine (close to 6 m)
+-   not a clear distinction between the termination of the jejunum and the beginning of the ileum
+    -   jejunal wall tends to be thicker and heavier, with greater vascularity than the ileal wall
+    -   internal surface of jejunum contains large circular loops, the plicae circulares; these loops decrease in size along the small intestine and disappear altogether in the terminal portion of the ileum
+    -   mesentery of jejunum is thinner; arterial supply forms several large anastomotic loops called arcades; long branches called vasa recta project from these arcades to the intestinal wall; mesentery of ileum is thicker, with greater amounts of fat; contains smaller, more extensively branched arcades with shorter vasa recta
+Large Intestine
+-   thin walled column with much larger diameter than is seen in small intestine
+-   muscular layers seen in small intestine very thin in large intestine with respect to the diameter of the tube
+    -   contains three thin, pronounced, longitudinal bands of muscle throughout length called taeniae coli
+    -   bands contain elastic properties; compress the large intestine longitudinally into numerous bulges (haustra) divided by partial invaginations (semilunar folds)
+-   small fatty projections of the peritoneum (omental appendices) project primarily from the taeniae coli
+-   large intestine divided into five regions
+    -   cecum - pouch-like proximal region of the large intestine
+        -   receives digested material from the ileum through the ileocecal valve (superior and inferior frenula close off the valve when the cecum is distended)
+        -   worm-shaped pouch (vermiform appendix) projects from the inferior portion of the cecum; normally wrapped underneath the intestine, but may sit in a variety of positions
+    -   ascending colon - runs superiorly from the cecum to the right (hepatic) flexure
+        -   retroperitoneal structure (reabsorbed during fetal development)
+    -   transverse colon - runs from the right (hepatic) flexure to the left (splenic) flexure
+        -   lies intraperitoneal, surrounded by the transverse mesocolon
+    -   descending colon - runs inferiorly from the left (splenic) flexure to the lower left quadrant
+        -   in this region, the colon once again becomes retroperitoneal
+    -   sigmoid colon - named for its curved appearance; curves medially, then superiorly to form the rectum at the rectosigmoid junction (marked by termination of taeniae coli); occurs in the midline at the level of S3
+
+
+
+Accessory Digestive Organs
+-   Outcroppings of the GI tract
+-   Secrete substances into GI tract that assist with digestion
+Salivary Glands
+-   3 sets of paired glands that empty contents into oral cavity
+    -   Parotid glands – found superficial to facial bones, just anterior to ear
+    -   Submandibular glands – found inferior to ramus of mandible
+    -   Sublingual glands – found in anterior floor of oral cavity
+-   Secrete saliva into oral cavity
+    -   Lysozyme – antimicrobial properties to inhibit bacterial growth
+    -   Salivary amylase – enzyme that initiates breakdown of complex carbohydrates
+Liver
+-   Weighs between 3-5 lbs and rests in the upper right quadrant of the abdomen, heavily protected by the anterior portion of the rib cage
+-   Anatomically Divided into right and left halves by falciform ligament, formed from a double layer of peritoneum which anchors the liver to the anterior abdominal wall; falciform ligament terminates inferiorly at the ligamentum teres, formed from the obliterated umbilical vein
+-   Liver can be functionally divided into right and left lobes through border located between fossae for gallbladder, inferior vena cava (Cantlie’s line)
+    -   Inferior surface of left lobe contains two additional regions, the posterior caudate and anterior quadrate lobes
+-   Portal triad contained within hepatoduodenal ligament; contains 3 vessels…
+    -   Hepatic arterioles supplying oxygenated blood to the liver tissue
+    -   Portal venuoles which form secondary capillary beds that supply deoxygenated, nutrient rich blood from the remainder of the viscera
+    -   Bile ductules, which send bile salts generated by the liver to the duodenum
+-   Histological features
+    -   Honeycomb arrangement – connective tissue framework divides liver into thousands of microscopic lobules
+    -   Lobules resemble bicycle wheel
+        -   Periphery reinforced by connective tissue
+            -   Numerous vascular bundles embedded within
+        -   Central (axle) region occupied by single central vein
+        -   Contains hepatocytes radiating out from central region
+            -   Organized in cords only a few cells thick
+            -   Separated by hepatic sinusoids – channels that connect peripheral vessels to central vein
+                -   Think: wheel spokes
+            -   Most hepatocytes in contact with hepatic sinusoid for blood gas/nutrient exchange
+            -   Each cord contains bile canaliculus for drainage of bile produced by hepatocytes towards periphery of lobules
+-   Porta hepatis arrangement allows liver to have “first pass” of all nutrients absorbed from digestion (excluding fats)
+    -   Hepatic artery and portal vein enter through porta hepatis, branches travel together at the capillary level through connective tissue matrix along periphery of lobules
+        -   Hepatic artery (25% of blood volume) – delivery of oxygen to hepatocytes
+        -   Portal vein (75% of blood volume) – delivery of nutrient rich blood
+    -   Both vessels drain into sinusoids, resulting in mixing of blood content
+    -   All blood accumulates in central vein, which collect to form hepatic veins that drain into inferior vena cava
+    -   Bile ductules collect bile from canaliculi, flows in countercurrent fashion towards hepatic duct in porta hepatis
+-   Functions
+    -   “metabolic center” for the body
+        -   Plasma glucose concentration precisely maintained due to uptake/release of glucose by the liver when stimulated by insulin/glucagon, respectively
+        -   Mechanism of action
+            -   During digestion, pancreas triggered to release insulin hormone into circulation
+            -   As insulin passes through sinusoids, signals hepatocytes to increase glucose uptake
+            -   As blood drains from GI tract through liver, majority of glucose taken up by hepatocytes to limit amount of glucose returning to vena cava
+            -   In fasted state, pancreas releases glucagon, which signals hepatocytes to release stored glucose back to circulation, augmenting hypoglycemia
+        -   Porta hepatis arrangement allows liver to have “first pass” of all nutrients absorbed from digestion (excluding fats)
+    -   Produces bile salts used in the digestion of fats
+        -   Bile continuously produced, secreted by hepatocytes
+        -   In postabsorptive state, bile is stored in the gall bladder until it is needed for emulsification of fats
+Gall Bladder
+-   Connected to hepatic duct through cystic duct, forming common bile duct
+    -   Cystic duct permits 2 way flow into/out of gall bladder
+-   Accumulates, concentrates bile in postabsorptive state between meals; secretes contents during digestion
+-   Contains fundus (rounded distal portion), body (middle portion) and neck, which terminates in the cystic duct; cystic duct merges with common hepatic duct from liver to form common bile duct
+-   Receives bile in fasted state when closure of sphincter of Oddi leads to back-up of digestive secretions
+-   Contraction of muscularis layer in cystic wall assists in expulsion of contents during digestion, when sphincter of Oddi is relaxed
+Pancreas
+-   Leaf shaped retroperitoneal organ located posterior to the stomach, making up the posterior surface of the omental bursa
+-   Divided into three separate regions
+    -   superolateral tail region which is situated by the hilus of the spleen
+    -   middle body region
+    -   inferomedial head region, which is closely associated with the curvature of the duodenum
+        -   Curves under itself as the uncinate process
+-   Pancreas surrounds centrally located pancreatic duct
+    -   Fuses with common bile duct at hepatopancreatic ampulla to drain digestive substances into duodenum
+    -   Accessory pancreatic duct drains superior portions of the pancreatic head
+    -   Variations exist in how the pancreatic ducts empty into the duodenum
+-   Histological features
+    -   Majority of pancreas composed of acinar cells arranged in lobules, surrounded by connective tissue
+        -   Exocrine function – secrete digestive enzymes, basic mucin
+    -   Also contains numerous clusters of endocrine cells arranged in clusters (pancreatic islets)
+        -   Alpha cells – produce glucagon hormone
+        -   Beta cells – produce insulin hormone
+-   Functions
+    -   Accessory digestive organ
+        -   Generates trypsinogen and chymotrypsinogen; precursors for trypsin and chymotrypsin, powerful digestive enzymes which break down protein into individual amino acids
+    -   Endocrine function
+    -   Produce hormones which regulate carbohydrate metabolism in liver, skeletal muscle tissue
+        -   Insulin – stimulates hepatic/skeletal tissue to take up more glucose from the blood
+        -   Glucagon – stimulates hepatic tissue to break down glycogen and release glucose into circulation
+Spleen
+-   Large lymphatic organ, which varies in size
+-   Rests in the upper left quadrant above the splenic flexure of the colon
+-   Anchored to the abdominal wall posteriorly by the splenorenal ligament, to the stomach anteriorly by the gastrosplenic ligament
+-   Responsible for immune response, but not critical for immune function; also filters out damaged RBCs, recycles heme group
+

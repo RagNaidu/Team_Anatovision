@@ -1,0 +1,17 @@
+{
+ "api_sessions.db": "ok",
+ "app_state.db": "ok",
+ "ask_progress_rows": 103,
+ "ask_progress_not_done": 0,
+ "quiz_jobs_running": 0,
+ "duplicate_flag_keys": 0,
+ "flags": 30,
+ "users": 124,
+ "chats.db": "ok",
+ "gateway_usage.db": "ok",
+ "grader_cache.db": "ok",
+ "guide_sessions.db": "ok",
+ "notes_manager.db": "ok",
+ "quizzes.db": "ok",
+ "ratelimit.db": "ok"
+}

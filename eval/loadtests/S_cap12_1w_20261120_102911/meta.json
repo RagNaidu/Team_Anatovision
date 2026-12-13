@@ -1,0 +1,26 @@
+{
+ "profile": "S",
+ "workers": 1,
+ "env_overrides": {
+  "GATEWAY_MAX_INFLIGHT": "12",
+  "ASK_MAX_CONCURRENT": "12"
+ },
+ "fake_overrides": {
+  "key_cap": "12"
+ },
+ "spec": {
+  "scenario": "S",
+  "seconds": 240
+ },
+ "app_env_shown": {
+  "APP_ENV": "development",
+  "GRADER_MODE": "label",
+  "ANSWER_CACHE": "off",
+  "WEB_FALLBACK": "off",
+  "RERANK": "on",
+  "GATEWAY_MAX_INFLIGHT": "12",
+  "ASK_MAX_CONCURRENT": "12",
+  "GRADER_CACHE_DAYS": "0",
+  "GATEWAY_QUEUE_TIMEOUT_S": "15"
+ }
+}

@@ -1,0 +1,417 @@
+[
+ {
+  "name": "femoral triangle (brief)",
+  "kind": "answer",
+  "wall": 13.978908625082113,
+  "server": 13.968,
+  "stages": {
+   "rerank": 0.882,
+   "answer": 12.898,
+   "citations": 0.002,
+   "safe_layer": 0.013,
+   "retrieval": 0.11499999999999999
+  },
+  "raw": [
+   {
+    "name": "rerank",
+    "start": 0.164,
+    "seconds": 0.882
+   },
+   {
+    "name": "search",
+    "start": 0.05,
+    "seconds": 0.997
+   },
+   {
+    "name": "answer",
+    "start": 1.048,
+    "seconds": 7.042
+   },
+   {
+    "name": "answer_retry",
+    "start": 8.091,
+    "seconds": 5.856
+   },
+   {
+    "name": "citations",
+    "start": 13.952,
+    "seconds": 0.002
+   },
+   {
+    "name": "safe_layer",
+    "start": 13.955,
+    "seconds": 0.013
+   }
+  ],
+  "sources": [
+   "notes",
+   "guide",
+   "notes",
+   "guide"
+  ],
+  "markdown": "The femoral triangle is a triangular landmark of anatomical and clinical importance. [1]\n\n**Boundaries**\n\nDr. Inglis is reviewing this line. Check with him before relying on it. [1]\n\n**Contents**\n\n- From lateral to medial, contents include the femoral nerve, femoral artery, femoral vein, and lymph nodes. [2]\n- The femoral sheath contains the artery (most lateral), vein (medial to the artery), and deep lymphatic vessels/nodes (most medial). [3]\n- The deep femoral (profunda femoris) artery and the medial and lateral circumflex femoral arteries are also present. [4]\n\n*This list may be incomplete: it is built from the passages found, so check the full lecture notes.*"
+ },
+ {
+  "name": "femoral triangle (detailed)",
+  "kind": "answer",
+  "wall": 9.444516667048447,
+  "server": 9.437,
+  "stages": {
+   "rerank": 0.381,
+   "answer": 8.914,
+   "citations": 0.007,
+   "safe_layer": 0.007,
+   "retrieval": 0.11099999999999999
+  },
+  "raw": [
+   {
+    "name": "rerank",
+    "start": 0.122,
+    "seconds": 0.381
+   },
+   {
+    "name": "search",
+    "start": 0.012,
+    "seconds": 0.492
+   },
+   {
+    "name": "answer",
+    "start": 0.504,
+    "seconds": 8.914
+   },
+   {
+    "name": "citations",
+    "start": 9.422,
+    "seconds": 0.007
+   },
+   {
+    "name": "safe_layer",
+    "start": 9.43,
+    "seconds": 0.007
+   }
+  ],
+  "sources": [
+   "guide",
+   "notes",
+   "guide",
+   "guide",
+   "notes",
+   "notes",
+   "notes",
+   "notes",
+   "notes"
+  ],
+  "markdown": "The femoral triangle is a triangular landmark of clinical and anatomical importance located in the anterior thigh.\n\n**Boundaries**\n\n- Lateral: Sartorius muscle.\n- Medial: Adductor longus muscle. [1] [2]\n- Superior: Inguinal ligament. [1]\n- Apex: Found inferiorly where the adductor longus is crossed by the sartorius. [2]\n- Floor: Formed by the pectineus and iliopsoas muscles. [2] [3]\n- Covering: Covered by the fascia lata and the cruciform fascia over the saphenous opening.\n\nDr. Inglis is reviewing this line. Check with him before relying on it. [2]\n\n**Contents**\n\n- Femoral nerve: The most lateral structure in the triangle, it is found on the anterior surface of the psoas major embedded in its fascia and is already divided into muscular and cutaneous branches. [4] [5]\n- Femoral artery: The primary artery supply for the lower limb and the most lateral structure within the femoral sheath. [4] [6]\n- Femoral vein: Located medial to the femoral artery. [4] [7]\n- Lymph nodes: Located in the most medial region of the femoral sheath. [4] [8]\n- Other vascular structures: Deep femoral (profunda femoris) artery, as well as the medial and lateral circumflex femoral arteries. [3]\n\n**Femoral Sheath**\n\n- This is a distinct fascial tube approximately 3-4 cm long that embeds the vascular structures, permitting them to glide during hip extension and flexion. [9]\n- The femoral nerve is not part of the femoral sheath. [4]\n\n*This list may be incomplete: it is built from the passages found, so check the full lecture notes.*"
+ },
+ {
+  "name": "apex (term)",
+  "kind": "term_lookup",
+  "wall": 5.514527041930705,
+  "server": 5.505,
+  "stages": {
+   "term_check": 0.185,
+   "answer": 5.301,
+   "citations": 0.003,
+   "safe_layer": 0.005,
+   "retrieval": 0.0
+  },
+  "raw": [
+   {
+    "name": "term_check",
+    "start": 0.009,
+    "seconds": 0.185
+   },
+   {
+    "name": "answer",
+    "start": 0.194,
+    "seconds": 5.301
+   },
+   {
+    "name": "citations",
+    "start": 5.497,
+    "seconds": 0.003
+   },
+   {
+    "name": "safe_layer",
+    "start": 5.501,
+    "seconds": 0.005
+   }
+  ],
+  "sources": [
+   "notes",
+   "notes",
+   "notes",
+   "notes",
+   "notes",
+   "guide"
+  ],
+  "markdown": "Apex appears in:\n\n- **Boundaries of the Axilla** (Lecture 05): The apex of the axillary pyramid is the passage for structures moving between the neck and axilla, bounded by the 1st rib, clavicle, and scapula [1]\n- **Anterior and Medial Thigh** (Lecture 08): The adductor canal is a muscular compartment located distal to the apex of the femoral triangle [2]\n- **Boundaries/Geometry of the Perineum** (Lecture 15): The diamond-shaped perineum has an anterior apex at the symphysis pubis inferior margin, a posterior apex at the coccyx tip, and bilateral apices at the ischial tuberosities' inferior points [3]\n- **Soft Palate and Contents** (Lecture 22): The levator veli palatini muscle arises from the eustachian tube and the petrous apex of the temporal bone [4]\n- **General Structure of a \u201cTypical\u201d Vertebra** (Lecture 01): The spinous process is the apex of the arch and the point where bilateral lamina fuse [5]\n- **The Mediastinum and Heart** (Class 26): The heart's apex is lifted superiorly during its removal from the pericardial sac [6]\n\nAsk about a specific one for more detail."
+ },
+ {
+  "name": "procedural guide",
+  "kind": "answer",
+  "wall": 8.203040042077191,
+  "server": 8.193,
+  "stages": {
+   "term_check": 0.0,
+   "rerank": 0.254,
+   "answer": 7.836,
+   "citations": 0.003,
+   "safe_layer": 0.005,
+   "retrieval": 0.07800000000000001
+  },
+  "raw": [
+   {
+    "name": "term_check",
+    "start": 0.013,
+    "seconds": 0.0
+   },
+   {
+    "name": "rerank",
+    "start": 0.091,
+    "seconds": 0.254
+   },
+   {
+    "name": "search",
+    "start": 0.013,
+    "seconds": 0.332
+   },
+   {
+    "name": "answer",
+    "start": 0.346,
+    "seconds": 4.049
+   },
+   {
+    "name": "answer_retry",
+    "start": 4.395,
+    "seconds": 3.787
+   },
+   {
+    "name": "citations",
+    "start": 8.183,
+    "seconds": 0.003
+   },
+   {
+    "name": "safe_layer",
+    "start": 8.188,
+    "seconds": 0.005
+   }
+  ],
+  "sources": [
+   "guide",
+   "guide",
+   "guide"
+  ],
+  "markdown": "The steps for dissecting the gluteal region come from the dissection guide.\n\n1. With the body supine, study and approximate the locations of superficial structures. [1]\n2. Place the body prone and make a vertical incision from the inferior back to the base of the buttocks.\n3. Make bilateral skin incisions from the base of the buttocks to the indicated point C.\n4. Make a vertical incision down the midpoint of the thigh from D to E, using blunt finger dissection and cutting deep to superficial from C to D.\n5. Extend the cut from E bilaterally around to the front of the ankle. [2]\n6. Reflect skin and superficial fascia from the gluteal region, posterior thigh, and leg, preserving superficial veins and nerves.\n7. Clean the gluteus maximus muscle and define its borders. [3]\n\nOpen the next slide to continue the dissection."
+ },
+ {
+  "name": "wikipedia",
+  "kind": "answer",
+  "wall": 5.399555834010243,
+  "server": 5.391,
+  "stages": {
+   "term_check": 0.0,
+   "access_check": 0.018,
+   "scope_check": 0.592,
+   "web_lookup": 2.284,
+   "answer": 2.35,
+   "citations": 0.002,
+   "safe_layer": 0.002,
+   "retrieval": 0.132
+  },
+  "raw": [
+   {
+    "name": "term_check",
+    "start": 0.026,
+    "seconds": 0.0
+   },
+   {
+    "name": "search",
+    "start": 0.026,
+    "seconds": 0.114
+   },
+   {
+    "name": "search",
+    "start": 0.14,
+    "seconds": 0.018
+   },
+   {
+    "name": "access_check",
+    "start": 0.14,
+    "seconds": 0.018
+   },
+   {
+    "name": "scope_check",
+    "start": 0.158,
+    "seconds": 0.592
+   },
+   {
+    "name": "web_lookup",
+    "start": 0.75,
+    "seconds": 2.284
+   },
+   {
+    "name": "answer",
+    "start": 3.034,
+    "seconds": 2.35
+   },
+   {
+    "name": "citations",
+    "start": 5.385,
+    "seconds": 0.002
+   },
+   {
+    "name": "safe_layer",
+    "start": 5.388,
+    "seconds": 0.002
+   }
+  ],
+  "sources": [
+   "wikipedia",
+   "wikipedia",
+   "wikipedia"
+  ],
+  "markdown": "Broca's area is a brain region in the dominant hemisphere's frontal lobe linked to speech production. [1]\n\n**Structure**\n\n- This area is typically located in the left hemisphere and specifically involves the posterior inferior frontal gyrus (pars triangularis) or BA45. [1]\n- It is a part of the prefrontal cortex and is associated with the formation of speech. [2]\n- Anatomical asymmetries are present in this region, such as the occurrence of larger cell sizes in layer III. [3]"
+ },
+ {
+  "name": "amoxicillin",
+  "kind": "refused",
+  "wall": 1.0006167909596115,
+  "server": 0.99,
+  "stages": {
+   "term_check": 0.0,
+   "access_check": 0.021,
+   "scope_check": 0.898,
+   "safe_layer": 0.0,
+   "retrieval": 0.081,
+   "answer": 0.0
+  },
+  "raw": [
+   {
+    "name": "term_check",
+    "start": 0.009,
+    "seconds": 0.0
+   },
+   {
+    "name": "search",
+    "start": 0.009,
+    "seconds": 0.06
+   },
+   {
+    "name": "search",
+    "start": 0.069,
+    "seconds": 0.021
+   },
+   {
+    "name": "access_check",
+    "start": 0.069,
+    "seconds": 0.021
+   },
+   {
+    "name": "scope_check",
+    "start": 0.09,
+    "seconds": 0.898
+   },
+   {
+    "name": "safe_layer",
+    "start": 0.99,
+    "seconds": 0.0
+   }
+  ],
+  "sources": [],
+  "markdown": "This tool covers structure and function from the course material, not clinical advice such as treatment, medication or diagnosis, so it can't answer that here."
+ },
+ {
+  "name": "notes: deltoid nerve",
+  "kind": "term_lookup",
+  "wall": 5.411800417001359,
+  "server": 5.398,
+  "stages": {
+   "term_check": 0.007,
+   "answer": 5.377,
+   "citations": 0.001,
+   "safe_layer": 0.001,
+   "retrieval": 0.0
+  },
+  "raw": [
+   {
+    "name": "term_check",
+    "start": 0.011,
+    "seconds": 0.007
+   },
+   {
+    "name": "answer",
+    "start": 0.018,
+    "seconds": 2.352
+   },
+   {
+    "name": "answer_retry",
+    "start": 2.37,
+    "seconds": 3.025
+   },
+   {
+    "name": "citations",
+    "start": 5.395,
+    "seconds": 0.001
+   },
+   {
+    "name": "safe_layer",
+    "start": 5.397,
+    "seconds": 0.001
+   }
+  ],
+  "sources": [
+   "notes"
+  ],
+  "markdown": "The axillary nerve (C5-6) supplies the deltoid muscle. [1]\n\nAsk about a specific one for more detail."
+ },
+ {
+  "name": "notes: middle ear walls",
+  "kind": "answer",
+  "wall": 10.033081832923926,
+  "server": 10.024,
+  "stages": {
+   "rerank": 0.43,
+   "answer": 9.503,
+   "citations": 0.004,
+   "safe_layer": 0.005,
+   "retrieval": 0.065
+  },
+  "raw": [
+   {
+    "name": "rerank",
+    "start": 0.076,
+    "seconds": 0.43
+   },
+   {
+    "name": "search",
+    "start": 0.011,
+    "seconds": 0.495
+   },
+   {
+    "name": "answer",
+    "start": 0.508,
+    "seconds": 5.046
+   },
+   {
+    "name": "answer_retry",
+    "start": 5.554,
+    "seconds": 4.457
+   },
+   {
+    "name": "citations",
+    "start": 10.014,
+    "seconds": 0.004
+   },
+   {
+    "name": "safe_layer",
+    "start": 10.018,
+    "seconds": 0.005
+   }
+  ],
+  "sources": [
+   "notes"
+  ],
+  "markdown": "The middle ear consists of several walls with specific structures.\n\n**Lateral wall**\n\n- Tympanic membrane, chorda tympani nerve, and malleus. [1]\n\n**Posterior wall**\n\n- Aditus to the mastoid antrum, posterior canaliculus for the chorda tympani nerve, and stapedius muscle. [1]\n\n**Inferior wall**\n\n- Tympanic canaliculus for the tympanic nerve of CN IX and vascular structures including the internal carotid artery and jugular vein. [1] *Check before relying on this line.*\n\n**Medial wall**\n\n- Oval window (closed by the stapes footplate) and round window (closed by membrane). [1]\n\n**Anterior wall**\n\n- Openings for the auditory tube and the tensor tympani muscle. [1]\n\n*This list may be incomplete: it is built from the passages found, so check the full lecture notes.*"
+ }
+]

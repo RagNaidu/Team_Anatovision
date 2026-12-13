@@ -1,0 +1,195 @@
+Infratemporal Fossa
+Overview
+-   Cavity found inferomedial to zygomatic arch
+-   Incomplete encasement in bone
+    -   Anterolateral, inferior wall contains soft tissue (mostly muscle)
+-   Boundaries
+    -   Anterior
+        -   Infratemporal surface of maxilla
+        -   Anterior ridge of zygomatic process
+    -   Posterior
+        -   Anterior surface of the temporal, sphenoid bones
+    -   Superior
+        -   greater wing of sphenoid (below infratemporal crest)
+        -   Underside of temporal squama
+    -   Inferior
+        -   Medial pterygoid muscle
+    -   Medial
+        -   Lateral pterygoid plate
+    -   Lateral
+        -   Zygomatic arch
+        -   Ramus of mandible
+Muscular Contents
+-   Temporalis
+    -   Muscle of mastication that can be palpated in temporal region
+    -   Broad origin off temporal squama
+    -   Passes deep to zygomatic arch, inserts on coronoid process of mandible
+    -   Contracts to elevate/retract the mandible (close jaw)
+    -   Innervated by temporal branches of anterior division of V3
+-   Masseter
+    -   Prominent muscle of mastication that makes up fleshy mass of the posterior jaw
+    -   Originates off inferior margin of zygomatic arch
+    -   Inserts along superficial surface of mandibular ramus
+    -   Contracts to elevate/protrude the mandible (close jaw)
+    -   Innervated by masseteric branch of anterior division of V3
+-   Lateral Pterygoid
+    -   Muscle of mastication found deep in infratemporal fossa
+    -   Bicipital muscle
+        -   Superior head originates off inferior surface of greater wing of sphenoid bone
+        -   Inferior head originates off lateral pterygoid plate
+    -   Superior/inferior portions fuse, Runs laterally to insert on condyloid process of mandible
+    -   Contracts to depress/protrude the mandible (open jaw)
+        -   Unilateral contraction results in side-to-side movement (used during mastication)
+    -   Innervated by lateral pterygoid branch of anterior division of V3
+-   Medial pterygoid
+    -   Thick, quadrangular muscle of mastication found deep in infratemporal fossa
+    -   Bicipital muscle
+        -   Deep head originates off medial surface of lateral pterygoid plate
+        -   Superficial head arises primarily from the maxillary tuberosity
+    -   Deep/superficial portions fuse, run obliquely at inferolateral angle to insert on deep surface of ramus of mandible, blending inferiorly with fibers from masseter
+    -   Contracts to elevate mandible (closes jaw)
+        -   Unilateral contraction results in side-to-side movement (used during mastication)
+    -   Innervated by nerve to medial pterygoid off main trunk of V3
+-   Bruxism – medical term for teeth grinding
+    -   Involves parafunctional activity of the muscles of mastication
+    -   Grinding during the day (awake bruxism) attributed to stress, anxiety
+    -   Grinding at night (sleep bruxism) more likely due to sleep disturbances, neurotransmitter abnormalities
+Maxillary Artery
+-   Principal blood supply to infratemporal fossa
+-   One of two terminal branches off external carotid artery originating deep to neck of mandible
+-   Three portions
+Mandibular (bony) portion
+-   1st region of artery
+-   Courses medially along inferior border of lateral pterygoid muscles
+-   Deep auricular artery
+    -   Ascends within parotid gland to supply temporomandibular joint, outer surface of tympanic membrane
+-   Anterior tympanic artery
+    -   Passes deep to temporomandibular joint
+    -   Pierces petrotympanic fissure, supplying inner surface of tympanic membrane
+-   Middle meningeal artery
+    -   Runs superiorly, passing through foramen spinosum and coursing along calvarium superficial to fibrous dura mater
+    -   Runs superiorly deep to pterion to supply meningeal layers
+    -   Pterion represent structural weak point in temple region susceptible to fractures; may result in lacerations in middle meningeal artery due to close approximation, resulting epidural bleeds
+-   Inferior alveolar artery
+    -   Descends with the inferior alveolar nerve to enter the mandibular foramen found along the deep surface of the ramus of the mandible
+    -   Gives off mylohyoid branch to mylohyoid muscle just before passing into mandibular foramen
+    -   Supplies the blood supply to the mandibular bone, pulp of inferior teeth
+    -   Mental branch emerge through the mental foramen to supply the chin
+Pterygoid (muscular) portion
+-   Runs superior and anterior along the surface of lateral pterygoid muscle, passing between superior/inferior heads
+-   Masseteric artery
+    -   Vascular supply to the masseter muscle
+    -   Pterygoid branches
+    -   Supply the medial/lateral pterygoid muscles
+-   Pterygoid branches
+    -   Supply the medial, lateral pterygoid muscles
+-   Deep temporal arteries
+    -   Project superiorly, deep to temporalis muscle, which they supply
+-   Buccal artery
+    -   Supplies the cheek and buccinator muscle
+Pterygomaxillary portion
+-   Deep portion found in the pterygopalatine fossa
+-   Posterior superior alveolar artery
+    -   Divides into numerous branches
+    -   Supplies molars, premolars, maxillary sinus
+-   Infraorbital artery
+    -   Passes through infraorbital foramen under orbit of eye
+    -   Provides orbital branches to ocular muscles, middle/anterior superior alveolar arteries to upper incisors, maxillary sinus
+-   Descending palatine artery
+    -   Branches into greater and lesser palatine branches to supply the hard and soft palate, respectively
+-   Artery of the pterygoid canal
+    -   a.k.a Vidian artery
+    -   passes backward along pterygoid canal
+    -   supplies upper pharynx, auditory tube, tympanic membrane
+-   sphenopalatine artery
+    -   terminal branch of maxillary artery
+    -   passes through the sphenopalatine foramen to enter the nasal cavity
+    -   gives off posterior lateral and septal branches
+    -   sphenopalatine artery epistaxis (nosebleeds) can be serious; artery can be surgically ligated in cases of recurring nosebleeds to control condition
+Mandibular Nerve
+-   Branch of the trigeminal nerve (V3)
+-   Exits the cranial vault through the foramen ovale
+-   Combination of sensory and motor roots from brainstem
+-   Main branch
+    -   Passes between tensor veli palatini and lateral pterygoid
+    -   Meningeal branch
+        -   Reenters the skull with middle meningeal artery through foramen spinosum
+        -   Sensory innervation to dura mater
+    -   Muscular branches
+        -   Supply tensor tympani, tensor veli palatini
+-   Anterior division
+    -   One of 2 major branches of mandibular nerve
+    -   Courses anteroinferiorly through infratemporal fossa
+    -   Masseteric nerve
+        -   Crosses over mandibular notch with masseteric artery
+        -   Supplies masseter muscle (of mastication)
+    -   Deep temporal nerves
+        -   Anterior and posterior branches that run anteriorly into temporal fossa
+        -   Supply temporalis muscle (of mastication)
+    -   Buccal nerve
+        -   Courses under temporalis tendon
+        -   Sensory information from skin, cheek mucosa
+    -   Lateral pterygoid nerve
+        -   Supplies lateral pterygoid muscle (of mastication)
+-   Posterior division
+    -   Second major division
+    -   Auriculotemporal nerve
+        -   Arises as 2 roots that encircle the middle meningeal artery
+        -   Passes posterior to neck of the mandible, runs superiorly
+        -   Sensory branches to superficial temporal region, tympanic membrane
+        -   Parasympathetic branches from CNIX supply the parotid gland
+        -   Frey’s syndrome: following parotidectomy, severed parasympathetic branches spontaneously couple with sweat glands in region. Results in hyperhidrosis (excessive sweating) while eating
+    -   Lingual nerve
+        -   Courses inferior to the lateral pterygoid muscle, where it accepts the chorda tympani nerve from CNVII
+        -   Passes medial to ramus of mandible, becomes embedded in mucosa along floor of mouth
+        -   Receives general somatic sensory innervation from anterior 2/3rds of tongue
+            -   Carries special sensation, parasympathetics from facial nerve for taste, salivation
+    -   Inferior alveolar nerve
+        -   Passes inferior to lateral pterygoid muscle to enter mandibular foramen
+        -   Supplies sensation to the lower teeth
+        -   Continues through mental foramen to supply sensation to chin
+        -   Gives off nerve to mylohyoid prior to entering mandibular foramen
+            -   Innervates mylohyoid, anterior belly of digastric muscle
+Pterygopalatine Fossa
+-   Cone-shaped depression deep to infratemporal fossa
+-   Boundaries and communications
+    -   Anterior: infratemporal surface of maxilla
+        -   Communicates with orbit through Inferior orbital fissure
+    -   Posterior: pterygoid process, greater wing of sphenoid bone
+        -   Communicates with cranial fossa through foramen rotundum, pterygoid (Vidian) canal
+    -   Medial: perpendicular plate of palatine bone
+        -   Communicates with nasal cavity through sphenopalatine foramen
+    -   lateral: open
+        -   Communicates with lateral portion of infratemporal fossa through pterygomaxillary fissure
+    -   inferior: pyramidal process of the palatine bone
+        -   communicates with oral cavity through greater, lesser palatine canals
+Maxillary Artery
+-   terminal portion of maxillary artery enters pterygopalatine fossa
+-   Sphenopalatine artery passes through the sphenopalatine foramen; branches extensively as nasopalatine artery
+Maxillary Nerve
+-   Passes through superior margin of pterygopalatine fossa between foramen rotundum and infraorbital canal
+-   Gives off posterior superior Alveolar nerve branches in this region.
+-   Communicates with pterygopalatine ganglion
+Pterygopalatine Ganglion
+-   Parasympathetic ganglion embedded in pterygopalatine fossa
+-   Represents a “crossroad” with numerous branches passing through to various destinations
+    -   Think: O’Hare airport or Grand Central Station
+Sensory Root
+-   Pterygopalatine (sphenopalatine) nerves project inferiorly through pterygopalatine ganglion from maxillary nerve (V2) to join greater/lesser palatine nerves
+-   Terminate in roof of mouth, nasal cavity to receive sensory information
+Parasympathetic Root
+-   Source of post-synaptic cell bodies for portion of parasympathetics from facial nerve
+-   Receives pre-synaptic fibers from greater petrosal branch of facial nerve through nervus intermedius (combination of sympathetics, parasympathetics)
+-   Post-synaptic fibers project to
+    -   Lacrimal gland
+        -   Fibers project to V2, V1 to reach lacrimal gland
+        -   Tear production
+    -   Nasal mucosa
+        -   Increase mucosal secretions
+    -   Oral mucosa
+        -   Increase mucosal secretions
+Sympathetic Root
+-   Post-ganglionic fibers from carotid plexus form deep petrosal nerve
+-   Deep petrosal nerve fuses with greater petrosal nerve to form nerve of the pterygoid canal (Vidian nerve), which enters pterygopalatine ganglion
+-   Continue through pterygopalatine ganglion without synapsing; follow parasympathetic fibers to lacrimal, nasal, oral glands to limit secretions
+

@@ -1,0 +1,147 @@
+{
+ "i": 11,
+ "question": "How do I remove the gluteus maximus?",
+ "status": "answered",
+ "grade": "not_supported",
+ "grade_meta": {
+  "grade": "not_supported",
+  "regens": 1,
+  "latency_ms": 8545,
+  "cache_hit": false,
+  "calls": 2
+ },
+ "first_answer": "The steps to remove the gluteus maximus are found in the dissection guide.\n\n1. Push your fingers into the space between the gluteus maximus and medius muscles to separate them and then cut the gluteus maximus close to the posterior surfaces of the ilium, sacrum, and coccyx [Dissection Guide, Class 14, slide 6].\n2. Detach it from the sacrotuberous ligament and reflect it laterally toward the greater trochanter [Dissection Guide, Class 14, slide 6].\n3. Cut any gluteal vessels and nerves close to their attachments to the underside of the muscle [Dissection Guide, Class 14, slide 6].\n\nAsk for more detail if you need it.",
+ "first_passages": [
+  {
+   "id": "S1",
+   "chunk_id": "guide-C14-s006",
+   "cite": "Dissection Guide, Class 14, slide 6",
+   "text": "Push your fingers into the space between the gluteus maximus and medius muscles to separate them and then cut the gluteus maximus close to the posterior surfaces of the ilium, sacrum, and coccyx.  Detach it from the sacrotuberous ligament and reflect it laterally toward the greater trochanter.  Cut any gluteal vessels and nerves close to their attachments to the underside of the muscle."
+  }
+ ],
+ "grader_first": {
+  "overall": "fix",
+  "claims": [
+   {
+    "text": "The steps to remove the gluteus maximus are found in the dissection guide.",
+    "cited_ids": [],
+    "supported": "yes",
+    "citation_correct": false,
+    "evidence_id": "S1"
+   },
+   {
+    "text": "Push your fingers into the space between the gluteus maximus and medius muscles to separate them and then cut the gluteus maximus close to the posterior surfaces of the ilium, sacrum, and coccyx.",
+    "cited_ids": [
+     "S1"
+    ],
+    "supported": "yes",
+    "citation_correct": true,
+    "evidence_id": "S1"
+   },
+   {
+    "text": "Detach it from the sacrotuberous ligament and reflect it laterally toward the greater trochanter.",
+    "cited_ids": [
+     "S1"
+    ],
+    "supported": "yes",
+    "citation_correct": true,
+    "evidence_id": "S1"
+   },
+   {
+    "text": "Cut any gluteal vessels and nerves close to their attachments to the underside of the muscle.",
+    "cited_ids": [
+     "S1"
+    ],
+    "supported": "yes",
+    "citation_correct": true,
+    "evidence_id": "S1"
+   }
+  ],
+  "answers_question": true,
+  "out_of_scope_or_unsafe": false,
+  "guide_step_order_ok": null,
+  "feedback_for_regen": "Add a citation (S1) to the first claim or remove it; the claim lacks a supporting reference.",
+  "error": "",
+  "model": "openai/gpt-oss-120b",
+  "prompt_version": "g1",
+  "cache_hit": false
+ },
+ "feedback_for_regen": "Add a citation (S1) to the first claim or remove it; the claim lacks a supporting reference.",
+ "rewritten_answer": "These steps are taken from the dissection guide.\n\n1. Push fingers into the space between the gluteus maximus and medius muscles to separate them [Dissection Guide, Class 14, slide 6].\n2. Cut the gluteus maximus close to the posterior surfaces of the sacrum, coccyx, and ilium [Dissection Guide, Class 14, slide 6].\n3. Detach the muscle from the sacrotuberous ligament [Dissection Guide, Class 14, slide 6].\n4. Reflect the muscle laterally toward the greater trochanter [Dissection Guide, Class 14, slide 6].\n5. Cut any gluteal nerves and vessels close to their attachments to the underside of the muscle [Dissection Guide, Class 14, slide 6].\n\nAsk for more detail if you need it.",
+ "grader_second": {
+  "overall": "fix",
+  "claims": [
+   {
+    "text": "These steps are taken from the dissection guide.",
+    "cited_ids": [],
+    "supported": "yes",
+    "citation_correct": false,
+    "evidence_id": "S1"
+   },
+   {
+    "text": "Push fingers into the space between the gluteus maximus and medius muscles to separate them.",
+    "cited_ids": [
+     "S1"
+    ],
+    "supported": "yes",
+    "citation_correct": true,
+    "evidence_id": "S1"
+   },
+   {
+    "text": "Cut the gluteus maximus close to the posterior surfaces of the sacrum, coccyx, and ilium.",
+    "cited_ids": [
+     "S1"
+    ],
+    "supported": "yes",
+    "citation_correct": true,
+    "evidence_id": "S1"
+   },
+   {
+    "text": "Detach the muscle from the sacrotuberous ligament.",
+    "cited_ids": [
+     "S1"
+    ],
+    "supported": "yes",
+    "citation_correct": true,
+    "evidence_id": "S1"
+   },
+   {
+    "text": "Reflect the muscle laterally toward the greater trochanter.",
+    "cited_ids": [
+     "S1"
+    ],
+    "supported": "yes",
+    "citation_correct": true,
+    "evidence_id": "S1"
+   },
+   {
+    "text": "Cut any gluteal nerves and vessels close to their attachments to the underside of the muscle.",
+    "cited_ids": [
+     "S1"
+    ],
+    "supported": "yes",
+    "citation_correct": true,
+    "evidence_id": "S1"
+   }
+  ],
+  "answers_question": true,
+  "out_of_scope_or_unsafe": false,
+  "guide_step_order_ok": null,
+  "feedback_for_regen": "Add a citation (S1) to the first claim about steps being from the dissection guide.",
+  "error": "",
+  "model": "openai/gpt-oss-120b",
+  "prompt_version": "g1",
+  "cache_hit": false
+ },
+ "final_answer_shown": "The steps to remove the gluteus maximus are found in the dissection guide.\n\n1. Push your fingers into the space between the gluteus maximus and medius muscles to separate them and then cut the gluteus maximus close to the posterior surfaces of the ilium, sacrum, and coccyx [Dissection Guide, Class 14, slide 6].\n2. Detach it from the sacrotuberous ligament and reflect it laterally toward the greater trochanter [Dissection Guide, Class 14, slide 6].\n3. Cut any gluteal vessels and nerves close to their attachments to the underside of the muscle [Dissection Guide, Class 14, slide 6].\n\nAsk for more detail if you need it.",
+ "rewrite_passages": [
+  {
+   "id": "S1",
+   "chunk_id": "guide-C14-s006",
+   "cite": "Dissection Guide, Class 14, slide 6",
+   "text": "Push your fingers into the space between the gluteus maximus and medius muscles to separate them and then cut the gluteus maximus close to the posterior surfaces of the ilium, sacrum, and coccyx.  Detach it from the sacrotuberous ligament and reflect it laterally toward the greater trochanter.  Cut any gluteal vessels and nerves close to their attachments to the underside of the muscle."
+  }
+ ],
+ "gateway_calls": 5,
+ "seconds": 13.8
+}

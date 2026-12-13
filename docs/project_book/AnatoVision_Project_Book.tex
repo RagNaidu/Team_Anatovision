@@ -1,0 +1,548 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in,headheight=14pt]{geometry}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlist{itemsep=2pt,topsep=2pt}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.08}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small AnatoVision Project Book, CDA 650}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.6pt}
+
+\lstset{basicstyle=\ttfamily\small,breaklines=true,columns=fullflexible,
+  postbreak=\mbox{$\hookrightarrow$\space},frame=none,xleftmargin=0pt,aboveskip=4pt,belowskip=4pt}
+
+\hypersetup{pdftitle={AnatoVision Project Book},pdfauthor={Team AnatoVision}}
+
+\sloppy\setlength{\emergencystretch}{2em}
+\begin{document}
+
+% ---------------- title page ----------------
+\thispagestyle{empty}
+\begin{center}
+\vspace*{1.2in}
+{\LARGE AnatoVision}\\[10pt]
+{\Large Project Book}\\[8pt]
+{\large Anatomy Evidence Lab}
+\end{center}
+\vspace{1.0in}
+
+CDA 650, University at Buffalo
+
+Prepared by Team AnatoVision
+
+Rangisetti Sai Raghavendra\\
+Anirudh Ramesh\\
+Saandeepa Gopal Koppula Yeddula
+
+Client: Stuart D. Inglis, PhD\\
+Department of Pathology and Anatomical Sciences\\
+Jacobs School of Medicine and Biomedical Sciences
+
+Faculty adviser: Adithya Narayanan\\
+Deployment support: Professor Sam (Saverio Marrazzo)
+
+Final submission, Fall 2026\\
+December 13, 2026
+
+\subsection*{About this project book}
+This book records our work on AnatoVision, from the first review of Dr.\ Inglis's lecture notes to the prototype that is now deployed. It covers the decisions we made, the problems we ran into and what our tests showed. It also gives setup instructions and lists the work still needed for university hosting and a classroom trial.
+
+The code, course data, evaluation records and this book are all in the project repository (Section 11). Course materials and question-bank content remain subject to their owners' permissions. The report and the repository contain no API credentials, student records or examination-bank questions.
+
+\newpage
+% ---------------- contents ----------------
+\renewcommand{\contentsname}{Contents}
+\tableofcontents
+
+\subsection*{How to use this book}
+Sections 1 to 6 describe the problem, the data and the implementation. Sections 7 to 9 cover our experiments and the evaluation. Sections 10 to 14 deal with deployment, replication and remaining work, and Section 15 concludes. The source collection changed several times during the project, so data counts are tied to the stage they come from. Section 3 shows how each stage's counts relate to the final build.
+
+The \texttt{deploy-hardening} branch of the repository holds everything needed to reproduce the final system: source code, Docker files, the course data and search index under \path{data/}, and the benchmark and load-test records. Only the BullsAI key has to be obtained separately.
+
+\newpage
+% ---------------- executive summary ----------------
+\section*{Executive summary}
+\addcontentsline{toc}{section}{Executive summary}
+AnatoVision is an anatomy learning assistant built with Dr.\ Stuart Inglis for students who study his lecture material and work through his dissection guides. We wanted course explanations, references and practice questions in one website, with faculty keeping control of the teaching material.
+
+The project started as a review of the lecture notes. We returned comments on possible factual and terminology errors, and our discussions with Dr.\ Inglis made clear that this review was the groundwork for a student assistant. He revised the materials himself. We then combined his revised notes and guides with OpenStax \emph{Anatomy and Physiology 2e} to build the knowledge base.
+
+The prototype has a React interface, a Python FastAPI backend, local document retrieval and model access through BullsAI. Phase 1 answers anatomy questions, and guide-based learning was added as a second workflow. Phase 2 produces practice questions from course evidence, follows the NBME writing guidance, and is meant to draw on the client's question bank, which we received for integration. Phase 3, anatomy visualization, is still exploratory.
+
+The final search index has 4,671 passages. Of these, 654 come from the revised lecture notes (618 sections from 29 lecture documents), 338 from the dissection-guide slides (26 guides) and 3,679 from OpenStax. An earlier development build had 5,331 chunks, and Section 3 explains the difference. Setup and testing turned up several practical problems, among them missing data, incomplete extraction and empty model responses. Later API and quiz tests succeeded. In the final backend run, all 1,741 tests passed (9 are skipped by design). Image handling still needs work.
+
+Anirudh deployed the prototype with Professor Sam's support. Students open it at a public address hosted on DigitalOcean. The BullsAI gateway refuses requests from that server, so for now the application runs in Docker on a laptop connected to UB's network, and the server forwards traffic to it through an SSH tunnel. Permanent UB hosting depends on software approval and a university server; UBIT/OMC expects that to happen in the Spring semester.
+
+In the final evaluation, the complete system agreed with the course notes on 87.9\% of 58 questions. Gemma on its own reached 37.9\%. A model wrote these questions from the notes and another model judged the answers, so the figures measure agreement with the notes and have not been validated by faculty. Section 9 reports the live service tests and simulated load tests separately. We have not yet measured any effect on student learning. [2]
+
+\subsection*{Project outcomes}
+\begin{itemize}
+\item Prepared Dr.\ Inglis's revised teaching materials for structured retrieval, so that every answer can point back to its source.
+\item Built and deployed a course-specific learning prototype that answers in several checked stages.
+\item Tested quiz generation using course evidence and NBME guidance.
+\item Documented setup failures, model failures, retrieval improvements and the limits of our evaluation.
+\item Put the code, data, evaluation records and setup guides into one repository for handover.
+\item Started the process for university hosting and a future student pilot.
+\end{itemize}
+
+\newpage
+% ---------------- 1 ----------------
+\section{Problem, stakeholders, and scope}
+\subsection*{The student problem}
+A student can follow a lecture and still have trouble matching a written description to what is in front of them during a dissection. The relevant explanations are spread across lecture notes, lab guides and a textbook. Faculty cannot answer every question the moment it comes up, and a general chatbot may answer in terms that do not match the course's vocabulary or teaching order.
+
+Students need to find a resource, ask a question, check the explanation against its source and then practice. We designed the assistant to support the instructor's teaching rather than replace it. Even an approved source can be misread by a model, which is why every answer carries citations and students can report a problem.
+
+\subsection*{Stakeholders}
+\begin{tabularx}{\linewidth}{@{}P{1.75in}L@{}}
+\toprule
+\textbf{Stakeholder} & \textbf{Need or responsibility}\\
+\midrule
+Students & Understand course anatomy, follow dissection instructions, and practice recall and application.\\
+Dr.\ Inglis and course faculty & Approve source material, decide who can see which resources, and review educational content.\\
+AnatoVision team & Prepare the data, build and test the prototype, document it, and hand over artifacts that others can maintain.\\
+Course advisers and Professor Sam & Review progress and help with the demonstration and temporary hosting.\\
+UBIT/OMC and the BullsAI team & Handle institutional approval, infrastructure, API access and service limits.\\
+\bottomrule
+\end{tabularx}
+
+\subsection*{Scope boundaries}
+Phase 1 is a learning assistant grounded in the course, with a resource library and dissection support. Phase 2 adds practice quizzes, and Phase 3 is future visualization work. The application is for anatomy education only. Clinical decisions, patient-specific advice and formal assessment of students are out of scope.
+
+The intended users are enrolled students and authorized faculty. Students currently reach the prototype through an external host. UB single sign-on is planned, and live classroom capacity has yet to be tested. Informal conversations with anatomy students shaped our understanding of the problem. We used them as design input only, since we did not record a sampling method or analyze the responses as a survey.
+
+\newpage
+% ---------------- 2 ----------------
+\section{Requirements and development history}
+\subsection*{Functional requirements}
+\begin{itemize}
+\item Separate student and professor views, with access to protected resources checked on the server.
+\item Faculty can manage course materials and decide which resources each student sees. Upload and re-indexing are part of release checks.
+\item Student questions are answered from the relevant course evidence, with references the student can open.
+\item Questions about dissection steps are supported, and the assistant says so when a figure in the source cannot be read.
+\item Practice quizzes come with explanations. The NBME guidance is a writing rule for these items; following it does not guarantee exam quality.
+\item Review and content-preparation statuses stay out of the student view.
+\end{itemize}
+
+\subsection*{Development milestones}
+\begin{tabularx}{\linewidth}{@{}P{1.35in}L@{}}
+\toprule
+\textbf{Stage} & \textbf{What changed and what it meant}\\
+\midrule
+Initial review demo & Ten lectures and 53 proposed findings went to faculty review. The suggestions did not show that the rest of the content was correct.\\
+Scope clarification & The review became a preparation step, and the main product became a learning assistant for students and faculty.\\
+Revised materials & Dr.\ Inglis revised the lectures and dissection guides. The team set up local ingestion and indexes for them.\\
+Agentic prototype & A teammate's pipeline combined retrieval with model calls. Retrieval stayed in place; ``agentic'' refers to how the calls are coordinated.\\
+Interface and deployment & A React and FastAPI version replaced the earlier local Streamlit app.\\
+Hardening and testing & Docker packaging, student accounts, rate limits, load tests, and accuracy benchmarks against baselines (branch \texttt{deploy-hardening}).\\
+Hosting transition & Anirudh deployed the system with Sam's help, with the public address on DigitalOcean. UB software approval and a university server are still pending.\\
+\bottomrule
+\end{tabularx}
+
+\subsection*{Nonfunctional goals}
+The system should keep course content private, show where each answer comes from, recover cleanly when a model fails, and run without anyone's personal laptop. Speed, accessibility, concurrent use and maintainability all need evidence before they can be claimed. Early discussions mentioned about 30 students at once as a target. Our simulated tests later reached 100 students (Section 9), although that has not been shown in a real class.
+
+\newpage
+% ---------------- 3 ----------------
+\section{Data inventory and provenance}
+We worked with several versions of the teaching materials. The table lists the source documents, the records derived from them, and where each one is stored in the repository. The lecture counts differ because they come from different stages. The fact-check ran on the original notes for review (26 files, 562 sections). A teammate's local build parsed 28 revised files into 605 sections. The final build parsed 29 lecture documents into 618 sections: the 28 revised files plus one original lecture that has no revised version. [2, 1]
+
+\begin{tabularx}{\linewidth}{@{}P{1.3in}P{2.05in}L@{}}
+\toprule
+\textbf{Source} & \textbf{Final build} & \textbf{Notes and location}\\
+\midrule
+Revised lecture notes & 29 lecture documents, 618 sections, 654 index passages. & Earlier stages: 26 files and 562 sections (fact-check), 28 files and 605 sections (local build). Stored in \path{data/raw/notes_revised/}; originals in \path{data/raw/notes/}.\\
+Revised dissection guides & 26 PPTX files, 485 slides, 338 chunks. & Earlier planning counted 27 guides because Class 33 has two. Stored in \path{data/raw/dissection_guides_revised/}.\\
+OpenStax A\&P 2e & 1,579 sections, 3,679 index passages. & Parsed from the CNXML source under CC BY-NC-SA 4.0, with an attribution file. The earlier build split it into 4,352 chunks. Stored in \path{data/raw/open_text/}.\\
+NBME Test Writing Guide & PDF kept with the raw data. & We still need to confirm which quiz code applies it and which edition was used. Stored in \path{data/raw/assessment_guidelines/}.\\
+Dr.\ Inglis's question bank & Received by Anirudh; integration work began. & The received count, the imported count and its use in the release were not verified.\\
+Anatomy image sources & Anatomy Atlases and the University of Toronto collections were explored. & No captioned training set or validated image-generation model came out of this work.\\
+\bottomrule
+\end{tabularx}
+
+\subsection*{Source handling}
+Originals are kept apart from extracted text. For each file, the record should hold its name, source, edition or revision date, approval status and date, checksum, extraction method, and the version of anything derived from it. Faculty approval applies to one exact document version. Approving a passage in an older demo does not approve a later revised file. The file \path{data/README.md} lists what the repository includes and what was left out.
+
+Course notes and the question bank should only be shared through the route agreed with Dr.\ Inglis. Open and publicly viewable resources also need their license and attribution recorded. Faculty have supported the use of atlas images, but a reproducible dataset needs a permission and attribution record for each image. Student accounts, chats, quiz attempts and question logs are never part of the shared data.
+
+\subsection*{Data limitation}
+Text extraction misses visual teaching information. When an anatomical feature appears only in an image, a text index cannot explain it reliably. The guide build found 28 slides that contain only an image. These need either a separate representation or a clear pointer back to the original guide.
+
+\newpage
+% ---------------- 4 ----------------
+\section{Knowledge-base preparation}
+\subsection*{Faculty review workflow}
+The original lecture notes were placed in the client's review folder. AI-assisted analysis proposed comments, each with a reason and a reference, and the commented copies went back to Dr.\ Inglis. He accepted, rejected or revised the material outside the application. The revised notes and guides that came back are the approved versions the assistant uses. [4, 1]
+
+The earlier dashboard could assemble a demonstration from original paragraphs and accepted suggestions. Importing the professor's own revised files is a different process. The final ingestion therefore reads the revised copies, imported with \path{scripts/revision_import.py} and built with \path{scripts/revision_build.py}, and keeps a version manifest. Review states in the dashboard are not treated as a substitute for the revised files.
+
+\subsection*{Lecture ingestion}
+The parser reads text copies and, where available, DOCX heading styles. Each section gets a lecture identifier, section path, breadcrumb, original text, cleaned text, source filename and position. Long sections are split where possible, and child sections keep their parent headings in the path. A teammate's local run produced 605 sections from 28 files, 529 of them with nested heading paths. The final build produced 618 sections from 29 lecture documents.
+
+Two parser warnings still need attention. Lecture 22 (Anterior Triangle of the Neck) had 78\% source-character coverage, and Lecture 24 (Cranial Nerves) kept one 2,946-character section that could not be split. Coverage tells us how much text the parser captured. It says nothing about factual accuracy, and any missing content must be checked against the original document before release.
+
+\subsection*{Dissection-guide ingestion}
+The guide builder extracts slide text, classifies each slide, and matches every guide to a lecture by content. Embedding similarity picks candidate lectures and a language model judges the match. The run reported 22 high-confidence and four medium-confidence matches. These are automated judgments that the instructor has not yet checked.
+
+The filename parser originally expected ``Class N Dissection Guide - Title.pptx''. The revised files were named ``Class N - Title.pptx'' and mixed hyphens with en dashes, so the parser could not read the class numbers and later crashed while formatting them. Once the filename handling was updated, all 26 files were recognized and the guide build completed.
+
+\subsection*{Index construction}
+Passages are embedded with BAAI/bge-small-en-v1.5 and stored in a local Chroma collection. A BM25 keyword index is built from the same passages, and the BullsAI reranker (BAAI/bge-reranker-v2-m3) reorders the top candidates. The final index has 4,671 passages and is stored in \path{data/index_versions/v1/}. A teammate's earlier build had 5,331 vectors. On his laptop, embedding took about 523 seconds and the whole run 534 seconds. These timings come from a single run and say nothing about chatbot latency or multi-user performance.
+
+\newpage
+% ---------------- 5 ----------------
+\section{Application architecture}
+The interface is kept separate from the backend that handles AI and data processing. The browser presents the learning activities, while the backend controls access, retrieves sources and makes all model requests. The table describes the final implementation. [1, 2]
+
+\begin{tabularx}{\linewidth}{@{}P{1.3in}L@{}}
+\toprule
+\textbf{Layer} & \textbf{Role}\\
+\midrule
+React frontend & Login, student and faculty views, resources, chat and quizzes. Vite runs it during development; in production nginx serves a static build.\\
+FastAPI backend & Receives requests, checks access, runs the learning workflows and returns responses.\\
+Agentic workflows & Coordinate retrieval with model calls for generation and checking. One question can take several calls; live tests averaged about four per answered question.\\
+Retrieval layer & Extracted sections, embeddings and Chroma, with BM25 keyword search and reranking alongside semantic search.\\
+BullsAI gateway & Remote model inference with a project key held on the server. Gemma 4 31B writes answers and gpt-oss-120b grades them.\\
+Persistent data & Approved sources, processed records, the vector index, and runtime state for accounts, chats and quizzes (SQLite). Each has different backup and access needs.\\
+Hosting & A DigitalOcean server provides the public address with nginx and HTTPS. It forwards requests through an SSH tunnel to the Docker containers on a laptop on UB's network, which can reach BullsAI. University hosting is future work.\\
+\bottomrule
+\end{tabularx}
+
+\subsection*{Request sequence}
+A student types a question in the browser, and the backend checks the session and the student's resource permissions. A follow-up is first rewritten as a complete question, so that ``What is inside it?'' keeps its anatomical subject. Semantic search, keyword matching and reranking then choose the candidate evidence.
+
+Dr.\ Inglis's corrections come first in the source order, followed by his lecture notes and dissection guides, then OpenStax. Wikipedia is used, with a label, only when none of these has relevant information. Gemma writes an answer from the selected passages, and gpt-oss-120b checks each claim against the passage it cites. The student sees the answer with its citations and, where needed, a warning. When no evidence is found, the assistant says so instead of answering. [2, 3]
+
+A two-pass fact-checker reviewed the 562 sections of the original notes. It produced 733 candidate items and confirmed 90 likely factual issues, which went to Dr.\ Inglis for review. The checker never edits the teaching material; the instructor decides. In the meantime, students see a warning next to a line that is under review. Expert review and access-control testing are still part of release validation.
+
+\subsection*{Why the project remains retrieval-based}
+The basic retrieval prototype grew into a workflow that interprets the question, searches, writes an answer and checks it. Retrieval is at the center of it: the model answers from course passages supplied with each question. We did not fine-tune any model on the course documents.
+
+\newpage
+% ---------------- 6 ----------------
+\section{Learning and quiz workflows}
+\subsection*{Phase 1: questions and guide support}
+The learning workflow answers course anatomy questions from the relevant lecture, dissection guide or textbook passage. Dissection support keeps the slide and step identifiers so that students can open the original guide. If a figure has no extracted text, the assistant must not suggest that it has looked at the figure.
+
+Following Dr.\ Inglis's approval, Wikipedia is the labelled fallback after the course notes and OpenStax. Answers drawn from outside sources are marked so that students can tell them apart from faculty-reviewed material. The guides were preprocessed successfully. The step-by-step Guide experience was still unfinished at the final presentation. [2]
+
+\subsection*{Phase 2: practice quizzes}
+The quiz workflow takes a topic and a number of questions, retrieves the relevant evidence and drafts candidate items. Several model calls are used to write and then verify each item. Failed quiz runs in our logs involved both zai-org/GLM-5.3-Flash and openai/gpt-oss-120b. Gemma passed the structured JSON test, so we switched generation to Gemma, and quizzes were then produced successfully.
+
+Dr.\ Inglis's question bank is meant to guide style and course relevance, and the NBME guidance governs how items are written. Our evaluation materials do not record how many bank questions were imported, and no faculty member has yet scored the generated items. Their style, originality and adherence to the guidance still have to be assessed.
+
+\subsection*{Recommended item-review criteria}
+\begin{itemize}
+\item The question is supported by permitted course sources and has a single defensible best answer.
+\item The lead-in is clear, the options are plausible, and the wording gives no accidental clues.
+\item The explanation justifies the correct answer and deals with the main distractors.
+\item No restricted question from the source bank is revealed or copied without authorization.
+\item Reviewers can flag a wrong answer, ambiguous wording, or a difficulty level that does not fit.
+\end{itemize}
+
+\subsection*{Quiz evaluation status}
+Quiz generation worked in local testing. The next step is a faculty review of the items for correctness, wording, difficulty and relevance. We have no item-quality scores yet, and no evidence about effects on student performance.
+
+\newpage
+% ---------------- 7 ----------------
+\section{Experiments and procedures: data and setup}
+Running the application on a second team member's laptop exposed several setup problems. We recorded each failure and what let us move on. The table summarizes these trials. [1]
+
+\begin{tabularx}{\linewidth}{@{}P{1.45in}P{1.75in}L@{}}
+\toprule
+\textbf{Procedure} & \textbf{Observed result} & \textbf{Resolution or remaining action}\\
+\midrule
+Load the teammate's repository without local data & The application opened, but course content was missing or incomplete. & Code alone could not rebuild the knowledge base. The processed data and a compatible index were needed, and both are now in the repository.\\
+Create a Windows Python environment & The \texttt{py} command was not recognized. & Python was installed and a working interpreter set up. Supported version: Python 3.11 or newer (built with 3.12).\\
+Install dependencies from a downloaded ZIP & \texttt{requirements.txt} was not in the outer folder. & The project root was one folder down. Requirements were installed there, keeping the outer and inner data folders apart.\\
+Load the BullsAI configuration & Checks for the key and base URL failed at first. & A real \texttt{.env} file was created in the project root with server-side values. \texttt{.env.example} holds no real keys.\\
+Reach BullsAI from home Wi-Fi & The TCP connection to gateway port 443 failed. & The smoke test passed once the UB VPN was connected. The gateway also refuses the DigitalOcean server, which is why the deployed app runs on a laptop on UB's network.\\
+Parse the revised lecture notes & 605 sections from 28 files. & Extraction mostly worked. The Lecture 22 coverage and Lecture 24 length warnings still need review.\\
+Build guide chunks & A filename mismatch caused a NoneType error during number formatting. & The parser was updated, all 26 guides were recognized, and the build produced 338 chunks.\\
+Launch the earlier Streamlit app on Python 3.11 & A nested f-string in \texttt{guide\_chat.py} failed to parse. & The app opened after a fix. The exact patch was not kept in our setup log and should be checked against the release.\\
+\bottomrule
+\end{tabularx}
+
+\subsection*{Interpretation}
+Most failures came from missing files, environment settings, filename assumptions or differences between Python versions. Sharing the source code was never enough on its own; the data, configuration and runtime had to match as well. A setup on a clean machine is still an important handover check.
+
+\newpage
+% ---------------- 8 ----------------
+\section{Experiments and procedures: model and UI}
+\begin{tabularx}{\linewidth}{@{}P{1.45in}P{1.85in}L@{}}
+\toprule
+\textbf{Experiment or check} & \textbf{Observed result} & \textbf{Interpretation and next step}\\
+\midrule
+GLM simple-answer smoke test & Succeeded; one run took 1.1 seconds with 31 input and 85 output tokens. & One short request worked. Structured quiz output and full-workflow latency were not tested here.\\
+GPT-OSS verifier smoke test & Returned OK. & A minimal request worked. Long verification prompts were tested separately.\\
+GLM-based quiz generation & Six gateway errors in six calls; rejected candidates included EmptyAnswer and LLMError. & The error the user saw came from the service and workflow, and says nothing about the lecture content. The underlying response details should be kept for diagnosis.\\
+Gemma structured-output test & Returned a valid status object. & Gemma was chosen for the retry. The exact model configuration and prompt settings belong in the release manifest.\\
+Quiz after the model change & Quiz generation succeeded locally. & The workflow completed. Accuracy and repeatability of the questions were not measured.\\
+Q\&A after the quiz fix & A screenshot still showed ``The model returned no answer''. & A working quiz did not prove that chat was reliable. How this error was resolved is not documented.\\
+Resource visibility & Only a few lectures appeared in the newer interface. & Both the frontend mock mode and the real account permissions need checking. Bypassing authorization is not an acceptable fix.\\
+Browser microphone input & A speech-service connection error appeared. & Voice input depends on the browser and the speech service. No final fix or cross-browser test is recorded.\\
+Image dataset exploration & Downloading images and pairing them with descriptions was difficult, and some images had none. & Image-model training and an anatomical-accuracy evaluation were not completed.\\
+\bottomrule
+\end{tabularx}
+
+\subsection*{Lessons from model testing}
+These checks helped us diagnose individual failures. They also showed that a model answering a short prompt might still fail on a long prompt or on structured quiz output. Because each check used different requests and settings, they could not be used to rank the models. The fixed evaluation set in Section 9 was built for that purpose.
+
+\newpage
+% ---------------- 9 ----------------
+\section{Evaluation and interpretation}
+We tested four things: whether the system found the right source, whether its answers agreed with the notes, whether it caught unsupported claims, and whether it handled requests reliably. This section gathers the results presented at the end of the project. The full records are in \path{docs/ACCURACY.md}, \path{docs/BENCHMARK_BASELINES.md}, \path{docs/BENCHMARK_LIVE.md} and \path{docs/LOAD_TEST.md}. [2, 3]
+
+\subsection*{Retrieval and answer revision}
+Meaning-based search on its own sometimes picked the wrong section. On the 58 development questions, adding keyword search and a reranker raised the share of questions with the correct passage ranked first from 60\% (95\% interval 47 to 72\%) to 84\% (73 to 92\%). After reranking, the correct passage was in the top five for every question, compared with 90\% for meaning-based search alone.
+
+At first the grader rewrote about 70\% of answers, many of which were already supported. Once rewriting was limited to claims that their sources did not support, the rate fell to about 17\%. This cuts unnecessary changes, though it does not by itself make answers more correct. Rewriting follow-ups as full questions also stopped the refusals of context-dependent questions, but we did not run a separate benchmark for follow-ups.
+
+\subsection*{Agreement with the notes}
+We used 58 answerable questions that a model wrote from the course notes, with gpt-oss-120b acting as judge. The measure is agreement with the course notes. It is not an independent check of clinical accuracy, and no human has reviewed these answers yet.
+
+\begin{tabularx}{\linewidth}{@{}Lp{1in}p{1.1in}@{}}
+\toprule
+\textbf{Configuration} & \textbf{Agreement} & \textbf{95\% interval}\\
+\midrule
+Gemma without course retrieval & 37.9\% (22/58) & 26.6 to 50.8\%\\
+Gemma with search over the notes & 89.7\% (52/58) & 79.2 to 95.2\%\\
+Full AnatoVision workflow & 87.9\% (51/58) & 77.1 to 94.0\%\\
+\bottomrule
+\end{tabularx}
+
+The full workflow agreed with the notes 50.0 percentage points more often than the model alone. Search without the grader scored 1.8 points higher than the full workflow, but the intervals overlap and we ran no paired significance test. The results show the value of giving the model course evidence. On this question set, the grader did not add measurable accuracy.
+
+We also asked 20 questions that the notes do not cover. The model alone answered 19 of them with no source; the full workflow answered none. All 46 citations we checked were supported by the cited passage. These were the answered items that fit within the call budget, taken in a fixed hash order. With samples this small, the results cannot rule out unsupported answers in general.
+
+\subsection*{Deliberate-error detection}
+We copied 30 correct answers and changed one anatomical name in each copy, replacing a nerve, artery, muscle or bone with another of the same kind from the same region. The citation was left as it was. The grader flagged all 30 altered copies and none of the 30 originals. This shows the grader catches this kind of name swap. Errors of side, number, omission or subtler relationships were not part of the test. The grader and the judge are also the same model, so they may share blind spots.
+
+\newpage
+\subsection*{Response time and load}
+On November 22 we sent 29 live questions through the public address to BullsAI. Twelve questions sent one at a time took a median of 14.7 seconds, with the slowest at 30.2 seconds. Twelve sent six at a time took a median of 21.4 seconds, with the slowest at 39.6 seconds. The other five were questions the system should refuse, and it refused all five. There were no request errors, and each answered question used about four model calls. With only twelve requests in each group, the slowest times give a rough range and should not be read as a service guarantee.
+
+The load tests used a simulated AI gateway, a single server worker, and up to 24 model requests in flight. With 100 simulated users, an 18-minute steady test and a 30-minute soak test ran without errors or timeouts. At the default of 8 requests in flight, 26\% of first attempts from 100 users got a ``busy, try again'' reply. With 400 simulated users, the extra requests received the same reply and the system recovered within one to two minutes. These tests check how the application manages traffic. Whether the live BullsAI allocation can serve 100 or 400 users at once is still unknown.
+
+\subsection*{Further educational and operational evaluation}
+Faculty review should score factual correctness, completeness, citation support and usefulness across the anatomical regions. Quiz items need a rubric of their own covering single-best-answer quality, plausible distractors, accurate explanations and alignment with the NBME guidance. Good Q\&A scores tell us nothing about quiz quality.
+
+A student pilot should look at how students find resources, ask questions and follow-ups, read citations, and react to refusals or delays. The lab visit planned for November 23 did not take place, so we report no classroom results. Future live load tests should report concurrency, request mix, API quota, latency percentiles, busy responses, timeouts and costs separately.
+
+\newpage
+% ---------------- 10 ----------------
+\section{Hosting, operations, and approval}
+\subsection*{Current deployment}
+Anirudh deployed the prototype with Professor Sam's support, using Docker and HTTPS. The final demonstration ran at \url{https://drstuart.gansonstreet.com}. It stays available only while the host and the temporary network link are maintained. [2]
+
+A request travels from the browser to the nginx server on DigitalOcean, through an SSH tunnel to the Docker containers on a laptop on UB's network, and from there to BullsAI. An idle copy of the application is already installed on the DigitalOcean server and can take over once UBIT allows that server to reach BullsAI. If the laptop sleeps or disconnects, the service stops. A direct, approved route from the server to BullsAI is the next infrastructure task.
+
+Model requests go through BullsAI, but HTTPS ends at a server outside UB. We therefore cannot claim that all data stays within UB. A university deployment will need a written account of storage, logs, retention and access permissions.
+
+\subsection*{University hosting plan}
+UBIT/OMC offered a Windows server running IIS and explained that OMC does not provide Linux hosting of the kind we proposed. Brad asked for faculty approval, and Dr.\ Inglis approved going ahead. Brad later explained the order of steps: UB Software Approval first, then requirements scoping, a VM request, and deployment with his developer team.
+
+Brad expected approval to run into mid-December and deployment into the Spring semester. To start the approval, OMC asked for the numbers of faculty, staff and students and the course numbers involved. These dates are estimates. [8]
+
+\subsection*{Operational design still to finalize}
+\begin{itemize}
+\item Name the faculty member or department that owns the application, repository, data and API allocation.
+\item Agree on authentication, resource permissions and which student activity is kept.
+\item Confirm that the hosting server can reach BullsAI without a developer's laptop or VPN session.
+\item Set up backups and restore checks, logging, automatic restart, monitoring and security updates.
+\item Document the approved temporary hosting and how its data will move to the university environment.
+\end{itemize}
+
+\subsection*{Concurrency and latency}
+Concurrent users and concurrent model requests are different measures. A quiz can need several model calls while another student is only reading. Capacity depends on server resources, model quotas, request duration and budget. The simulated tests in Section 9 cannot show live classroom capacity. Production planning needs the confirmed BullsAI limits, separate measurements for chat and quizzes, and a test of the full network path. A QR code makes the site easier to open; it adds no capacity.
+
+\newpage
+% ---------------- 11 ----------------
+\section{Replication: prerequisites and launch}
+The repository includes the code, the course data and the search index, so no separate data bundle is needed. The BullsAI key is the only item supplied privately. Commands are given for macOS and Linux, with Windows versions where they differ. [1, 7]
+
+\subsection*{11.1 Obtain the correct release}
+Use the repository at \url{https://github.com/RagNaidu/Team_Anatovision}, branch \texttt{deploy-hardening}, which holds the final code. The \texttt{Rag-Pipeline}, \texttt{agentic-pipeline} and \texttt{ui-scroll-shell-and-voice-input} branches contain earlier or separate work. A ZIP download may add an outer folder. Work in the folder that contains \texttt{requirements.txt}, \texttt{app\_api}, \texttt{src}, \texttt{frontend} and \texttt{data}.
+\begin{lstlisting}
+git clone --branch deploy-hardening https://github.com/RagNaidu/Team_Anatovision.git
+cd Team_Anatovision
+git rev-parse HEAD
+\end{lstlisting}
+
+\subsection*{11.2 Option A: Docker (the deployed setup)}
+The deployed system runs this way. It needs Docker with Compose, either Docker Desktop or Colima on a Mac. The step-by-step guide, including the precautions for the shared server, is \path{docs/DEPLOY_DOCKER.md}. The laptop routine is in \path{docs/CLASS_DAY_LAPTOP.md}.
+\begin{lstlisting}
+cp deploy/docker/env.production.template .env.production   # add the BullsAI key here
+docker compose -p anatovision --env-file .env.production build
+deploy/docker/load_data.sh                                   # copies data/ into the Docker volume, checks SHA-256
+docker compose -p anatovision --env-file .env.production up -d
+docker compose -p anatovision --env-file .env.production exec backend python tools/bootstrap_professor.py inglis
+\end{lstlisting}
+
+\subsection*{11.3 Option B: local development}
+The project was built with Python 3.12 (3.11 or newer should work) and Node 20.19 or newer, or 22. Use a fresh virtual environment so the dependencies match the current machine. The first run downloads the embedding model, about 130 MB.
+\begin{lstlisting}
+python3 -m venv .venv
+source .venv/bin/activate            # Windows: .\.venv\Scripts\activate
+pip install -r requirements.txt
+cd frontend && npm ci && cd ..
+cp .env.example .env                 # Windows: Copy-Item .env.example .env
+\end{lstlisting}
+Before starting, check that the data is in place:
+\begin{lstlisting}
+ls data/processed/sections.jsonl data/processed/guide_chunks.jsonl data/index_versions/v1/chunks.jsonl
+\end{lstlisting}
+Copy \texttt{.env.example} only if \texttt{.env} does not exist yet. Enter the assigned key privately and keep the file out of version control. A real key must never go into the example file. Use a model that is available to the project and has been validated for the release. A model name that worked earlier may no longer be available.
+
+\newpage
+% ---------------- 12 ----------------
+\section{Replication: configuration and verification}
+\subsection*{12.1 Configuration template}
+\begin{lstlisting}
+LLM_PROVIDER=bullsai
+BULLSAI_API_KEY=YOUR_PRIVATE_PROJECT_KEY
+BULLSAI_BASE_URL=https://gateway.bullsai.buffalo.edu/v1
+BULLSAI_MODEL=google/gemma-4-31B-it
+BULLSAI_GRADER_MODEL=            # empty = openai/gpt-oss-120b
+BULLSAI_REWRITE_MODEL=
+BULLSAI_THINKING=default
+RERANK=on
+WEB_FALLBACK=on
+WEB_ALLOW_WIKIPEDIA=on
+GRADER_MODE=label
+CHAT_RETENTION_DAYS=90
+\end{lstlisting}
+These are the settings of the deployed system. Check current model support with the BullsAI team. For production, review \path{deploy/docker/env.production.template} (in-flight limits, cookies, allowed hosts) instead of relying on the development defaults.
+
+\subsection*{12.2 Check connectivity and start the backend}
+BullsAI only accepts requests from UB's network or VPN. Connect through the approved route, run the smoke test and read its result. Never share the credentials.
+\begin{lstlisting}
+python scripts/test_bullsai.py
+uvicorn app_api.main:app --port 8000
+\end{lstlisting}
+The first time the API starts on an empty install, it prints generated passwords for the demo accounts \texttt{inglis} (instructor), \texttt{student1} and \texttt{student2}. They appear once, in that terminal.
+
+\subsection*{12.3 Start the real frontend}
+Set \texttt{VITE\_USE\_MOCK=false} in \path{frontend/.env.local}; otherwise the interface shows sample content instead of the course data. Restart the frontend after changing it. In a second terminal at the repository root, run:
+\begin{lstlisting}
+cd frontend
+npm run dev
+\end{lstlisting}
+Open the address Vite prints, normally \url{http://localhost:5173}. The API runs on \url{http://127.0.0.1:8000}, and its terminal must stay open. These commands are for development. Production uses the Docker setup in 11.2.
+
+\subsection*{12.4 Verify a complete user journey}
+Log in as faculty, grant the intended resources, and test with a separate student session. Open a lecture and a guide, ask a question that the sources answer, generate a quiz and read the explanations. Then confirm that a second student cannot open materials they were not granted. Restart the application and check that the expected state is still there. The automated tests need no key and no network:
+\begin{lstlisting}
+python -m pytest -q                  # last full run: 1,741 passed, 9 skipped
+cd frontend && npm run build && npm run test:unit
+\end{lstlisting}
+
+\newpage
+% ---------------- 13 ----------------
+\section{Replication: rebuilding the knowledge base}
+The processed records and the index are already in the repository. A rebuild is only needed when the source documents change, and it uses the approved originals in \path{data/raw/} together with the release's extraction scripts.
+
+\subsection*{Raw-data layout}
+\begin{tabularx}{\linewidth}{@{}P{2.6in}L@{}}
+\toprule
+\textbf{Directory} & \textbf{Content}\\
+\midrule
+\path{data/raw/notes_revised/} & Revised lecture files (DOCX) from Dr.\ Inglis.\\
+\path{data/raw/notes/} & Original lecture files for review. One lecture has no revised version.\\
+\path{data/raw/dissection_guides_revised/} & Revised PPTX guides (26 files).\\
+\path{data/raw/dissection_guides/} & Original guides for review.\\
+\path{data/raw/open_text/} & OpenStax \emph{Anatomy and Physiology 2e}: CNXML source, license and attribution.\\
+\path{data/raw/assessment_guidelines/} & NBME Test Writing Guide (PDF).\\
+\bottomrule
+\end{tabularx}
+
+\subsection*{Rebuild procedure}
+\begin{lstlisting}
+python -I src/ingest/openstax.py              # OpenStax -> data/processed/openstax_sections.jsonl
+python scripts/revision_build.py all          # revised notes and guides -> data/staging_v2/ (live files untouched)
+python scripts/revision_swap.py plan          # shows what would change
+python scripts/revision_swap.py swap          # backs up, then swaps the new build in
+python scripts/guide_images_build.py          # guide pictures (needs LibreOffice for cropping)
+\end{lstlisting}
+For the original notes alone, the older path still works: \texttt{python -m src.ingest.parse}, then \texttt{python -I scripts/guides\_build.py}, then \texttt{python -m src.retrieval.index}. Matching guides to lectures calls the remote model and uses API allocation. Before a rebuild, look at any mappings marked as locked and at the cache, since a cache can quietly carry results over from an older revision. Every medium-confidence match, and every guide whose filename or content changed, should be checked by hand.
+
+Back up the working index before replacing it, keep the same embedding model, and record source counts and checksums. After a rebuild, check citations and access behavior as well. Matching vector counts alone do not show that the rebuild is correct.
+
+\subsection*{Required reproduction record}
+For every successful rebuild, record the commit, the dependency lock (\texttt{requirements.lock}), the input manifest, the commands, any warnings, output counts, runtime and verification results. A second team member should repeat the procedure with the same data and note any differences.
+
+\newpage
+% ---------------- 14 ----------------
+\section{Handover and remaining work}
+\subsection*{Technical handover package}
+\begin{tabularx}{\linewidth}{@{}P{1.45in}L@{}}
+\toprule
+\textbf{Artifact} & \textbf{Contents and status}\\
+\midrule
+Source code & Repository branch \texttt{deploy-hardening}. Configuration is documented in \texttt{.env.example} and \path{deploy/docker/}.\\
+Data & Approved sources, processed records and the index under \path{data/}, listed in \path{data/README.md}. An attribution record for images is still needed.\\
+Setup and deployment guides & \path{docs/SETUP.md} for local use, \path{docs/DEPLOY_DOCKER.md} for the server, and \path{docs/CLASS_DAY_LAPTOP.md} for the laptop and tunnel.\\
+Operations record & Maintainers, backup and restore, account administration, incident contacts and the update process still have to be agreed with the university owner.\\
+Evaluation evidence & \path{docs/ACCURACY.md}, the \path{docs/BENCHMARK_*.md} files, \path{docs/LOAD_TEST.md} and the run records in \path{eval/}. A faculty review rubric is still needed.\\
+Credentials & A project-owned API key should be handed over through an approved route for secrets. No credentials appear in the book, the repository or the presentation.\\
+\bottomrule
+\end{tabularx}
+
+\subsection*{Priority backlog}
+\begin{itemize}
+\item Ask UBIT to let the DigitalOcean server reach BullsAI, so the service no longer depends on a laptop.
+\item Set the system up on a clean machine from the repository.
+\item Fix or document the empty-answer and voice-input failures, and review the extraction warnings.
+\item Confirm the question-bank import and how the NBME guidance is applied in code.
+\item Measure performance on the hosted system and confirm API limits and the ongoing budget.
+\item Complete the UB Software Approval information and plan the Spring deployment with UBIT.
+\item Run a usability study with students and act on what it finds before wider use.
+\end{itemize}
+
+\subsection*{Phase 3: future anatomy visualization}
+For Phase 3 we explored Anatomy Atlases and the University of Toronto's anatomical collections. Downloading the images was only part of the task. Each image also needed a reliable description, anatomical labels, and a record of its source and permitted use. Some had no description, which slowed the work and limited what the collected images could be used for. [9, 10]
+
+A sensible next step is to pick one anatomical region and prepare a small dataset for faculty review. Retrieving existing images could then be compared with controlled rendering or generation for the same learning task. We have not trained or evaluated an image-generation model, and any generated illustration would need expert review before it is used for teaching.
+
+\newpage
+% ---------------- 15 ----------------
+\section{Conclusion}
+AnatoVision began as a request to review lecture notes and became a learning assistant built around one course. Preparing the teaching material stayed at the heart of the project throughout. The interface and the models are only useful if the content underneath is sound, extracted correctly and easy to trace to its source.
+
+Our clearest result is the jump in agreement with the notes once retrieval was added, from 37.9\% to 87.9\%. The grader and load tests taught us about other parts of the system, and the setup failures showed where our development process was weak. Missing data, filename assumptions, network access and empty responses all had to be dealt with before the application could be demonstrated reliably.
+
+The next priorities are faculty review, student feedback, and permanent hosting that does not rely on a team member's laptop. We have put the code, data and operating instructions in one repository so the work stays usable after our team graduates. Phase 3 can build on it once a suitable image dataset exists. Until then, the deployed prototype gives the course a working basis for finding out how well an assistant of this kind supports students in the anatomy lab.
+
+\newpage
+% ---------------- references ----------------
+\section*{References}
+\addcontentsline{toc}{section}{References}
+\begin{enumerate}[label={[\arabic*]},leftmargin=2.2em,itemsep=5pt]
+\item Team AnatoVision. CDA 650 development records. Fall 2026. Project discussions, faculty-review updates, terminal outputs, screenshots and troubleshooting records, including lecture parsing, guide mapping, index construction and local deployment.
+\item Team AnatoVision. AnatoVision: Final Presentation. CDA 650, University at Buffalo, December 2026. Source for the final workflow, the lecture-corpus snapshot, the Q\&A benchmarks, the grader test and the deployment configuration.
+\item Team AnatoVision. Lessons from Testing: What broke, and how we fixed it. Presentation slide, December 2026. Source for the retrieval, grader-rewrite and follow-up improvements.
+\item Inglis, S.\ D. Revised anatomy lecture notes, dissection guides and course question bank. Faculty-provided teaching materials, 2026. Restricted course resources; ownership remains with the relevant rights holders.
+\item OpenStax. \emph{Anatomy and Physiology 2e}. Rice University. Reference textbook in the project knowledge base. \url{https://openstax.org/details/books/anatomy-and-physiology-2e}
+\item NBME. \emph{Test Writing Guide}. Guide supplied for practice-question development. The supplied copy is the version used in the implementation.
+\item Team AnatoVision. Team\_Anatovision source repository. Final code on branch \texttt{deploy-hardening}; earlier development branches include \texttt{agentic-pipeline} and \texttt{ui-scroll-shell-and-voice-input}. \url{https://github.com/RagNaidu/Team_Anatovision}
+\item UBIT/OMC and project faculty. AnatoVision hosting and software-approval correspondence. Fall 2026. Faculty sponsorship, the Windows/IIS proposal, the approval sequence, VM provisioning and the Spring-semester deployment estimate.
+\item Anatomy Atlases. \emph{Illustrated Encyclopedia of Human Anatomic Variation}. Exploratory image source for Phase 3. \url{https://www.anatomyatlases.org/AnatomicVariants/AnatomyHP.shtml}
+\item University of Toronto Libraries. Anatomia collection, RBAI077. Exploratory image source for Phase 3. \url{https://collections.library.utoronto.ca/view/anatomia:RBAI077/items}
+\end{enumerate}
+
+\end{document}

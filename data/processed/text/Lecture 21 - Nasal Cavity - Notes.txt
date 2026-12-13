@@ -1,0 +1,94 @@
+﻿NASAL CAVITY
+
+    I. Major Functions of Nasal Cavity
+
+        A. Respiration – Air is warmed, humidified and filtered.
+        B. Olfaction – Site of smell.
+        C. Phonation – Amplifies and alters sound.
+
+    II. Structural Support of Nasal Cavity – Formed of bone and cartilage.
+
+        A. Lateral nasal wall (N8, 36, 37; M&D 7.102, 7.103)
+            1. Bounds the paranasal sinuses and drains them.
+            2. 3 major bony turbinates (conchae) occupy the lateral wall and are present to channel airflow.
+            3. The space beneath the turbinate is referred to as the meatus and are named according to the affiliated turbinate (i.e., inferior meatus is located under the inferior turbinate).
+            4. Inferior turbinate and meatus:
+                a. Independent bone that is covered with thick mucous membrane.
+                b. Only lacrimal duct empties into inferior meatus.
+            5. Middle turbinate and meatus:
+                a. Part of ethmoid bone.
+                b. Frontal sinus and ethmoidal sinus drain in middle meatus.
+                c. Landmarks in middle meatus:
+    1. Uncinate process.
+    2. Ethmoid bulla - Rounded projection of lateral wall with ethmoid air cells just laterally.
+    3. Semilunar hiatus - Space between bulla and uncinate process.
+            6. Superior turbinate and meatus:
+                a. Part of ethmoid bone.  Includes olfactory epithelium (smell function from CN I).
+        B. Nasal septum (midline) (N38, M&D 7.102)
+            1. Perpendicular plate of ethmoid bone.	
+            2. Vomer.
+            3. Septal cartilage (quadrangular cartilage).
+
+    III. Neural Innervation of Nasal Cavity (N41, 42; 86; M&D 7.106)
+
+        A. Sensory innervation of nasal cavity: Ophthalmic division of CN V (V1)
+            1. The anterior and posterior ethmoidal nerves supply the superior part of lateral and medial walls. They both originate from the orbit. The anterior ethmoidal nerve continues anteriorly to innervate the skin at the tip of the nose.
+        B. Sensory innervation of nasal cavity: Maxillary division of CN V (V2)
+            1. The maxillary nerve of V2 passes through the foramen rotundum to enter the pterygopalatine fossa. A major nerve branch from the pterygopalatine fossa the passes through the sphenopalatine foramen to enter the nasal cavity. Supplies the remainder of the lateral nasal region. 
+            2. A branch from V2 also courses down the nasal septum as the nasopalatine nerve to supply the septum.  It lies on the vomer.
+        C. Special sensory innervation of nasal cavity: Olfactory nerve (CN I, smell).
+        D. Autonomic innervation of nose (N129, 46; M&D 7.98 - 7.100): Primary autonomic innervation (sympathetic and parasympathetic) is from fibers coming from the pterygopalatine fossa.
+            1. Parasympathetic innervation (from CN VII):
+                a. Postganglionic cell bodies in the pterygopalatine ganglion (which is in the pterygopalatine fossa) give rise to postganglionic fibers which join all branches of V2 that enter the nasal cavity by passing through the sphenopalatine foramen. Supply mucosal lining for mucosal secretion.
+            2. Sympathetic innervation:
+                a. Postganglionic cell bodies in the superior cervical ganglion (N129) of the neck give rise to postganglionic fibers which travel via the blood vessels (ie., internal carotid artery) to arrive at the pterygopalatine fossa.  At the fossa they join all branches of V2 that enter the nasal cavity by passing through the sphenopalatine foramen. Supply blood vessels.
+
+    IV. Arteries of Nasal Cavity (vascular supply from external and internal carotid systems) (N40, 41; M&D 7.105).
+
+        A. Internal carotid supply to nasal cavity:  
+            1. Anterior and posterior ethmoidal arteries.  (N85) Arise from ophthalmic artery in the orbital cavity. The anterior ethmoidal artery continues anteriorly to innervate the skin at the tip of the nose. 
+        B. External carotid supply to nasal cavity:  
+            1. A branch arises from the maxillary artery called the sphenopalatine artery which passes through the sphenopalatine foramen (located on the lateral nasal wall) (N8) to enter the nasal cavity. Supplies the lateral nasal wall as well as nasal septum via the septal artery.  
+
+    V. Venous Drainage of Nasal Cavity  (N70):
+
+        A. Ophthalmic veins (via anterior and posterior ethmoidal veins to orbit).
+        B. Sphenopalatine vein to pterygoid plexus (in the infratemporal fossa) then maxillary vein.
+
+
+	VI.	Paranasal Sinuses (N48, 49; M&D 7.103, 7.104, 7.107, 7.108)
+
+
+A.    Frontal Sinus 
+1. 	Drained by frontonasal duct to middle meatus.
+2.	Supraorbital nerve and vessels supply the frontal sinuses.
+
+B.   Ethmoid Sinus
+1.	Ethmoidal air cells drain primarily through ostia under middle turbinate.
+2.	 Anterior and posterior ethmoidal nerve and vessels supply Ethmoid sinus.
+
+C.  Sphenoid Sinus
+1.	Drain through ostia in the sphenoethmoid recess (above the superior turbinate).
+2.	Important Relationships of sphenoid:
+a.	  Superior: Middle cranial fossa and pituitary gland.
+b.  Lateral: Cavernous sinus and interior carotid artery.
+3.	Blood supply and nerve innervation is the posterior ethmoidal nerve and vessels.
+
+D.  Maxillary Sinus
+1.	Largest of sinuses.
+2.	Drains into middle meatus under middle turbinate.
+3.	Important Relationships:
+a.  Anterior: Facial surface.
+b.  Superior: Orbit.
+c.  Medial: Nasal cavity.
+d.  Inferior: Alveolar processes (teeth) and oral cavity.
+4.  Blood supply and innervation through superior alveolar nerves and vessels (posterior superior alveolar, middle superior alveolar and anterior superior alveolar nerves and vessels).
+
+
+Regional Clinical Correlations:
+            1. Rhinitis.
+            2. Epistaxis
+            3. Ethmoidal Sinus Infection
+            4. Maxillary Sinus Infection
+ 
+

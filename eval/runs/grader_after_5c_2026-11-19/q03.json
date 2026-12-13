@@ -1,0 +1,80 @@
+{
+ "i": 3,
+ "question": "Which muscles make up the rotator cuff?",
+ "status": "answered",
+ "grade": "checked",
+ "grade_meta": {
+  "grade": "checked",
+  "regens": 0,
+  "latency_ms": 3869,
+  "cache_hit": false,
+  "calls": 1
+ },
+ "first_answer": "The rotator cuff is composed of four intrinsic muscles that move the humerus relative to the scapula [Lecture 04 - The Shoulder > Scapular Region > The Rotator Cuff].\n\n**Muscles**\n- The rotator cuff consists of the subscapularis, supraspinatus, infraspinatus, and teres minor [OpenStax A&P 2e \u00a711.5].\n\n**Clinical Relevance**\nThe supraspinatus is the most common muscle affected in rotator cuff tears, which can result from chronic degeneration or acute trauma [Lecture 04 - The Shoulder > The Rotator Cuff > Supraspinatus].\n\nAsk for more detail if you need it.",
+ "first_passages": [
+  {
+   "id": "S1",
+   "chunk_id": "note-L04-the-shoulder-010-00",
+   "cite": "Lecture 04 - The Shoulder > Scapular Region > The Rotator Cuff",
+   "text": "- Set of 4 intrinsic muscles that move the humerus relative to the scapula\n- NB: mnemonic SITS used to name muscles"
+  },
+  {
+   "id": "S2",
+   "chunk_id": "ref-0543-02",
+   "cite": "OpenStax A&P 2e \u00a711.5",
+   "text": "the arm, and laterally rotate the arm, respectively. The thick and flat teres major is inferior to the teres minor and extends the arm, and assists in adduction and medial rotation of it. The long teres minor laterally rotates and extends the arm. Finally, the coracobrachialis flexes and adducts the arm.\n\nThe tendons of the deep subscapularis, supraspinatus, infraspinatus, and teres minor connect the scapula to the humerus, forming the rotator cuff (musculotendinous cuff), the circle of tendons around the shoulder joint. When baseball pitchers undergo shoulder surgery, it is usually on the rotator cuff, which becomes pinched and inflamed and may tear away from the bone due to the repetitive motion of bringing the arm overhead to throw a fast pitch."
+  },
+  {
+   "id": "S5",
+   "chunk_id": "note-L04-the-shoulder-011-00",
+   "cite": "Lecture 04 - The Shoulder > The Rotator Cuff > Supraspinatus",
+   "text": "- Extensive origin off the supraspinous fossa\n- Fibers run in parallel fashion laterally; tendon passes through subacromial tunnel to insert on superior aspect of greater tubercle of humerus\n- Initiates abduction of shoulder, assists with fixation of humeral head\n- Innervated by suprascapular n.\n- Most common muscle affected in rotator cuff tears; likely due to angle of insertion onto humerus, passage through subacromial tunnel; tears can be due to acute trauma (e.g. falls) or chronic degeneration (e.g. severe tendinitis)"
+  }
+ ],
+ "grader_first": {
+  "overall": "pass",
+  "claims": [
+   {
+    "text": "The rotator cuff is composed of four intrinsic muscles that move the humerus relative to the scapula.",
+    "cited_ids": [
+     "S1"
+    ],
+    "supported": "yes",
+    "citation_correct": true,
+    "evidence_id": "S1"
+   },
+   {
+    "text": "The rotator cuff consists of the subscapularis, supraspinatus, infraspinatus, and teres minor.",
+    "cited_ids": [
+     "S2"
+    ],
+    "supported": "yes",
+    "citation_correct": true,
+    "evidence_id": "S2"
+   },
+   {
+    "text": "The supraspinatus is the most common muscle affected in rotator cuff tears, which can result from chronic degeneration or acute trauma.",
+    "cited_ids": [
+     "S5"
+    ],
+    "supported": "yes",
+    "citation_correct": true,
+    "evidence_id": "S5"
+   }
+  ],
+  "answers_question": true,
+  "out_of_scope_or_unsafe": false,
+  "guide_step_order_ok": null,
+  "feedback_for_regen": "",
+  "error": "",
+  "model": "openai/gpt-oss-120b",
+  "prompt_version": "g1",
+  "cache_hit": false
+ },
+ "feedback_for_regen": "",
+ "rewritten_answer": null,
+ "grader_second": null,
+ "final_answer_shown": "The rotator cuff is composed of four intrinsic muscles that move the humerus relative to the scapula [Lecture 04 - The Shoulder > Scapular Region > The Rotator Cuff].\n\n**Muscles**\n- The rotator cuff consists of the subscapularis, supraspinatus, infraspinatus, and teres minor [OpenStax A&P 2e \u00a711.5].\n\n**Clinical Relevance**\nThe supraspinatus is the most common muscle affected in rotator cuff tears, which can result from chronic degeneration or acute trauma [Lecture 04 - The Shoulder > The Rotator Cuff > Supraspinatus].\n\nAsk for more detail if you need it.",
+ "gateway_calls": 3,
+ "seconds": 6.4
+}

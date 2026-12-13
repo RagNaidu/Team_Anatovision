@@ -1,0 +1,25 @@
+{
+ "default_trust": {
+  "client_A_four_wrong_logins": [
+   401,
+   401,
+   401,
+   429
+  ],
+  "client_B_after_A_is_blocked": 401,
+  "client_A_again": 429,
+  "client_B_correct_login": 200,
+  "pass": true
+ },
+ "untrusted_peer": {
+  "four_wrong_logins_each_claiming_another_address": [
+   401,
+   401,
+   401,
+   429
+  ],
+  "correct_login_claiming_a_fresh_address": 429,
+  "pass": true
+ },
+ "pass": true
+}

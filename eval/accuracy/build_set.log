@@ -1,0 +1,22 @@
+hand-written items: 35; anchor template: /Users/anirudhramesh_11/Desktop/anatovision/eval/accuracy/golden/anchors_template.csv
+synthetic: accepted notes 18/100, guide 0/20; calls 28/2000
+synthetic: accepted notes 40/100, guide 0/20; calls 52/2000
+synthetic: accepted notes 55/100, guide 0/20; calls 76/2000
+synthetic: accepted notes 76/100, guide 0/20; calls 100/2000
+synthetic: accepted notes 94/100, guide 0/20; calls 124/2000
+synthetic: accepted notes 102/100, guide 12/20; calls 148/2000
+synthetic: accepted notes 102/100, guide 20/20; calls 158/2000
+{
+ "attempts": 154,
+ "accepted": 122,
+ "kept": 120,
+ "rejected_by_reason": {
+  "a key point is not stated by the passage": 14,
+  "missing question, reference or key points": 6,
+  "verbatim copy of the passage": 7,
+  "skipped by the model": 1,
+  "trivially lexical": 3,
+  "refers to the passage": 1
+ }
+}
+synthetic items: 120; calls used in total 158/2000

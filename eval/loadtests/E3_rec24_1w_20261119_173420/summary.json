@@ -1,0 +1,489 @@
+{
+ "scenario": "E",
+ "duration_s": 481,
+ "asks": {
+  "asks": 587,
+  "first_attempt": {
+   "ok": 587
+  },
+  "final": {
+   "ok": 587
+  },
+  "busy_first_pct": 0.0,
+  "busy_final_pct": 0.0,
+  "ok": 587,
+  "grades": {
+   "off": 105,
+   "checked": 419,
+   "not_supported": 53,
+   "unverified": 10
+  },
+  "kinds": {
+   "not_covered": 72,
+   "answer": 429,
+   "refused": 28,
+   "term_lookup": 53,
+   "error": 5
+  },
+  "error_answers": 5,
+  "answers_without_grade": 0,
+  "e2e_ms": {
+   "p50": 10205.4,
+   "p95": 30083.279999999995,
+   "p99": 48872.14199999984,
+   "max": 61016.4
+  },
+  "over_hard_deadline": 0,
+  "e2e_over_75s": 0,
+  "server_errors": 0,
+  "connection_or_timeout": 0
+ },
+ "endpoints": {
+  "POST /api/auth/login": {
+   "n": 102,
+   "p50": 52.25,
+   "p95": 59.56999999999999,
+   "max": 63.9,
+   "status": {
+    "200": 102
+   }
+  },
+  "POST /api/auth/change-password": {
+   "n": 100,
+   "p50": 51.55,
+   "p95": 54.71,
+   "max": 65.8,
+   "status": {
+    "200": 100
+   }
+  },
+  "GET /api/scope": {
+   "n": 100,
+   "p50": 2.7,
+   "p95": 3.944999999999997,
+   "max": 6.7,
+   "status": {
+    "200": 100
+   }
+  },
+  "GET /api/chats": {
+   "n": 369,
+   "p50": 5.7,
+   "p95": 14.8,
+   "max": 30.0,
+   "status": {
+    "200": 369
+   }
+  },
+  "POST /api/chats": {
+   "n": 356,
+   "p50": 7.25,
+   "p95": 16.025,
+   "max": 32.0,
+   "status": {
+    "200": 356
+   }
+  },
+  "POST /api/ask": {
+   "n": 587,
+   "p50": 10205.3,
+   "p95": 30083.459999999995,
+   "max": 61016.3,
+   "status": {
+    "200": 587
+   }
+  },
+  "GET /api/chats/[id]": {
+   "n": 475,
+   "p50": 5.9,
+   "p95": 12.4,
+   "max": 21.5,
+   "status": {
+    "200": 475
+   }
+  },
+  "POST /api/messages/[id]/feedback": {
+   "n": 231,
+   "p50": 3.7,
+   "p95": 6.4,
+   "max": 10.7,
+   "status": {
+    "200": 231
+   }
+  },
+  "GET /api/ask/status/[id]": {
+   "n": 4637,
+   "p50": 7.4,
+   "p95": 14.3,
+   "max": 129.6,
+   "status": {
+    "200": 4637
+   }
+  },
+  "GET /api/guides": {
+   "n": 78,
+   "p50": 6.15,
+   "p95": 12.429999999999998,
+   "max": 21.6,
+   "status": {
+    "200": 78
+   }
+  },
+  "GET /api/guide-history": {
+   "n": 78,
+   "p50": 4.75,
+   "p95": 9.439999999999985,
+   "max": 32.3,
+   "status": {
+    "200": 78
+   }
+  },
+  "POST /api/quiz/build": {
+   "n": 19,
+   "p50": 10.3,
+   "p95": 13.669999999999995,
+   "max": 16.1,
+   "status": {
+    "422": 19
+   }
+  },
+  "GET /api/admin/stats": {
+   "n": 46,
+   "p50": 18.200000000000003,
+   "p95": 37.599999999999994,
+   "max": 43.4,
+   "status": {
+    "200": 46
+   }
+  },
+  "GET /api/admin/review": {
+   "n": 46,
+   "p50": 6.05,
+   "p95": 9.575,
+   "max": 12.5,
+   "status": {
+    "200": 46
+   }
+  },
+  "GET /api/admin/questions": {
+   "n": 46,
+   "p50": 19.0,
+   "p95": 29.7,
+   "max": 170.4,
+   "status": {
+    "200": 46
+   }
+  }
+ },
+ "non_ask_worst_p95_ms": {
+  "ms": 59.6,
+  "endpoint": "POST /api/auth/login"
+ },
+ "five_xx_unexpected": {
+  "count": 0,
+  "by_name": {}
+ },
+ "health": {
+  "/api/health": {
+   "n": 473,
+   "non_200": 0,
+   "p50": 2.3,
+   "p99": 6.827999999999998,
+   "max": 10.3
+  },
+  "/api/ready": {
+   "n": 473,
+   "non_200": 0,
+   "p50": 7.7,
+   "p99": 21.00799999999997,
+   "max": 27.0
+  }
+ },
+ "resources": {
+  "samples": 17,
+  "memory_metric": "rss",
+  "rss_growth_pct_after_5min": 49.4,
+  "rss_mb_first": 355,
+  "rss_mb_last": 530,
+  "rss_mb_max": 691,
+  "fds_first": 226,
+  "fds_last": 189,
+  "fds_max": 234,
+  "threads_first": 98,
+  "threads_last": 91,
+  "threads_max": 98,
+  "fd_growth": -37,
+  "thread_growth": -7
+ },
+ "logs": {
+  "database_is_locked": 0,
+  "tracebacks": 0
+ },
+ "gateway": {
+  "fake_calls": {
+   "rerank": 471,
+   "answer": 530,
+   "helper": 296,
+   "grader": 551,
+   "rewrite": 67
+  },
+  "asks_answered_200": 587,
+  "calls_per_ask": 3.26,
+  "per_kind_per_ask": {
+   "rerank": 0.8,
+   "answer": 0.9,
+   "helper": 0.5,
+   "grader": 0.94,
+   "rewrite": 0.11
+  },
+  "asks_per_hour_observed": 4394,
+  "calls_per_hour_observed": 14336,
+  "fake_peak_inflight": 24,
+  "fake_peak_per_key": {
+   "loadtest-fake-key": 24
+  },
+  "fake_cap_hits": 10,
+  "fake_status": {
+   "200": 1905,
+   "429": 10
+  },
+  "grader_outcomes": {
+   "pass": 426,
+   "fix": 106,
+   "fail": 19
+  }
+ },
+ "integrity": {
+  "api_sessions.db": "ok",
+  "app_state.db": "ok",
+  "ask_progress_rows": 174,
+  "ask_progress_not_done": 0,
+  "quiz_jobs_running": 0,
+  "duplicate_flag_keys": 0,
+  "flags": 94,
+  "users": 124,
+  "chats.db": "ok",
+  "gateway_usage.db": "ok",
+  "grader_cache.db": "ok",
+  "guide_sessions.db": "ok",
+  "notes_manager.db": "ok",
+  "quizzes.db": "ok",
+  "ratelimit.db": "ok"
+ },
+ "windows_30s": [
+  {
+   "t": 0,
+   "asks": 19,
+   "ok": 19,
+   "p95_ms": 16299.229999999976,
+   "busy": 0,
+   "errors": 0,
+   "unverified": 1,
+   "not_supported": 2
+  },
+  {
+   "t": 30,
+   "asks": 26,
+   "ok": 26,
+   "p95_ms": 18585.725,
+   "busy": 0,
+   "errors": 0,
+   "unverified": 0,
+   "not_supported": 0
+  },
+  {
+   "t": 60,
+   "asks": 46,
+   "ok": 46,
+   "p95_ms": 28508.55,
+   "busy": 0,
+   "errors": 0,
+   "unverified": 0,
+   "not_supported": 8
+  },
+  {
+   "t": 90,
+   "asks": 33,
+   "ok": 33,
+   "p95_ms": 18212.839999999997,
+   "busy": 0,
+   "errors": 0,
+   "unverified": 0,
+   "not_supported": 2
+  },
+  {
+   "t": 120,
+   "asks": 45,
+   "ok": 45,
+   "p95_ms": 23288.919999999995,
+   "busy": 0,
+   "errors": 0,
+   "unverified": 0,
+   "not_supported": 7
+  },
+  {
+   "t": 150,
+   "asks": 35,
+   "ok": 35,
+   "p95_ms": 22805.049999999992,
+   "busy": 0,
+   "errors": 0,
+   "unverified": 0,
+   "not_supported": 2
+  },
+  {
+   "t": 180,
+   "asks": 36,
+   "ok": 36,
+   "p95_ms": 28620.7,
+   "busy": 0,
+   "errors": 0,
+   "unverified": 0,
+   "not_supported": 3
+  },
+  {
+   "t": 210,
+   "asks": 46,
+   "ok": 46,
+   "p95_ms": 26615.025,
+   "busy": 0,
+   "errors": 0,
+   "unverified": 0,
+   "not_supported": 3
+  },
+  {
+   "t": 240,
+   "asks": 40,
+   "ok": 40,
+   "p95_ms": 45756.65999999996,
+   "busy": 0,
+   "errors": 0,
+   "unverified": 3,
+   "not_supported": 3
+  },
+  {
+   "t": 270,
+   "asks": 44,
+   "ok": 44,
+   "p95_ms": 40793.61,
+   "busy": 0,
+   "errors": 2,
+   "unverified": 1,
+   "not_supported": 5
+  },
+  {
+   "t": 300,
+   "asks": 23,
+   "ok": 23,
+   "p95_ms": 45041.64,
+   "busy": 0,
+   "errors": 1,
+   "unverified": 3,
+   "not_supported": 3
+  },
+  {
+   "t": 330,
+   "asks": 31,
+   "ok": 31,
+   "p95_ms": 42645.7,
+   "busy": 0,
+   "errors": 1,
+   "unverified": 2,
+   "not_supported": 3
+  },
+  {
+   "t": 360,
+   "asks": 32,
+   "ok": 32,
+   "p95_ms": 36623.45,
+   "busy": 0,
+   "errors": 0,
+   "unverified": 0,
+   "not_supported": 0
+  },
+  {
+   "t": 390,
+   "asks": 45,
+   "ok": 45,
+   "p95_ms": 27937.61999999998,
+   "busy": 0,
+   "errors": 1,
+   "unverified": 0,
+   "not_supported": 5
+  },
+  {
+   "t": 420,
+   "asks": 37,
+   "ok": 37,
+   "p95_ms": 16273.299999999996,
+   "busy": 0,
+   "errors": 0,
+   "unverified": 0,
+   "not_supported": 3
+  },
+  {
+   "t": 450,
+   "asks": 47,
+   "ok": 47,
+   "p95_ms": 24637.44999999997,
+   "busy": 0,
+   "errors": 0,
+   "unverified": 0,
+   "not_supported": 3
+  },
+  {
+   "t": 480,
+   "asks": 2,
+   "ok": 2,
+   "p95_ms": 19833.745,
+   "busy": 0,
+   "errors": 0,
+   "unverified": 0,
+   "not_supported": 1
+  }
+ ],
+ "events": [
+  {
+   "t": 180.2,
+   "action": "fake",
+   "arg": {
+    "answer_p95": 40.0
+   }
+  },
+  {
+   "t": 360.2,
+   "action": "fake",
+   "arg": {
+    "answer_p95": 15.0
+   }
+  }
+ ],
+ "headline": {
+  "asks": 587,
+  "ok": 587,
+  "busy_first_pct": 0.0,
+  "busy_final_pct": 0.0,
+  "e2e_p95_ms": 30083.279999999995,
+  "e2e_max_ms": 61016.4,
+  "over_75s": 0,
+  "unexpected_5xx": 0,
+  "locked": 0,
+  "health_p99_ms": 6.827999999999998,
+  "non_ask_worst_p95": {
+   "ms": 59.6,
+   "endpoint": "POST /api/auth/login"
+  },
+  "calls_per_ask": 3.26,
+  "grades": {
+   "off": 105,
+   "checked": 419,
+   "not_supported": 53,
+   "unverified": 10
+  },
+  "error_answers": 5,
+  "answers_without_grade": 0,
+  "rss_growth_pct": 49.4,
+  "fd_growth": -37,
+  "thread_growth": -7
+ }
+}

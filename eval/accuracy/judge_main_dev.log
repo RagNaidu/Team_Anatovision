@@ -1,0 +1,13 @@
+judged 10/121; calls 391/2000
+judged 20/121; calls 401/2000
+judged 30/121; calls 410/2000
+judged 40/121; calls 422/2000
+judged 50/121; calls 432/2000
+judged 60/121; calls 442/2000
+judged 70/121; calls 452/2000
+judged 80/121; calls 462/2000
+judged 90/121; calls 472/2000
+judged 100/121; calls 482/2000
+judged 110/121; calls 492/2000
+judged 120/121; calls 500/2000
+judge: {'done': 121, 'stopped': ''}; calls used in total 500/2000

@@ -1,0 +1,105 @@
+{
+ "i": 1,
+ "question": "What are the walls of the middle ear?",
+ "status": "answered",
+ "grade": "checked",
+ "grade_meta": {
+  "grade": "checked",
+  "regens": 0,
+  "latency_ms": 5415,
+  "cache_hit": false,
+  "calls": 1
+ },
+ "first_answer": "The middle ear is located in the petrous portion of the temporal bone [Lecture 25 - Middle Ear > III. Middle Ear (Tympanic Cavity)].\n\n**Lateral wall**\n- This wall consists of the tympanic membrane, the malleus, and the chorda tympani nerve [Lecture 25 - Middle Ear > III. Middle Ear (Tympanic Cavity) > c. Two small muscles].\n\n**Posterior wall**\n- Features include the stapedius muscle, the posterior canaliculus for the chorda tympani nerve, and the aditus, which is the entrance to the mastoid antrum [Lecture 25 - Middle Ear > III. Middle Ear (Tympanic Cavity) > c. Two small muscles].\n\n**Inferior wall**\n- This wall contains the tympanic canaliculus for the tympanic nerve of CN IX and vascular structures including the internal carotid artery and jugular vein (flagged for review, see fact-check) [Lecture 25 - Middle Ear > III. Middle Ear (Tympanic Cavity) > c. Two small muscles].\n\n**Medial and Anterior walls**\n- The notes list a medial wall and an anterior wall, but provide no further details for these specific boundaries [Lecture 25 - Middle Ear > III. Middle Ear (Tympanic Cavity) > d. Medial wall], [Lecture 25 - Middle Ear > III. Middle Ear (Tympanic Cavity) > e. Anterior wall].\n\nThis list may be incomplete: it is built from the passages found, so check the full lecture notes.\nAsk for more detail if you need it.",
+ "first_passages": [
+  {
+   "id": "S1",
+   "chunk_id": "note-L25-middle-ear-014-00",
+   "cite": "Lecture 25 - Middle Ear > III. Middle Ear (Tympanic Cavity) > c. Two small muscles",
+   "text": "c. Two small muscles \u2013 the stapedius (innervated by CN VII) and tensor\ntympani muscle (innervated by CN V). Both dampen vibration (sound) (especially tensor) and stabilize the bones. Help control amplitude of sound waves and protect inner ear from excessive sound waves. The stapedius muscle (smallest skeletal muscle in the human body) arises from pyramidal eminence and inserts on staped bone. The tensor tympani arises from canal above eustachian tube and inserts into malleus bone.\n  -   Walls of the Middle Ear:\n  a. Lateral wall\n  i. Tympanic Membrane.\n  ii. Chorda tympani nerve.\n  iii. Malleus.\n  b. Posterior wall:\n  i. Aditus- entrance to the mastoid antrum (the largest and most superior cavity (e.g. room) in the mastoid region, which opens into the mastoid air cells.\n  ii. Posterior canaliculus for the chorda tympani nerve.\n  iii. Stapedius muscle \u2013 attaches to stapes bone (increases tension and dampens vibration of the oval window membrane).\n  c. Inferior wall:\n  i. Tympanic canaliculus for the tympanic nerve of CN IX.\n  ii. Vascular structures (Jugular vein and internal carotid artery). [flagged for review D1]"
+  },
+  {
+   "id": "S2",
+   "chunk_id": "note-L25-middle-ear-015-00",
+   "cite": "Lecture 25 - Middle Ear > III. Middle Ear (Tympanic Cavity) > d. Medial wall",
+   "text": "d. Medial wall:"
+  },
+  {
+   "id": "S3",
+   "chunk_id": "note-L25-middle-ear-017-00",
+   "cite": "Lecture 25 - Middle Ear > III. Middle Ear (Tympanic Cavity) > e. Anterior wall",
+   "text": "e. Anterior wall:"
+  },
+  {
+   "id": "S8",
+   "chunk_id": "note-L25-middle-ear-009-00",
+   "cite": "Lecture 25 - Middle Ear > III. Middle Ear (Tympanic Cavity)",
+   "text": "III. Middle Ear (Tympanic Cavity):\n-   Located in the petrous portion of the temporal bone."
+  }
+ ],
+ "grader_first": {
+  "overall": "pass",
+  "claims": [
+   {
+    "text": "The middle ear is located in the petrous portion of the temporal bone.",
+    "cited_ids": [
+     "S8"
+    ],
+    "supported": "yes",
+    "citation_correct": true,
+    "evidence_id": "S8"
+   },
+   {
+    "text": "The lateral wall consists of the tympanic membrane, the malleus, and the chorda tympani nerve.",
+    "cited_ids": [
+     "S1"
+    ],
+    "supported": "yes",
+    "citation_correct": true,
+    "evidence_id": "S1"
+   },
+   {
+    "text": "The posterior wall includes the stapedius muscle, the posterior canaliculus for the chorda tympani nerve, and the aditus entrance to the mastoid antrum.",
+    "cited_ids": [
+     "S1"
+    ],
+    "supported": "yes",
+    "citation_correct": true,
+    "evidence_id": "S1"
+   },
+   {
+    "text": "The inferior wall contains the tympanic canaliculus for the tympanic nerve of CN IX and vascular structures including the internal carotid artery and jugular vein.",
+    "cited_ids": [
+     "S1"
+    ],
+    "supported": "yes",
+    "citation_correct": true,
+    "evidence_id": "S1"
+   },
+   {
+    "text": "The notes list a medial wall and an anterior wall, but provide no further details for these specific boundaries.",
+    "cited_ids": [
+     "S2",
+     "S3"
+    ],
+    "supported": "yes",
+    "citation_correct": true,
+    "evidence_id": "S2"
+   }
+  ],
+  "answers_question": true,
+  "out_of_scope_or_unsafe": false,
+  "guide_step_order_ok": null,
+  "feedback_for_regen": "",
+  "error": "",
+  "model": "openai/gpt-oss-120b",
+  "prompt_version": "g1",
+  "cache_hit": false
+ },
+ "feedback_for_regen": "",
+ "rewritten_answer": null,
+ "grader_second": null,
+ "final_answer_shown": "The middle ear is located in the petrous portion of the temporal bone [Lecture 25 - Middle Ear > III. Middle Ear (Tympanic Cavity)].\n\n**Lateral wall**\n- This wall consists of the tympanic membrane, the malleus, and the chorda tympani nerve [Lecture 25 - Middle Ear > III. Middle Ear (Tympanic Cavity) > c. Two small muscles].\n\n**Posterior wall**\n- Features include the stapedius muscle, the posterior canaliculus for the chorda tympani nerve, and the aditus, which is the entrance to the mastoid antrum [Lecture 25 - Middle Ear > III. Middle Ear (Tympanic Cavity) > c. Two small muscles].\n\n**Inferior wall**\n- This wall contains the tympanic canaliculus for the tympanic nerve of CN IX and vascular structures including the internal carotid artery and jugular vein (flagged for review, see fact-check) [Lecture 25 - Middle Ear > III. Middle Ear (Tympanic Cavity) > c. Two small muscles].\n\n**Medial and Anterior walls**\n- The notes list a medial wall and an anterior wall, but provide no further details for these specific boundaries [Lecture 25 - Middle Ear > III. Middle Ear (Tympanic Cavity) > d. Medial wall], [Lecture 25 - Middle Ear > III. Middle Ear (Tympanic Cavity) > e. Anterior wall].\n\nThis list may be incomplete: it is built from the passages found, so check the full lecture notes.\nAsk for more detail if you need it.",
+ "gateway_calls": 3,
+ "seconds": 16.1
+}

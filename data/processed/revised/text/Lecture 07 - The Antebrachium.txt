@@ -1,0 +1,267 @@
+The Antebrachium
+Readings – Netter’s Clinical Anatomy, pgs. 366 - 377
+Overview
+-   a.k.a. the forearm
+-   Extends from the elbow to the wrist
+-   Consists of 2 bones joined by interosseus membrane (long, tough connective tissue)
+    -   Loose arrangement permits pronation/supination of the forearm (effectively “rotation” of wrist)
+        -   NB: wrist, itself, is an ellipsoid joint, which doesn’t permit rotation
+-   Arrangement divides forearm into anterior/Posterior
+    -   Muscular compartments acting upon wrist/digits
+        -   Muscle bellies located in proximal forearm with long tendons extending to hand
+            -   For many muscles, proximal attachment point extends past elbow joint
+            -   Decreases bulk of distal forearm/hand to maximize function
+            -   Can lead to clinical problems (e.g. tendinitis)
+Bones of the Antebrachium
+Ulna
+-   Lies on the medial aspect of the forearm
+-   Much larger proximally, tapering at the wrist
+-   Trochlear notch - deep concave surface for articulation with trochlea of humerus at elbow
+    -   Olecranon process projects posteriorly
+    -   Coronoid process projects anteriorly
+-   Radial notch lies inferior to trochlear notch for articulation with head of radius
+-   Shaft terminates in ulnar head for articulation at the wrist joint
+    -   Styloid process increases concavity of wrist joint
+Radius
+-   Lies on the lateral aspect of the forearm
+-   Much larger distally, making up most of the proximal surface of the wrist joint
+-   Smooth round radial head articulates with ulna in the radial notch
+    -   Rotates in spot, producing pronation/supination
+    -   Held in place with annular ligament
+-   Distal dorsal surface has numerous grooves which accommodate tendons of the posterior compartment of the antebrachium
+    -   Styloid process increases concavity, surface area contact of wrist joint
+Anterior Compartment
+-   In anatomical position, located anterior to radius/ulna/interosseus membrane
+-   Made up of muscles (mostly proximal) and tendons (distal) that flex the wrist/digits, pronate the forearm
+-   Almost entirely innervated by median nerve
+    -   2 muscles receive innervation from ulnar nerve
+-   Muscles crossing the wrist joint held in place by flexor retinaculum – prevents bowstringing of tendons during flexion
+    -   Digital flexors separated from wrist flexors by transverse carpal ligament – pass through deeper region known as carpal tunnel
+-   Most long tendons covered in synovial sheath
+    -   Long synovial membrane that serves to reduce friction between tendon and surroundings
+    -   Think: Slipper snake toy
+-   Divided into 3 principle layers, according to depth
+Superficial Muscle Layer
+-   Primarily originate off the common flexor tendon attached to the medial epicondyle/supracondylar ridge
+-   Golfer’s elbow – term to describe medial epicondylitis; much less common that lateral epicondylitis
+Flexor Carpi Ulnaris
+-   Most medial of the superficial compartment
+-   In addition to common flexor tendon origin (humeral head), also wraps posteriorly to attach to olecranon (ulnar head)
+    -   Ulnar nerve enters forearm between these origin points
+-   Broad attachment to pisiform, hook of hamate, and proximal portion of 5th metacarpal
+-   Only anterior compartment muscle to be fully innervated by ulnar nerve
+-   Produces wrist flexion, ulnar deviation
+Palmaris Longus
+-   Found lateral to the flexor carpi ulnaris
+    -   Vestigial muscle – absent in ~14% of the population
+-   Inserts onto flexor retinaculum, palmar aponeurosis
+-   Tenses palmar aponeurosis
+Flexor Carpi Radialis
+-   Radial counterpart to flexor carpi ulnaris
+-   Inserts on base of second metacarpal
+-   Produces wrist flexion, radial deviation
+Pronator Teres
+-   Most lateral of the superficial compartment
+-   In addition to common flexor tendon origin (humeral head), second attachment to coronoid process (ulnar head)
+    -   Median nerve passes between these muscles
+-   Round muscle that runs obliquely to insert on lateral surface of radius
+-   Pronator of the forearm
+Intermediate Muscle Layer
+-   Originates off medial epicondyle, anterior surface of antebrachium
+-   Consists of single muscle
+Flexor Digitorum Superficialis
+-   Extensive origin
+    -   Humeroulnar head – originates off common flexor tendon, coronoid process deep to pronator teres
+    -   Radial head – originates off proximal portion of radius
+-   Muscle splits to produce 4 tendons that run distally towards wrist
+-   Tendons pass through superficial part of carpal tunnel
+    -   Stacked in 2x2 formation to pass through narrow part of tunnel
+-   Tendons insert past proximal interphalangeal joint of digits 2 through 5
+-   Work independently to flex all joints up to proximal interphalangeal joints
+    -   Does not act upon distal interphalangeal joints or proximal interphalangeal joint of digit 1 (see “The hand” for details)
+Deep Muscle Layer
+-   Originates off the anterior surface of the antebrachium
+    -   Does not cross elbow joint
+Flexor Digitorum Profundus
+-   Broad origin off the anterior surface of the ulna, medial half of the interosseus ligament
+-   Muscle splits to produce 4 tendons that run distally towards wrist
+-   Tendons pass through deep part of carpal tunnel
+    -   Run side-by-side through wide part of tunnel
+-   Inserts on the distal phalanges of digits 2 through 5
+-   Receives innervation from ulnar nerve
+    -   Medial (ulnar) half innervated by ulnar nerve, lateral (radial) half innervated by median nerve
+-   Flexes all hinge joints of the wrist, hand
+    -   No effect on digit 1
+Flexor Pollicis Longus
+-   Broad origin off the anterior surface of the radius, lateral half of the interosseus ligament
+-   Tendon runs through lateral aspect of carpal tunnel to insert on distal phalanx of 1st digit
+-   Contributes to flexion of wrist, all joints of 1st phalanx
+Pronator Quadratus
+-   Most distal origin of all antebrachium muscles
+-   Square shaped muscle originating off distal anterior surface of ulna to insert on distal anterior surface of radius
+-   Principle pronator of the forearm
+Posterior Compartment
+-   In anatomical position, located posterior to radius/ulna/interosseus membrane
+-   Muscles principally involved in extension of wrist/digits, supination
+    -   Some important exceptions
+-   Tendons crossing wrist held in place by extensor retinaculum
+    -   6 distinct compartments
+-   All muscles innervated by muscular branches of radial nerve
+-   Divided into 3 separate groups
+Superficial Muscle Layer
+-   Primarily originate off the lateral epicondyle and supracondylar ridge of the humerus
+-   Tennis elbow – term to describe lateral epicondylitis; results from inflammation to the periosteum over the lateral epicondyle due to repetitive forceful extension, typically against load (e.g. repetitive backhands in racket sports)
+Brachioradialis
+-   Originates off the supracondylar ridge
+-   Projects over the lateral border of the radius to insert on the lateral margin just proximal to the styloid process
+-   Unique among posterior compartment muscles in that is crosses anterior to the elbow to flex this joint
+Extensor Carpi Radialis Longus
+-   Originates off the supracondylar ridge inferior to brachioradialis
+-   Tendon runs under outcropping muscles to pass into wrist
+-   Inserts posteriorly on the base of the 2nd metacarpal
+-   Produces wrist extension, radial deviation
+Extensor Carpi Radialis Brevis
+-   Originates as part of the common extensor group off the lateral epicondyle of the humerus
+-   Tendon runs under outcropping muscles to pass into wrist
+-   Inserts posteriorly on the base of the 3rd metacarpal
+-   Produces wrist extension, radial deviation
+Extensor digitorum
+-   Originates as part of the common extensor group off the lateral epicondyle of the humerus
+-   Muscle splits to produce 4 tendons that pass over outcropping muscles to cross wrist
+-   Tendons continue to distal phalanges of digits 2 through 5 through extensor hood (see notes on “The Hand”)
+-   Produces extension of digits 2 through 5
+    -   Linking of tendons through oblique intertendinous connections forces digits to function as a group
+Extensor Digiti Minimi
+-   Small fusiform muscle blended into extensor digitorum muscle
+-   Tendon passes wrist joint through separate compartment in retinaculum than extensor digitorum
+-   Inserts on the extensor hood of the 5th digit
+-   Contributes to extension of the 5th digit
+Extensor Carpi Ulnaris
+-   Originates as part of the common extensor group off the lateral epicondyle of the humerus
+-   Tendon runs within groove between ulnar head and styloid process to reach wrist
+-   Muscle passes under retinaculum to insert on the base on the 5th metacarpal
+-   Produces wrist extension, ulnar deviation
+Deep Layer
+-   Muscles originate of the posterior surface of the radius/ulna/
+Supinator
+-   Originates off the posterior surface of the ulna
+-   Runs lateral and inferior to insert on the lateral surface of the radius
+-   Muscle “corkscrews” during pronation, winding around the radius
+-   Muscle contracts to supinate the forearm
+Extensor Indices
+-   Originates off the distal 2/3rds of the ulna, interosseus membrane
+-   Tendon runs under the extensor retinaculum inferior to extensor digitorum muscle to insert on the extensor expansion of the 2nd digit
+-   Contracts to generate isolated extension of the second digit
+Outcropping Muscles
+-   Subset of the Deep Muscles
+-   Tendons run obliquely to reach the thumb
+Extensor Pollicis Longus
+-   Originates off the ulna, interosseus membrane proximal to extensor indicis origin
+-   Tendon takes sharp angle after crossing extensor retinaculum to reach distal phalanx of 1st digit
+-   Extends wrist, metacarpophalangeal (MCP) joint, interphalangeal joint of thumb
+Extensor Pollicis Brevis
+-   Originates off posterior aspect of radius, interosseus membrane, lateral to EPL
+-   Tendon runs at less of an angle than EPL, attaching to proximal phalanx of 1st digit
+    -   Tendons of EPL EPB can be palpated superficially; region between tendons known as anatomical snuff box; landmark for palpation of radial artery as it passes into the hand
+-   Generates extension of wrist, MCP joint,
+    -   NB: EPL is principle extensor of IP joint
+Abductor Pollicis Longus
+-   Broad origin off posterior aspect of radius, ulna, interosseus membrane
+-   Tendon runs laterally alongside extensor pollicis brevis to insert on the base of the 1st metacarpal
+-   Contracts to abduct the 1st digit
+Arteries of the Antebrachium
+-   Brachial artery divides in the cubital fossa, just medial and deep to the biceps tendon, forming the radial and ulnar arteries, respectively
+-   Radial artery supplies blood to lateral portion of the antebrachium, ulnar artery supplies blood to the medial portion
+Radial Artery
+-   Courses along the lateral aspect of the forearm, deep to the brachioradialis muscle to reach the wrist
+-   Supplies numerous muscular branches to muscles along the lateral aspect of the arm
+-   Lies superficial just proximal to the wrist, lateral to flexor carpi radialis muscle
+    -   Area is ideal for palpation of artery to take pulse count
+-   Artery wraps around base of scaphoid to run along posterior surface of carpal bones
+    -   Pulse is also palpable in anatomical snuff box
+Radial Recurrent Artery
+-   Branch off the radial artery just distal to the cubital fossa
+-   Curves to run proximally into the arm, just anterior to the lateral epicondyle of the humerus
+-   Anastomoses with the radial collateral branch of the brachial artery
+-   Supplies blood to the lateral aspect of the elbow joint
+Ulnar Artery
+-   Courses medially between flexors digitorum superficialis and profundus to reach wrist
+-   Supplies numerous muscular branches to muscles along the medial aspect of the arm
+Anterior Ulnar Recurrent Artery
+-   First branch off the ulnar artery, just past the division of the brachial artery
+-   Curves to run proximally into the arm, anterior to the medial epicondyle of the humerus
+-   Anastomoses with the inferior ulnar collateral branch of the brachial artery
+-   Supplies blood to the anteromedial aspect of the elbow joint
+Posterior Ulnar Recurrent Artery
+-   Second branch off the ulnar artery
+-   Curves to run proximally into the arm, posterior to the medial epicondyle of the humerus
+-   Anastomoses with the superior ulnar collateral branch of the brachial artery
+-   Supplies blood to the posteromedial aspect of the elbow joint
+Common Interosseus Artery
+-   Branches off the medial aspect of the ulnar artery, dives deep in the proximal forearm
+-   Posterior branch
+    -   Passes between radius and ulna proximal to the interosseus membrane
+    -   Gives off recurrent interosseus artery, which travels proximally into brachium, lateral to olecranon process, anastomosing middle collateral artery
+    -   Runs along posterior surface of interosseus membrane 2/3rds of the way down to the wrist
+-   Anterior branch
+    -   Continues along the anterior surface of the interosseus membrane
+    -   Passes between radius and ulna distal to the interosseus membrane to supply the distal posterior region of the antebrachium
+Veins of the Antebrachium
+-   Divided into superficial group (draining the cutaneous regions) and deep group (draining the deep structures)
+Superficial Veins
+Cephalic Vein
+-   Runs along the lateral surface of the antebrachium
+Basilic Vein
+-   Runs along the medial surface of the antebrachium
+Median Cubital Vein
+-   Variable branch of vein interconnecting the basilic and cephalic veins
+-   Generally runs superomedially, passing superficially in the region of the cubital fossa
+-   A common site for venous blood draws, due to ease of landmarking and access
+Deep Veins
+-   Generally follow the same course and named according to the arteries they accompany
+-   Exist as venae commitantes in most instances
+Nerves of the Antebrachium
+Median Nerve
+-   Enters the forearm by passing between heads of pronator teres
+    -   Pronator syndrome – tight pronator muscles from repetitive wrist movement may compress the median nerve at this point, resulting in pain, parasthesia, and/or loss of strength at the wrist; wrist tends to go into ulnar deviation during wrist flexion due to unopposed action of flexor carpi ulnaris
+-   Passes within neurovascular plane between flexor digitorum superficialis and profundus
+-   Continues distally lateral to flexor digitorum superficialis tendons, medial to FPL tendon
+-   Enters the wrist through the lateral aspect of the carpal tunnel
+    -   With Carpal tunnel syndrome (see above), increase compartmental pressure on median nerve can result in progressive neuropathy; affects muscles innervated by median nerve distal to carpal tunnel
+Articular Branches
+-   Branches off the medial nerve that supply the elbow joint
+-   Sensory fibers for touch, pain, proprioception
+Muscular Branches
+-   Numerous branches directly off the median nerve supply superficial, intermediate muscles (except flexor carpi ulnaris)
+Anterior Interosseus Nerve
+-   Branches off median nerve in proximal region of antebrachium
+-   Runs with anterior interosseus artery along anterior interosseus membrane
+-   Supplies deep compartment of muscles
+-   Terminates with sensory branches at the wrist
+Palmar Cutaneous Branch
+-   Small branch off the median nerve just proximal to the carpal tunnel
+-   Cutaneous branch to the hand
+Ulnar Nerve
+-   Enters the Forearm posterior to the medial epicondyle
+-   Passes between 2 heads of flexor carpi ulnaris, supplying motor branches to both muscles as it does
+-   Passes through forearm between flexor digitorum profundus and flexor carpi ulnaris supplying motor branches as it does
+-   Emerges superficially to pass into hand between pisiform and hook of the hamate, under band of fibrous connective tissue forming the ulnar (Guyon) canal
+    -   Ulnar nerve can become compressed at the wrist from constant pressure (e.g. prolonged pressure from handlebars of bike); results in tingling along cutaneous branches to hand (similar to “funny bone” parasthesia); prolonged compression may result in hand weakness in time
+Radial Nerve
+-   Enters the antebrachium by passing anterior to lateral epicondyle, lying between brachioradialis and extensor carpi radialis longus muscles, supplying them with muscular branches
+-   Shortly splits into 2 distinct branches
+Superficial Branch
+-   Sensory branch continues between brachioradialis and extensor carpi radialis longus muscles, eventually emerging cutaneously in the dorsolateral region of the hand
+-   Receives cutaneous sensory information from dorsolateral surface of hand
+Deep Branch
+-   Motor branch runs posteriorly around neck of radius to pierce supinator muscle
+    -   Supinator syndrome – tight supinator muscle can compress the deep branch of the radial nerve, resulting in weakness to the extensor muscles; results in “drop-wrist” with no effect on elbow extension; often presents as weakness in hand grasping, due to loss of “power grip” position; not associated with pain/parasthesia (no sensory function)
+-   Supplies branches to muscles of the posterior compartment of the forearm
+-   Deepest portion commonly referred to as posterior interosseus nerve (synonymous term)
+Cutaneous Nerves
+-   Lateral antebrachial cutaneous nerve
+    -   Continuation of musculcutaneous nerve
+-   Medial antebrachial cutaneous nerve
+    -   Branches from the medial cord of the brachial plexus
+-   Posterior antebrachial cutaneous nerve
+    -   Branches from the radial nerve in the forearm

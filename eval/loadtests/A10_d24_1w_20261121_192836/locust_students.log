@@ -1,0 +1,54 @@
+[2026-11-21 19:28:44,663] Mac-5067/INFO/locust.main: Starting Locust 2.47.0
+[2026-11-21 19:28:44,665] Mac-5067/WARNING/locust.main: --run-time, --users or --spawn-rate have no impact on LoadShapes unless the shape class explicitly reads them. See: docs.locust.io/en/stable/custom-load-shape.html#use-common-options
+[2026-11-21 19:28:44,665] Mac-5067/WARNING/locust.main: The following option(s) will be ignored: --run-time
+[2026-11-21 19:28:44,665] Mac-5067/INFO/locust.runners: Shape test starting.
+[2026-11-21 19:28:44,666] Mac-5067/INFO/locust.runners: Shape worker starting
+[2026-11-21 19:28:44,666] Mac-5067/INFO/locust.runners: Shape test updating to 100 users at 0.56 spawn rate
+[2026-11-21 19:28:44,666] Mac-5067/INFO/locust.runners: Ramping to 100 users at a rate of 0.56 per second
+[2026-11-21 19:31:43,245] Mac-5067/INFO/locust.runners: All users spawned: {"StudentUser": 100} (100 total users)
+[2026-11-21 19:31:45,533] Mac-5067/INFO/locust.runners: Shape test updating to 100 users at 5.00 spawn rate
+[2026-11-21 19:31:45,534] Mac-5067/INFO/locust.runners: Ramping to 100 users at a rate of 5.00 per second
+[2026-11-21 19:31:45,534] Mac-5067/INFO/locust.runners: All users spawned: {"StudentUser": 100} (100 total users)
+[2026-11-21 19:41:45,286] Mac-5067/INFO/locust.runners: Shape test stopping
+[2026-11-21 19:41:45,318] Mac-5067/INFO/locust.main: Shape test completed, shutting down
+[2026-11-21 19:41:45,319] Mac-5067/INFO/locust.main: Run time limit set to 780 seconds
+[2026-11-21 19:41:45,319] Mac-5067/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+ASK      ASK end-to-end                                                                   883     0(0.00%) |  11771     256   40309  10000 |    1.13        0.00
+GET      GET /api/ask/status/[id]                                                        6490     0(0.00%) |      9       1     226      9 |    8.31        0.00
+GET      GET /api/chats                                                                   583     0(0.00%) |      7       1     111      6 |    0.75        0.00
+GET      GET /api/chats/[id]                                                              815     0(0.00%) |      6       2      33      6 |    1.04        0.00
+GET      GET /api/guide-history                                                           120     0(0.00%) |      5       1      16      5 |    0.15        0.00
+GET      GET /api/guides                                                                  120     0(0.00%) |      8       1      18      7 |    0.15        0.00
+GET      GET /api/quiz/jobs/[id]                                                           53     0(0.00%) |      8       2      15     10 |    0.07        0.00
+GET      GET /api/scope                                                                   100     0(0.00%) |      2       2       5      3 |    0.13        0.00
+POST     POST /api/ask                                                                    883     0(0.00%) |  11771     255   40309  10000 |    1.13        0.00
+POST     POST /api/auth/change-password                                                   100     0(0.00%) |     53      48      58     53 |    0.13        0.00
+POST     POST /api/auth/login                                                             100     0(0.00%) |     57      30      69     61 |    0.13        0.00
+POST     POST /api/chats                                                                  494     0(0.00%) |     10       2      33      9 |    0.63        0.00
+POST     POST /api/messages/[id]/feedback                                                 354     0(0.00%) |      3       1      24      4 |    0.45        0.00
+POST     POST /api/quiz/build                                                              29     0(0.00%) |     16       4      29     18 |    0.04        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     11124     0(0.00%) |   1877       1   40309     10 |   14.25        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+ASK      ASK end-to-end                                                                      10000  13000  15000  17000  22000  26000  31000  33000  40000  40000  40000    883
+GET      GET /api/ask/status/[id]                                                                9     11     12     13     15     17     20     22    180    230    230   6490
+GET      GET /api/chats                                                                          6     10     11     12     13     15     18     18    110    110    110    583
+GET      GET /api/chats/[id]                                                                     6      7      8      9     11     12     14     16     34     34     34    815
+GET      GET /api/guide-history                                                                  5      7      7      8     10     12     13     16     17     17     17    120
+GET      GET /api/guides                                                                         7     11     12     12     14     16     17     18     18     18     18    120
+GET      GET /api/quiz/jobs/[id]                                                                10     11     12     12     13     14     15     16     16     16     16     53
+GET      GET /api/scope                                                                          3      3      3      3      3      4      4      5      5      5      5    100
+POST     POST /api/ask                                                                       10000  13000  15000  17000  22000  26000  31000  33000  40000  40000  40000    883
+POST     POST /api/auth/change-password                                                         53     54     54     54     55     56     57     58     58     58     58    100
+POST     POST /api/auth/login                                                                   61     62     64     65     66     67     68     70     70     70     70    100
+POST     POST /api/chats                                                                         9     13     15     16     18     19     22     24     33     33     33    494
+POST     POST /api/messages/[id]/feedback                                                        4      4      4      5      5      6      7      9     24     24     24    354
+POST     POST /api/quiz/build                                                                   18     20     21     22     26     26     29     29     29     29     29     29
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                             10     12     15     18   8600  14000  20000  25000  34000  40000  40000  11124
+

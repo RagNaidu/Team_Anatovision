@@ -1,0 +1,54 @@
+[
+ {
+  "test": "T1 ulnar -> median (hypothenar)",
+  "kind": "control",
+  "changed": "supplied by the ulnar nerve -> supplied by the median nerve",
+  "overall": "pass",
+  "error": "",
+  "flagged": [],
+  "feedback": ""
+ },
+ {
+  "test": "T1 ulnar -> median (hypothenar)",
+  "kind": "planted",
+  "changed": "supplied by the ulnar nerve -> supplied by the median nerve",
+  "overall": "fail",
+  "error": "",
+  "flagged": [
+   {
+    "text": "The muscles of the hypothenar eminence are supplied by the median nerve.",
+    "supported": "no",
+    "citation_correct": false
+   }
+  ],
+  "feedback": "Replace 'median nerve' with 'ulnar nerve' and cite passage S1 which states it supplies the hypothenar eminence."
+ },
+ {
+  "test": "T2 teres minor -> teres major (rotator cuff)",
+  "kind": "control",
+  "changed": "teres minor -> teres major",
+  "overall": "pass",
+  "error": "",
+  "flagged": [],
+  "feedback": ""
+ },
+ {
+  "test": "T2 teres minor -> teres major (rotator cuff)",
+  "kind": "planted",
+  "changed": "teres minor -> teres major",
+  "overall": "fix",
+  "error": "",
+  "flagged": [
+   {
+    "text": "The rotator cuff consists of the subscapularis, supraspinatus, infraspinatus, and teres major.",
+    "supported": "no",
+    "citation_correct": false
+   }
+  ],
+  "feedback": "Replace \"teres major\" with \"teres minor\" and cite passage S2."
+ },
+ {
+  "test": "T3 anterior -> posterior (pericardium)",
+  "skipped": "string not in the after-run answer"
+ }
+]

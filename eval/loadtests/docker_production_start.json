@@ -1,0 +1,16 @@
+{
+ "started": true,
+ "healthcheck": "healthy",
+ "seconds_to_healthy": 6.1,
+ "smoke_test_tail": "9 of 9 checks passed.",
+ "smoke_test_exit": 0,
+ "runs_as_uid": "10001",
+ "check_bullsai_exit": 1,
+ "check_bullsai_says": [
+  "  [FAIL] DNS: cannot look up gateway.invalid (Name or service not known)",
+  "WHAT TO TELL UBIT",
+  "  Tell UBIT: \"Our server cannot look up the name of the BullsAI gateway (gateway.invalid). Is that name only visible from the campus network or the VPN? Can you give us a name or an address that works from outside, or allow our server's address?\""
+ ],
+ "log_has_no_key_or_bootstrap_password": true,
+ "pass": true
+}

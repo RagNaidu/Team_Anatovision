@@ -1,0 +1,145 @@
+review_id,question,reference_answer,key_points,answer (as shown to a student),answer_correct (Y/N/partial),comments
+C001,How does the internal anal sphincter’s control differ from the external anal sphincter’s during defecation?,The internal anal sphincter is a circular smooth‑muscle layer under autonomic control that stays tonically contracted when the rectum is empty and relaxes when the rectum is distended. The external anal sphincter is a circular skeletal‑muscle layer under voluntary control that is activated after the internal sphincter relaxes to prevent untimely release of gas or feces.,Internal sphincter is under autonomic control | External sphincter is under voluntary control | Internal sphincter relaxes when rectum is distended | External sphincter contracts voluntarily after internal relaxation,"The internal anal sphincter is under autonomic, involuntary control, while the external anal sphincter is under voluntary control [Lecture 15 - The Perineum > Anal Triangle > Anal Canal] [OpenStax A&P 2e §23.5].
+
+**Internal Anal Sphincter**
+- This circular smooth muscle layer is tonically contracted when the rectum is empty but relaxes when distended by fecal matter or gas to permit defecation [Lecture 15 - The Perineum > Anal Triangle > Anal Canal].
+
+**External Anal Sphincter**
+- This circular skeletal muscle is initially contracted by the defecation reflex, but can be voluntarily opened to defecate or kept closed to prevent the untimely release of fecal matter and gas [Lecture 15 - The Perineum > Anal Triangle > Anal Canal] [OpenStax A&P 2e §23.5].",,
+C002,"In which spinal cord regions are the lateral horns found, and what type of neurons' cell bodies do they contain?",Lateral horns are present in the thoracic and upper lumbar regions of the spinal cord and contain the cell bodies for the autonomic nervous system.,Lateral horns are present in thoracic and upper lumbar regions | They contain cell bodies for the autonomic nervous system,"Lateral horns are located in the thoracic and upper lumbar regions [Lecture 03 - Nerves, Spinal Cord and Meninges > Spinal Cord > Spinal Cord in Cross Section], and the textbook adds the sacral regions [OpenStax A&P 2e §13.2].
+
+**Cell Body Contents**",,
+C003,Why does the radial nerve run between the brachioradialis muscle and the extensor carpi radialis longus muscle as it enters the forearm?,"It passes anterior to the lateral epicondyle, lies between the brachioradialis and extensor carpi radialis longus, and gives those muscles muscular branches before shortly dividing into two distinct branches.",Enters anterior to the lateral epicondyle | Lies between brachioradialis and extensor carpi radialis longus muscles | Supplies those muscles with muscular branches | Soon splits into two distinct branches,"The radial nerve passes between the brachioradialis and extensor carpi radialis longus muscles to supply them with muscular branches [Lecture 07 - The Antebrachium > Nerves of the Antebrachium > Radial Nerve].
+
+**Course**
+- The sensory branch continues between these two muscles before emerging cutaneously in the dorsolateral region of the hand [Lecture 07 - The Antebrachium > Radial Nerve > Superficial Branch].",,
+C004,What structural features of the right main bronchus cause most aspirated objects to lodge there?,"The right main bronchus is wider, shorter, and more vertical than the left, which makes it the preferred pathway for aspirated objects.",Right bronchus is wider | Right bronchus is shorter | Right bronchus is more vertical | Aspirated objects tend to lodge in the right main bronchus,"The right main bronchus is wider, shorter, and more vertical than the left [Lecture 18 - Pleural Cavity and Lungs > The Pulmonary System > Lungs].
+
+**Clinical Relevance**
+Due to these structural differences, most aspirated objects that enter the trachea tend to lodge in the right main bronchus rather than the left [Lecture 18 - Pleural Cavity and Lungs > The Pulmonary System > Lungs].",,
+C005,Why does the digastric muscle elevate the hyoid bone while depressing the mandible?,"Because of its angle of pull, the digastric elevates the hyoid and depresses the mandible.",The digastric’s angle of pull causes it to elevate the hyoid bone. | The same angle of pull causes it to depress the mandible.,"The digastric muscle elevates the hyoid bone and depresses the mandible because of its angle of pull [Lecture 22 - Anterior Triangle of the Neck > Triangles of the Neck > Muscles of the Neck].
+
+**Anatomy**
+- It consists of two muscle bellies originating at the mastoid process and inserting on the mandible [Lecture 22 - Anterior Triangle of the Neck > Triangles of the Neck > Muscles of the Neck].
+- An intertendon between the bellies is anchored to the hyoid bone via a fibrous sling from the pretracheal fascia [Lecture 22 - Anterior Triangle of the Neck > Triangles of the Neck > Muscles of the Neck].",,
+C006,Where does the flexor pollicis longus tendon enter the hand and where does it attach?,"It enters the hand through the carpal tunnel lateral to the digital flexor tendons, curves laterally into the thenar compartment, and inserts at the base of the distal phalanx of the first digit (radial bursa).",Enters hand through carpal tunnel lateral to digital flexor tendons | Curves laterally into the thenar compartment | Inserts at base of distal phalanx of the 1st digit (radial bursa),"The flexor pollicis longus tendon enters the hand via the carpal tunnel, located lateral to the digital flexor tendons [Lecture 09 - The Hand > Long Tendons of the Hand > Flexor Pollicis Longus Tendon].
+
+**Attachment**
+- It curves laterally to enter the thenar compartment and attaches to the base of the distal phalanx of the 1st digit [Lecture 09 - The Hand > Long Tendons of the Hand > Flexor Pollicis Longus Tendon].",,
+C007,What purpose does the serous fluid in the pleural cavity serve?,The serous fluid in the pleural cavity limits friction between the lung surface and the thoracic wall.,Pleural cavity contains a small volume of serous fluid | The fluid limits friction,"Serous fluid in the pleural cavity is used to limit friction [Lecture 18 - Pleural Cavity and Lungs > Pleural Cavity > part 1 of 2].
+
+**Functions**
+- Lubrication of the pleural layers reduces friction and prevents trauma during breathing [OpenStax A&P 2e §22.2].
+- Surface tension created by the fluid helps keep the lungs positioned against the thoracic wall [OpenStax A&P 2e §22.2].
+- Reduction of friction provides additional protection to the enclosed viscera by preventing inflammation [OpenStax A&P 2e §1.6].",,
+C008,How do the destinations and functions of the lateral and medial olfactory striae differ after the mitral cell axons form the olfactory tract?,The lateral olfactory stria terminates in the anterior portion of the temporal lobe where processing of olfactory stimuli begins. The medial olfactory stria passes through the anterior commissure to reach contralateral olfactory centers and also sends a small number of efferent fibers to the opposite olfactory bulbs to down‑regulate firing of constitutively activated fibers.,Lateral olfactory stria ends in anterior temporal lobe for stimulus processing | Medial olfactory stria passes through anterior commissure to contralateral centers | Medial stria sends efferent fibers to contralateral bulbs to down‑regulate firing,"The olfactory tract divides posteriorly into lateral and medial olfactory striae [Lecture 24 - Cranial Nerves > Olfactory Nerve (I)].
+
+**Lateral Olfactory Striae**
+These terminate in the anterior portion of the temporal lobe, where the type and intensity of chemical aerosols are determined based on the firing frequency and which primary olfactory neurons were stimulated [Lecture 24 - Cranial Nerves > Olfactory Nerve (I)].
+
+**Medial Olfactory Striae**
+These pass through the anterior commissure to reach contralateral olfactory centers [Lecture 24 - Cranial Nerves > Olfactory Nerve (I)].
+- They send a small number of efferent fibers from olfactory centers to the contralateral olfactory bulbs to down-regulate the firing pattern of constitutively activated olfactory nerve fibers [Lecture 24 - Cranial Nerves > Olfactory Nerve (I)].",,
+C009,"Which muscle forms the inferolateral wall of the popliteal fossa, and how does the strong fascial roof influence the spread of an abscess?","The inferolateral wall is formed by the lateral head of the gastrocnemius (and the plantaris if present). The strong fascial covering of the roof limits expansion of the space, so abscesses cause significant pain, especially in full extension, and tend to spread superiorly and inferiorly.",Inferolateral wall formed by lateral head gastrocnemius (± plantaris) | Roof consists of strong fascial covering | Fascial roof limits expansion and causes pain in full extension | Abscesses spread superiorly and inferiorly,"The lateral head of gastrocnemius, along with the plantaris if present, forms the inferolateral wall of the popliteal fossa [Lecture 12 - Posterior Leg and Plantar Surface of Foot > Popliteal Fossa > Walls and Borders].
+
+**Fascial Roof Influence**
+The strong popliteal fascia limits the expansion of the space, causing popliteal abscesses, aneurysms, and tumors to generate significant pain, particularly during full extension, and to spread superiorly and inferiorly [Lecture 11 - Gluteal Region and Posterior Thigh > Popliteal Fossa > Walls and Borders].",,
+C010,What structure is located immediately behind the blind spot of the retina?,The optic nerve lies immediately behind the blind spot (optic disk) of the retina.,Optic nerve lies behind the blind spot | Blind spot corresponds to the optic disk,The optic nerve is located just posterior to the blind spot (optic disk) [Lecture 24 - Cranial Nerves > Optic Nerve (II)].,,
+C011,Why does the lumbrical insertion cause flexion at the MCP joints and extension at the IP joints?,"The lumbricals insert on the lateral bands of the extensor hood, and this unique insertion results in flexion of the MCP joints while extending the interphalangeal joints.",Lumbricals insert on the lateral bands of the extensor hood | Insertion causes flexion of MCP joint | Insertion causes extension of interphalangeal joints,"The lumbrical muscles' unique insertion onto the lateral bands of the extensor hood causes MCP joint flexion and interphalangeal joint extension [Lecture 09 - The Hand > Muscles of the Hand > Lumbricals].
+
+**Course of Tendon**
+- Lumbrical tendons cross anterior to the MCP joints on their lateral sides and project posteriorly to insert on the extensor hood's lateral bands [Lecture 09 - The Hand > Muscles of the Hand > Lumbricals].
+- These lateral bands diverge along the proximal phalanges before converging to insert on the distal phalanges [Lecture 09 - The Hand > Long Tendons of the Hand > Extensor Digitorum Tendons].",,
+C012,What structures form the floor of the axilla?,The floor is marked by the axillary fascia and overlying skin; the axillary fascia is continuous with the pectoral fascia and the suspensory ligament of the axilla anteriorly and with the fascia surrounding the latissimus dorsi posteriorly.,Floor marked by axillary fascia and skin | Axillary fascia continuous with pectoral fascia and suspensory ligament anteriorly | Axillary fascia continuous with fascia of latissimus dorsi posteriorly,"The floor of the axilla is marked by the overlying skin and the axillary fascia [Lecture 05 - The Axilla > Boundaries of the Axilla > Floor].
+
+**Fascial Connections**
+The axillary fascia is continuous with the pectoral fascia and the suspensory ligament of the axilla anteriorly, and it connects with the fascia surrounding the latissimus dorsi posteriorly [Lecture 05 - The Axilla > Boundaries of the Axilla > Floor].",,
+C013,"From where does the coracobrachialis originate and insert, and what movements does it produce at the shoulder?",The coracobrachialis originates from the coracoid process and inserts on the medial shaft of the humerus. It flexes and adducts the shoulder.,Origin: coracoid process | Insertion: medial shaft of humerus | Actions: flexes and adducts the shoulder,"The coracobrachialis is a fusiform muscle that runs from the coracoid process to the medial shaft of the humerus [Lecture 06 - The Brachium > Anterior Compartment > Coracobrachialis].
+
+**Movements**
+It flexes and adducts the shoulder, and stabilizes the shoulder joint by resisting the inferior displacement of the humerus caused by gravity or a carried load [Lecture 06 - The Brachium > Anterior Compartment > Coracobrachialis].",,
+C014,Which cranial nerves provide innervation to the external acoustic meatus?,"The external acoustic meatus receives nerve supply from cranial nerves V (auriculotemporal branch), VII, IX, and X.",CN V (auriculotemporal) supplies the external acoustic meatus | CN VII supplies the external acoustic meatus | CN IX supplies the external acoustic meatus | CN X supplies the external acoustic meatus,"The nerve supply to the external acoustic meatus is provided by CN V (auriculotemporal), CN VII, CN IX, and CN X [Lecture 25 - Middle Ear > II. External Ear > 6. The external acoustic meatus].
+
+**Facial Nerve (CN VII) Role**
+- Somatic sensory fibers of the facial nerve supply a small region of skin around the external acoustic meatus [Lecture 24 - Cranial Nerves > Facial Nerve (VII)].",,
+C015,Which facial nerve branch exits at the lower edge of the parotid gland and runs beneath the platysma over the mandible?,"The marginal mandibular branch of the facial nerve emerges from the inferior border of the parotid gland, crosses the inferior border of the mandible deep to the platysma, and supplies the risorius and the muscles of the lower lip and chin.",emerges from the inferior border of the parotid gland | crosses the inferior border of the mandible deep to the platysma | supplies the risorius and muscles of the lower lip and chin,"The marginal mandibular branch of the facial nerve exits at the inferior border of the parotid gland [Lecture 23 - Skull, Scalp, and Face > Nerves of Face and Scalp > Facial Nerve].
+
+**Course and Supply**
+- This branch crosses the inferior border of the mandible deep to the platysma and supplies the risorius and the muscles of the chin and lower lip [Lecture 23 - Skull, Scalp, and Face > Nerves of Face and Scalp > Facial Nerve].",,
+C016,What nerves are included in the posterior abdominal wall region described?,"The region includes the ilioinguinal nerve, the lateral femoral cutaneous nerve, the femoral nerve, and the genitofemoral nerve.",ilioinguinal nerve | lateral femoral cutaneous nerve | femoral nerve | genitofemoral nerve,"The posterior abdominal wall region includes a variety of nerve branches arising from the lumbar plexus and lower thoracic regions [Lecture 21 - The Posterior Abdominal Wall > Nerves of the Posterior Abdominal Wall > part 1 of 2].
+
+**Identified Nerves**
+- The subcostal, genitofemoral, lateral femoral cutaneous, femoral, obturator, and lumbosacral trunk nerves are included [Dissection Guide, Class 28, slides 28-30].
+- The iliohypogastric and ilioinguinal nerves are also included [Dissection Guide, Class 28, slides 28-30].
+- The sympathetic trunk is located in the lumbar region [Dissection Guide, Class 28, slides 28-30].
+
+**Other Nerves**
+- The phrenic nerves are identified during the study of the posterior abdominal wall [Dissection Guide, Class 28, slide 27].",,
+C017,What incision should I make to expose the elbow joint capsule between the collateral ligaments?,Use a sharp scalpel to cut a large rectangular window into the anterior surface of the joint capsule between the ulnar collateral ligament and the radial collateral ligament.,Cut a large rectangular window into the joint capsule | Incision is on the anterior surface | Located between the ulnar collateral ligament and the radial collateral ligament | Use a sharp scalpel,"To expose the elbow joint capsule, follow this step:
+
+1. Use sharp scalpel dissection to cut a large rectangular window into the anterior surface of the joint capsule between the ulnar collateral ligament and the radial collateral ligament [Dissection Guide, Class 8, slide 15].",,
+C018,Where does the plantaris muscle originate and what is unique about its tendon?,The plantaris originates from the supracondylar ridge superior to the lateral gastrocnemius and has an exceptionally long tendon that fuses with the calcaneal tendon inferiorly.,Originates off supracondylar ridge superior to lateral gastrocnemius | Exceptionally long tendon fuses with calcaneal tendon inferiorly,"The plantaris originates from the supracondylar ridge located superior to the lateral gastrocnemius [Lecture 12 - Posterior Leg and Plantar Surface of Foot > Superficial Compartment > Plantaris].
+
+**Tendon**
+- It possesses an exceptionally long tendon that fuses with the calcaneal tendon inferiorly [Lecture 12 - Posterior Leg and Plantar Surface of Foot > Superficial Compartment > Plantaris].",,
+C019,Which sacral ligament runs to the ischial spine and what sciatic foramen does it create?,The sacrospinous ligament extends from the sacrum to the ischial spine and it forms the greater sciatic foramen.,The sacrospinous ligament connects the sacrum to the ischial spine. | It demarcates (forms) the greater sciatic foramen.,"The sacrospinous ligament runs from the sacrum to the ischial spine [Lecture 11 - Gluteal Region and Posterior Thigh > Gluteal Region > Overview].
+
+**Sciatic Foramen**
+- This ligament demarcates the greater sciatic foramen [Lecture 11 - Gluteal Region and Posterior Thigh > Gluteal Region > Overview].",,
+C020,"What nerve innervates the front of the hard palate, and into which venous plexus do palate veins empty?","The nasopalatine nerve supplies the anterior-most portion of the hard palate, and the veins from the palate drain into the pterygoid venous plexus.",Nasopalatine nerve supplies the anterior portion of the hard palate | Palate veins drain into the pterygoid venous plexus,"The nasopalatine nerve supplies the anterior-most portion of the hard palate [ANA407 Class 34 - Nose, Mouth, Pharynx, and Larynx > Palate > Neurovascular supply].
+
+**Venous Drainage**
+- Palate veins drain into the pterygoid venous plexus [ANA407 Class 34 - Nose, Mouth, Pharynx, and Larynx > Palate > Neurovascular supply].",,
+C021,How does the fascial sheath contribute to eyelid movement and muscle attachment in the orbit?,The fascial sheath is pierced by the tendons of the extraocular muscles and it passively elevates the superior eyelid and depresses the inferior eyelid during upward and downward gaze.,The sheath is pierced by extraocular muscle tendons. | It passively elevates the superior eyelid during upward gaze. | It passively depresses the inferior eyelid during downward gaze.,"The fascial sheath forms the actual socket for the eyeball, extending from the optic nerve posteriorly to the conjunctival fornices [ANA407 Class 33 - The Orbit > Supporting Apparatus].
+
+**Eyelid Movement and Muscle Attachment**
+- The sheath is pierced by the tendons of extraocular muscles [ANA407 Class 33 - The Orbit > Supporting Apparatus].
+- During downward or upward gaze, the sheath serves to passively depress or elevate the inferior and superior eyelids [ANA407 Class 33 - The Orbit > Supporting Apparatus].",,
+C022,Which branch of the ophthalmic nerve carries autonomic fibers to the lacrimal gland?,"The lacrimal nerve, the smallest branch of the ophthalmic nerve, receives autonomic fibers from the facial nerve and the sympathetic trunk, and these fibers pass into the lacrimal gland.",lacrimal nerve is the smallest branch of the ophthalmic nerve | it receives autonomic fibers from the facial nerve and sympathetic trunk | the fibers travel to the lacrimal gland,"The lacrimal nerve is the branch of the ophthalmic nerve that carries autonomic fibers to the lacrimal gland [ANA407 Class 33 - The Orbit > Nerves of Orbit > Ophthalmic Nerve (CN V₁)].
+
+**Autonomic Supply**
+- The lacrimal nerve accepts autonomic fibers from the sympathetic trunk and the facial nerve, which then pass into the lacrimal gland [ANA407 Class 33 - The Orbit > Nerves of Orbit > Ophthalmic Nerve (CN V₁)].
+- Additionally, postsynaptic fibers from the pterygopalatine ganglion project to V₁ and V₂ to reach the lacrimal gland for tear production [Lecture 26 - The Infratemporal Fossa > Infratemporal Fossa > Pterygopalatine Fossa > Pterygopalatine Ganglion > Parasympathetic Root].",,
+C023,Which posterior perineal region is a fat‑filled space that cushions and protects soft tissues during anal canal expansion?,The Anal triangle is the posterior half of the perineum; it is a fat‑filled space that cushions and protects soft tissue structures and accommodates expansion of the anal canal during defecation.,Posterior half of the perineum is the Anal triangle | It is a fat‑filled space | Provides cushioning and protection of soft tissue structures | Accommodates expansion of the anal canal during defecation,"The anal triangle is a fat-filled space that cushions and protects soft tissue structures and accommodates the expansion of the anal canal during defecation [Lecture 15 - The Perineum > Anal Triangle].
+
+**Characteristics**
+- It is located in the posterior half of the perineum [Lecture 15 - The Perineum > Anal Triangle].
+- It is a fat-filled space that surrounds the anus and inferior rectum [Lecture 15 - The Perineum > Boundaries/Geometry of the Perineum].",,
+C024,Which tendons should I cut on the medial knee to expose the tibial collateral ligament?,"Transect the distal tendons of the sartorius, gracilis, and semitendinosus at the pes anserinus with a sharp scalpel, then reflect those muscles superiorly to identify the tibial collateral ligament.","Cut the distal tendons of sartorius, gracilis, and semitendinosus at the pes anserinus | Use a sharp scalpel for the transection | Reflect the muscles superiorly | Identify the tibial collateral ligament","To expose the tibial collateral ligament on the medial side of the knee, use sharp scalpel dissection to transect the tendons of the sartorius, gracilis, and semitendinosus muscles from their distal attachments at the pes anserinus [Dissection Guide, Class 17, slide 6].
+
+1. Transect the tendons of the sartorius, gracilis, and semitendinosus muscles from their distal attachments (pes anserinus) [Dissection Guide, Class 17, slide 6].
+2. Reflect the muscles superiorly and identify the tibial collateral ligament [Dissection Guide, Class 17, slide 6].",,
+C025,How should I locate where the internal laryngeal nerve joins the external laryngeal nerve in the anterior triangle dissection?,"Identify the internal laryngeal nerve as it enters the thyrohyoid membrane alongside the superior laryngeal artery, then trace it proximally until it merges with the external laryngeal nerve, which typically runs with the superior thyroid artery.",Internal laryngeal nerve enters thyrohyoid membrane with superior laryngeal artery | Follow the internal laryngeal nerve proximally | It merges with the external laryngeal nerve that usually runs with superior thyroid artery,"To find where the internal laryngeal nerve joins the external laryngeal nerve, follow these steps [Dissection Guide, Class 29, slide 19]:
+
+1. Find the internal laryngeal nerve entering the thyrohyoid membrane with the superior laryngeal artery [Dissection Guide, Class 29, slide 19].
+2. Follow the internal laryngeal nerve proximally to attempt to find where it merges with the external laryngeal nerve [Dissection Guide, Class 29, slide 19].
+
+**Additional Landmarks**
+The external laryngeal nerve is a small nerve that usually runs with the superior thyroid artery and innervates the cricothyroid muscle [Dissection Guide, Class 29, slide 19].",,
+C026,Which nerves should I locate that arise from the lateral cord and what are their key connections?,"Identify the musculocutaneous nerve, which enters the coracobrachialis; the median nerve, which receives contributions from both the lateral and medial cords; and the lateral pectoral nerve, all of which arise from the lateral cord.",Musculocutaneous nerve enters coracobrachialis | Median nerve receives contributions from both lateral and medial cords | Lateral pectoral nerve comes from the lateral cord,"The nerves that arise from the lateral cord are the musculocutaneous, median, and lateral pectoral nerves [Dissection Guide, Class 6, slide 15].
+
+**Key Connections**
+- The musculocutaneous nerve enters the coracobrachialis [Dissection Guide, Class 6, slide 15].
+- The median nerve receives contributions from both the lateral and medial cords [Dissection Guide, Class 6, slide 15].
+- The lateral pectoral nerve bypasses the pectoralis minor to exclusively supply the pectoralis major [Lecture 05 - The Axilla > Brachial Plexus > part 2 of 3].",,
+C027,What structures anchor the median arcuate ligament that forms the aortic hiatus?,The median arcuate ligament is anchored to the anterior bodies of L2‑L4 on the left by the left crus of the diaphragm and on the right by the right crus.,Anchored to the anterior bodies of L2‑L4 | Left side anchored by left crus of the diaphragm | Right side anchored by right crus of the diaphragm,"The median arcuate ligament is anchored to the anterior body of L2-L4 [Lecture 21 - The Posterior Abdominal Wall > Diaphragm > part 1 of 2].
+
+**Anchoring Structures**
+- It is anchored on the left side by the left crus of the diaphragm and on the right side by the right crus of the diaphragm [Lecture 21 - The Posterior Abdominal Wall > Diaphragm > part 1 of 2].",,
+C028,What does the hepatoduodenal ligament contain?,The hepatoduodenal ligament contains the vascular structures of the portal triad.,The hepatoduodenal ligament is a part of the lesser omentus connecting liver to duodenum | It contains vascular structures (portal triad),"The hepatoduodenal ligament contains the portal triad [Lecture 20 - The Digestive System > Peritoneum and Peritoneal Cavity > part 2 of 2].
+
+**Portal Triad Contents**
+- The portal triad consists of hepatic arterioles that supply oxygenated blood to liver tissue, portal venuoles providing deoxygenated, nutrient-rich blood from the viscera, and bile ductules that transport bile salts to the duodenum [Lecture 20 - The Digestive System > Liver > part 1 of 2].",,
+C029,Which muscle does the abducens (VI) nerve supply and through which opening do its fibers leave the skull?,The abducens nerve supplies the lateral rectus muscle of the eye and its fibers exit the cranial cavity through the superior orbital fissure.,supplies the lateral rectus muscle | exits via the superior orbital fissure,"The abducens (VI) nerve supplies the lateral rectus muscle of the eye [Lecture 24 - Cranial Nerves > Abducens (VI)].
+
+**Exit from Skull**
+Its fibers leave the cranial cavity through the superior orbital fissure [Lecture 24 - Cranial Nerves > Abducens (VI)].",,
+C030,"What arteries supply the roof, walls, and floor of the nasal cavity?","The roof is supplied by the anterior and posterior ethmoidal arteries, the medial and lateral walls by the sphenopalatine artery, and the floor by the greater palatine artery.",Roof: anterior and posterior ethmoidal arteries | Medial/lateral walls: sphenopalatine artery | Floor: greater palatine artery,"The nasal cavity is supplied by several different arteries depending on the region [ANA407 Class 34 - Nose, Mouth, Pharynx, and Larynx > The Nasal Cavities > Vascular Supply].
+
+**Regional Supply**
+- The roof is supplied by the posterior and anterior ethmoidal arteries [ANA407 Class 34 - Nose, Mouth, Pharynx, and Larynx > The Nasal Cavities > Vascular Supply].
+- The lateral and medial walls are supplied by the sphenopalatine artery [ANA407 Class 34 - Nose, Mouth, Pharynx, and Larynx > The Nasal Cavities > Vascular Supply].
+- The floor is supplied by the greater palatine artery [ANA407 Class 34 - Nose, Mouth, Pharynx, and Larynx > The Nasal Cavities > Vascular Supply].
+
+**Kiesselbach’s Area**
+This area serves as the site where all nasal branches form an arterial anastomosis [ANA407 Class 34 - Nose, Mouth, Pharynx, and Larynx > The Nasal Cavities > Vascular Supply].",,

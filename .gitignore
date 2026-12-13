@@ -7,7 +7,8 @@ __pycache__/
 *.pyc
 .DS_Store
 .pytest_cache/
-# everything under data/ (notes, guides, indexes, databases, users, logs, caches, backups, question bank)
+# data/ is ignored as a whole so student databases can never be added by accident. The COURSE data (notes, guides, OpenStax,
+# processed files, the index) was added on purpose with `git add -f` and is tracked; see data/README.md for what is and is not in git.
 data/
 # any notes, guides, zips, databases or keys, wherever they are
 *.docx

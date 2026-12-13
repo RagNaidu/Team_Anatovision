@@ -79,7 +79,7 @@ docker images | grep anatovision
 If you are updating an existing install, first keep the old images for a rollback (Part 10). The build installs the exact Python packages (`requirements.linux.lock`, CPU-only torch), downloads the small search model **into the image** (so a running container never downloads anything), and builds the web page. No data, no `.env`, no tests are in the images. Building uses the droplet's CPU for a while; do it outside class time.
 
 ## Part 5. Put the data in the volume
-The app needs the search index, the parsed notes, the guide pictures and the fact-check report. They are **not in git and not in the images**. About **308 MB** in total (`deploy/docker/load_data.sh --dry-run` shows the list). The original Word and PowerPoint files are **not** needed to run.
+The app needs the search index, the parsed notes, the guide pictures and the fact-check report. They are in `data/` in git (see `data/README.md`) but **not in the images**. About **308 MB** in total (`deploy/docker/load_data.sh --dry-run` shows the list). The original Word and PowerPoint files are **not** needed to run.
 1. See what will be sent (nothing is copied): `deploy/docker/load_data.sh --dry-run`
 2. Make sure our app is not running: `dc stop backend backup` (on the very first install there is nothing to stop). This stops **only** our two containers.
 3. Send it: `deploy/docker/load_data.sh`   (it prints the Docker context and asks `y`). It streams the files through `docker run --rm -i -v anatovision_data:/data alpine tar x`, sets the owner, and then **compares a SHA-256 of every file here against the volume on the droplet**. The last line must say `VERIFIED`. (It creates only the volume `anatovision_data` and a short-lived `alpine` container.)

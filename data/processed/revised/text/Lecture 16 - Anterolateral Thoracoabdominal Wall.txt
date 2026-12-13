@@ -1,0 +1,266 @@
+Overview of Thorax
+-   Part of axial body between neck and abdomen
+    -   Limited superiorly by first rib
+        -   Thoracic inlet – oval opening bordered by first ribs, together with T1 vertebra and the superior border of the manubrium
+        -   Allows passage of trachea, esophagus, great vessels
+        -   Thoracic outlet syndrome – misnomer referring to compression of vessels, nerves at level of inlet
+    -   Limited inferiorly by diaphragm
+        -   Thoracic outlet – plane defined by diaphragm
+        -   Level moves during inspiration/expiration
+-   Cone shaped (widest inferior)
+-   Composed of…
+    -   Thoracic wall
+        -   Thin, lightweight
+        -   Protection for thoracic, upper abdominal organs
+        -   Expansion/compression motion for mechanics of respiration
+    -   Thoracic cavity
+        -   Contains organs of thorax; primarily involved with cardiorespiratory system
+        -   Divided into…
+            -   Pleural cavities – paired bilateral cavities containing lungs
+            -   Mediastinal cavity – central cavity containing heart, remainder of thoracic organs
+
+
+The Thoracic Wall
+Objectives
+-   Identify anatomical lines of reference and palpable landmarks of the thorax including, but not limited to the clavicle, sternum, suprasternal notch, sternal angle, xiphoid process, ribs, and costal margin
+-   Name the parts of the thoracic cage. Explain how the ribs articulate with the thoracic vertebrae and aid respiratory function.
+-   Name the three layers of intercostal muscles and explain their function in respiration.
+-   Describe the position of the intercostal vessels and nerves with respect to the ribs.
+-   Identify the sternum, ribs, and intercostal musculature on radiographs and axial images of the chest.
+-   Explain the gross anatomical pathophysiology of a variety of clinical conditions including, but not limited to…
+    -   rib fracture
+Overview
+-   Barrel shaped cage that encloses/protects thoracic organs
+-   Made up of bony framework (vertebrae, ribs, sternum), intercostal muscles, and neurovascular bundles
+Anatomical Lines
+-   Important anatomical reference points for medical procedures
+    -   e.g. thoracentesis (needle aspiration), ECG lead placement
+-   Anterior median (midsternal) line (AML)
+    -   Indicates intersection of median plane with anterior thoracic wall
+-   Midclavicular line (MCL)
+    -   Passes through midpoint of clavicle, parallel to AML.
+-   Anterior axillary line (AAL)
+    -   Runs vertically along anterior axillary fold formed by Inferolateral border of pectoralis major
+-   Midaxillary line (MAL)
+    -   Runs from apex (deepest part) of axillary fossa (armpit), parallel to AAL.
+-   Posterior axillary line (PAL)
+    -   Runs vertically along posterior axillary fold formed by latissimus dorsi and teres major muscles
+-   Posterior median (midvertebral) line (PML)
+    -   Vertical line along spinous processes
+-   Scapular lines (SLs)
+    -   Intersect inferior angles of scapula.
+Bony Framework
+Vertebrae
+-   Posterior midline of thorax made up of 12 thoracic vertebrae
+-   Discussed with remainder of vertebral column
+Ribs
+-   12 pairs of ribs make up majority of bony thorax
+-   Classified as…
+    -   True ribs
+        -   Upper 7 pairs
+        -   Attach directly to sternum anteriorly through costal cartilage
+    -   False ribs
+        -   Ribs 8-10
+        -   Costal cartilages fuse with cartilages above; indirect attachment to sternum
+    -   Floating ribs
+        -   Ribs 11-12
+        -   Costal cartilages have no attachment to sternum; “floating” in tissue
+        -   NB: some sources also classify these under false ribs
+-   Structure of typical rib (3-9)
+    -   Broad and flat; long axis directed superior/inferior
+    -   Hollow center (sponge toffee appearance); light weight, contains bone marrow
+    -   Head articulates with bodies of 2 adjacent vertebrae; contains 2 facets
+        -   Superior facet articulates with inferior demifacet on body of superior vertebrae
+        -   Inferior facet articulates with superior demifacet on body of inferior vertebrae
+    -   Tubercle articulates with transverse process of inferior vertebrae (smooth portion) and serves as site of muscle attachment (rough portion)
+    -   Body curves anteromedially toward sternum
+        -   Curvature greatest at costal angle
+        -   Costal groove – indentation on inferior internal surface; protection for neurovascular bundle
+        -   Chest tubes inserted above rib to avoid these structures
+        -   Rib notching – groove erosion due to intercostal artery expansion, tortuosity secondary to aortic coarctation
+-   Atypical ribs
+    -   1st rib
+        -   Short
+        -   Long axis directed in transverse plane
+        -   Superior surface contains tubercle for attachment of anterior scalene, grooves for subclavian vessels
+        -   Single facet for articulation with the body of T1 vertebrae
+    -   10th – 12 ribs – single facet for articulation with body of vertebrae
+-   Costal cartilages
+    -   Extension of costal bodies towards sternum
+        -   Costal margin – fusion of costal cartilage of ribs 8 – 10 with 7
+    -   Provide flexibility to rib cage
+-   Rib fractures
+    -   Difficult to view on radiographs
+    -   Can be inward (side impact) or outward (anteroposterior impact)
+    -   Inward difficult to palpate, view on radiograph (may not be displaced)
+        -   Inward has potential to lacerate lung (pneumothorax, hemothorax)
+            -   NB: weakest part of any structure is located at region of maximum curve
+Sternum
+-   Anterior midline of thorax
+-   Broad flat bone segment; resembles inverted sword
+-   Manubrium
+    -   “Sword handle”
+    -   Superior wedge shape bone of sternum
+    -   continuous with body of sternum at manubriosternal joint
+        -   Change in planes of bones creates sternal angle
+    -   Articulates with clavicles at clavicular notches
+    -   Articulates with 1st rib at synchondrosis of 1st rib
+-   Body
+    -   “blade”
+    -   Articulates with ribs 2-7 through their costal cartilages
+-   Xiphoid process
+    -   Inferior tip of sternum
+    -   Cartilaginous through middle age
+    -   Ossifies/fuses with sternum in middle age
+Muscles of Thoracic Wall
+-   Thoracic walls serves as anchoring point for many muscles acting on upper/lower limb, vertebral column (discussed elsewhere)
+-   True muscles of thoracic wall stay within, act upon thoracic cage
+    -   Primarily involved in breathing
+External Intercostals
+-   Outermost layer of muscle lying bilaterally between individual ribs
+-   Fibers run inferomedially from tubercle of rib to costalchondral junctions
+    -   Fibers taper anteriorly, leaving external intercostal membrane
+-   Contract to elevate ribs, increasing thoracic volume
+Internal Intercostals
+-   Intermediate layer of muscle, lying superficial to neurovascular bundle
+-   Fibers run superomedially (perpendicular to external fibers) from sternum to angle of rib
+    -   Fibers continue further anteromedially than for external intercostals; visible through external membrane
+    -   Fibers do not continue as far posteriorly as external intercostals; continues as internal intercostal membrane
+-   Contract to depress ribs, decrease thoracic volume
+Innermost Intercostals
+-   Deepest layer of intercostal muscle, lying under neurovascular bundle
+-   Structurally/functionally similar to internal intercostals
+Subcostals
+-   Sparse set of muscles lying deep to intercostals near angle of lower ribs
+-   Actions thought to be similar to internal intercostals
+Transversus Thoracis
+-   4 to 5 slips of muscles radiating from internal surface of sternum to ribs
+-   Likely work to depress ribs; possible proprioceptive function
+Neurovascular Bundle
+-   11 paired sets of intercostal arteries, veins, and nerves that course along thoracic wall, between internal/innermost intercostal muscular layers
+-   Run along inferior margin of each rib, within costal groove
+    -   VAN orientation – vein, artery, nerve from superior to inferior
+-   Posterior intercostal arteries branch from posterolateral surface of thoracic aorta
+    -   1st 2 intercostal spaces project above aorta; receive branches from supreme intercostal artery of costocervical trunk
+    -   NB – aorta lies to left of midline; right intercostal arteries arch over vertebral bodies to reach costal groove
+    -   Prior to piercing innermost intercostal membrane, give off smaller collateral branches; run inferiorly along superior border of inferior rib
+    -   Give off lateral thoracic branches just past costal angle
+-   Anterior intercostal arteries branch from internal thoracic arteries, which pass inferiorly along sternocostal junction
+    -   Anastomose with posterior intercostal arteries around costochondral junctions
+    -   Give off anterior thoracic branches just lateral to sternum
+-   Anterior and posterior intercostal veins follow similar course to arteries
+    -   Right posterior intercostal veins drain into azygos vein
+    -   Left posterior intercostal arteries drain into hemiazygos vein inferiorly, accessory hemizaygous vein superiorly; cross midline to join azygos vein
+    -   Azygos vein drains into superior vena cava just prior to return to heart
+-   Intercostal nerves represent ventral primary rami of spinal nerves T1 through T11
+    -   Enter costal groove with arteries/veins, project along to costosternal joints
+    -   Provide collateral branches similar to arteries
+    -   Give off lateral/anterior branches, which travel with respective arteries/veins
+    -   Collectively responsible for muscular/cutaneous innervation of thoracic wall
+-   Single pair of subcostal arteries/veins/nerves travel under 12 rib to abdominal wall
+Movements of Thoracic Joints
+-   At rest, diaphragm almost exclusively responsible for inspiration/expiration
+    -   “Parachute motion”
+        -   With inspiration, radiating fibers contract, pulling central tendon down to increase thoracic volume
+        -   With expiration, fibers relax, viscoelastic properties of lungs, abdominal organs passively elevate central tendon, decreasing thoracic volume
+-   Relatively small motions of individual thoracic joints
+    -   Still of critical importance for changes in volume of thoracic cavity
+-   Motion of ribs
+    -   Gliding/rotation between head of rib and IV disc/vertebral bodies
+    -   Superior/inferior gliding between tubercle of rib, transverse process of vertebrae
+    -   During forced inspiration, anterior segment of ribs elevate sternum, similar to raising handle on a water pump
+    -   Ribs also elevate laterally, similar to handle on a bucket
+    -   During forced expiration, anterior segment of ribs depress, similar to lowering handle on a bucket
+
+
+Abdominal Wall
+Objectives
+-   Name the surface landmarks/reference planes that define the abdominal quadrants, and recognize the position of abdominal viscera relative to abdominal quadrants.
+-   Describe the organization of the abdominal wall, specifically the fascial and muscle layers and the rectus sheath.
+-   Describe the blood supply and venous/lymphatic drainage of the abdominal wall.
+-   Name the palpable landmarks used to identify the inguinal ligament.
+-   Describe the organization of the inguinal canal, including the superficial (external) and deep (internal) inguinal rings, and list the major contents of the inguinal canal in females and males.
+-   Describe the components of the spermatic cord and explain the derivation of fascial layers from the abdominal wall.
+-   Describe the gross structure of the testis, epididymis and vas (ductus) deferens.
+-   Explain the gross anatomical pathophysiology of a variety of clinical conditions including, but not limited to…
+    -   Indirect inguinal hernia, direct inguinal hernia
+Overview
+-   Abdominopelvic cavity is made up of both abdominal and pelvic cavities (continuous with one another); lies between thoracic diaphragm and pelvic diaphragm;
+-   The abdominal cavity proper lies between thoracic diaphragm and pelvic inlet; bordered anteriorly and laterally by anterolateral abdominal wall; posterior margin is posterior abdominal wall
+-   Superior portion is partially protected by lower thoracic ribs while inferior portion is partially protected by greater pelvis
+-   Entire cavity is lined with a serous parietal membrane called peritoneum; some organs are line with a visceral layer of peritoneum, while others lie outside parietal peritoneum and are called retroperitoneal
+-   Contain organs of digestion and micturition
+-   Divided into 4 quadrants (right/left upper/lower); or into 9 regions (epigastric right/left hypochondriac, umbilical, right/left lumbar, hypogastric, right/left inguinal)
+Anterolateral Abdominal Wall
+Superficial Fascia
+-   musculotendinous anterolateral border of abdominal cavity which extends from xiphoid process and thoracic cage to inguinal ligament and anterior pelvic brim
+-   Two layers of superficial connective tissue immediately under skin…
+    -   Camper’s fascia – fatty connective tissue of variable width; provides mechanical protection, thermal insulation, and a storage place for fat; cause of android obesity
+    -   Scarpa’s fascia – thin fibrous layer just deep to Camper’s fascia; binds deep muscular layers
+Lateral Muscular layers
+-   The lateral abdominal wall is made up of broad musculotendinous layers…
+-   External obliques – most superficial of muscular layers; arises laterally from middle/lower ribs; fibers run inferomedially towards mid-line (hands in pockets)
+-   internal obliques – intermediate of three muscles; arises from thoracolumbar fascia laterally, as well as parts of iliac crest and inguinal ligament; fibers start horizontal, splay out medially (superior fibers run superomedial, inferior fibers run inferomedial)
+-   transversus abdominis – deep layer of muscle tissue; originates from thoracolumbar fascia, as well as ribs and iliac crest; fibers run anteromedially to fuse at midline
+-   All three layers receive their innervation from intercostal nerves T7-12 (thoracoabdominal nerves) and L1 (iliohypogastric, ilioinguinal nerves)
+-   All three layers compress and reinforce anterior abdominal cavity, while obliques also generate bilateral flexion and unilateral trunk rotation (external contralateral, internal ipsilateral)
+Anterior Fascial Sheaths and Longitudinal Muscles
+-   Muscular layers of lateral abdominal wall thin anteriorly into broad, flat tendons called aponeuroses; sheets from opposite sides merge along midline; all three aponeuroses are responsible for important secondary structures in anterior abdominal wall
+-   Aponeurosis for external oblique thickens between anterior superior iliac spine and pubic tub ercle; folds over upon itself to form inguinal ligament; curves in towards pelvic inlet to create inguinal canal;
+-   Inferiorly, aponeurotic fibers from internal obliques interdigitate with those from transversus abdominis to form conjoint tendon;
+-   All three aponeuroses run together towards midline to form a protective layer called a rectal sheath
+-   anterior and posterior layers of rectal sheath envelop rectus abdominus, a paired longitudinal muscle running from xiphoid process and inferior costal cartilages to pubic crest and symphysis pubis; primary flexor of trunk
+    -   Within inferior portion of rectus sheath is pyramidalis, a small triangular muscle which runs from pubic crest to inferior portion of linea alba
+-   Belly of rectus abdominis contain three or more tendinous intersections, which anchor muscle to rectus sheath; in lean, muscular individuals regions between these intersections bulge, forming a “6-pack”
+-   Path of rectus sheath varies from superior to inferior segments of abdominal wall
+    -   Superiorly, aponeurosis for internal oblique separates at lateral border of rectus abdominis to envelop muscle; consequently, aponeuroses for external and internal oblique make up anterior rectus sheath, while aponeuroses for internal oblique and transversus abdominis make up posterior rectus sheath
+    -   Inferiorly, all three aponeuroses pass anterior to rectus abdominus; only deep fascial layer lies posterior to rectus abdominis in this region
+    -   Region of crossover occurs approximately 2 cm below umbilicus; visible as arcuate line
+-   Beyond rectus abdominus, common rectus sheaths from left and right side merge along mid-line to form linea alba (white line)
+Deep Fascial Layers
+-   Deep to musculotendinous layer of anterolateral abdominal wall is transversalis fascia; lies directly posterior to rectus abdominis muscle inferior to arcuate line
+-   Innermost portion of anterolateral wall is parietal peritoneum; in contact with visceral peritoneum from abdominal organs
+-   Anterior wall contains five peritoneal folds (one along mid-line with two pairs to either side); differentiate 3 paired recesses in-between
+    -   Median umbilical fold – extends from apex of urinary bladder to umbilicus; remnant of urachus
+    -   Medial umbilical folds – intermediate of umbilical folds; contain medial umbilical ligaments, obliterated umbilical arteries
+        -   The paired supravesicular fossa lie to either side of medial umbilical fold between medial umbilical folds; named for their location above urinary bladder
+    -   Lateral umbilical folds – cover inferior epigastric vessels
+        -   The paired medial inguinal fossa lie between medial and lateral umbilical folds; weakening in anterior abdominal wall at this location may result in direct inguinal hernias
+        -   The paired lateral inguinal fossa lie to either side of lateral umbilical folds; weakening of anterior abdominal wall in this region results in more common indirect inguinal hernia
+-   The median umbilical fold runs superiorly to umbilicus; former attachment site for umbilical cord which provided communication from fetus to placenta during fetal development; superior to Umbilicus is ligamentum teres, formed from obliterated umbilical vein; reflects off anterior abdominal wall on its way to liver, but remains attached through falciform ligament
+Vasculature
+-   All arteries are accompanied by corresponding veins
+-   Inferior portion of abdomen supplied by superficial epigastric and superficial circumflex iliac arteries; both branch from femoral artery as it passes under inguinal canal
+-   Both inferior epigastric and deep circumflex iliac arteries arise from external iliac artery to supply blood to rectus sheath and mediolateral portion of abdominal wall respectively
+-   Inferior epigastric artery anastomoses with superior epigastric artery, which comes off internal thoracic artery
+-   Internal thoracic artery also supplies musculophrenic branches along neurovascular plane between internal oblique and transverses abdominus
+Inguinal Canal and Scrotum
+-   Scrotum and spermatic cord are modified layers of anterior abdominal wall
+-   Spermatozoa require a temperature of ~30C lower than normal body temperature; consequently, evolution favored gradual descent of testicular tissue external to abdominopelvic region; during descent, layers of anterior abdominal wall are taken with testicle and modified to give scrotum and spermatic cord
+-   Superficial region of skin continues into scrotal sac
+-   Camper’s fascia becomes extremely thin in region of scrotum (not noticeable on a gross level); modification allows for improved heat dissipation
+-   Scarpa’s fascia continuous with scrotal sac as dartos fascia; contains meshwork of smooth muscle fibers (dartos muscle); contraction of dartos muscle occurs in cold external environments; responsible for wrinkled appearance of scrotal sac; increases fascial thickness and decreases surface area to prevent excessive loss of heat
+-   Aponeurosis of external oblique thickens to form superficial inguinal ring (medial termination point of inguinal canal); ring anchored to pubic crest by medial crus, while lateral crus blends with inguinal ligament to insert on pubic tubercle; apex of ring formed by intracrural fibers
+    -   Fibers from external oblique aponeurosis continue into scrotal sac as external spermatic fascia, outer covering of spermatic cord, which runs through inguinal canal from abdominopelvic cavity and emerges into scrotum
+-   Fibers from internal oblique aponeurosis form intermediate inguinal ring; additional fibers continue into scrotum as intermediate fascial layer of spermatic cord
+    -   Fibers differentiate into cremasteric muscle; skeletal muscle tissue innervated by genital branch of genitofemoral nerve; reflexively draws testicles towards perineum with cold external environment, stroking of inner thigh (cremasteric reflex)
+-   transversus abdominis terminates within anterior abdominopelvic wall, forming arch associated with internal inguinal ring, which opens into abdominal cavity; no fibers contribute to scrotum/spermatic cord
+-   transversalis fascia continues into scrotum as internal spermatic fascia, innermost layer of wall for spermatic cord
+-   Parietal layer of peritoneum invaginates, fuses as it enters spermatic cord, forming processus vaginalis; improper fusion results in a patent processus, often cause of inguinal hernias in infant males
+-   Spermatic cord terminates at ovoid testicle
+    -   At termination point of testicle, processus vaginalis expands outward to form tunica vaginalis; parietal layer lies in contact with internal spermatic fascia, while visceral is in contact with testicle; testicle is anchored to scrotum by gubernaculum (scrotal ligament)
+    -   Deep to visceral layer of tunica vaginalis is tunica albuginea; tough fibrous white coat which gives testicle rigidity
+    -   segments of tunica albuginea invaginates, forming septa which divide testicle into 200–300 lobules, each generally containing 1–4 seminiferous tubules (convoluted tubule which is site of spermatogenesis
+    -   Seminiferous tubules straighten superoposteriorly and merge in a network called rete testis; from rete testis, contents empty into epididymis through efferent ductules
+    -   Epididymis lies on posterior surface of testicle, also covered by visceral tunica vaginalis
+        -   Head of epididymis lies superiorly; contains convoluted lobule, which collects spermatozoa from efferent ducts
+        -   Tubules of epididymis straighten as they continue posteriorly through narrower body and tail of epididymis
+    -   Upon leaving inferior tail of epididymis, tubule is referred to as ductus (vas) deferens
+-   Interior of spermatic cord contains following
+    -   Ductus (vas) deferens – straight, thick, rigid tube exiting posterior aspect of epididymis to travel through inguinal canal to abdominopelvic cavity
+    -   Testicular artery – arises from abdominal aorta and travels through inguinal canal to appear in spermatic cord
+    -   Testicular venules – complex of venules envelop testicular artery in a complex called pampiniform plexus; counter-current vascular arrangement allows for absorption of heat from arterial blood entering testicle (mechanism of thermoregulation)
+    -   Sympathetic nerve fibers to trigger ejaculation
+-   In females, inguinal canal contains round ligament of uterus, which terminates in labia majora
+
+

@@ -1,0 +1,1 @@
+{"text": "{\"issues\": []}", "stop_reason": "end_turn", "model": "google/gemma-4-31B-it", "request_id": null, "usage": {"input_tokens": 2269, "output_tokens": 6, "cache_read_input_tokens": 0, "cache_creation_input_tokens": 0}}

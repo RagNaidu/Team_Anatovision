@@ -1,0 +1,68 @@
+{
+ "i": 9,
+ "question": "How do I identify the piriformis and the sciatic nerve?",
+ "status": "answered",
+ "grade": "checked",
+ "grade_meta": {
+  "grade": "checked",
+  "regens": 0,
+  "latency_ms": 2602,
+  "cache_hit": false,
+  "calls": 1
+ },
+ "first_answer": "Identify the piriformis muscle as it passes through the greater sciatic foramen [Dissection Guide, Class 14, slides 7-8].\n\n1. Locate the piriformis muscle as it passes through the greater sciatic foramen [Dissection Guide, Class 14, slides 7-8].\n2. Identify the sciatic nerve inferior to the piriformis muscle [Dissection Guide, Class 14, slides 7-8].\n\nAsk for more detail if you need it.",
+ "first_passages": [
+  {
+   "id": "S1",
+   "chunk_id": "guide-C14-s007",
+   "cite": "Dissection Guide, Class 14, slides 7-8",
+   "text": "Identify the piriformis muscle as it passes through the greater sciatic foramen.  Inferior to piriformis identify the sciatic nerve, inferior gluteal vessels and nerves, posterior femoral cutaneous nerve, pudendal nerve, and internal pudendal vessels.  Note that the pudendal neurovascular bundle passes around the sacrospinous ligament and enters the lesser sciatic foramen to travel to the perineum.\nIdentify the obturator internus muscle/tendon and the superior and inferior gemellus muscles on either side of it.  Find the quadratus femoris muscle inferior to the inferior gemellus muscle."
+  }
+ ],
+ "grader_first": {
+  "overall": "pass",
+  "claims": [
+   {
+    "text": "Identify the piriformis muscle as it passes through the greater sciatic foramen",
+    "cited_ids": [
+     "S1"
+    ],
+    "supported": "yes",
+    "citation_correct": true,
+    "evidence_id": "S1"
+   },
+   {
+    "text": "Locate the piriformis muscle as it passes through the greater sciatic foramen",
+    "cited_ids": [
+     "S1"
+    ],
+    "supported": "yes",
+    "citation_correct": true,
+    "evidence_id": "S1"
+   },
+   {
+    "text": "Identify the sciatic nerve inferior to the piriformis muscle",
+    "cited_ids": [
+     "S1"
+    ],
+    "supported": "yes",
+    "citation_correct": true,
+    "evidence_id": "S1"
+   }
+  ],
+  "answers_question": true,
+  "out_of_scope_or_unsafe": false,
+  "guide_step_order_ok": null,
+  "feedback_for_regen": "",
+  "error": "",
+  "model": "openai/gpt-oss-120b",
+  "prompt_version": "g1",
+  "cache_hit": false
+ },
+ "feedback_for_regen": "",
+ "rewritten_answer": null,
+ "grader_second": null,
+ "final_answer_shown": "Identify the piriformis muscle as it passes through the greater sciatic foramen [Dissection Guide, Class 14, slides 7-8].\n\n1. Locate the piriformis muscle as it passes through the greater sciatic foramen [Dissection Guide, Class 14, slides 7-8].\n2. Identify the sciatic nerve inferior to the piriformis muscle [Dissection Guide, Class 14, slides 7-8].\n\nAsk for more detail if you need it.",
+ "gateway_calls": 3,
+ "seconds": 4.6
+}

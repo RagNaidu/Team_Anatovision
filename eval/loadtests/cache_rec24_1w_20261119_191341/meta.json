@@ -1,0 +1,34 @@
+{
+ "profile": "cache",
+ "workers": 1,
+ "env_overrides": {
+  "ANSWER_CACHE": "on",
+  "GRADER_CACHE_DAYS": "7",
+  "HELPER_CACHE_SECONDS": "120",
+  "GATEWAY_MAX_INFLIGHT": "24",
+  "ASK_MAX_CONCURRENT": "24"
+ },
+ "fake_overrides": {
+  "key_cap": "24"
+ },
+ "spec": {
+  "scenario": "cache",
+  "seconds": 240,
+  "env": {
+   "ANSWER_CACHE": "on",
+   "GRADER_CACHE_DAYS": "7",
+   "HELPER_CACHE_SECONDS": "120"
+  }
+ },
+ "app_env_shown": {
+  "APP_ENV": "development",
+  "GRADER_MODE": "label",
+  "ANSWER_CACHE": "on",
+  "WEB_FALLBACK": "off",
+  "RERANK": "on",
+  "GATEWAY_MAX_INFLIGHT": "24",
+  "ASK_MAX_CONCURRENT": "24",
+  "GRADER_CACHE_DAYS": "7",
+  "GATEWAY_QUEUE_TIMEOUT_S": "15"
+ }
+}

@@ -1,0 +1,134 @@
+{
+ "i": 6,
+ "question": "How do I remove the brain?",
+ "status": "answered",
+ "grade": "checked",
+ "grade_meta": {
+  "grade": "checked",
+  "regens": 0,
+  "latency_ms": 6570,
+  "cache_hit": false,
+  "calls": 1
+ },
+ "first_answer": "The steps for removing the brain come from the dissection guide.\n\n1. With the cadaver supine and head hanging over the table edge, make a mid-sagittal incision from the upper nose to the external occipital protuberance and a coronal incision anterior to the auricle, then reflect the flaps [Dissection Guide, Class 31, slide 2].\n2. Detach and reflect temporalis muscles inferiorly, scrape the skull clean, and use a rubber band to mark a circle 1-2 cm above the supraorbital margin and external occipital protuberance [Dissection Guide, Class 31, slide 3].\n3. Use a Stryker saw to cut along the line, then use a chisel and hammer to break through the inner bone layer [Dissection Guide, Class 31, slide 4].\n4. Pry the cut open with T-shaped chisels and separate the calvaria from the dura mater to remove the calvaria [Dissection Guide, Class 31, slide 4].\n5. Saw along the pencil lines into the foramen magnum, preserving vertebral arteries, then remove the bone wedge with a chisel and mallet [Dissection Guide, Class 31, slide 6].\n6. Cut the dura along saw lines and reflect it to expose the hemispheres [Dissection Guide, Class 31, slide 8].\n7. Retract a cerebral hemisphere, cut the falx cerebri attachment at the crista galli, and pull the falx superiorly and posteriorly [Dissection Guide, Class 31, slide 9].\n\nOpen the next slide (Slide 10) for further steps.\n\nAsk for more detail if you need it.",
+ "first_passages": [
+  {
+   "id": "S2",
+   "chunk_id": "guide-C31-s004",
+   "cite": "Dissection Guide, Class 31, slide 4",
+   "text": "With a Stryker saw cut along the line, being careful not to cut too deeply into the cranial cavity.  Once a deep groove has been established, use a chisel and hammer to break through the inner layer of bone.\nPry open the cut using the T-shaped chisels and separate the calvaria from the dura mater, using your fingers or a blunt instrument.  Carefully remove the calvaria.  This takes patience and effort.  Try to keep the dura on the brain\u2019s surface.\nClass 30 Laboratory Session"
+  },
+  {
+   "id": "S3",
+   "chunk_id": "guide-C31-s008",
+   "cite": "Dissection Guide, Class 31, slide 8",
+   "text": "If the dura has not already been cut with the saw, Cut it along the saw lines and reflect it to expose the cerebral and cerebellar hemispheres.  Identify the cobweb-like arachnoid mater.  Using a needle and water filled syringe, carefully pierce the arachnoid mater and attempt to inject a bolus of fluid into the subarachnoid space.  Remove a bit of the arachnoid mater to observe the underlying pia mater tightly adhered to the brain.\nClass 30 Laboratory Session"
+  },
+  {
+   "id": "S4",
+   "chunk_id": "guide-C31-s003",
+   "cite": "Dissection Guide, Class 31, slide 3",
+   "text": "With a scalpel, detach the temporalis muscles from the skull and reflect them inferiorly.  Scrape the bony skull clean of periosteum and muscle fibers.\nPlace a rubber band around the circumference of the skull, making sure that the band is about 1-2 cm above the supraorbital margin and 1-2 cm above the external occipital protuberance.  Have an instructor inspect your band placement before proceeding to the next step.\nUsing the rubber band as a guide, draw a circle around the skull with a pencil or marker and then remove the band.\nClass 30 Laboratory Session"
+  },
+  {
+   "id": "S5",
+   "chunk_id": "guide-C31-s002",
+   "cite": "Dissection Guide, Class 31, slide 2",
+   "text": "With the cadaver in the supine position, pull it to the end of the table until the head is hanging over the edge.  Put the organic waste receptacle beneath his head.  Make a mid-sagittal incision from the upper nose to the external occipital protuberance (C to G).  Make a second coronal incision at a point just anterior to the auricle (A to D).  Reflect the flaps.  Several of these early steps, as well as some that follow, may have already been done for you.\nClass 30 Laboratory Session"
+  },
+  {
+   "id": "S6",
+   "chunk_id": "guide-C31-s006",
+   "cite": "Dissection Guide, Class 31, slide 6",
+   "text": "Saw along the pencil lines, extending the cuts into the foramen magnum but preserving the vertebral arteries.  Loosen the wedge of bone with a chisel and mallet and remove it, trying to leave the dura intact.\nClass 30 Laboratory Session"
+  },
+  {
+   "id": "S8",
+   "chunk_id": "guide-C31-s009",
+   "cite": "Dissection Guide, Class 31, slide 9",
+   "text": "Gently retract a cerebral hemisphere to observe the falx cerebri, which is attached anteriorly to the crista galli.  Cut this attachment with a scissors and then pull the falx superiorly and posteriorly from between the cerebral hemispheres.  At its posterior end the falx will remain attached to the tentorium cerebelli.\nClass 30 Laboratory Session"
+  }
+ ],
+ "grader_first": {
+  "overall": "pass",
+  "claims": [
+   {
+    "text": "With the cadaver supine and head hanging over the table edge, make a mid-sagittal incision from the upper nose to the external occipital protuberance and a coronal incision anterior to the auricle, then reflect the flaps",
+    "cited_ids": [
+     "S5"
+    ],
+    "supported": "yes",
+    "citation_correct": true,
+    "evidence_id": "S5"
+   },
+   {
+    "text": "Detach and reflect temporalis muscles inferiorly, scrape the skull clean, and use a rubber band to mark a circle 1-2 cm above the supraorbital margin and external occipital protuberance",
+    "cited_ids": [
+     "S4"
+    ],
+    "supported": "yes",
+    "citation_correct": true,
+    "evidence_id": "S4"
+   },
+   {
+    "text": "Use a Stryker saw to cut along the line, then use a chisel and hammer to break through the inner bone layer",
+    "cited_ids": [
+     "S2"
+    ],
+    "supported": "yes",
+    "citation_correct": true,
+    "evidence_id": "S2"
+   },
+   {
+    "text": "Pry the cut open with T-shaped chisels and separate the calvaria from the dura mater to remove the calvaria",
+    "cited_ids": [
+     "S2"
+    ],
+    "supported": "yes",
+    "citation_correct": true,
+    "evidence_id": "S2"
+   },
+   {
+    "text": "Saw along the pencil lines into the foramen magnum, preserving vertebral arteries, then remove the bone wedge with a chisel and mallet",
+    "cited_ids": [
+     "S6"
+    ],
+    "supported": "yes",
+    "citation_correct": true,
+    "evidence_id": "S6"
+   },
+   {
+    "text": "Cut the dura along saw lines and reflect it to expose the hemispheres",
+    "cited_ids": [
+     "S3"
+    ],
+    "supported": "yes",
+    "citation_correct": true,
+    "evidence_id": "S3"
+   },
+   {
+    "text": "Retract a cerebral hemisphere, cut the falx cerebri attachment at the crista galli, and pull the falx superiorly and posteriorly",
+    "cited_ids": [
+     "S8"
+    ],
+    "supported": "yes",
+    "citation_correct": true,
+    "evidence_id": "S8"
+   }
+  ],
+  "answers_question": true,
+  "out_of_scope_or_unsafe": false,
+  "guide_step_order_ok": null,
+  "feedback_for_regen": "",
+  "error": "",
+  "model": "openai/gpt-oss-120b",
+  "prompt_version": "g1",
+  "cache_hit": false
+ },
+ "feedback_for_regen": "",
+ "rewritten_answer": null,
+ "grader_second": null,
+ "final_answer_shown": "The steps for removing the brain come from the dissection guide.\n\n1. With the cadaver supine and head hanging over the table edge, make a mid-sagittal incision from the upper nose to the external occipital protuberance and a coronal incision anterior to the auricle, then reflect the flaps [Dissection Guide, Class 31, slide 2].\n2. Detach and reflect temporalis muscles inferiorly, scrape the skull clean, and use a rubber band to mark a circle 1-2 cm above the supraorbital margin and external occipital protuberance [Dissection Guide, Class 31, slide 3].\n3. Use a Stryker saw to cut along the line, then use a chisel and hammer to break through the inner bone layer [Dissection Guide, Class 31, slide 4].\n4. Pry the cut open with T-shaped chisels and separate the calvaria from the dura mater to remove the calvaria [Dissection Guide, Class 31, slide 4].\n5. Saw along the pencil lines into the foramen magnum, preserving vertebral arteries, then remove the bone wedge with a chisel and mallet [Dissection Guide, Class 31, slide 6].\n6. Cut the dura along saw lines and reflect it to expose the hemispheres [Dissection Guide, Class 31, slide 8].\n7. Retract a cerebral hemisphere, cut the falx cerebri attachment at the crista galli, and pull the falx superiorly and posteriorly [Dissection Guide, Class 31, slide 9].\n\nOpen the next slide (Slide 10) for further steps.\n\nAsk for more detail if you need it.",
+ "gateway_calls": 3,
+ "seconds": 11.6
+}

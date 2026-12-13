@@ -1,0 +1,113 @@
+﻿ORAL CAVITY AND PALATE
+
+General Structures: Palate (Hard and Soft), Tongue, Teeth and Sublingual Gland
+
+    I. Palate (Bony or hard palate and soft palate):
+
+        A. Hard Palate (N10, 12, 16, 63; M&D 7.83 – 7.85)
+            1. Formed by two maxillary bones and two palatine bones.
+            2. The incisive fossa resides anterior and is formed by the maxillary bones.
+            3. The greater and lesser palatine foramina reside posteriorly in the right and left palatine bones.
+
+        B. Soft Palate and Contents (N63-67; M&D 7.85 - 7.87, Table 7.14)
+            1. Fibromuscular shelf of tissue that projects posterior and inferior from the hard palate.
+            2. The musculus uvula extends posteriorly. It raises the uvula.
+            3. Levator veli palatini muscle:
+                a. Arises from the petrous apex of temporal bone and eustachian tube (ET).
+                b. It inserts into the soft palate.
+                c. Its action is to raise the soft palate and open ET.
+            4. Tensor veli palatini muscle:
+                a. Arises from the scaphoid fossa of the sphenoid spine (located at the base of medial pterygoid plate).
+                b. Muscle belly tapers down to a tendon which courses around the hamulus of the medial pterygoid plate to insert into the soft palate.
+                c. Its action is to tense and lower soft palate.
+		          5. The palatoglossus muscle and palatopharyngeus muscle also attach to soft palate.
+	
+        C. Nerves of Hard and Soft Palate (N41, 42, 62; M&D 7.87)
+            1. Motor nerves of soft palate:
+                a. All muscles are innervated by the motor fibers from CN X (Vagus Nerve). The only exception is the tensor veli palatini which is innervated by CN V.
+            2. General Sensory Nerves of the Palate:
+                a. Sensory arise from the maxillary division (V2) of CN V:
+                    1. Greater palatine nerve – exits the greater palatine foramen and courses anteriorly along hard palate.
+                    2. Lesser palatine nerve – exits the lesser palatine foramen and courses posteriorly to soft palate.
+
+        D. Arterial Supply of Hard and Soft Palate (N39, 40; M&D 7.87)
+            1. Arise from branches of the maxillary artery:
+                a. The greater palatine artery that passes through the greater palatine foramen.  It courses on the hard palate.
+                b. The lesser palatine artery that passes through the lesser palatine foramen to supply the soft palate.
+
+    II. General Features of the Tongue (N58; M&D 7.88):
+
+        A. Consists of the root, body and tip.
+        B. Covered by mucosa.
+        C. Dorsum of tongue contains taste papillae (a special sense function).
+        D. Concerned with mastication (chewing), taste, swallowing and speech.
+
+    III. Extrinsic Muscles of the Tongue (N59; M&D 7.90, 7.92, Table 7.15):
+
+        A. Consist of four extrinsic muscles. (all innervated by CN XII except palatoglossus (CN X))
+            1. Genioglossus muscle:
+                a. Originates from the mental spine (or genial tubercle).
+                b. Inserts into base of tongue.
+            2. Hyoglossus muscle:
+                a. Originates from the hyoid bone.
+                b. Inserts into base of tongue.
+            3. Styloglossus muscle:
+                a. Originates from styloid process.
+                b. Inserts into posterior region of tongue.
+            4. Palatoglossus muscle:
+                a. Small muscle that forms the anterior tonsillar pillar.
+                b. Originates from the soft palate.
+                c. Inserts into side of tongue.
+
+    IV. Intrinsic Muscles of the Tongue (N60 bottom, M&D 7.90, Table 7.15):
+
+        A. Complicated bundles of interlacing fibers.
+        B. Are responsible for forming intricate tongue movements such as those required for speech.
+
+    V. General Actions of the Tongue Muscles:
+
+        A. Intrinsic muscles produce changes in shape for swallowing and speaking.
+        B. Extrinsic muscles primarily pull the tongue forward (genioglossus), backward (styloglossus), upward (styloglossus and palatoglossus) and downward (genioglossus and hyoglossus)
+
+    VI. Innervation of Tongue Muscles (N59, 62; M&D 7.91, 7.92)
+
+        A. Muscular :
+            1. All tongue muscles (i.e., glossal muscles) are innervated by the hypoglossal nerve (CN XII) except the palatoglossus muscle which is innervated by the vagus (CN X).
+        B. General Sensation (pain temperature and touch) of tongue:
+            1. Trigeminal nerve (CN V) fibers of lingual nerve innervate the anterior 2/3’s of tongue.
+            2. Glossopharyngeal nerve (CN IX) innervates the posterior 1/3 of tongue.
+        C. Special Sensation (taste):
+            1. Anterior 2/3’s of tongue innervated by CN VII (via chorda tympani which joined the lingual nerve in the infratemporal fossa).
+            2. Posterior 1/3 or tongue innervated by CN IX (glossopharyngeal nerve).
+
+
+
+    VII. Arterial and Venous Supply of Tongue (N59; M&D 7.92):
+
+        A. Lingual artery and lingual vein.
+
+    VIII. Teeth (N56, 57; M&D 7.78-7.82)
+
+A. Divided into upper and lower jaws and their dental arcades- 2 incisors, 1 canine, 2 premolars and 3 molars on each side.
+B. Gingivae (gums) are composed of fibrous tissue covered by mucous membrane. The gingivae are attached to bony alveolar processes and the neck of the teeth.
+	      C. Inferior (Mandibular) alveolar arch supplied by inferior alveolar nerve (V3), artery and vein.
+D. Superior (Maxillary) alveolar arch supplied by superior alveolar nerves (V2), arteries and veins.
+
+    IX. Sublingual Gland (N61; M&D 7.95, 7.96)
+
+        A. Lie in floor of the mouth.
+        B. 6-12 small ductules emerge from the gland and directly drain secretory contents into the oral cavity.
+        C. Glandular tissue is innervated by parasympathetic fibers from the facial nerve (N132)
+                a. Preganglionic parasympathetic fibers emerge from facial as chorda tympani nerve.
+                b. Chorda tympani nerve joins the lingual nerve (of trigeminal) in infratemporal fossa.
+                c. Preganglionics synapse on postganglionic parasympathetic cell bodies in the submandibular ganglion (ganglion suspended off of the lingual nerve).
+                d. Postganglionic parasympathetic fibers then join the lingual nerve and terminate in sublingual gland.
+        D. Postganglionic sympathetic fibers innervate blood vessels of the sublingual gland via postganglionic fibers from the superior cervical ganglion that follow the external carotid (i.e., the external carotid plexus) to the lingual artery (N132).
+
+
+Regional Clinical Correlations:
+
+            1. Greater Palatine Block
+            2. Cleft Palate
+            3. Gag Reflex
+            4. Genioglossus Paralysis

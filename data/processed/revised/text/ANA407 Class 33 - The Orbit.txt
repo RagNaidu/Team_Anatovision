@@ -1,0 +1,180 @@
+The Orbit
+Overview
+-   Houses, maintains eye (organ of vision)
+-   bilateral bony cavities in facial skeleton that
+-   resemble hollow quadrangular pyramids with bases directed anterolaterally,
+    -   medial walls nearly parallel
+        -   separated by ethmoidal sinuses, upper parts of nasal cavity
+    -   lateral walls are approximately at a right angle to each other.
+    -   orbital axes diverge at approximately 45°.
+    -   optical axes (axes of gaze) parallel
+        -   directly anteriorly in anatomical position
+-   superior wall approximately horizontal, formed by frontal bone, lesser wing of sphenoid
+    -   separates orbital cavity from anterior cranial fossa
+    -   fossa for lacrimal gland
+        -   shallow depression anterolaterally
+        -   accommodates lacrimal gland
+-   medial walls formed by orbital plate of ethmoid bone, maxilla, lacrimal, sphenoid bones.
+    -   Thin due to presence of ethmoidal cells
+        -   Mucosa-line air pockets
+        -   think: bubble wrap
+    -   lacrimal groove/fossa
+        -   contain lacrimal sac
+    -   trochlea (pulley)
+        -   found superiorly
+-   inferior wall
+    -   a.k.a orbital floor
+    -   formed by maxilla, zygomatic, palatine bones
+    -   separates orbit from maxillary sinus
+    -   distinguished from lateral wall of orbit by inferior orbital fissure
+        -   gap between orbital surfaces of maxilla, sphenoid.
+-   lateral wall
+    -   formed by zygomatic, sphenoid
+    -   strongest, thickest wall
+-   apex of orbit at optic canal in lesser wing of sphenoid
+-   orbit lined with periorbita (periosteum of orbit)
+Supporting Apparatus
+-   fascial sheath envelops eyeball
+    -   extends posteriorly from conjunctival fornices to optic nerve
+    -   forms actual socket for eyeball
+    -   pierced by tendons of extraocular muscles
+    -   serves to passively elevate/depress superior/inferior eyelids during upward/downward gaze
+-   check ligaments stabilize eye
+    -   limit abduction, adduction
+-   retrobulbar fat
+    -   very dense fat tissue
+    -   provides padding, support to resist posterior movement of eye during compression, muscle contraction
+    -   enophthalmos – retraction of eyeball into orbit during periods of starvation, due to shrinking of retrobulbar fat
+Lacrimal Apparatus
+-   Complex involved in lacrimal fluid (tear) production and drainage
+-   consists of
+    -   Lacrimal gland
+        -   Almond shaped gland tucked in superolateral lacrimal fossa
+        -   secretes lacrimal ﬂuid
+            -   watery physiological saline
+            -   contains bactericidal enzyme lysozyme
+            -   moistens, lubricates surfaces of conjunctiva, cornea
+        -   Excretory ducts convey lacrimal ﬂuid to conjunctival sac
+    -   Lacrimal canaliculi
+        -   commence at a lacrimal punctum (opening) on lacrimal papilla near medial angle of eye
+        -   drain lacrimal ﬂuid to lacrimal sac (dilated superior part of nasolacrimal duct)
+    -   Nasolacrimal duct
+        -   conveys lacrimal ﬂuid to inferior nasal meatus in nasal cavity
+-   flow
+    -   ﬂuid production stimulated by parasympathetic impulses from facial nerve (CNVII)
+    -   eyelids come together in lateral-to-medial sequence, pushing ﬂuid medially over cornea
+    -   drains by capillary action through lacrimal puncta, lacrimal canaliculi to lacrimal sac
+    -   fluid passes to inferior nasal meatus of nasal cavity through nasolacrimal duct.
+    -   drain posteriorly across ﬂoor of nasal cavity to nasopharynx, are eventually swallowed
+Extraocular Muscles of Orbit
+-   seven muscles work together to move superior eyelids, eyeballs.
+-   Most originate off common tendinous ring – ﬁbrous cuff that surrounds optic canal, part of superior orbital ﬁssure at apex of orbit
+Levator Palpebrae Superioris
+-   attaches to skin, superior tarsus
+-   opposed most of time by gravity, superior half of orbicularis oculi
+-   function continuously to keep eyelids open
+-   Innervated by oculomotor nerve
+    -   Superior tarsal muscle – smooth muscle originating off the inferior surface of levator palpebrae superioris to insert in superior tarsal plate
+        -   produce additional widening of palpebral fissure, especially during sympathetic response
+        -   Horner’s syndrome – loss of sympathetic tone to superior tarsal (Muller’s) muscle, results in ptosis (drooping of eyelid)
+Superior Rectus Muscle
+-   Inserts on superior surface of sclera
+-   Primarily involved in elevating pupil gaze (looking up)
+-   Innervated by oculomotor nerve (CNIII)
+Inferior Rectus Muscle
+-   Inserts on inferior surface of sclera
+-   Primarily involved in depressing pupil gaze (looking down)
+-   Innervated by oculomotor nerve (CNIII)
+Medial Rectus Muscle
+-   Inserts on medial surface of sclera
+-   Adducts pupil gaze (look towards midline)
+-   Innervated by oculomotor nerve (CNIII)
+Lateral Rectus Muscle
+-   Inserts on lateral surface of sclera
+-   Abducts pupil gaze (look away from midline)
+-   Innervated by abducens nerve (CNVI)
+Superior Oblique Muscle
+-   Inserts on superior surface of sclera
+-   Depresses pupil gaze (look down) and rotates superior surface medially (intorsion)
+-   Innervated by trochlear nerve (CNIV)
+Inferior Oblique Muscle
+-   Inserts on posteroinferolateral sclera surface of sclera
+-   Elevates pupil gaze (look up) and rotates inferior surface medially (extorsion)
+-   Innervated by oculomotor nerve (CNIII)
+Nerves of Orbit
+Optic Nerve (CNII)
+-   Special sensory nerves that transmit impulses generated by optical stimuli
+-   actually central nervous system (CNS) ﬁber tracts
+    -   develop as paired anterior extensions of forebrain
+-   exit orbits via optic canals
+    -   surrounded by optic sheath – extensions of cranial meninges
+        -   continuous anteriorly with sclera
+Oculomotor Nerve (CN III)
+-   Supplies 5 of the 7 extraocular muscles
+    -   superior division
+        -   supplies superior rectus, levator palpebrae superioris
+    -   inferior division
+        -   supplies medial, inferior rectus, inferior oblique
+        -   carries presynaptic parasympathetic fibers to ciliary ganglion, which transmits postsynaptic parasympathetic fibers to eye through short ciliary nerves
+        -   accepts postsynaptic sympathetic fibers from course along internal carotid artery
+Trochlear Nerve (CN IV)
+-   passes directly to medial surface of superior oblique muscle
+Abducent Nerve (CN VI)
+-   passes directly to lateral rectus muscle
+Ophthalmic Nerve (CN V1)
+-   Divides into 3 branches within orbit
+-   frontal nerve
+    -   largest branch
+    -   runs along roof of orbit toward orbital opening
+    -   splits into supra-orbital, supratrochlear nerves
+    -   distributed to medial forehead, scalp
+-   nasociliary nerve
+    -   supplies sensory branches to eyeball
+    -   further divides into 3 branches
+        -   posterior ethmoidal
+            -   pierces medial wall to supply ethmoidal cells
+        -   anterior ethmoidal
+            -   pierces medial wall
+            -   passes through cranial, nasal cavities
+            -   terminal branch, external nasal nerve, supplies external nose
+        -   infratrochlear
+            -   cutaneous branch to bridge of nose
+-   lacrimal nerve
+    -   smallest branch
+    -   cutaneous branch to lateral forehead
+    -   accepts autonomic fibers from facial nerve, sympathetic trunk, which pass into the lacrimal gland
+-   ciliary ganglion
+    -   structurally continuous with ophthalmic nerve
+    -   located behind eye between optic nerve, lateral rectus
+    -   contains small group of postsynaptic parasympathetic nerve cell bodies
+    -   receives…
+        -   sensory ﬁbers from nasociliary nerve
+        -   presynaptic parasympathetic ﬁbers from oculomotor nerve (CNIII)
+        -   postsynaptic sympathetic ﬁbers from internal carotid plexus
+    -   short ciliary nerves project to posterior surface of eye
+        -   carry sensory fibers to surface of eye
+        -   carry parasympathetic, sympathetic fibers to ciliary body, iris
+    -   long ciliary nerves bypass ciliary ganglion
+        -   carry sympathetic ﬁbers to dilator pupillae
+        -   carry sensory fibers to iris, cornea
+        -   posterior, anterior ethmoidal nerves, branches of nasociliary nerve arising in orbit, exit via openings in medial wall of orbit to supply mucous membrane of sphenoidal, ethmoidal sinuses, nasal cavities as well as dura of anterior cranial fossa.
+Vasculature of Orbit
+Ophthalmic Artery
+-   branches from internal carotid artery
+-   anterior ciliary arteries
+    -   continuations of muscular branches of ophthalmic artery
+    -   supply ciliary plexus
+-   central artery of retina
+    -   arises inferior to optic nerve
+    -   pierces sheath of optic nerve to enter posterior eyeball
+    -   supplies retina
+-   posterior ciliary arteries
+    -   supply choroid (highly vascular layer of the uvea, located between the sclera and retina)
+-   Long posterior ciliary arteries
+    -   anastomose with anterior ciliary arteries
+Infra-orbital Artery
+-   branches from maxillary artery
+-   supplies portion of orbital ﬂoor
+Veins of Orbit
+-   Venous drainage of orbit is through superior, inferior ophthalmic veins
+-   pass through superior orbital ﬁssure, enter cavernous sinus

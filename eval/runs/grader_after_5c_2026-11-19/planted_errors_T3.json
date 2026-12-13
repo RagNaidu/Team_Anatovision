@@ -1,0 +1,26 @@
+[
+ {
+  "test": "T3 anterior -> posterior (pericardium)",
+  "kind": "control",
+  "changed": "pinch up a fold of its anterior surface -> pinch up a fold of its posterior surface",
+  "overall": "pass",
+  "error": "",
+  "flagged": [],
+  "feedback": ""
+ },
+ {
+  "test": "T3 anterior -> posterior (pericardium)",
+  "kind": "planted",
+  "changed": "pinch up a fold of its anterior surface -> pinch up a fold of its posterior surface",
+  "overall": "fix",
+  "error": "",
+  "flagged": [
+   {
+    "text": "Use forceps to pinch up a fold of its posterior surface.",
+    "supported": "no",
+    "citation_correct": true
+   }
+  ],
+  "feedback": "Change \"posterior surface\" to \"anterior surface\" and keep citation to S1."
+ }
+]

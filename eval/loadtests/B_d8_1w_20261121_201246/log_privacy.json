@@ -1,0 +1,10 @@
+{
+ "files": {
+  "backend.log": 19963,
+  "frontend.log": 20
+ },
+ "findings": {},
+ "clean": true,
+ "questions_checked": 60,
+ "course_sentences_checked": 158
+}

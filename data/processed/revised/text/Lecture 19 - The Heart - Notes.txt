@@ -1,0 +1,214 @@
+The Heart
+Overview of Heart
+-   Historical view – chamber for the soul; site of emotion; remains today
+-   The facts – heart is a mechanical pump
+    -   Cells consume oxygen/nutrients, release carbon dioxide/waste
+    -   In multicellular organisms, circulatory system required to efficiently achieve this goal
+        -   All cells in close approximation with capillary network
+    -   To function, 1 way flow of medium (blood) necessary
+    -   Achieved through structure/function of heart
+-   Blood flows in a closed continuous loop
+    -   2 circuits…
+    -   Pulmonary circuit
+        -   Vessels supplying the alveoli (lungs)
+        -   Blood absorbs O2, eliminates CO2
+        -   Driven by right chambers of heart
+    -   Systemic circuit
+        -   Includes all other tissues of body
+        -   Oxygen/nutrient delivery to tissue, carbon dioxide/waste pick-up
+        -   Driven by left chambers of heart
+Location of Heart
+-   Located in mediastinum
+    -   Portion of thoracic cavity
+    -   Located anterior to vertebral column, posterior to sternum, medial to pleural cavities (containing lungs)
+-   Superior mediastinum – contains great vessels (aorta, pulmonary vessels, superior vena cava)
+-   Apex directed anteroinferiorly and to the left
+-   Heart anchored to posterior wall superiorly and to left; lack of attachment inferiorly, to right (allows greater movement during contraction)
+-   Auscultation points
+    -   Regions along chest where valve function can be assessed
+    -   Due to reverberations in vessels after valves close
+    -   Aortic valve (A)
+        -   Right second intercostal space at upper right sternal border
+    -   Pulmonary valve (P)
+        -   Left second intercostal space at upper left sternal border
+    -   Tricuspid valve (T)
+        -   Left fourth, fifth intercostal spaces at lower left sternal border
+    -   Mitral valve (M)
+        -   Left fifth intercostal space at left midclavicular line
+    -   Erb's point (E; A+P)
+        -   Left third intercostal space at left sternal border
+Lining of Heart
+-   3 layers of connective tissue surround heart
+-   Fibrous pericardium (1 layer)
+    -   Outermost covering
+    -   Made of dense irregular connective tissue
+    -   Separates mediastinum from pleural cavities
+    -   Prevents overfilling of heart
+-   Serous pericardium (2 layer)
+    -   Inner covering
+    -   Made of serous connective tissue (thin membrane)
+    -   Folds in on itself, creating 2 layers (like fist in balloon)
+        -   Parietal Pericardium – in contact with fibrous pericardium
+        -   Visceral Pericardium – in contact with heart (a.k.a epicardium)
+    -   Space between serous layers filled with small volume of serous fluid
+        -   Reduces friction during contraction
+Layers/Tissues of Heart Wall
+-   Epicardium
+    -   a.k.a visceral pericardium
+    -   Smooth surface (limits friction)
+-   myocardium
+    -   Muscular layer
+    -   Made up of interconnected cardiac muscle fibers
+        -   Ensures functional syncytium – fibers contract in coordinated pattern to ensure effective blood pump
+    -   Requires the most energy
+-   Endocardium
+    -   Simple squamous epithelium (similar to blood vessels)
+    -   Endocarditis – inflammation of the endocardium, particularly around the valves; correlates with IV drug use, tongue piercing; may result in permanent scarring, death
+-   Fibrous skeleton
+    -   Connective tissue framework
+    -   Provides support for valves (see below)
+    -   Provides electrical insulation between atria and ventricles
+The Heart Chambers
+-   Heart divided into right and left sides
+    -   Right – blood returns from systemic circulation, sent to pulmonary circulation
+    -   Left – blood returns from pulmonary circulation, sent to systemic circulation
+    -   Note – arteries always carry blood away from heart, veins always carry blood toward heart
+-   Each side contains…
+    -   Atria
+        -   Smaller, less muscular chamber
+        -   Serves as “primer”; contracts to maximally fill ventricle (final 20%)
+        -   Sides separated by interatrial septum
+    -   Ventricle
+        -   Larger, muscular chamber
+        -   Contracts to drive blood back into systemic, pulmonary circuits
+        -   Left wall much larger than right; due to greater resistance in systemic circuit
+        -   Sides separated by interventricular septum
+-   right atrium – receives blood from entire systemic circulation for passage into right ventricle
+    -   receives blood from 3 vessels
+        -   superior vena cava – drainage for head, thoracic cage, and upper appendages
+        -   inferior vena cava – drainage for abdomen, pelvis, and lower appendages
+        -   coronary sinus – drainage for coronary (heart) circulation
+    -   expands to accommodate venous return; flap of tissue called auricle expands as blood fills right atrium
+    -   contraction occurs along anterior wall of right atrium, which contains pectinate muscle; margin between muscular anterior wall and smooth posterior wall marked by crista terminalis
+    -   separated from left atrium by interatrial septum; depression within septum called fossa ovalis; embryological remnant of foramen ovale
+-   right ventricle – receives blood from right atrium, contracts to deliver blood to pulmonary circulation
+    -   dense muscular wall made up of trabeculae carneae; continuous with 3 prominent muscular projections called papillary muscles
+    -   papillary muscle attach to valvular cusps of tricuspid valve through chordae tendinae; reinforces the closed valve during ventricular contraction
+    -   during ventricular contraction, blood ejected into pulmonary trunk through semilunar pulmonary valve; prevents backflow of blood during ventricular relaxation
+    -   separated from left ventricle by thick interventricular septum
+-   left atrium – receives blood from pulmonary circulation for passage into left ventricle
+    -   blood enters left atrium through 2 pairs of pulmonary veins
+    -   wall lining generally smooth, except from some pectinate muscle in left auricle
+-   left ventricle – receives blood from left atrium, contracts to deliver blood to systemic circulation
+    -   similar in structure to right ventricle, but much thicker walls; rounded appearance compared to crescent shape of right ventricle
+    -   2 papillary muscles instead of 3 attach to bicuspid (mitral) valve
+    -   during contraction, ejects blood into aorta through semilunar aortic valve
+The Heart Valves
+-   Set of 4 valves ensure one-way flow of blood through circuit
+-   Cuspid valves
+    -   Separate atria from ventricles; made of connective tissue flaps
+        -   Tricuspid – 3 cusps on right side
+        -   Bicuspid (mitral valve) – 2 cusps on left side
+    -   Cusps secured to ventricular chamber wall through chordae tendinae anchored to papillary muscles
+    -   Cusps act as parachute, containing blood during ventricular contraction
+        -   Stretch/weakness in chordae tendinae/papillary muscles can result in valve prolapse (heart murmur); common on left side (mitral valve prolapse)
+-   Semilunar valves
+    -   Separate ventricles from the great vessels (aorta/pulmonary trunk)
+    -   Each composed of 3 “pocket cusps”
+        -   Flatten against wall as ventricles contract, allowing blood to flow into great vessels
+        -   Fill with blood, bulge into lumen as ventricles relax, blood starts to back flow
+Conduction System of Heart
+-   Autorhythmicity of heart; cells spontaneously depolarize without outside influence
+-   Sinoatrial (SA) node (pacemaker) – region of heart where cells tend to depolarize most rapidly
+    -   Functional syncytium results in coordinated spread of depolarization/contraction throughout atria
+    -   Fibrous skeleton ensures spread of depolarization does not continue inferiorly to venticles
+-   Atrioventricular (AV) node – small node of cells embedded in fibrous skeleton
+    -   As depolarization spreads through atria, AV node triggered
+    -   Depolarization travels down interventricular septum through tracts (bundles of His)
+    -   Tracks terminate in ventricular myocardium around apex of heart (Purkinje fibers)
+    -   Depolarization spread from inferior to superior, allowing coordinated ventricular contraction
+The Cardiac Cycle
+-   Repeating, predictable cycle by which the heart circulates the blood it receives back through the body
+    -   Right side – deoxygenated blood to lungs
+    -   Left side – oxygenated blood to rest of body
+-   Concept of flow – “blood moves from area of high pressure to low pressure
+    -   Maintained by contraction/relaxation cycle, 1 way valves
+-   Can be broken down into different phases
+-   Ventricular filling
+    -   “diastole” – heart relaxation
+    -   Pressure in veins, atria greater than than pressure in ventricles
+    -   Blood flows freely from atria into ventricles
+    -   ~80% filling during this phase
+-   Atrial Contraction
+-   Atrial muscle contracts, squeezing remaining 20% volume into ventricles
+-   Isovolumetric Ventricular contraction
+    -   Ventricles begin to contract as atria relax
+    -   AV-valves snap shut
+        -   “lub”
+    -   Semilunar valves remain closed
+        -   Pressure in aorta, pulmonary trunk still higher
+    -   Intraventricular pressure rises
+-   Ventricular ejection
+    -   Ventricular pressure exceeds aorta, pulmonary trunk
+    -   Semilunar valves forced open
+    -   Blood ejected into systemic/pulmonary systems
+-   Isovolumetric Ventricular Relaxation
+    -   As ventricles start to relax, pressure falls below aorta, pulmonary trunk
+    -   Semilunar valves snap shut
+        -   “dub”
+    -   AV-valves remain closed
+        -   Pressure in ventricles remains higher than pressure in atria
+-   Return to ventricular filling
+    -   Cycle repeats
+Fetal Circulation
+-   Modification in blood flow through developing fetal heart due to physiology of fetal circulation
+    -   Fetal lungs not functional (filled with amniotic fluid); oxygen supplied by placenta
+    -   Umbilical arteries travel to placenta from arteries in pelvis
+    -   Oxygenated blood returns through umbilical vein; portion of blood travels through liver, another portion bypasses liver to enter inferior vena cava through ductus venosus
+        -   Fuses after birth to form ligamentum venosum
+    -   Oxygenated blood mixes with deoxygenated blood
+-   2 bypasses in place
+    -   Foramen ovale
+        -   Hole in interatrial septum
+        -   Allows blood to bypass right ventricle, pulmonary circulation
+        -   Tends to favor passage of oxygenated blood from IVC
+            -   Greater oxygen concentration for arteries to brain
+        -   Pressure differences (left atrium > right atrium) closes flap at birth; eventually fuses to wall to form fossa ovale
+            -   Incomplete fusion results in “hole in heart”; continued mixing of oxygenated, deoxygenated blood puts greater stress on heart; often insidious, but may require surgical repair
+    -   Ductus arteriosus
+        -   Channel between pulmonary trunk, aorta
+        -   Allows blood from right ventricle to avoid pulmonary circulation
+            -   Less oxygen rich for other areas of the body
+        -   Smooth muscle constriction at birth closes channel; lumen wall eventually fuses to form ligamentum arteriosum
+Blood Supply to Heart: Coronary Circulation
+-   Heart requires its own blood supply to receive oxygen nutrients
+-   Acquired through right and left coronary arteries (first branches off aorta)
+-   Unique method of flow
+    -   Located just above aortic valve
+    -   Receive little blood during ventricular contraction (opening partially blocked by semilunar valve flaps, vessels compressed by contracting myocardium)
+    -   As ventricles relax, blood pushes against valve, flows into coronary arteries
+        -   Think: 2 holes at bottom of drinking glass
+-   Right coronary artery supplies right chambers, posterior surface
+    -   Marginal artery – lies between anterior/posterior surface of right ventricle
+    -   Posterior interventricular artery – wraps around back, runs along interventricular septum
+-   Left coronary artery supplies left chambers, anterior surface
+    -   Anterior interventricular artery –runs down anterior surface along interventricular septum
+    -   Left circumflex – wraps around left atrioventricular groove (coronary sulcus), supplying posterior surface of left ventricle
+-   Blood collects in veins, merging to form great and middle cardiac veins
+    -   Blood collects in coronary sinus along posterior coronary sulcus, before returning to right atrium
+        -   Portions of anterior wall of right atrium/ventricle drain through small cardiac veins located on anterior surface of heart
+Myocardial Infarction
+-   Endothelium of blood vessels constantly subjected to microtrauma due to blood pressure fluctuations (systole vs. diastole)
+    -   Fats/cholesterol tend to congeal at microtears, resulting in fatty streaks following healing
+    -   With time, streaks increase in size, forming plaques
+    -   As vessel occlusion increases, deficient blood flow (ischemia) may result
+        -   Risk increases significantly with > 70% occlusion
+        -   Thrombose passing through vessel may become caught, resulting in complete occlusion, even with < 70% occlusion
+-   Coronary vessels particularly vulnerable, due to small size and close proximity to heart
+    -   Ischemia results in characteristic pain called angina; early sign of coronary artery disease (CAD)
+    -   With greater/complete blocks (e.g. plaque lodging), total ischemia results in death of heart wall, result is myocardial infarction (MI; i.e. “heart attack”)
+-   Extent of damage depends on size/region of wall affected
+    -   Mild heart attacks – small region of wall affected, minimal loss of function
+        -   Even mild heart attacks result in greater work load placed on surviving heart muscle, which may lead to further disease, greater risk for more MIs
+    -   Severe heart attacks – larger region of wall affected, surviving tissue unable to compensate for loss
+        -   Ineffective heart beat results in heart failure, death

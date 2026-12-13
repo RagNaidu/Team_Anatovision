@@ -1,0 +1,26 @@
+version syn1
+model: openai/gpt-oss-120b (env ACCURACY_GEN_MODEL)
+
+SYSTEM PROMPT (the style line is filled from this table):
+You write practice questions for a gross-anatomy course from ONE passage of the instructor's notes.
+
+Write ONE question the way a first-year student would type it into a study assistant, and a reference answer made only from the passage.
+Rules:
+- The question must make sense with NO passage in front of the reader: name the structure or region; never write "the passage", "the notes", "this lecture", "above" or "according to".
+- 8 to 30 words. Do not copy five or more words in a row from the passage into the question. Do not simply turn the heading into a question.
+- Question style for this item: {hint}.
+- The question must be answerable ONLY with facts the passage states.
+- reference_answer: one to three sentences, ONLY facts the passage states. key_points: two to four short, separate facts a correct answer must contain, each stated by the passage.
+- difficulty: easy (one fact), medium (a short list or a relationship), hard (several facts or a comparison).
+- If the passage is only a heading, a figure label, or too thin for a good question, reply {{"skip": true, "reason": "..."}}.
+Reply with ONE JSON object: {{"skip": false, "question": "...", "reference_answer": "...", "key_points": ["..."], "difficulty": "easy|medium|hard"}}
+
+STYLE LINES:
+- identify: ask the student to identify or define a specific structure, feature or term
+- list: ask for a set of items the passage lists (contents, boundaries, branches, parts)
+- relationship: ask about a relationship: what supplies it, what it passes through, what lies deep or superficial to it, where it attaches
+- function_or_why: ask what something does, or why it is arranged as it is, as far as the passage states it
+- procedure: ask how to carry out the step, where to cut or what to identify next, as a student in the dissection lab would
+- compare_or_clinical_link: ask a slightly harder question that asks the student to combine two facts of the passage (a comparison, or a consequence the passage itself states)
+
+USER MESSAGE: 'LECTURE: <lecture title>\nSECTION: <breadcrumb>\nPASSAGE:\n<chunk text>'

@@ -1,0 +1,1120 @@
+{
+ "5cddea52da45e35e0fbcaff9d578c45713b136d8": {
+  "matches": [
+   "C"
+  ],
+  "none": false,
+  "confidence": "high",
+  "key_terms": [
+   "trapezius",
+   "nuchal ligament",
+   "spinous processes",
+   "thoracolumbar fascia",
+   "back"
+  ],
+  "reason": "The guide details a posterior trunk skin/muscle dissection including trapezius, nuchal ligament and thoracolumbar fascia, which are covered in the back anatomy lecture (Candidate C).",
+  "matched_ids": [
+   "L02-muscles-of-the-back"
+  ]
+ },
+ "2a10ecce5755d51c0ae59ff6e7556708583a1258": {
+  "matches": [
+   "B"
+  ],
+  "none": false,
+  "confidence": "high",
+  "key_terms": [
+   "trapezius",
+   "latissimus dorsi",
+   "nuchal ligament",
+   "thoracolumbar fascia",
+   "extrinsic back muscles"
+  ],
+  "reason": "The guide describes dissecting the posterior trunk skin and exposing the trapezius, latissimus dorsi and thoracolumbar fascia, which are covered in the back muscle lecture.",
+  "matched_ids": [
+   "L02-muscles-of-the-back"
+  ]
+ },
+ "7c723e998385fb66170610aaca0558ee5e26fbe7": {
+  "matches": [
+   "A"
+  ],
+  "none": false,
+  "confidence": "high",
+  "key_terms": [
+   "trapezius",
+   "latissimus dorsi",
+   "serratus posterior superior",
+   "erector spinae",
+   "semispinalis capitis",
+   "splenius capitis",
+   "transversospinalis (multifidus)",
+   "rhomboid major"
+  ],
+  "reason": "Candidate A covers the posterior back muscles and anatomical regions detailed in the dissection guide.",
+  "matched_ids": [
+   "L02-muscles-of-the-back"
+  ]
+ },
+ "295785e6230aeae9cffba09c260295bb8eae6900": {
+  "matches": [
+   "C"
+  ],
+  "none": false,
+  "confidence": "high",
+  "key_terms": [
+   "trapezius",
+   "latissimus dorsi",
+   "serratus posterior superior",
+   "erector spinae",
+   "iliocostalis",
+   "longissimus",
+   "splenius capitis",
+   "semispinalis"
+  ],
+  "reason": "Candidate C covers the back muscle groups and deep posterior anatomy described in the dissection guide.",
+  "matched_ids": [
+   "L02-muscles-of-the-back"
+  ]
+ },
+ "8aed6b2fb291725ced987daa92d3ae13d9c4fdc3": {
+  "matches": [
+   "C"
+  ],
+  "none": false,
+  "confidence": "high",
+  "key_terms": [
+   "dura mater",
+   "arachnoid mater",
+   "spinal cord",
+   "conus medullaris",
+   "filum terminale",
+   "cauda equina",
+   "dorsal root ganglion",
+   "spinal nerves"
+  ],
+  "reason": "Candidate C covers the meninges, spinal cord structures, and nerve roots that the laminectomy guide exposes",
+  "matched_ids": [
+   "L03-nerves-spinal-cord-and-meninges"
+  ]
+ },
+ "fa3abf38ef5dde9c25d0c0026af5cff973f45b7e": {
+  "matches": [
+   "B"
+  ],
+  "none": false,
+  "confidence": "high",
+  "key_terms": [
+   "dura mater",
+   "arachnoid mater",
+   "spinal cord",
+   "conus medullaris",
+   "filum terminale",
+   "cauda equina",
+   "spinal nerves",
+   "dorsal root ganglion"
+  ],
+  "reason": "Lecture B covers spinal cord, meninges and associated nerve structures that are dissected in the guide",
+  "matched_ids": [
+   "L03-nerves-spinal-cord-and-meninges"
+  ]
+ },
+ "a72ff4114e44465227612d86bede06ea30429404": {
+  "matches": [
+   "A"
+  ],
+  "none": false,
+  "confidence": "high",
+  "key_terms": [
+   "deltoid",
+   "supraspinatus",
+   "infraspinatus",
+   "teres minor",
+   "axillary nerve",
+   "posterior circumflex humeral artery",
+   "quadrangular space",
+   "triangular interval"
+  ],
+  "reason": "Candidate A covers the posterior shoulder region, deltoid and rotator cuff muscles, and the named neurovascular spaces described in the guide.",
+  "matched_ids": [
+   "L04-the-shoulder"
+  ]
+ },
+ "ea79364ee8fe16585c71344df24496eaab1e7d96": {
+  "matches": [
+   "C"
+  ],
+  "none": false,
+  "confidence": "high",
+  "key_terms": [
+   "deltoid",
+   "supraspinatus",
+   "infraspinatus",
+   "teres major",
+   "teres minor",
+   "quadrangular space",
+   "triangular space",
+   "triangular interval"
+  ],
+  "reason": "Candidate C covers the shoulder region, rotator cuff muscles, deltoid, and the named axillary spaces described in the guide.",
+  "matched_ids": [
+   "L04-the-shoulder"
+  ]
+ },
+ "8b5c9a5b16baf193e9d66758e559a8b5f977b420": {
+  "matches": [
+   "C"
+  ],
+  "none": false,
+  "confidence": "high",
+  "key_terms": [
+   "pectoral major",
+   "pectoral minor",
+   "subclavius",
+   "axillary artery",
+   "axillary vein",
+   "brachial plexus cords",
+   "long thoracic nerve",
+   "serratus anterior"
+  ],
+  "reason": "Candidate C covers the axillary region, its walls, vessels, nerves and lymph nodes described in the guide, matching the dissection focus.",
+  "matched_ids": [
+   "L05-the-axilla"
+  ]
+ },
+ "c75ba274e1316bca4a5db86b7ffdf182839cf4ed": {
+  "matches": [
+   "B"
+  ],
+  "none": false,
+  "confidence": "high",
+  "key_terms": [
+   "axillary artery",
+   "axillary vein",
+   "brachial plexus cords",
+   "latissimus dorsi",
+   "teres major",
+   "serratus anterior",
+   "pectoralis minor"
+  ],
+  "reason": "Candidate B covers the axillary region, vessels, cords, and associated muscles described in the dissection guide",
+  "matched_ids": [
+   "L05-the-axilla"
+  ]
+ },
+ "db8280df65034e230107f35fc3dceb72a72c5bf4": {
+  "matches": [
+   "A",
+   "C"
+  ],
+  "none": false,
+  "confidence": "high",
+  "key_terms": [
+   "basilic vein",
+   "cephalic vein",
+   "median cubital vein",
+   "musculocutaneous nerve",
+   "median nerve",
+   "brachial artery",
+   "profunda brachii",
+   "ulnar nerve"
+  ],
+  "reason": "A covers the arm and cubital fossa details; C provides the forearm muscle and vascular anatomy needed for the guide",
+  "matched_ids": [
+   "L06-the-brachium",
+   "L07-the-antebrachium"
+  ]
+ },
+ "278c201a942d75ea88767cec654173a007ce95fd": {
+  "matches": [
+   "B",
+   "C"
+  ],
+  "none": false,
+  "confidence": "high",
+  "key_terms": [
+   "biceps brachii",
+   "musculocutaneous nerve",
+   "median nerve",
+   "ulnar nerve",
+   "brachial artery",
+   "basilic vein",
+   "pronator teres",
+   "flexor carpi radialis"
+  ],
+  "reason": "The guide covers both arm structures (veins, nerves, brachial artery, cubital fossa) matching Lecture C and forearm muscles and arteries matching Lecture B.",
+  "matched_ids": [
+   "L07-the-antebrachium",
+   "L06-the-brachium"
+  ]
+ },
+ "ab0d4c19921ef1df184c5ac470299082dddf8b1e": {
+  "matches": [
+   "B",
+   "C"
+  ],
+  "none": false,
+  "confidence": "high",
+  "key_terms": [
+   "triceps brachii",
+   "anconeus",
+   "radial nerve",
+   "supinator",
+   "extensor digitorum",
+   "extensor pollicis longus",
+   "brachioradialis",
+   "cubital fossa"
+  ],
+  "reason": "Guide spans arm (triceps, anconeus, cubital fossa, radial nerve) matching lecture C and forearm extensor compartment (extensor muscles, supinator, brachioradialis) matching lecture B",
+  "matched_ids": [
+   "L07-the-antebrachium",
+   "L06-the-brachium"
+  ]
+ },
+ "62ef9edabb4bf2215079de94a6d4574c6255b9a6": {
+  "matches": [
+   "A",
+   "B"
+  ],
+  "none": false,
+  "confidence": "high",
+  "key_terms": [
+   "radial nerve",
+   "triceps brachii",
+   "biceps brachii",
+   "supinator",
+   "extensor digitorum",
+   "extensor retinaculum",
+   "radial artery"
+  ],
+  "reason": "The guide includes forearm extensor anatomy matching Lecture A and arm structures (triceps, biceps, cubital fossa, radial nerve) matching Lecture B",
+  "matched_ids": [
+   "L07-the-antebrachium",
+   "L06-the-brachium"
+  ]
+ },
+ "b0daeaf60299a6108bd7e6a14d0f693d67f28fb0": {
+  "matches": [
+   "A"
+  ],
+  "none": false,
+  "confidence": "high",
+  "key_terms": [
+   "palmar aponeurosis",
+   "flexor retinaculum",
+   "thenar muscles",
+   "hypothenar muscles",
+   "median nerve",
+   "superficial palmar arch",
+   "lumbricals",
+   "adductor pollicis"
+  ],
+  "reason": "Candidate A covers hand compartments, palmar fascia, thenar/hypothenar muscles, median nerve and vascular arches matching the guide's dissection focus",
+  "matched_ids": [
+   "L09-the-hand"
+  ]
+ },
+ "3654eaf65a4475908c5e78737f76c2b46bebfad8": {
+  "matches": [
+   "C"
+  ],
+  "none": false,
+  "confidence": "high",
+  "key_terms": [
+   "palmar aponeurosis",
+   "flexor retinaculum",
+   "abductor pollicis brevis",
+   "flexor pollicis brevis",
+   "abductor digiti minimi",
+   "flexor digiti minimi brevis",
+   "median nerve",
+   "superficial palmar arch"
+  ],
+  "reason": "Candidate C covers the hand compartments, muscles, nerves and vessels described in the dissection guide.",
+  "matched_ids": [
+   "L09-the-hand"
+  ]
+ },
+ "fd6cd8ca56134af179f4e038512a37475c14ab9d": {
+  "matches": [
+   "C"
+  ],
+  "none": false,
+  "confidence": "high",
+  "key_terms": [
+   "gluteus maximus",
+   "gluteus medius",
+   "gluteus minimus",
+   "piriformis",
+   "superior gluteal nerve",
+   "obturator internus",
+   "quadratus femoris",
+   "gemellus"
+  ],
+  "reason": "Candidate C covers the gluteal muscles, piriformis, sciatic and gluteal neurovascular structures, and the deeper obturator internus and gemelli muscles described in the guide.",
+  "matched_ids": [
+   "L11-gluteal-region-and-posterior-thigh"
+  ]
+ },
+ "d355ef8c7203af83bdb6918d52f4589225ff6a72": {
+  "matches": [
+   "B"
+  ],
+  "none": false,
+  "confidence": "high",
+  "key_terms": [
+   "gluteus maximus",
+   "gluteus medius",
+   "gluteus minimus",
+   "piriformis",
+   "sciatic nerve",
+   "superior gluteal vessels",
+   "obturator internus",
+   "quadratus femoris"
+  ],
+  "reason": "Candidate B covers the gluteal muscles, piriformis, sciatic and pudendal nerves, and associated vessels that are the focus of the dissection guide.",
+  "matched_ids": [
+   "L11-gluteal-region-and-posterior-thigh"
+  ]
+ },
+ "f80e3c819213e0003ed8258d301d55fc3dc0c0f5": {
+  "matches": [
+   "C"
+  ],
+  "none": false,
+  "confidence": "high",
+  "key_terms": [
+   "great saphenous vein",
+   "fascia lata",
+   "tensor fasciae latae",
+   "quadriceps femoris",
+   "sartorius",
+   "femoral triangle",
+   "femoral artery",
+   "adductor longus"
+  ],
+  "reason": "Candidate C covers the anterior/medial thigh structures and femoral triangle detailed in the guide",
+  "matched_ids": [
+   "L08-anterior-and-medial-thigh"
+  ]
+ },
+ "018f87b26775a60310d1fab0830ece435d3e3660": {
+  "matches": [
+   "B"
+  ],
+  "none": false,
+  "confidence": "high",
+  "key_terms": [
+   "great saphenous vein",
+   "fascia lata",
+   "quadriceps femoris",
+   "sartorius",
+   "femoral triangle",
+   "femoral nerve",
+   "profunda femoris artery",
+   "adductor longus"
+  ],
+  "reason": "Candidate B covers the thigh fascia, vessels, muscles and femoral triangle detailed in the guide.",
+  "matched_ids": [
+   "L08-anterior-and-medial-thigh"
+  ]
+ },
+ "f74cc6d5ebf169f5863362f364c11eb0d3c5a9cf": {
+  "matches": [
+   "C"
+  ],
+  "none": false,
+  "confidence": "high",
+  "key_terms": [
+   "semimembranosus",
+   "semitendinosus",
+   "biceps femoris",
+   "popliteal fossa",
+   "sciatic nerve",
+   "tibial nerve",
+   "common fibular nerve",
+   "popliteal artery"
+  ],
+  "reason": "Candidate C covers hamstring muscles and detailed popliteal fossa anatomy matching the guide",
+  "matched_ids": [
+   "L11-gluteal-region-and-posterior-thigh"
+  ]
+ },
+ "26bc15b28d751fbc7a4c59e31a16f29bf2f3fc1c": {
+  "matches": [
+   "B"
+  ],
+  "none": false,
+  "confidence": "high",
+  "key_terms": [
+   "semimembranosus",
+   "semite ndinosus",
+   "biceps femoris long head",
+   "sciatic nerve",
+   "tibial nerve",
+   "common fibular nerve",
+   "popliteal artery",
+   "popliteal vein"
+  ],
+  "reason": "Candidate B covers hamstring muscles, popliteal fossa boundaries, sciatic nerve division, and popliteal vessels matching the guide",
+  "matched_ids": [
+   "L11-gluteal-region-and-posterior-thigh"
+  ]
+ },
+ "77912cb68e958db67cc669b40b1a1e635c61fe17": {
+  "matches": [
+   "A"
+  ],
+  "none": false,
+  "confidence": "high",
+  "key_terms": [
+   "quadriceps femoris tendon",
+   "patellar ligament",
+   "medial meniscus",
+   "posterior cruciate ligament",
+   "iliofemoral ligament",
+   "obturator externus muscle",
+   "ischiofemoral ligament",
+   "transverse acetabular ligament"
+  ],
+  "reason": "Candidate A covers both knee and hip joint structures detailed in the guide",
+  "matched_ids": [
+   "L13-the-hip-and-knee-joints"
+  ]
+ },
+ "7cd06faae8359107ff1c71ac727050f8600cb400": {
+  "matches": [
+   "C"
+  ],
+  "none": false,
+  "confidence": "high",
+  "key_terms": [
+   "femoral head",
+   "acetabulum",
+   "lunate surface",
+   "transverse acetabular ligament",
+   "cruciate ligament",
+   "meniscus",
+   "patellar ligament",
+   "tibial collateral ligament"
+  ],
+  "reason": "Candidate C covers both hip and knee joint anatomy, matching the guide's major structures",
+  "matched_ids": [
+   "L13-the-hip-and-knee-joints"
+  ]
+ },
+ "e182526f254cc0554a9a092a854e68924438bb95": {
+  "matches": [
+   "B"
+  ],
+  "none": false,
+  "confidence": "high",
+  "key_terms": [
+   "gastrocnemius",
+   "soleus",
+   "plantaris",
+   "popliteal fossa",
+   "tibial nerve",
+   "posterior tibial artery",
+   "fibular artery",
+   "tibialis posterior muscle"
+  ],
+  "reason": "Candidate B covers the posterior leg compartments, popliteal fossa, and the specific muscles, nerves, and vessels described in the guide.",
+  "matched_ids": [
+   "L12-posterior-leg-and-plantar-surface-of-foot"
+  ]
+ },
+ "edc0ab2ccccf5246a4eedf43b2b3f2661122f795": {
+  "matches": [
+   "A"
+  ],
+  "none": false,
+  "confidence": "high",
+  "key_terms": [
+   "gastrocnemius",
+   "soleus",
+   "plantaris",
+   "popliteus",
+   "tibial nerve",
+   "posterior tibial artery",
+   "fibular artery",
+   "flexor hallucis longus"
+  ],
+  "reason": "Candidate A covers the popliteal fossa, posterior calf muscles and the posterior tibial neurovascular bundle described in the guide",
+  "matched_ids": [
+   "L12-posterior-leg-and-plantar-surface-of-foot"
+  ]
+ },
+ "e3bc3dd063352c15830d9f1b5ad237a833569f81": {
+  "matches": [
+   "C"
+  ],
+  "none": false,
+  "confidence": "high",
+  "key_terms": [
+   "tibialis anterior",
+   "extensor digitorum longus",
+   "fibularis tertius",
+   "extensor hallucis longus",
+   "superficial fibular nerve",
+   "anterior compartment of leg"
+  ],
+  "reason": "Candidate C covers the anterior leg compartment, its dorsiflexor muscles and nerves, and the ankle structures described in the guide",
+  "matched_ids": [
+   "L10-anterior-and-lateral-leg"
+  ]
+ },
+ "7932ea218bba57a1ddfc73bf23cca759b5fc03a5": {
+  "matches": [
+   "B"
+  ],
+  "none": false,
+  "confidence": "high",
+  "key_terms": [
+   "tibialis anterior",
+   "extensor digitorum longus",
+   "extensor hallucis longus",
+   "fibularis tertius",
+   "superficial fibular nerve",
+   "superior fibular retinaculum"
+  ],
+  "reason": "Candidate B covers the anterior leg compartment, extensor tendons, retinacula and nerves described in the guide.",
+  "matched_ids": [
+   "L10-anterior-and-lateral-leg"
+  ]
+ },
+ "0f586109c7a0e150205fdccd75d155519ddcc802": {
+  "matches": [
+   "B"
+  ],
+  "none": false,
+  "confidence": "high",
+  "key_terms": [
+   "Abductor Hallucis",
+   "Flexor Digitorum Brevis",
+   "Abductor Digiti Minimi",
+   "Quadratus Plantae",
+   "Plantar fascia"
+  ],
+  "reason": "Candidate B covers the plantar foot layers and lists the same muscles and fascia described in the dissection guide.",
+  "matched_ids": [
+   "L12-posterior-leg-and-plantar-surface-of-foot"
+  ]
+ },
+ "a5aeff29bd76b321f709c5694743c6ded71473f8": {
+  "matches": [
+   "A"
+  ],
+  "none": false,
+  "confidence": "high",
+  "key_terms": [
+   "plantar aponeurosis",
+   "flexor digitorum brevis",
+   "abductor hallucis",
+   "abductor digiti minimi",
+   "quadratus plantae",
+   "lumbricals",
+   "flexor hallucis brevis",
+   "adductor hallucis"
+  ],
+  "reason": "Candidate A includes detailed sections on the plantar foot muscles and structures directly listed in the guide, unlike the other candidates.",
+  "matched_ids": [
+   "L12-posterior-leg-and-plantar-surface-of-foot"
+  ]
+ },
+ "e63b794801f936ebd3a96dee585d2b613b488d45": {
+  "matches": [
+   "C"
+  ],
+  "none": false,
+  "confidence": "high",
+  "key_terms": [
+   "external oblique muscle",
+   "rectus abdominis",
+   "rectus sheath",
+   "external intercostal muscle",
+   "ribs",
+   "sternum",
+   "superficial fascia (Camper’s and Scarpa’s)",
+   "linea alba"
+  ],
+  "reason": "Lecture C covers both thoracic wall (ribs, intercostals) and anterolateral abdominal wall (external oblique, rectus sheath, fascia) matching the guide’s dissection region.",
+  "matched_ids": [
+   "L16-anterolateral-thoracoabdominal-wall"
+  ]
+ },
+ "257cdc754edb5805b5a08bacb3202af4e281df67": {
+  "matches": [
+   "B"
+  ],
+  "none": false,
+  "confidence": "high",
+  "key_terms": [
+   "external intercostal muscle",
+   "internal intercostal muscle",
+   "innermost intercostal muscle",
+   "neurovascular bundle",
+   "superficial fascia (Camper’s)",
+   "deep fascia (Scarpa’s)",
+   "external oblique muscle",
+   "rectus sheath/arcuate line"
+  ],
+  "reason": "Candidate B covers both thoracic wall (intercostal muscles, ribs, neurovascular bundle) and anterolateral abdominal wall (superficial/deep fascia, external oblique, rectus sheath) matching the guide’s dissection region.",
+  "matched_ids": [
+   "L16-anterolateral-thoracoabdominal-wall"
+  ]
+ },
+ "0a81838d228ee18aeec39da081ddbdb021ffecb6": {
+  "matches": [
+   "A"
+  ],
+  "none": false,
+  "confidence": "high",
+  "key_terms": [
+   "pleural cavity",
+   "parietal pleura",
+   "visceral pleura",
+   "costodiaphragmatic recess",
+   "root of lung",
+   "pulmonary ligament",
+   "vagus nerve",
+   "lobes"
+  ],
+  "reason": "Candidate A covers pleural anatomy, lung lobes, fissures, hilum structures and associated nerves, matching the dissection guide's content",
+  "matched_ids": [
+   "L18-pleural-cavity-and-lungs"
+  ]
+ },
+ "46574597d70d395c11c6e005f2faeb79d2796cbe": {
+  "matches": [
+   "A"
+  ],
+  "none": false,
+  "confidence": "high",
+  "key_terms": [
+   "pleural cavity",
+   "parietal pleura",
+   "visceral pleura",
+   "lung lobes",
+   "fissures",
+   "hilum",
+   "primary bronchi",
+   "pulmonary artery"
+  ],
+  "matched_ids": [
+   "L17-anterolateral-thoracoabdominal-wall"
+  ]
+ },
+ "19345d00b60ff6ceb882bd13039f41df6685f30b": {
+  "matches": [
+   "B"
+  ],
+  "none": false,
+  "confidence": "high",
+  "key_terms": [
+   "superior vena cava",
+   "ascending aorta",
+   "aortic arch",
+   "pulmonary trunk",
+   "fibrous pericardium",
+   "coronary arteries",
+   "great cardiac vein",
+   "pulmonary valve"
+  ],
+  "reason": "Candidate B focuses on the heart and its mediastinal context, matching the majority of structures dissected in the guide",
+  "matched_ids": [
+   "L19-the-heart"
+  ]
+ },
+ "fd1cfae808045775a3c3abcfaede85ba6b2426dd": {
+  "matches": [
+   "A"
+  ],
+  "none": false,
+  "confidence": "high",
+  "key_terms": [
+   "pericardium",
+   "superior vena cava",
+   "ascending aorta",
+   "aortic arch",
+   "pulmonary trunk",
+   "right atrium",
+   "left ventricle",
+   "coronary artery"
+  ],
+  "reason": "Candidate A covers the heart, pericardium, great vessels and coronary circulation that constitute the bulk of the guide’s dissection region.",
+  "matched_ids": [
+   "L19-the-heart"
+  ]
+ },
+ "8a1eef0b2fdf47fe03a560e92a840977d2d7953e": {
+  "matches": [
+   "C"
+  ],
+  "none": false,
+  "confidence": "high",
+  "key_terms": [
+   "liver",
+   "gallbladder",
+   "stomach",
+   "duodenum",
+   "jejunum",
+   "ileum",
+   "large intestine",
+   "portal vein"
+  ],
+  "reason": "Lecture C covers the peritoneum, liver, gallbladder, stomach, duodenum, small and large intestines, and portal vasculature, matching the guide's focus on the digestive tract.",
+  "matched_ids": [
+   "L20-the-digestive-system"
+  ]
+ },
+ "63437ff3b0c6babd7e9e4f2fde0a4d17432b81f4": {
+  "matches": [
+   "B"
+  ],
+  "none": false,
+  "confidence": "high",
+  "key_terms": [
+   "liver",
+   "gallbladder",
+   "stomach",
+   "duodenum",
+   "jejunum",
+   "ileum",
+   "large intestine",
+   "portal vein"
+  ],
+  "reason": "Candidate B covers the gastrointestinal tract and its associated peritoneal and vascular structures that match the guide's dissection region",
+  "matched_ids": [
+   "L20-the-digestive-system"
+  ]
+ },
+ "7bc43067e67444031f03b0ea6ad70580eacac4b7": {
+  "matches": [
+   "B"
+  ],
+  "none": false,
+  "confidence": "high",
+  "key_terms": [
+   "kidneys",
+   "suprarenal glands",
+   "abdominal aorta",
+   "inferior vena cava",
+   "inferior mesenteric artery",
+   "diaphragm",
+   "lumbar vertebrae",
+   "sympathetic trunk"
+  ],
+  "reason": "Candidate B covers posterior abdominal wall muscles, retroperitoneal organs, renal vessels, diaphragm and associated nerves, matching the guide's dissection region",
+  "matched_ids": [
+   "L21-the-posterior-abdominal-wall"
+  ]
+ },
+ "ded2dccf802a84a35fbd44f9e60b4f057e690e8a": {
+  "matches": [
+   "A"
+  ],
+  "none": false,
+  "confidence": "high",
+  "key_terms": [
+   "kidney",
+   "suprarenal gland",
+   "abdominal aorta",
+   "inferior vena cava",
+   "psoas major",
+   "quadratus lumborum",
+   "subcostal nerve",
+   "lumbar vertebrae"
+  ],
+  "reason": "Candidate A covers the posterior abdominal wall, retroperitoneal kidneys and adrenal glands, major vessels, and lumbar muscles and nerves described in the guide",
+  "matched_ids": [
+   "L21-the-posterior-abdominal-wall"
+  ]
+ },
+ "0248a3be2bf24ec876246308fed86f03274e3e54": {
+  "matches": [
+   "B"
+  ],
+  "none": false,
+  "confidence": "high",
+  "key_terms": [
+   "platysma",
+   "sternocleidomastoid",
+   "omohyoid",
+   "accessory nerve (CN XI)",
+   "cervical plexus",
+   "great auricular nerve",
+   "lesser occipital nerve",
+   "vagus nerve (CN X)"
+  ],
+  "reason": "Candidate B covers neck fascia, muscles, triangles, and the same nerves and muscles described in the dissection guide",
+  "matched_ids": [
+   "L22-anterior-triangle-of-the-neck"
+  ]
+ },
+ "d7ce76d34c9198e6595475580375292d14e9107b": {
+  "matches": [
+   "A"
+  ],
+  "none": false,
+  "confidence": "high",
+  "key_terms": [
+   "platysma",
+   "sternocleidomastoid",
+   "omohyoid",
+   "cervical plexus (great auricular nerve)",
+   "cervical plexus (lesser occipital nerve)",
+   "accessory nerve (CN XI)",
+   "vagus nerve (CN X)",
+   "triangles of the neck"
+  ],
+  "reason": "Candidate A covers neck fascial planes, muscles, triangles, and the same cranial and cervical nerves that the guide describes.",
+  "matched_ids": [
+   "L22-anterior-triangle-of-the-neck"
+  ]
+ },
+ "a412c2702a28384f68aaf2bddfc62c77a13dd9cb": {
+  "matches": [
+   "B"
+  ],
+  "none": false,
+  "confidence": "high",
+  "key_terms": [
+   "platysma",
+   "orbicularis oculi",
+   "orbicularis oris",
+   "buccinator",
+   "facial nerve",
+   "facial artery",
+   "superficial temporal artery",
+   "trigeminal nerve"
+  ],
+  "reason": "Lecture B covers facial scalp muscles, facial and superficial temporal vessels, and trigeminal/facial nerves that correspond to the guide’s dissection targets",
+  "matched_ids": [
+   "L23-skull-scalp-and-face"
+  ]
+ },
+ "b003e8b450b0bee42a952f91191af390e90be3aa": {
+  "matches": [
+   "A"
+  ],
+  "none": false,
+  "confidence": "high",
+  "key_terms": [
+   "platysma",
+   "orbicularis oculi",
+   "orbicularis oris",
+   "zygomaticus major",
+   "facial nerve",
+   "facial artery",
+   "superficial temporal artery",
+   "galea aponeurotica"
+  ],
+  "reason": "Candidate A covers the skull bones, scalp, facial expression muscles, facial nerve branches and facial/superficial temporal vessels that the guide requires",
+  "matched_ids": [
+   "L23-skull-scalp-and-face"
+  ]
+ },
+ "f2736c88adeb08e2c12c3a9681527d5ed7d90f65": {
+  "matches": [
+   "A"
+  ],
+  "none": false,
+  "confidence": "high",
+  "key_terms": [
+   "middle meningeal artery",
+   "superior sagittal sinus",
+   "falx cerebri",
+   "tentorium cerebelli",
+   "crista galli",
+   "foramen magnum",
+   "transverse sinus",
+   "dura mater"
+  ],
+  "reason": "Candidate A covers cranial fossae, meninges, dural folds, venous sinuses and meningeal arteries that align directly with the craniectomy and brain removal steps in the guide.",
+  "matched_ids": [
+   "L17-cranial-fossa-dura-sinuses-and-meninges"
+  ]
+ },
+ "81dbf7bbcd77f5d4d042c69ff9d81f7d01297018": {
+  "matches": [
+   "C"
+  ],
+  "none": false,
+  "confidence": "high",
+  "key_terms": [
+   "middle meningeal artery",
+   "superior sagittal sinus",
+   "transverse sinus",
+   "falx cerebri",
+   "crista galli",
+   "tentorium cerebelli",
+   "foramen magnum",
+   "vertebral artery"
+  ],
+  "reason": "Candidate C discusses meninges, cranial fossae, sinuses, and arterial/nerve structures that directly correspond to the guide's craniectomy and brain removal steps",
+  "matched_ids": [
+   "L17-cranial-fossa-dura-sinuses-and-meninges"
+  ]
+ },
+ "ac5e9d1b04379f6904181ccaddf16cb86733c334": {
+  "matches": [
+   "C"
+  ],
+  "none": false,
+  "confidence": "high",
+  "key_terms": [
+   "temporalis muscle",
+   "lateral pterygoid muscle",
+   "medial pterygoid muscle",
+   "mandibular nerve (V3)",
+   "maxillary artery",
+   "middle meningeal artery",
+   "foramen ovale",
+   "infratemporal fossa"
+  ],
+  "reason": "Candidate C covers the infratemporal fossa, its muscles of mastication and the associated neurovascular structures described in the dissection guide.",
+  "matched_ids": [
+   "L26-the-infratemporal-fossa"
+  ]
+ },
+ "68f63a80be7200ca6d28b2000a5d69b1b2ee90c6": {
+  "matches": [
+   "A",
+   "B"
+  ],
+  "none": false,
+  "confidence": "high",
+  "key_terms": [
+   "parotid gland",
+   "facial nerve (CN VII)",
+   "masseter muscle",
+   "temporalis muscle",
+   "lateral pterygoid muscle",
+   "inferior alveolar nerve",
+   "lingual nerve",
+   "maxillary artery"
+  ],
+  "reason": "The guide spans oral cavity salivary/nerve anatomy (matched by Lecture A) and infratemporal fossa/musculature and mandibular neurovascular structures (matched by Lecture B)",
+  "matched_ids": [
+   "ANA407-C34-nose-mouth-pharynx-and-larynx",
+   "L26-the-infratemporal-fossa"
+  ]
+ },
+ "a3f5b0de3984f8db17912060f89276db3ab3e600": {
+  "matches": [
+   "A"
+  ],
+  "none": false,
+  "confidence": "high",
+  "key_terms": [
+   "frontal nerve",
+   "lacrimal nerve",
+   "trochlear nerve (CN IV)",
+   "levator palpebrae superioris",
+   "lateral rectus muscle",
+   "abducens nerve (CN VI)",
+   "nasociliary nerve",
+   "ophthalmic artery"
+  ],
+  "reason": "Candidate A covers orbit anatomy and nerves/muscles described in the dissection guide",
+  "matched_ids": [
+   "ANA407-C33-the-orbit"
+  ]
+ },
+ "b3b965993a6a5a1ed8986f4c7a67dae05d124f9b": {
+  "matches": [
+   "C"
+  ],
+  "none": false,
+  "confidence": "high",
+  "key_terms": [
+   "optic nerve (CNII)",
+   "oculomotor nerve (CNIII)",
+   "trochlear nerve (CNIV)",
+   "abducens nerve (CNVI)",
+   "frontal nerve (branch of CN V1)",
+   "levator palpebrae superioris muscle",
+   "superior rectus muscle",
+   "lateral rectus muscle"
+  ],
+  "reason": "Candidate C covers orbital anatomy, extraocular muscles and cranial nerves detailed in the dissection guide",
+  "matched_ids": [
+   "ANA407-C33-the-orbit"
+  ]
+ },
+ "df2e6bf0c46f2277e1b0ad10d85534a1da8ffd94": {
+  "matches": [
+   "A"
+  ],
+  "none": false,
+  "confidence": "high",
+  "key_terms": [
+   "nasal septum",
+   "middle turbinate",
+   "frontal sinus",
+   "maxillary sinus",
+   "hard palate",
+   "soft palate",
+   "vagus nerve (CN X)",
+   "glossopharyngeal nerve (CN IX)"
+  ],
+  "reason": "Candidate A covers oral cavity, nasal cavity, palate, sinuses and cranial nerves matching the dissection guide",
+  "matched_ids": [
+   "ANA407-C34-nose-mouth-pharynx-and-larynx"
+  ]
+ },
+ "92c0750cb28e84db4c33e56957ff1fabc04f48d9": {
+  "matches": [
+   "C"
+  ],
+  "none": false,
+  "confidence": "high",
+  "key_terms": [
+   "Nasal cavity",
+   "Hard palate",
+   "Soft palate",
+   "Maxillary sinus",
+   "Frontal sinus",
+   "Sphenoid sinus",
+   "Vagus nerve",
+   "Glossopharyngeal nerve"
+  ],
+  "reason": "Candidate C covers the oral cavity, nasal cavity, sinuses, palate, pharyngeal muscles and related cranial nerves described in the guide",
+  "matched_ids": [
+   "ANA407-C34-nose-mouth-pharynx-and-larynx"
+  ]
+ },
+ "3e848a569571e940b4825a96a1c273cb51cc93b6": {
+  "covered": [
+   "B"
+  ],
+  "reason": "Guide B details dissection of back muscles (trapezius, latissimus dorsi, rhomboids, levator scapulae) matching the lecture’s focus on extrinsic and intrinsic back musculature",
+  "letters": {
+   "A": "Class 02 - Superficial Back.pptx",
+   "B": "Class 03 – Muscles of the Back.pptx"
+  }
+ },
+ "91a4b9395d2b3263af55dc74e0702eceb75fe045": {
+  "covered": [
+   "A",
+   "B"
+  ],
+  "reason": "The lecture details the gluteal region, posterior thigh (hamstrings), and popliteal fossa, which correspond to the dissection steps described in both Guide A and Guide B.",
+  "letters": {
+   "A": "Class 14 - The Gluteal Region.pptx",
+   "B": "Class 16 - Posterior Thigh and Popliteal Fossa.pptx"
+  }
+ },
+ "1b255be9f7f4cb6754c30017f529ad0e0d6afdab": {
+  "covered": [
+   "A",
+   "B"
+  ],
+  "reason": "The lecture includes popliteal fossa, posterior leg compartments, and detailed plantar foot anatomy, matching the structures and steps described in both guides.",
+  "letters": {
+   "A": "Class 18 - The Posterior Leg.pptx",
+   "B": "Class 20 - The Foot.pptx"
+  }
+ }
+}

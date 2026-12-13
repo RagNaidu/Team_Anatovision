@@ -1,0 +1,133 @@
+﻿LARYNX
+    I. Functions of Larynx:
+            1. Phonation – Vibration of the true vocal cords (TVC) for voice production.
+            2. Respiration – Adjustment of glottic aperture according to need.
+            3. Swallowing- Protects upper airway.
+
+    II. Laryngeal Cartilages (N77; M&D 8.32)
+
+        A. Thyroid Cartilage
+		1. Laryngeal prominence (Adam’s apple) is the anterior union of the two laminae.
+		
+B.	Cricoid Cartilage
+		1. Shaped like a signet ring with an arch anteriorly and lamina posteriorly.
+		2. Only portion of the larynx and trachea that forms a complete ring around the airway.
+		
+C. Arytenoid Cartilages
+	1. Roughly shaped as a pyramid
+		a. Base-Cricoarytenoid joint (synovial).
+		b. Anteriorly is vocal process – Attachment of vocal ligament.
+		c. Lateral is muscular process- Insertion of PCAM and LCAM (muscles discussed later).
+D. Epiglottis
+		1. Epiglottis contains numerous perforations and provides a poor barrier to disease.
+		2. Superiorly is a space called the Vallecula (little ditch).
+		
+E. Corniculate Cartilages
+	1.  Small nonfunctional elastic cartilages on top of arytenoid cartilages.
+
+    III. Major Joints of the Larynx (N 77; M&D 8.32)
+
+        A. Cricoarytenoid Joints 
+		1. Between cricoid and arytenoid cartilages.
+		2. Synovial joint that allows for rotation and gliding of the arytenoid cartilage.
+
+        B. Cricothyroid Joints
+    1. Between cricoid and thyroid cartilages.
+    2. Synovial joints which permits rotation and gliding movement.
+
+    IV. Major Ligaments and Membranes of the Larynx: (N77, 78; M&D 8.32-8.36)
+			(note: named by their inferior to superior attachments except cricotracheal ligament)
+
+        A. Thyrohyoid Membrane
+			1. Membrane connecting the thyroid cartilage to the hyoid bone.
+        B. Vocal Ligament (True cords): 
+            1. Extend from thyroid cartilage to the vocal process of the arytenoid cartilages.
+            2. Directly involved with voice production and respiratory protection.
+        C. Quadrangular Membrane (located in upper half of larynx)
+            1. Two quadrangular sheets of elastic tissue which bridge the gap between the lateral borders of 	the arytenoid and epiglottic cartilages.
+            2. The superior border is free and forms the aryepiglottic fold.
+            3. The inferior limit is the weak vestibular ligament which supports the vestibular fold (false vocal cord or false vocal fold).
+        D. Conus Elasticus (located in lower half of larynx)
+            1. Elastic tissue arising from the cricoid cartilage runs superiorly to the vocal ligament.
+            2. This forms an elastic cone from the cricoid cartilage up to the vocal ligament.
+
+    V. Spaces found on the Interior (or Cavity) of the Larynx. (N 80; M&D 8.34, 8.35.a, 8.36)
+        A. Vestibule - Between inlet and false cords.
+        B. Ventricle - Deep spindle recess between false and true cords.
+        C.  Glottis - Rima glottidis (space between vocal folds) + vocal folds. 
+        D. Infraglottic space - Below TVC and lower border of cricoid cartilage.
+
+
+    VI. Muscles of the Larynx: (N78-80; M&D 8.32d, 8.37, 8.38, Table 8.5)
+
+Primarily concerned with alterations in tension and length of the vocal cords in the production of voice and to facilitate or prevent the passage of air through the glottis.
+
+All muscles are innervated by the Vagus (CN X).  Specifically all muscles are innervated by the Recurrent laryngeal nerve (of the vagus) except the cricothyroid muscle which is innervated by the external laryngeal nerve (also of the vagus).
+
+Muscles are divided into extrinsic and intrinsic muscles.  Extrinsic muscles include the suprahyoid muscles (stylohyoid, digastric, mylohyoid and geniohyoid) which elevate the hyoid bone and larynx and the infrahyoid muscles (omohyoid, sternohyoid and sternothyroid) which depress the hyoid bone and larynx.  The intrinsic muscles are described below.
+	
+        A.  Cricothyroid Muscles
+1. Only muscle not innervated by the recurrent laryngeal nerve (innervated by the external laryngeal n.).
+		2.  Originates from cricoid cartilage.
+		3.  Inserts on the inferior horn of the thyroid cartilage.
+		4. Action- Draws the arch of the cricoid posteriorly and superiorly resulting in tightening and 			elongating of the vocal cords.  This is the primary tensor of the true vocal chord (TVC) and 			allows one to reach a high note.
+
+        B. Posterior Cricoarytenoid Muscles
+            1.  Originates from cricoid cartilage.
+            2. Inserts into the muscular process of the arytenoid cartilage.
+            3. Contraction pulls the muscular process posteriorly, medially and down, thereby sliding the arytenoid cartilage laterally and posteriorly to open (ABDUCT) the glottis.  THIS IS THE ONLY ABDUCTOR OF THE GLOTTIS.
+
+        C. Lateral Cricoarytenoid Muscles
+            1. Originates from the cricoid cartilage.
+            2. Inserts on the muscular process of the arytenoid cartilage.
+            3. Contraction causes the muscular process to rotate anteriorly and laterally thereby approximating (ADDUCTING) and classing the glottis.
+            4. Therefore, posterior and lateral cricoarytenoid muscles are antagonists.
+
+        D. Transverse and oblique Arytenoid Muscles (only unpaired muscle of larynx)
+            1. Fibers stretch between posterior surfaces of the two arytenoid cartilages.
+            2. Contraction approximates the cartilages and closes the posterior commissure  (adduction).
+
+        E. Aryepiglottic Muscles
+            1. Contraction pulls epiglottis backward -posteriorly.
+
+        F. Thyroepiglottic Muscles
+            1. Contraction pulls epiglottis forward - anteriorly.
+
+        G. Thyroarytenoid Muscles 
+            1. Contraction pulls the arytenoid anteriorly (toward the thyroid cartilage) resulting in decreased tension on the vocal cords.
+            2. Acts as an antagonist to the cricothyroid muscles.
+
+        H. Vocalis Muscles
+            1. Originates from the inner aspect of the thyroid cartilage.
+            2. Inserts into the vocal ligament.
+            3. Contraction allows for minute changes in specific areas of the vocal fold.
+
+    VII. Vasculature of Larynx:
+        A. Arterial Supply: (N33, 69, 76; M&D 8.19, 8.27, 8.39)
+		1.  Superior supply originates from external carotid artery.  
+a. Superior Laryngeal Artery (from superior thyroid artery of external carotid artery).
+2.  Inferior supply originates from the subclavian artery.
+b. Inferior Laryngeal Artery (from inferior thyroid artery of the thyrocervical trunk).
+3. Veins follow the same general course as the superior and inferior thyroid arteries.
+
+    VIII. Lymphatics of the Larynx: (N74; M&D 8.39, 8.48)
+        A. Large number of lymphatics throughout larynx except for the true vocal cords (TVC).
+        B. Lymphatic drainage is divided by the TVC.
+        C. The superior (supraglottic) lymphatics drain through the floor of the piriform recess then deep cervical nodes.
+        D. Inferior (infraglottic) lymphatics drain into pretracheal (in front or anterior to trachea) and into paratracheal (lateral to trachea) then deep cervical nodes.
+
+    IX. Innervation of the Larynx: (N80, 75, 76; M&D 8.27, 8.37, 8.38, 8.40)
+        A. Superior laryngeal nerve.
+            1. Branches into external laryngeal nerve (smaller) and internal laryngeal nerve (larger).
+            2. The external laryngeal nerve provides motor innervation to the cricothyroid muscle. The internal laryngeal nerve provides sensory innervation above the TVC.
+        B. Recurrent laryngeal nerve (inferior laryngeal nerve).
+	           1.  Provides motor innervation to all the intrinsic laryngeal muscles except the crycothyroid 			    muscle.  Provides sensory innervation below the TVC. 
+
+
+Regional Clinical Correlations
+
+Aspiration Pneumonia
+Intubation
+Spasmodic Dysphonia
+Laryngeal cancer is the most common cancer in the head and neck.
+

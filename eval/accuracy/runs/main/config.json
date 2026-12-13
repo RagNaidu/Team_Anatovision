@@ -1,0 +1,23 @@
+{
+  "git_sha": "bf4a175914c3eec21d96fe78d065c68e8df8181a",
+  "index_version": "index_versions/v1",
+  "index_chunks": 4671,
+  "index_chunks_sha256": "92a0cc6e4b8c28a6",
+  "answer_model": "google/gemma-4-31B-it",
+  "rewrite_model": "google/gemma-4-31B-it",
+  "grader_model": "openai/gpt-oss-120b",
+  "answer_prompt_version": "a2",
+  "grader_prompt_version": "g1",
+  "min_cosine": 0.68,
+  "top_k": 5,
+  "grader_mode": "label",
+  "rerank": true,
+  "answer_cache": "off",
+  "grader_cache_days": "0",
+  "helper_cache_seconds": "0",
+  "gateway_max_inflight": "4",
+  "web_fallback": "off",
+  "date": "2026-11-20",
+  "split_run": "dev",
+  "run_id": "main"
+}

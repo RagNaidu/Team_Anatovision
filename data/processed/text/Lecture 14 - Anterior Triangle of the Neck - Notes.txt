@@ -1,0 +1,94 @@
+﻿
+I.   ANTERIOR TRIANGLE OF THE NECK (N26- 27; M&D 8.6, Table 8.1)
+
+		Boundaries:
+	Superior:  Mandible
+	Posterior:  Sternocleidomastoid Muscle (SCM)
+	Midline:    Median Plane
+	Inferior:     Sternum
+		
+		Major Subdivisions:
+A) Muscular Triangle
+B) Carotid Triangle
+C) Submental Triangle
+	D) Submandibular Triangle
+
+    A. INFRAHYOID REGION:
+Muscular  Triangle (N26-28,30- 32; M&D 8.6, 8.15-8.16, 1.18c):
+Carotid  Triangle (N26- 28; M&D 8.6, 8.14a, 8.15)
+	 		
+		Muscles: (Infrahyoid muscles or strap muscles, all innervated by ansa cervicalis nerve):
+			
+Sternohyoid Muscle- attaches to the sternum inferiorly and hyoid bone 		superiorly.
+Omohyoid Muscle- attaches to transverse scapular ligament inferiorly and hyoid bone superiorly.
+Thyrohyoid Muscle- attaches to the thyroid cartilage inferiorly and hyoid bone superiorly.
+Sternothyroid Muscle- attaches to the sternum inferiorly and thyroid cartilage superiorly.
+
+			General function of infrahyoid muscles:
+1) Stabilize the base of the tongue.
+2) Moves the thyroid cartilage and hyoid bone to accommodate swallowing and speaking.
+			
+General structures located below floor of muscular triangle (and accessed surgically from his region) are visceral and include:  (N28, 74, M&D F8.1, 8.26-8.30) 
+1)  Thyroid and Parathyroid Glands (endocrine glands).
+2)  Thyroid Cartilage (protects larynx).
+3)  Trachea (respiratory system).
+4)  Esophagus (digestive system).
+
+Nerves:
+Ansa Cervicalis Nerve (N30-32; M&D 8.13, 8.15) – (MOTOR N). consists of ventral rami of cervical nerves C1, C2, and C3. Part of C1 continues anteriorly to run with the hypoglossal nerve, then drops off the hypoglossal nerve to innervate thehyrohyoid muscle.  Innervates all 4 muscles of muscular triangle (sternohyoid, omohyoid, thyroid and sternothyroid).  
+
+General rule:  All muscles with “hyoid” in the name are innervated by the ansa cervicalis nerve except the stylohyoid muscle (cranial nerve VII) and mylohyoid muscle (cranial nerve V).
+
+Internal and External Laryngeal Nerves (N71; 74, 75, 80; M&D 8.39, 8.40)  The internal laryngeal nerve provides sensory innervation to larynx and the external laryngeal nerve provides motor innervation to the cricothyroid muscle. Both nerves are branches from the vagus nerve (CN X).
+ 	
+Recurrent Laryngeal Nerve (N32; 71, 74, 75, 80; M&D 8.39, 8.40) – Provides sensory innervation to larynx and motor innervation to all intrinsic laryngeal muscles except the cricothyroid muscle. This nerve is a branch from CN X.
+
+(Cranial Nerve X (Vagus nerve) in carotid sheath. – Provides autonomic (parasympathetic) innervation to thoracic organs.  Innervates the larynx (motor and sensory nerve fibers).
+
+Cranial Nerve XI (Spinal accessory nerve) – Innervates the SCM and traps.
+
+Cranial Nerve XII  (Hypoglossal nerve) – Innervates tongue muscles (3 of 4 extrinsic tongue muscles). 
+
+		Vascular Structures:
+		
+Common Carotid Artery
+			Bifurcation of Carotid Artery
+			Internal Carotid Artery (has no branches in neck)
+			External Carotid Artery and some of its branches include:
+				Superior Thyroid a., Lingual a., Facial a., Occipital a.
+Superior and Inferior Thyroid Arteries (N33, 76) – The superior thyroid artery is branch of the external carotid artery and the inferior thyroid artery is branch of subclavian system (via thyrocervical trunk).
+Anterior Jugular Vein (N30; M&D 8.12)
+Internal Jugular Vein
+Lymph nodes (N72; M&D 8.29
+		
+		Carotid sheath encloses 3 structures (N34):
+(1)  Internal jugular vein, (2) Internal carotid artery, (3) Vagus n. (CN X)
+
+B.  	SUPRAHYOID REGION: 
+Submandibular Triangle (N26; M&D 8.6, 8.14-8.15)
+Submental Triangle (N27-28,30-31; 69-72; M&D 6, 16)
+								
+		Muscles (N33, 53):
+Mylohyoid Muscle (N53; M&D 8.16, 8.21) – Superior attachment is the mylohyoid line of the mandible and the inferior attachment is the hyoid bone.  Is innervated by the mylohyoid nerve (which is a branch of CN V).  It elevates hyoid bone, floor of mouth and tongue during swallowing and speaking.  It can also depress the mandible when the hyoid bone is stabilized.  Thus, the mylohyoid can work in opposite directions.
+
+Anterior Belly and Posterior Belly of the Digastric Muscle (N53; M&D 8.16, 8.18c,d, 8.21) - For the entire muscle, the anterior belly is attached superiorly to the mental spine (or genial tubercle) of the mandible and the posterior belly is attached inferiorly to the mastoid notch of the temporal bone.  The intermediate tendon which links the two bellies is attached to the hyoid bone.  The anterior belly is innervated by the mylohyoid nerve of CN V and the posterior belly is innervated by the facial nerve (CN VII).  This muscle depresses mandible when the hyoid bone is fixed and elevates hyoid bone when the mandible is fixed during swallowing.
+
+Geniohyoid Muscle (N53; M&D 8.35, Table 8.18C, 8.21) - This muscle is deep to the mylohyoid muscle.  Its superior attachment is the mental spine (or genial tubercle) of the mandible and its inferior attachment is the body of the hyoid bone.  It is innervated by fibers from C1 which in part, hitch a ride on the hypoglossal nerve (CN XII) to get to the geniohyoid muscle.  Its function is similar to that of the anterior belly of the digastric (see directly above).
+	
+Stylohyoid Muscle – Superior attachment is the styloid process of the temporal bone and inferior attachment is the hyoid bone. Innervated by the facial nerve (CN VII).  It elevates and retracts the hyoid bone.
+		
+		Nerves (N33, 71):
+			Hypoglossal Nerve (CN XII) – innervates 3 of the 4 extrinsic tongue muscles.
+Nerve to the Mylohyoid – Innervates anterior belly of the digastric m. and mylohyoid m.. Is a branch of CN V (the trigeminal nerve).	
+		
+Vascular Structures (N69, 70, 72):
+			Facial Artery and Vein
+			Submental Artery (branch of facial a.)
+Submental Vein (branch of facial v.)
+			Anterior Jugular Vein
+			Lymph Nodes	  (submandibular and submental)
+				
+		Gland (N26):
+Submandibular Gland: Is a major salivary gland.  The submandibular duct drains the gland by emptying into the mouth lateral to frenulum tongue in lower oral cavity (N59, 61). It receives it autonomic innervation (parasympathetic) from CN VII (facial nerve).
+
+

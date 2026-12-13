@@ -1,0 +1,373 @@
+Readings – Netter Clinical Anatomy, pgs. 71 - 78
+
+Overview 
+
+-   “Neural super‐highway”; relay center for afferent and efferent messages between CNS, PNS
+
+    -   Specific information travels collectively in tracts; like highway lanes
+
+        -   Afferent vs. efferent – North vs. South bound lanes
+
+            -   Afferent (sensory) more dorsal
+
+            -   Efferent (motor) more ventral
+
+    -   Information reaches destination through spinal nerves projecting off spinal cord; like off‐ramps to East/West bound streets
+
+        -   Segmental arrangement; neurons exit close to destination
+
+            -   Take exit ramp closest to destination
+
+            -   Reflected in dermatome map
+
+                -   Shingles
+
+Cells of the Nervous System
+
+-   Neurons – highly specialized cells that conduct electrical impulses throughout body
+
+    -   Fastest form of communication
+
+    -   Four principal components…
+
+        -   Signal reception at dendrites/receptors
+
+        -   Signal transport along axon
+
+            -   Myelinated axons – axons wrapped in layers of myelin from schwann cells (like a jelly role)
+
+                -   Provides insulation, improves conduction speed
+
+                -   Gives axon white appearance
+
+                -   Multiple Sclerosis – autoimmune attack against myelin sheaths; leads to inflammation, demyelination, and scarring
+
+            -   Unmyelinated
+
+        -   Signal transduction at axon terminus
+
+        -   Cell maintenance through organelles
+
+    -   3 Different classes, based on structure
+
+        -   Multipolar
+
+            -   Cell bodies found at one end of axon
+
+            -   Numerous dendrites attach directly to cell body
+
+            -   Structure of motoneurons (motor nerve cells)
+
+                -   Dendrites/body found in spinal cord, axon terminus in effector organs
+
+        -   Pseudounipolar
+
+            -   Cell bodies attach partway along axon through hillock
+
+            -   Structure of sensory neurons (sensory nerve cells)
+
+                -   Receptors found in effector organs, axon terminus in spinal cord
+
+        -   Bipolar
+
+            -   Cell bodies embedded partway along axon
+
+            -   Structure of sensory neurons for special senses
+
+-   Neuroglia – support cells (e.g. schwann cells)
+
+    -   Help maintain neuronal function
+
+    -   Do not transmit electrical impulses
+
+Divisions of the Nervous System
+
+-   Central Nervous System (CNS) vs. Peripheral Nervous System (PNS)
+
+    -   CNS – brain and spinal cord
+
+    -   PNS – spinal and cranial nerves
+
+-   Somatic vs. Autonomic
+
+    -   Somatic nervous system
+
+        -   General sense perception from the periphery
+
+        -   Voluntary motor control of skeletal muscles
+
+    -   Autonomic nervous system
+
+        -   Visceral sensation from internal organs
+
+        -   Involuntary messages sent to effector organs (smooth muscle, cardiac muscle, glands)
+
+-   Types of neurons
+
+    -   Afferent (sensory)
+
+        -   PNS to CNS
+
+        -   Sensory information brought to brain for processing
+
+    -   Efferent (Motor)
+
+        -   CNS to PNS
+
+        -   Signals to muscle tissue stimulate contraction
+
+    -   Interneurons
+
+        -   Found exclusively in CNS
+
+        -   Receive signals from/send signals to other neurons
+
+        -   Most abundant type of neuron (>90% of all neurons)
+
+Spinal Cord
+
+-   “Super”-super highway; relay center for afferent and efferent messages between the central and peripheral nervous systems
+
+-   Makes up major volume of the vertebral canal
+
+-   Tubular ellipsoid structure; approximately the shape, width of the pinky finger
+
+-   Diameter not uniform along length
+
+    -   Cervical enlargement
+
+        -   ~ C5 through T1 levels
+
+        -   Corresponds to location of brachial plexus – dense collection of nerves supplying upper appendages
+
+    -   Lumbosacral enlargement
+
+        -   ~L1 through S1 levels of spinal
+
+        -   Supplies nerves to lumbar/sacral plexuses – neural traffic to lower appendices
+
+    -   Regions of enlargement particularly susceptible to symptomatic spinal stenosis (narrowing of the vertebral canal due to inflammation, structural collapse)
+
+-   Starts at the inferior portion of the medulla oblongata (foramen magnum) and descends to the level of L1-L2
+
+    -   In embryos, the spinal cord and vertebral column are the same length; during fetal development, osteal tissue grows much faster than neural tissue; at birth the spinal cord only reaches level of L2-L3; continued growth of vertebral column increases this discrepancy
+
+-   Terminal portion tapers to point called conus medullaris; protective coverings taper/fuse to form filum terminale; filum terminale passes through sacral hiatus, anchors spinal cord to coccyx
+
+-   Lowest spinal nerves (below L2) continue inferiorly in bundle resembling horses tail (cauda equina) to exit through IV foramen
+
+Spinal Cord in Cross Section
+
+-   White matter (myelinated neural tissue) along cord’s periphery
+
+    -   Axons extending to/from PNS
+
+-   Grey matter (non-myelinated neural tissue) makes up central core
+
+    -   Cell bodies and non-myelinated interneurons
+
+    -   Butterfly shape
+
+        -   Ventral horns – project anteriorly; cell bodies for lower motor neurons
+
+        -   Dorsal horns – project posteriorly
+
+        -   Lateral horns – present in lower thoracic, upper lumbar regions; cell bodies for autonomic nervous system
+
+-   Cord incompletely divided by ventral median fissure anteriorly, dorsal median sulcus posteriorly
+
+    -   4 smaller sulci on posterior surface
+
+-   Hollow central canal contains cerebrospinal fluid
+
+Spinal Nerves
+
+-   Spinal cord gives off 31 pairs of spinal nerves; names similar to vertebrae
+
+    -   8 cervical (C1 – C8)
+
+    -   12 thoracic (T1 – T12)
+
+    -   5 lumbar (C1 – C8)
+
+    -   5 sacral (S1 – S5)
+
+    -   1 coccygeal
+
+    -   Spinal cord injuries typically result in loss of function in all spinal nerves below lesion; extent of paralysis largely dictated by anatomic location of injury
+
+        -   Above C5 – breathing affected
+
+        -   C5-T1 – complete/incomplete quadriplegia
+
+        -   T1-L4 – paraplegia
+
+        -   L4-S1 – incomplete paraplegia
+
+        -   NB numbers above relate to spinal cord, not vertebral levels
+
+-   Numbered according to level at which nerve exits vertebral canal
+
+    -   C1 emerges between occipital bone and C1
+
+    -   C1-7 exit above vertebrae of corresponding number
+
+    -   C8 exists between C7 and T1 vertebrae;
+
+    -   Remaining nerves exit below Vertebrae of corresponding number
+
+    -   Nerves exit through IV foramen; diseases that narrow IV foramen (disk herniation, compression fractures, arthritis, bone spurs) may impinge/irritate spinal nerves exiting foramen, resulting in referred pain; common at the level of L5 spinal nerve (relatively large nerve, relatively narrow IV foramen)
+
+-   Spinal nerves – fusion of anterior ventral rootlets, posterior dorsal rootlets
+
+    -   Ventral rootlets
+
+        -   Efferent (motor) axons;
+
+        -   Impulses from CNS to PNS
+
+        -   Multipolar; cell bodies located in anterior horn
+
+    -   Dorsal rootlets
+
+        -   Afferent (sensory) neurons
+
+        -   PNS to CNS
+
+        -   Pseudounipolar; cell bodies located in mid-region of dorsal rootlet (dorsal root ganglia)
+
+-   Past IV foramen, spinal nerves divide into anterior ventral, posterior dorsal rami (branches);
+
+    -   NB – anterior roots – motor, posterior roots – sensory; anterior/posterior rami – both sensory and motor
+
+Nerves in Action – The Stretch reflex
+
+-   Reflects the most simplistic type of neural relay
+
+-   Process
+
+    -   Rapid stretch of muscle fibers triggers sensory receptor (muscle spindle)
+
+    -   Impulse travels along sensory nerve to spinal cord
+
+    -   Signal reaches axon terminus; stimulates…
+
+        -   Motoneuron in anterior horn
+
+            -   Signal travels along motoneuron axon back to muscle, triggers contraction
+
+        -   Interneuron in posterior horn
+
+            -   Interneuron has inhibitory effect on antagonistic muscle, preventing contraction
+
+    -   Message also travels to brain for interpretation
+
+Dermatomes, Myotomes, and Peripheral Nerve Distribution
+
+-   Importance in identifying/diagnosing neuropathies
+
+-   Dermatome
+
+    -   Cutaneous segments supplied by single spinal cord segment
+
+    -   NB – some overlap between adjacent dermatomes
+
+-   Myotome
+
+    -   Portion of skeletal muscle innervated by single spinal cord segment
+
+-   Peripheral nerve distribution
+
+    -   Regions of skin/muscle supplied by a given peripheral nerve
+
+    -   Not always identical to dermatome/myotome
+
+    -   e.g. nerves fuse/split in brachial/lumbar/sacral plexus
+
+Spinal Meninges 
+
+-   Central nervous system (brain and spinal cord) completely enveloped by 3 protective membranes (meninges)
+
+-   Dura mater (hard mother)
+
+    -   Outer layer tough fibrous connective tissue
+
+    -   Forms loose sac around spinal cord
+
+    -   Projects out to each spinal nerve; tapers to contact nerves; fuse with epineurium (dural sleeves)
+
+    -   Tapers at sacral level, forming outer dural portion of filum terminale
+
+-   Arachnoid mater (spider mother)
+
+    -   Middle layer
+
+    -   Thin, shiny sheath of elastic connective tissue on underside of dura mater
+
+-   Dura/arachnoid mater form dural sac
+
+    -   Epidural space between sac and vertebrae; filled with adipose tissue, venous plexus
+
+        -   Epidural anesthesia – anasthetic injected in epidural space at level of lumbar vertebrae (typically L4/L5); diffuses and baths lower spinal nerves; ideal for lower limb surgeries, child birth
+
+        -   Caudal Anesthesia (epidural block); anasthetic injected in epidural space at level of sacrum
+
+    -   Subarachnoid space between sac and spinal cord
+
+        -   Contains cerebrospinal fluid; baths and nourishes spinal cord, prevents trauma
+
+    -   Arachnoid trabeculae – web-like extensions to spinal cord; stabilizes subarachnoid space
+
+    -   Space expands past conus medularis, forming lumbar cistern
+
+    -   Spinal anesthetic – anasthetic injected directly into subarachnoid space; quicker acting, cost effective; greater risks than with epidural, unable to catheterize; less common in developed countries
+
+    -   Lumbar puncture (spinal tap) – examination procedure, where CSF extracted from subarachnoid space; needle passes above/below L4 vertebral arch (past spinal cord; cauda equine pushed to side of needle); care need with young children (spinal cord lower)
+
+    -   Acute dehydration can decrease CSF volume, results in sagging, triggering pain receptors in dural sac; results in dural headache; common following alchol intoxication (i.e. hangover)
+
+-   Pia mater (delicate mother)
+
+    -   Continuous with, inseparable from the spinal cord
+
+    -   Tapers at conus medularis, forming pial portion of filum terminale
+
+    -   Lateral tooth-like projections between IV foramen (denticulate ligaments); anchors spinal cord to dural sac
+
+-   Region of vertebral column external to spinal cord called the epidural space; contains loose areolar connective tissue and part of vascular supply
+
+Vascularization of the Spinal Cord
+
+-   Blood supplied to spinal cord through numerous branches
+
+    -   Branches off vertebral, cervical arteries supply cervical region
+
+    -   Branches off posterior intercostal arteries supply thoracic region
+
+    -   Branches off lumbar, iliolumbar arteries supply terminal portion
+
+    -   Sacral arteries supply cauda equina
+
+-   Give off dorsal and ventral radicular arterial branches, enter vertebral canal through IV foramen, run with dorsal and ventral rootlets, respectively
+
+-   Certain branches (segmental medullary) anastamose with 3 separate longitudinal arteries (think: 3 elevators in skyscraper)
+
+    -   Single anterior spinal artery follows ventral median fissure
+
+        -   Gives off central branches along the length of the cord, which run posteriorly in the fissure towards the central canal
+
+    -   Paired posterior spinal arteries arise from the vertebral artery superiorly and run along the dorsal lateral sulci
+
+    -   Anterior and posterior spinal arteries anastamose with one another at the level of the conus medullaris
+
+    -   Spinal cord supplied by multiple spinal branches; anastomoses allow compensation if some spinal branches occluded (e.g. aortic surgical procedures); occlusion of certain major arteries [e.g. major segmental medullary artery (of Adamkiewicz)] can cause significant ischemia (compromised blood flow); results in weakness, paralysis
+
+-   Blood drains into peripheral veins
+
+    -   3 anterior, 3 posterior longitudinal
+
+-   Drainage continues into anterior/posterior venous plexuses in epidural space
+
+-   from the epidural space; follow similar paths to radicular arteries out of the spinal cord
+
+-   Cerebrospinal fluid from the subarachnoid space drains superiorly into the sulci of the brain

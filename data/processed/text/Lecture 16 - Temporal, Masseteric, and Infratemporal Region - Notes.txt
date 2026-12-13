@@ -1,0 +1,118 @@
+﻿
+TEMPORAL AND INFRATEMPORAL REGIONS
+
+    I. Connective Tissue Components of the Temporal and Infratemporal Regions
+
+	A.  Osteology (N6, 16; M&D 7.4, 7.67)
+		1.  Temporal Fossa – is located above the zygomatic arch.
+			a. Frontal bone
+			b. Parietal bone				
+			c. Temporal bone				
+			d. Greater wing of the sphenoid bone.
+			e. Zygomatic bone
+		2.  Infratemporal Fossa – Is located below the zygomatic arch.
+			a. Maxillary bone
+			b. Sphenoid bone
+			c. Temporal bone
+			d. Zygomatic bone
+		3.  Mandible (N17)
+			a. Head (condyle)
+			b. Neck
+			c. Coronoid Process
+			d. Ramus
+			e. Angle 
+			f. Mental Foramen
+			g. Lingula
+			h. Mylohyoid Groove
+			i. Mylohyoid Line
+			j. Mental Spine (Genial Tubercle)
+	
+B. Foramen of, or associated with, the infratemporal region (N12, 13; M&D 7.11, 7.67)
+a. Foramen Ovalae – For V3 and lesser petrosal nerve (parasympathetics - CN IX)
+			b. Foramen Spinosum- For middle meningeal artery.
+			c. Mandibular Foramen- For inferior alveolar nerve.
+			d. Petrotympanic Fissure- For chorda tympani nerve.
+			e. Pterygomaxillary Fissure – For infraorbital part of maxillary artery.
+			f. External Acoustic Meatus- For canal to tympanic membrane.
+	
+C. Ligaments of infratemporal fossa (N18; M&D 7.69) (support and stabilize mandible):
+1. Stylomandibular Ligament- Attached superiorly to styloid process and inferiorly to angle of mandible.
+		2. Sphenomandibular Ligament- Attached superiorly to sphenoid spine and inferiorly to 				lingula	of ramus.		
+	
+D. Temporal mandibular joint (N18: M&D 7.69, 7.70)
+		1. Continually undergoes remodeling as teeth are lost.
+2. Articular capsule contains the head of the mandibular condyle which is reinforced 	laterally by the lateral ligament.
+    3. Articular disk is anchored to anteriorly and posteriorly to the temporal bone and 	mandible through anterior and posterior attachment.
+4.  Blood and nerve supply enter joint posteriorly.  Chief blood supply is from the 	superficial temporal and maxillary arteries and chief nerve supply is from the 	auriculotemporal nerve (branch of V3).
+
+II. Myology of the Temporal and Infratemporal Region – 4 muscles (N54, 55; M&D 7.72, 7.74, Table 7.11)
+
+Note:  All 4 muscles of the infratemporal fossa are innervated by motor branches of V3.
+
+    A. Masseter Muscle:
+	1.  Origin:  Zygomatic arch
+	2.  Insertion:  External surface of mandible.
+
+    B. Temporalis Muscle:
+	1.  Origin:  Temporal fossa on lateral side of skull.
+	2.  Insertion:  Coronoid process of mandible.
+
+    C. Lateral Pterygoid Muscle:
+        1. Origin:  Lateral side (surface) of lateral pterygoid plate.
+        2. Insertion: Neck of mandible and articular disk of TMJ.
+
+    D. Medial Pterygoid Muscle:
+	1.  Origin:  Medial side (surface) of lateral pterygoid plate.
+	2.  Insertion:  Internal surface of mandible.
+
+    E. General actions of masticator muscles:
+	1.  Masseter, temporalis and medial pterygoid all act to elevate mandible forcefully.
+	2.  Medial pterygoid deviates mandible to opposite side.
+	3.  Lateral pterygoid protracts mandible.
+	4.  Temporalis muscle retracts mandible.
+
+III.  Neurology of Temporal and Infratemporal Region (N45, 71; M&D 7.74, 7.75)
+
+    A. Mandibular Nerve (V3) (N45) – Emerges from foramen ovale.  It contains motor and sensory fibers.  Motor branches innervate the medial pterygoid, lateral pterygoid,  masseter and temporalis muscles (i.e. muscles of mastication as covered above).
+        1. Sensory branches in the infratemporal fossa:
+            a. Buccal Nerve- Supplies the cheek with sensory fibers.  It does not innervate the buccinator muscle (this is innervated by CN VII, the facial nerve).
+			b. Auriculotemporal Nerve- Courses posteriorly between TMJ 							and external acoustic meatus (EAC) and supplies sensation to auricle, 					parotid, and temporal region.
+c. Inferior Alveolar Nerve – Enters the mandibular foramen on medial surface of the ramus.  Prior to entering the mandibular foramen it gives off the mylohyoid nerve (which provides motor innervation to mylohyoid muscle and anterior belly of the digastric muscle).
+			d. Mental Nerve- Terminal branch of inferior alveolar nerve that exits via the 					mental 	foramen to supply the skin of the chin, lower lip, and gum.
+e. Lingual Nerve- Emerges from V3 and is joined by the chorda tympani nerve. It curves anteriorly to enter the tongue.  It distributes sensory fibers to the anterior 2/3rds of the tongue.
+2. Motor Nerves
+	a.  Motor branches to the 4 muscles of mastication.
+	b.   Nerve to the mylohyoid – Innervates mylohyoid and anterior digastric muscles.
+
+	B.  Maxillary Nerve (V2): (N44)
+		1.  Sensory branch:
+a. Posterior Superior Alveolar Nerve. From V2 in the pterygopalatine fossa,        through the pterygomaxillary fissure and into infratemporal fossa. Supplies posterior upper (maxillary) teeth and gingiva with sensory fibers.
+	
+C.  Otic Ganglion:  (N44, 45)
+1.  Lies on medial side of V3 at foramen ovale and is the ganglion associated with parasympathetic innervation of the parotid gland (see parotid gland handout).
+
+	D.  Chorda Tympani Nerve – Branch of the facial nerve (CN VII) (N45)
+1. Branch of the facial nerve that arises from the facial nerve in the middle ear (tympanic cavity, leaves middle ear through the petrotympanic fissure (N12) and enters the infratemporal fossa to join the lingual nerve.
+		2.  Functional contents of the chorda tympani nerve are:
+a. special sensory fibers (taste to the anterior 2/3rd’s of the tongue).  
+b. autonomic preganglionic parasympathetic fibers which terminate in the submandibular ganglion. Postganglionic fibers then innervate the submandibular and sublingual glands.
+
+    IV. Angiology of the Temporal and Infratemporal Region
+
+        A. Arterial supply- Maxillary Artery (N39; M&D 7.73, 7.74)
+	1. Maxillary artery arises as 1 of 2 terminal branches of external carotid (other is superficial 		temporal artery). 
+
+B.  Maxillary Artery - is divided into 3 parts by course and relation to the lateral pterygoid:
+	1.  First Part – 4 Major branches (all go to foramen):
+		a. Deep Auricular Artery - Supplies external acoustic meatus.
+		b. Anterior Tympanic Artery - Supplies middle ear (tympanic cavity).
+c. Middle Meningeal Artery - To meninges covering the brain. Most important arterial supply to dura matter and is the main source of epidural hematoma.  Enters skull through foramen spinosum.
+d. Accessory Meningeal Artrey- Enters skull through foramen ovalae.l
+		d. Inferior Alveolar Artery - Enters mandible with nerve to supply the teeth.
+	2.  Second part – Muscular Branches:
+	3.  Third Part – Pterygoplatine and Infraorbital parts -- will cover later. 
+
+C.  Venous Drainage (N70)
+	1.  Pterygoid Plexus -surrounds maxillary artery and drains into the maxillary vein which 			joins the superficial temporal vein, then retromandibular vein and into the IJ.
+
+Regional Clinical Correlations:  1) Inferior alveolar nerve block; 2) TMJ arthritis; 3) TMJ dislocation.  

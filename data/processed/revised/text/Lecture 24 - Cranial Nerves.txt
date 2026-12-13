@@ -1,0 +1,176 @@
+Cranial Nerves
+Overview
+-   spinal nerves…
+    -   31 pairs contain general somatic and visceral efferent (motor) and afferent (sensory) fibers to and from the periphery
+    -   cell bodies for motor neurons located in the anterior and lateral gray horns of the spinal cord, exit through intervertebral foramen to reach effector organ
+    -   cell bodies for sensory neurons located in the dorsal root ganglion; synapses in the dorsal gray horns with spinal cord nuclei with axons traveling to the sensory cortex of the brain
+-   cranial nerves…
+    -   12 pairs of nerves which also convey general somatic and visceral efferent/afferent fibers to and from the periphery; certain nerves also contain special visceral efferent fibers for the muscles of mastication, and special somatic/visceral afferent fibers for transmission of the special senses (hearing, vision, taste, smell, balance)
+    -   nuclei for both sensory and motor nerves originate from specific regions in the brain and brainstem; cranial nerves exit the skull through paired foramina in the skull to reach their effector organs; cranial nerves do not emerge from the spinal cord
+    -   allotted specific roman numerals between 1 and 12 based on the location of their attachments along the brain and brain stem, from anterior to posterior; numerous mnemonics exist to help students remember the names and order of the cranial nerves (some more offensive than others)
+Olfactory Nerve (I)
+-   sensory nerve containing special visceral afferent fibers for the special sense of smell
+-   system is made up of primary olfactory neurons embedded in the olfactory epithelium lining the roof of the nasal cavity, nasal septum, and medial wall of superior nasal conchae
+    -   dendrites project into the nasal cavity, specialized to synapse after detecting a specific chemical aerosol
+    -   axons collect into approx. 20 bundles of olfactory nerve fibers, which project superiorly through the cribriform plate and pierce the dura/arachnoid mater to enter the olfactory bulb
+-   olfactory bulb contains the cell bodies for mitral cells; synapse between primary olfactory neurons and mitral cells occurs in the olfactory bulb
+-   axons of mitral cells project posteriorly, forming the olfactory tract; divides posteriorly into lateral and medial olfactory striae
+    -   lateral olfactory stria terminate in the anterior portion of the temporal lobe; processing of olfactory stimuli begins in this region, determination made about the type/intensity of chemical aerosols present based on the primary olfactory neurons stimulated and their firing frequency
+    -   medial olfactory stria pass through the anterior commissure to contralateral olfactory centers
+        -   medial olfactory stria also send small number of efferent fibers from olfactory centers to contralateral olfactory bulbs; work to down-regulate firing pattern of constitutively activated olfactory nerve fibers (phasic stimulus)
+Optic Nerve (II)
+-   sensory nerve containing special somatic afferent fibers for the special sense of vision
+-   nerve is continuous with the eye anteriorly; lies just posterior to the optic disk (blind spot); optic nerve begins where the nerve axons pierce the sclera posteriorly
+-   retina is the light sensitive region along the posterior surface of the eye; made up of photosensitive rod and cone cells
+    -   rods primarily sensitive to intensity of light; helps to decipher shades for vision under dark conditions
+    -   cones more sensitive to varying frequencies of photoemissions; determines differences in colors under well lit conditions
+-   cell bodies lie along the deep surface of the retina, axons communicating with photosensitive neurons start superficial, then run medially towards optic disk
+-   at optic disk, axons continue posterior; pass sclera of eye to enter the optic nerve
+-   paired optic nerves run posteromedially to enter optic canal; continue to run posteromedially to fuse at the optic chiasm in the middle cranial fossa; continues posteriorly past the optic chiasm as the left and right optic tracts
+    -   at the optic chiasm; optical information from nasal half of retina on either side decussates (crosses over to contralateral side); as a result, information from left visual field carried to visual centers along right optic tract and vice versa
+    -   decussation essential for proper binocular vision and depth perception
+-   optic tracts terminate in paired lateral geniculate bodies in the thalamus; synapse with nuclei which continue to the visual centers in the occipital lobes of the brain
+
+Oculomotor Nerve (III)
+-   contains somatic motor (for extraocular musculature) and visceral motor (parasympathetic control of pupil and lens) fibers
+-   the major nerve of eye motion and control; along with two other cranial nerves (IV and VI), responsible for all of the motions of the eye
+-   motoneurons arise from two collections of cell nuclei found in the gray matter of the midbrain region
+    -   somatic motor nucleus sends -motoneurons to extraocular musculature; axons emerge and exit the cranial fossa through the superior orbital fissure to enter the orbit; splits into superior and inferior divisions
+        -   superior division innervates the superior rectus muscle (draws pupils superiorly) and the levator palpebrae superioris muscle (responsible for opening the upper eyelid)
+        -   inferior division provides innervation to medial rectus muscle (cross-eye muscles), the inferior rectus muscle (draws pupils inferiorly), and the inferior oblique muscle (draws pupils superiorly)
+    -   visceral presynaptic motoneurons arise from the accessory oculomotor (Edinger-Westphal) nucleus, located superior and posterior to the somatic oculomotor nucleus
+        -   presynaptic axons run along with -motoneurons through the inferior division of the oculomotor nerve to the ciliary ganglion located adjacent to the optic nerve
+        -   postsynaptic axons exit the ciliary ganglion anteriorly, run through the short ciliary nerves to the eye
+        -   provides innervation to the iris (constriction of the pupil) and ciliary muscle of the lens (adjustment of focus)
+-   nerve also conveys minimal amount of afferent proprioceptive feedback (fine tuning for smooth eye movement)
+
+Trochlear Nerve (IV)
+-   contains somatic efferent fibers for extraocular musculature
+-   responsible for innervation of single muscle associated with eye motion, the superior oblique muscle; superior oblique tendon hooks along the trochlea (pulley) anteriorly, which is where the nerve derives its name
+-   nucleus for trochlear nerve located in gray matter of the midbrain inferior to the nuclei for the oculomotor nerve; axons project dorsally from the midbrain (only cranial nerve to do so), runs anteriorly to exit the cranial cavity through the superior orbital fissure; axons travel along the superior margin of the orbit to the superior oblique muscle
+-   nerve also conveys minimal amount of afferent proprioceptive feedback (fine tuning for smooth eye movement)
+
+Trigeminal Nerve (V)
+-   contains somatic afferent fibers, which serve as the principal general sensory nerve for the anterior portion of the head (face, teeth, mouth, nasal cavity, and dura); also contains special visceral efferent fibers for the muscles of mastication and other muscles located in the neck
+-   cell bodies for somatic afferent fibers located in paired trigeminal ganglion (analogous to dorsal root ganglion of spinal nerves) located anterior to the pons of the brainstem
+-   the trigeminal nerve can be divided into three separate sensory nerve branches (name trigeminal means three twins)
+    -   ophthalmic division (V1) conveys sensory information from the forehead
+        -   supraorbital, supratrochlear, and infratrochlear nerves supplies sensory information from the scalp and forehead
+        -   nasal branches of the anterior ethmoidal nerve supply sensation to the bridge of the nose
+        -   anterior and posterior ethmoidal nerve contain sensory information from the eye and orbit
+        -   nerves enter the cranial cavity through the superior orbital fissure
+    -   maxillary division (V2) conveys sensation from the upper jaw
+        -   zygomatic and infraorbital nerves supply the skin around the maxilla
+        -   additional branches of the infraorbital nerve supply sensation to the maxillary (upper) teeth and palate
+        -   division enters the cranial cavity via the foramen rotundum, deep to the zygomatic bone
+    -   mandibular division (V3) conveys sensory information from the lower jaw and temporal region of the head
+        -   inferior alveolar nerve supplies the mandibular (lower teeth); mental nerve branches from the inferior alveolar nerve and reaches the subcutaneous tissue around the lower jaw via the mental foramen in the mandible
+        -   lingual nerve relays somatic sensory information from the mucosa of the mouth and anterior two thirds of the tongue
+        -   auriculotemporal nerve runs posteriorly, inferior to the temporomandibular joint; curves superiorly to supply sensation to the temporal region anterior to the ear
+        -   mandibular division enters the cranial cavity through the foramen ovale of the skull
+-   sensory fibers from the trigeminal ganglion continue on into the pons of the midbrain; synapse with mesencephalic, principal sensory nucleus, and spinal tract nucleus which sends information to the sensory cortex
+-   special visceral motor fibers arise from the motor nucleus superior to the sensory nuclei in the pons; reach their effector muscles through branches off the mandibular division
+-   tensor tympani and tensor veli palatini branches arise from proximal portion of V3
+-   mylohyoid, anterior digastric belly supplied by a branch off the inferior alveolar nerve
+
+Abducens (VI)
+-   somatic motor nerve supplying a single muscle in the orbital region
+-   nucleus found in the pons, inferior to that for trigeminal
+-   axons exit the brainstem between the pons and medulla oblongata; fibers run anteriorly to exit the cranial cavity through the superior orbital fissure
+-   supplies the lateral rectus muscle of the eye (“cheater” muscle); muscle functions in abduction of the eye, hence the name given to the cranial nerve supplying it
+
+Facial Nerve (VII)
+-   facial nerve contains numerous components
+    -   branchial motor fibers supply the muscles of facial expression
+    -   somatic sensory fibers supply a small region of skin around the external acoustic meatus
+    -   special sensory fibers responsible for taste
+    -   autonomic fibers which supply the salivary and lacrimal glands of the face and mouth
+-   nerve emerges from the junction of the pons and medulla lateral to the abducens nerve in two branches
+    -   motor root exits the cranial cavity through the internal acoustic meatus; runs through the temporal bone along the facial canal and emerges through the stylomastoid foramen into the parotid gland; supplies six branches along the head
+        -   posterior auricular branch supplies branches to auricular muscles around ear, continues posterior and superior as the occipital branch to innervate the occipitalis muscle
+        -   temporal branch most superior of five anterior branches; innervates orbicularis oculi and frontalis muscles
+        -   zygomatic branch runs along the zygomatic arch; supplies elevators of the upper lip and superior portion of orbicularis oris; also supplies muscles responsible for nostril movements
+        -   buccal branch runs directly anterior under the zygomatic arch; supplies depressors of the upper lip and the inferior portion of orbicularis oris
+        -   mandibular branch runs along the superficial surface of the lower jaws, along with the mental nerve (from V3); supplies depressors of the lower lip
+        -   cervical branch runs inferior to the angle of the mandible; supplies the platysma muscle
+-   additional branches carry parasympathetic motor fibers
+    -   presynaptic fibers arise from the superior salivatory nucleus in the pons; branch off the facial nerve in the facial canal as the greater petrosal nerve, which run anteriorly to the pterygopalatine and otic ganglion, respectively; additional presynaptic fibers run with the sensory fibers down the lingual nerve to the submandibular ganglion
+    -   following synapse, postsynaptic fibers emerge, course to lacrimal gland in the orbit, salivary glands in the oral cavity
+    -   joined by postsynaptic sympathetic fibers; control the rate of glandular secretions (parasympathetic fibers increase secretions, sympathetic fibers decrease secretions)
+
+Vestibulocochlear Nerve (VIII)
+-   nerve of the inner ear (bony labyrinth)
+-   composed entirely of special sensory fibers responsible for both hearing and equilibrium
+-   nuclei for CN VIII located in the medulla oblongata, adjacent to inferior cerebellar peduncle (communicates with cerebellum)
+    -   four vestibular nuclei located medial to peduncle
+    -   two cochlear nuclei located lateral to peduncle
+-   nerves arise as separate branches from the junction between the pons and medulla, in close proximity to facial nerve; travel short distance before entering the labyrinth of the temporal bone through the internal acoustic meatus
+-   cochlear nerve runs to the spiral shaped organ called the cochlea; cell bodies for these sensory nerves located in a collection of spiral ganglia located throughout the middle portion of the cochlea
+    -   cochlea receives vibratory transmissions from the external environment through the external acoustic meatus; stimulation of nerve endings from cochlear branch of CN VIII sent back to the cochlear nuclei in the medulla; perceived as sound
+    -   fibers spread out in spiral fashion to different regions of the cochlea; location of nerve endings differentiates between pitches (high frequencies absorbed along the base of the cochlea, lower frequency fibers absorbed closer to the apex (helicotrema)
+    -   degree of stimulation of specific nerve endings differentiates intensity of sound (higher intensity generates greater vibrations in cochlea, increased nerve conduction)
+-   vestibular fibers continue along to the vestibular apparatus; cell bodies for these sensory nerves are located in a single vestibular ganglion found in the internal acoustic meatus
+    -   fibers extend to the saccule and utricle; specialized regions of the vestibular apparatus responsible for sensation vertical and horizontal acceleration, respectively
+        -   fibers terminate in a gelatinous covering covered with otolith crystals (“cherry-cheesecake analogy); sudden accelerations of the head in vertical and horizontal directions (or combinations of the two) cause acceleration of hair cells with “dragging” of otolithic layer; bending relayed to terminal cilia in nerve, resulting in depolarization and sensation of acceleration transmitted to the vestibular nuclei in medulla
+    -   additional fibers extend to the ampullae of superior, lateral, and posterior semicircular canals; responsible for sensation of rotation in different planes
+        -   fibers terminate in membranous cupula, which extends into the semicircular duct
+        -   during rotational movement, semicircular ducts rotate with head, while fluid remains motionless (“bowl of cheerios” analogy); fluid pushes against cupula, which causes depolarization of vestibular nerve endings; message interpreted by vestibular nuclei as rotational motion
+
+Glossopharyngeal Nerve (IX)
+-   name is based on its innervation pattern; responsible for innervation of the posterior 1/3rd of the tongue and the pharynx
+-   nerves play a variety of roles
+    -   general somatic, as well as general and special visceral sensory fibers
+    -   general and special visceral motor fibers (carries parasympathetic fibers)
+-   fibers arise from/run to four separate nuclei found in the medulla oblongata; fibers associated with each nuclei come together, project off the superolateral aspect of the medulla as the glossopharyngeal nerve; majority of fibers exit the cranial cavity through the jugular foramen
+    -   solitary tract nucleus and spinal tract nucleus contain cell bodies which synapse with sensory cells in the periphery
+        -   lingual branch runs from the posterior 1/3rds of the tongue; contains sensory nerves sensitive to touch and special sensory innervation responsible for taste sensations along the posterior part of the tongue
+        -   pharyngeal and tonsillar branches of the glossopharyngeal nerve relay somatic innervation from the mucosal and muscular layers of the pharynx (back of the mouth and throat)
+        -   tympanic nerve arises from the inferior ganglion, immediately below the jugular foramen; relays sensory information from the mucosa of the tympanic cavity (middle ear)
+        -   carotid sinus branch runs from the carotid sinus and body (at the bifurcation of the external and internal carotid arteries); relays visceral sensory information regarding blood pressure
+        -   cell bodies for all sensory fibers located in one of two ganglia (superior and inferior ganglia of the glossopharyngeal nerve) found prior to the nerve’s exit through the jugular foramen
+    -   nucleus ambiguus contains cell bodies for branchial motor innervation specifically to stylopharyngeus muscle found posterior to the pharynx
+    -   inferior salivatory nucleus contains preganglionic parasympathetic cell bodies; axons travel through proximal portion of glossopharyngeal nerve, then follow the course of the tympanic nerve to tympanic cavity; exit the tympanic cavity anteriorly through the lesser petrosal nerve and run to the otic ganglion, where they synapse with the postganglionic cell bodies; postganglionic axons follow the course of the mandibular branch of the trigeminal nerve to the parotid gland anterior to the external ear; neural outflow stimulates salivation in the parotid gland
+
+Vagus Nerve (X)
+-   literally means “wanderer”; named for its extensive branching, neural supply to structures throughout most of the axial skeleton (pharynx, larynx, heart lungs, most of the abdominal organs up to the splenic flexure)
+-   as with glossopharyngeal, contains a variety of different nerve fibers for a number of different functions…
+    -   somatic and visceral sensory fibers; somatic sensory fibers generally cover the pharynx and larynx, visceral sensory fibers supply the heart, lungs, and abdominal organs
+    -   special sensory fibers conveying taste sensation from the root of the tongue, glottis
+    -   branchial motor fibers supply muscles of the pharynx and muscles controlling the larynx (phonation)
+    -   parasympathetic fibers course to numerous structures throughout the thorax and abdomen; function to slow heart rate, increase blood flow to abdominal viscera
+-   fibers arise from four major nuclei located in the medulla (nuclei also supply fibers to glossopharyngeal, accessory nerve); fibers collect together as the vagal trunk; branches from the lateral aspect of the medulla, just inferior to the glossopharyngeal nerve; travels with the glossopharyngeal nerve through the jugular foramen
+    -   nucleus ambiguus contains cell bodies for motor branches for pharyngeal and laryngeal muscles; reach their effector organs through the pharyngeal branch of the vagus nerve, superior and recurrent vagus nerves
+    -   solitary tract and spinal tract nuclei contain cell bodies for communication with peripheral sensory nerves which run through the vagus
+        -   spinal tract nucleus receives somatic sensory information sent back from the external ear by the auricular branch and from the meninges of the brain through a recurrent running meningeal branch of the vagus nerve
+        -   solitary tract receives visceral afferents from the pharynx, which share the pharyngeal branch of the vagus nerve with motor fibers supplying this region; solitary tract also receives special afferents conveying the sensation of taste from the root of the tongue and glottis
+        -   cell bodies for neurons running to the spinal tract primarily located in the superior ganglion of the vagus nerve located near the jugular foramen; cell bodies for neurons running to the solitary tract primarily located in the inferior ganglion just inferior to the jugular foramen
+    -   dorsal vagal nucleus contains mixture of preganglionic cell bodies for parasympathetic outflow and cell bodies which communicate with peripheral visceral afferent fibers returning from the thorax and abdomen; same collection of nerve branches send preganglionic axons and collects sympathetic fibers from the periphery…
+        -   three cardiac branches run to the region in and surrounding the SA node of the heart (pacemaker); parasympathetic motor branches help to control heart rate, strength of contraction; visceral afferents convey messages back to the brain on status of heart
+            -   superior cervical cardiac branch passes medial to the common carotid artery
+            -   inferior cervical cardiac branch passes lateral to the common carotid artery
+            -   thoracic cardiac branch diverges from and lies lateral to the inferior cervical cardiac branch
+        -   the left recurrent laryngeal branch supply fibers to the trachea and superior portion of the esophagus before entering the larynx
+        -   inferior portions of the left and right vagal trunks run along the anterior and posterior surfaces of the esophagus, respectively, to the abdominal cavity; provides parasympathetic innervation to all the accessory organs and the majority of the GI tract, excluding the descending and sigmoid colons, the rectum, and the anus
+        -   for visceral afferents returning from the periphery, cell bodies are primarily located in the inferior ganglion of the vagus nerve
+
+Accessory Nerve (XI)
+-   named because of the fact that a number of its fibers originate inferior to the brainstem (as far down as the gray matter for spinal nerves C5 and C6); an “accessory” nerve to the 31 pairs of spinal nerves
+-   strictly somatic motor fiber (plus proprioception) for innervation of skeletal muscle fibers
+-   accessory nerve originates from two nuclei in the spinal cord
+    -   nucleus ambiguus in the medulla; also the origin of glossopharyngeal and vagus fibers
+    -   spinal nucleus, which is a continuation of the spinal tract nucleus
+-   branches of the spinal nucleus run in a recurrent fashion between ventral and dorsal cervical roots in the vertebral canal to reach the cranial fossa through the foramen magnum; merge briefly with the roots from the nucleus ambiguus to form the accessory nerve proper, which exits the cranial cavity through the jugular foramen
+-   fibers from the nucleus ambiguus branch from those originating from the spinal nucleus to fuse with the vagal trunk at the level of the inferior vagal ganglion; continues along vagal branches (pharyngeal and laryngeal branches) to provide somatic motor innervation to these structures
+-   spinal nucleus fibers continue inferiorly along the internal carotid artery; splits into two terminal branches, which run to the sternocleidomastoid and through the posterior triangle of the neck to reach the trapezius muscle
+    -   branches from C2 through C4 provide the sensory innervation and additional motor innervation to this region
+
+Hypoglossal Nerve (XII)
+-   named for its region of innervation (inferior to the base of the tongue)
+-   strictly a somatic motor nerve (with proprioceptive feedback) to both intrinsic (superior and inferior longitudinal, transverse, vertical) and extrinsic (styloglossus, hyoglossus, genioglossus) muscles of the tongue
+-   cell bodies for the -motoneurons originate in the hypoglossal nucleus in the medulla oblongata; fibers come off the anterior surface of the medulla as the hypoglossal nerve and exit the cranial cavity through the hypoglossal canal located just superior and anterior to the foramen magnum; fibers run inferiorly, then anteriorly to the base of the tongue to supply the aforementioned muscle groups
+-   descending portion of hypoglossal nerve anastomoses with ventral rami of C1 nerve
+    -   motor fibers from C1 branch away from the hypoglossal nerve to supply the hyoid muscles; inferior portion of C1 branch loops up in a recurrent fashion to fuse with C2, C3 ventral rami, creating the ansa cervicalis
+    -   sensory fibers from C1 travel in opposite direction to motor fibers, back up the hypoglossal nerve into the cranial cavity; branch from the hypoglossal nerve immediately after passing through the hypoglossal canal; give off the meningeal branch of the hypoglossal nerve (sensory to meningeal layers)
+
+
+

@@ -1,0 +1,35 @@
+{
+ "n_pairs": 30,
+ "planted": {
+  "graded": 30,
+  "flagged": {
+   "k": 30,
+   "n": 30,
+   "p": 1.0,
+   "lo": 0.8864866068260312,
+   "hi": 0.9999999999999999
+  },
+  "fail": 7,
+  "fix": 23,
+  "pass": 0,
+  "grader_errors": 0
+ },
+ "clean": {
+  "graded": 30,
+  "wrongly_flagged": {
+   "k": 0,
+   "n": 30,
+   "p": 0.0,
+   "lo": 0.0,
+   "hi": 0.11351339317396876
+  },
+  "fail": 0,
+  "fix": 0,
+  "pass": 30,
+  "grader_errors": 0
+ },
+ "missed_planted_ids": [],
+ "wrongly_flagged_ids": [],
+ "pairs_clean_pass_planted_flagged": 30,
+ "pairs_with_both_graded": 30
+}

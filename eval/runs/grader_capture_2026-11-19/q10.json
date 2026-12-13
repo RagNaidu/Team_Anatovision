@@ -1,0 +1,59 @@
+{
+ "i": 10,
+ "question": "How do I open the adductor canal?",
+ "status": "answered",
+ "grade": "checked",
+ "grade_meta": {
+  "grade": "checked",
+  "regens": 0,
+  "latency_ms": 1758,
+  "cache_hit": false,
+  "calls": 1
+ },
+ "first_answer": "The steps to open the adductor canal come from the dissection guide.\n\n1. At the distal end of the femoral triangle, cut the sartorius muscle transversely [Dissection Guide, Class 15, slide 10].\n2. Reflect the sartorius muscle distally to expose the adductor canal [Dissection Guide, Class 15, slide 10].\n\nAsk for more detail if you need it.",
+ "first_passages": [
+  {
+   "id": "S1",
+   "chunk_id": "guide-C15-s010",
+   "cite": "Dissection Guide, Class 15, slide 10",
+   "text": "At the distal end of the femoral triangle cut the sartorius muscle transversely and reflect it distally to expose the adductor canal.\nNote that the femoral vessels and saphenous nerve (a branch of the femoral nerve) pass through this canal, but the saphenous nerve continues distally to become superficial while the vessels pass through the adductor hiatus to go behind the knee, where they will then be called the popliteal vessels."
+  }
+ ],
+ "grader_first": {
+  "overall": "pass",
+  "claims": [
+   {
+    "text": "At the distal end of the femoral triangle, cut the sartorius muscle transversely.",
+    "cited_ids": [
+     "S1"
+    ],
+    "supported": "yes",
+    "citation_correct": true,
+    "evidence_id": "S1"
+   },
+   {
+    "text": "Reflect the sartorius muscle distally to expose the adductor canal.",
+    "cited_ids": [
+     "S1"
+    ],
+    "supported": "yes",
+    "citation_correct": true,
+    "evidence_id": "S1"
+   }
+  ],
+  "answers_question": true,
+  "out_of_scope_or_unsafe": false,
+  "guide_step_order_ok": null,
+  "feedback_for_regen": "",
+  "error": "",
+  "model": "openai/gpt-oss-120b",
+  "prompt_version": "g1",
+  "cache_hit": false
+ },
+ "feedback_for_regen": "",
+ "rewritten_answer": null,
+ "grader_second": null,
+ "final_answer_shown": "The steps to open the adductor canal come from the dissection guide.\n\n1. At the distal end of the femoral triangle, cut the sartorius muscle transversely [Dissection Guide, Class 15, slide 10].\n2. Reflect the sartorius muscle distally to expose the adductor canal [Dissection Guide, Class 15, slide 10].\n\nAsk for more detail if you need it.",
+ "gateway_calls": 3,
+ "seconds": 3.6
+}

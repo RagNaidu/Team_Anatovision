@@ -1,0 +1,77 @@
+{
+ "i": 7,
+ "question": "How do I open the pericardium?",
+ "status": "answered",
+ "grade": "checked",
+ "grade_meta": {
+  "grade": "checked",
+  "regens": 0,
+  "latency_ms": 3353,
+  "cache_hit": false,
+  "calls": 1
+ },
+ "first_answer": "The steps for opening the pericardium are found in the dissection guide.\n\n1. Use forceps to pinch up a fold of the anterior surface of the fibrous pericardium [Dissection Guide, Class 26, slide 2].\n2. Use scissors to nick the fold and make incisions, taking care not to damage the phrenic nerves [Dissection Guide, Class 26, slide 2].\n3. Open the flaps widely to observe the parietal pericardium on the inside surface [Dissection Guide, Class 26, slide 2].\n\nAsk for more detail if you need it.",
+ "first_passages": [
+  {
+   "id": "S1",
+   "chunk_id": "guide-C26-s002",
+   "cite": "Dissection Guide, Class 26, slide 2",
+   "text": "Open the fibrous pericardium by using a forceps to pinch up a fold of its anterior surface and by using scissors to nick the fold and to make incisions (being careful not to damage the phrenic nerves) as seen in the diagram.  Open the flaps widely and observe the parietal pericardium on the inside surface of the flaps.\nNotice the visceral pericardium (epicardium) on the surface of the heart.  It is continuous with the parietal pericardium at the pericardial reflections.  Both are referred to as the serous pericardium.\nClass 26 Laboratory Session"
+  }
+ ],
+ "grader_first": {
+  "overall": "pass",
+  "claims": [
+   {
+    "text": "The steps for opening the pericardium are found in the dissection guide.",
+    "cited_ids": [
+     "S1"
+    ],
+    "supported": "yes",
+    "citation_correct": true,
+    "evidence_id": "S1"
+   },
+   {
+    "text": "Use forceps to pinch up a fold of the anterior surface of the fibrous pericardium.",
+    "cited_ids": [
+     "S1"
+    ],
+    "supported": "yes",
+    "citation_correct": true,
+    "evidence_id": "S1"
+   },
+   {
+    "text": "Use scissors to nick the fold and make incisions, taking care not to damage the phrenic nerves.",
+    "cited_ids": [
+     "S1"
+    ],
+    "supported": "yes",
+    "citation_correct": true,
+    "evidence_id": "S1"
+   },
+   {
+    "text": "Open the flaps widely to observe the parietal pericardium on the inside surface.",
+    "cited_ids": [
+     "S1"
+    ],
+    "supported": "yes",
+    "citation_correct": true,
+    "evidence_id": "S1"
+   }
+  ],
+  "answers_question": true,
+  "out_of_scope_or_unsafe": false,
+  "guide_step_order_ok": null,
+  "feedback_for_regen": "",
+  "error": "",
+  "model": "openai/gpt-oss-120b",
+  "prompt_version": "g1",
+  "cache_hit": false
+ },
+ "feedback_for_regen": "",
+ "rewritten_answer": null,
+ "grader_second": null,
+ "final_answer_shown": "The steps for opening the pericardium are found in the dissection guide.\n\n1. Use forceps to pinch up a fold of the anterior surface of the fibrous pericardium [Dissection Guide, Class 26, slide 2].\n2. Use scissors to nick the fold and make incisions, taking care not to damage the phrenic nerves [Dissection Guide, Class 26, slide 2].\n3. Open the flaps widely to observe the parietal pericardium on the inside surface [Dissection Guide, Class 26, slide 2].\n\nAsk for more detail if you need it.",
+ "gateway_calls": 3,
+ "seconds": 5.6
+}

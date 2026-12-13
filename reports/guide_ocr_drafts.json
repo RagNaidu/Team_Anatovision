@@ -1,0 +1,210 @@
+{
+ "class-02": {
+  "pictures": 1,
+  "pins": 3,
+  "arrows": 2,
+  "linked": 3,
+  "step_text_lines": 0,
+  "seconds": 0.5
+ },
+ "class-03": {
+  "pictures": 7,
+  "pins": 10,
+  "arrows": 8,
+  "linked": 7,
+  "step_text_lines": 0,
+  "seconds": 1.2
+ },
+ "class-04": {
+  "pictures": 11,
+  "pins": 21,
+  "arrows": 13,
+  "linked": 18,
+  "step_text_lines": 0,
+  "seconds": 2.1
+ },
+ "class-05": {
+  "pictures": 8,
+  "pins": 14,
+  "arrows": 5,
+  "linked": 12,
+  "step_text_lines": 0,
+  "seconds": 1.5
+ },
+ "class-06": {
+  "pictures": 10,
+  "pins": 23,
+  "arrows": 15,
+  "linked": 15,
+  "step_text_lines": 0,
+  "seconds": 2.2
+ },
+ "class-07": {
+  "pictures": 12,
+  "pins": 43,
+  "arrows": 28,
+  "linked": 43,
+  "step_text_lines": 0,
+  "seconds": 2.2
+ },
+ "class-08": {
+  "pictures": 9,
+  "pins": 38,
+  "arrows": 30,
+  "linked": 23,
+  "step_text_lines": 0,
+  "seconds": 1.8
+ },
+ "class-10": {
+  "pictures": 21,
+  "pins": 44,
+  "arrows": 34,
+  "linked": 35,
+  "step_text_lines": 0,
+  "seconds": 3.7
+ },
+ "class-14": {
+  "pictures": 5,
+  "pins": 16,
+  "arrows": 13,
+  "linked": 11,
+  "step_text_lines": 0,
+  "seconds": 1.0
+ },
+ "class-15": {
+  "pictures": 10,
+  "pins": 21,
+  "arrows": 15,
+  "linked": 20,
+  "step_text_lines": 0,
+  "seconds": 1.5
+ },
+ "class-16": {
+  "pictures": 5,
+  "pins": 10,
+  "arrows": 8,
+  "linked": 9,
+  "step_text_lines": 0,
+  "seconds": 0.9
+ },
+ "class-17": {
+  "pictures": 18,
+  "pins": 8,
+  "arrows": 5,
+  "linked": 4,
+  "step_text_lines": 1,
+  "seconds": 2.9
+ },
+ "class-18": {
+  "pictures": 6,
+  "pins": 19,
+  "arrows": 14,
+  "linked": 18,
+  "step_text_lines": 0,
+  "seconds": 1.0
+ },
+ "class-19": {
+  "pictures": 11,
+  "pins": 38,
+  "arrows": 31,
+  "linked": 25,
+  "step_text_lines": 0,
+  "seconds": 2.1
+ },
+ "class-20": {
+  "pictures": 6,
+  "pins": 13,
+  "arrows": 10,
+  "linked": 12,
+  "step_text_lines": 0,
+  "seconds": 1.0
+ },
+ "class-24": {
+  "pictures": 12,
+  "pins": 30,
+  "arrows": 15,
+  "linked": 24,
+  "step_text_lines": 0,
+  "seconds": 2.2
+ },
+ "class-25": {
+  "pictures": 8,
+  "pins": 29,
+  "arrows": 20,
+  "linked": 19,
+  "step_text_lines": 0,
+  "seconds": 1.8
+ },
+ "class-26": {
+  "pictures": 21,
+  "pins": 82,
+  "arrows": 53,
+  "linked": 62,
+  "step_text_lines": 0,
+  "seconds": 4.3
+ },
+ "class-27": {
+  "pictures": 29,
+  "pins": 88,
+  "arrows": 65,
+  "linked": 74,
+  "step_text_lines": 0,
+  "seconds": 5.5
+ },
+ "class-28": {
+  "pictures": 23,
+  "pins": 35,
+  "arrows": 18,
+  "linked": 33,
+  "step_text_lines": 1,
+  "seconds": 4.6
+ },
+ "class-29": {
+  "pictures": 20,
+  "pins": 56,
+  "arrows": 31,
+  "linked": 53,
+  "step_text_lines": 0,
+  "seconds": 4.0
+ },
+ "class-30": {
+  "pictures": 10,
+  "pins": 24,
+  "arrows": 15,
+  "linked": 22,
+  "step_text_lines": 0,
+  "seconds": 2.1
+ },
+ "class-31": {
+  "pictures": 13,
+  "pins": 32,
+  "arrows": 22,
+  "linked": 16,
+  "step_text_lines": 0,
+  "seconds": 2.6
+ },
+ "class-32": {
+  "pictures": 12,
+  "pins": 20,
+  "arrows": 9,
+  "linked": 17,
+  "step_text_lines": 0,
+  "seconds": 2.3
+ },
+ "class-33": {
+  "pictures": 12,
+  "pins": 25,
+  "arrows": 16,
+  "linked": 25,
+  "step_text_lines": 0,
+  "seconds": 2.1
+ },
+ "class-34": {
+  "pictures": 27,
+  "pins": 68,
+  "arrows": 38,
+  "linked": 67,
+  "step_text_lines": 0,
+  "seconds": 5.4
+ }
+}

@@ -1,0 +1,7 @@
+{
+ "build_seconds_no_cache": 117.8,
+ "build_ok": true,
+ "anatovision-backend:localtest": 608.7,
+ "anatovision-frontend:localtest": 22.8,
+ "platform": "linux/arm64"
+}

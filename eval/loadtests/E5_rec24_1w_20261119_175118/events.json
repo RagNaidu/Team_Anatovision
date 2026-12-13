@@ -1,0 +1,21 @@
+[
+ {
+  "t": 180.2,
+  "action": "sigterm",
+  "arg": null
+ },
+ {
+  "t": 199.9,
+  "action": "app exited",
+  "arg": -15
+ },
+ {
+  "t": 199.9,
+  "action": "restart",
+  "arg": null
+ },
+ {
+  "t": 205.6,
+  "action": "app ready again"
+ }
+]

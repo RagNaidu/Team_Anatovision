@@ -1,0 +1,116 @@
+﻿
+CRANIAL FOSSA, MENINGES, DURAL FOLDS
+
+
+
+    I. Cranial Fossae:  (N11, 13; M&D 7.9, 7.11, 7.12, 7.30, Table 7.2) 
+
+Anterior, Middle and Posterior Cranial Fossae
+
+        A. Anterior cranial fossa- Formed by frontal bone (orbital plate), ethmoid bone (crista galli, 	cribriform plate) and the sphenoid bone (lesser wings).
+		1. Foramen:
+			a. Cribriform plate - (for CN I)			
+
+        B. Middle cranial fossa – Formed by the sphenoid bone (greater wings, sella turcica), and temporal bone (petrous part, inner surface of squamous part).
+		1. Foramen:
+			a. Optic canal - CN II and ophthalmic artery.
+			b. Superior orbital fissure - Ophthalmic vein, CN III, CN IV, CN V1, CN VI. 				sympathetic fibers.
+			c. Foramen rotundum - CN V2.
+			d. Foramen ovale - CN V3.
+			e. Foramen spinosum - Middle meningeal artery.
+			f. Foramen lacerum - Internal carotid artery.
+			g. Carotid Canal – below middle cranial fossa, contains internal carotid artery.
+			
+        C. Posterior cranial fossa - Formed by occipital bone, temporal bone (petrous part, mastoid part), and sphenoid bone (body).
+a. Foramen magnum - Spinal cord, meninges, CN XI, and spinal and vertebral arteries.
+b. Jugular foramen - CN’s IX, X and XI, internal jugular vein, sigmoid sinus, inferior petrosal sinus.
+c. Hypoglossal canal - CN XII.
+d. Internal acoustic meatus - CN VII, CN VIII, labyrinthine (auditory) artery.
+
+    II. Cranial Meninges (connective tissue brain coverings) and Cerebrospinal Fluid (N100,101, 108; M&D 7.28, 7.35, 7.37)
+
+        A. General organization of meninges-Composed of three parts (REVIEW):
+            1. Dura matter - The external covering that forms the outermost layer of the meninges.  Is dense connective tissue.  Contains the sinuses and forms folds of septa (ie. falx cerebri).
+            2. Arachnoid matter - Middle layer of meninges.  Web-like connective tissue matrix that does not enter sulci of cerebral cortex.  The arachnoid is partly separated from the pia matter by the subarachnoid space which contains cerebrospinal fluid (CSF) (N108).
+            3. Pia matter - Inner layer of meninges.  Thin connective tissue membrane that adheres to the nervous tissue (faithfully follows the underlying nervous tissue of the central nervous system).
+        B. Arteries of the cranial dura matter- Meningeal arteries (M&D 7.73):
+1.  Middle meningeal artery - Branch of maxillary artery that passes through the foramen 		spinosum.  Supplies most of the supratentorial dura matter.
+2. Accessory meningeal artery - Branch of maxillary artery that passes through the foramen 		ovale.
+
+        C. Nerves of the dura matter:  (M&D 7.34)
+	1. CN V (V1, V2, and V3)
+2. Upper Cervical Plexus (C2, C3)
+	
+        D. Folds of dura matter: (N102, 103; M&D 7.29)
+            1. Falx cerebri – Sickle shaped sheet of dura that forms a partition between the two cerebral (cortical) hemispheres.
+            2. Tentorium cerebelli - Fold of dura that separates the cerebral hemisphere from the cerebellum.  (Forms roof over po9sterior cranial fossa).
+            3. Falx cerebelli - Small sickle shaped fold of dura that extends slightly between the cerebellar hemispheres.
+
+        E. Venous Sinuses of the dura matter (N103, 104; M&D 7.29, 7.31, 7.34)
+            1. Superior sagittal sinus - Located within superior part of falx cerebri.  Contains many arachnoid villa that constitute the main site of passage of CSF into the venous blood.  Drains into the confluens of sinuses.
+            2. Inferior sagittal sinus - Located on the free margin (inferior border of the falx cerebri).  Drains into the straight sinus.
+            3. Straight sinus - Located in the tentorium cerebelli.  Drains into the confluens of sinuses.
+            4. Confluence of sinuses - Located on midline between the left and right transverse sinuses.
+            5. Transverse sinus - Begin near internal occipital protuberance and drain into sigmoid sinus.
+            6. Sigmoid sinus - Continuous with jugular foramen in posterior cranial fossa.
+            7. Occipital sinus - Located on occipital bone along the midline.
+            8. Superior petrosal sinus - Located on superior ridge of petrous temporal bone.
+            9. Inferior petrosal sinus - Located on inferior medial segment of petrous temporal bone.
+            10. Cavernous sinus - Located in middle cranial fossa, lateral to sphenoid body.
+
+        F. Cerebral Spinal Fluid (N108; M&D 7.28, 7.37)
+            1. Cerebral spinal fluid is a clear colorless fluid containing small amounts of glucose, protein potassium and sodium chloride. 
+            2. Formed by choroid plexus, a specialized capillary network (on arterial side of circulatory system).
+            3. Resorbed into venous system (on venous side of circulatory system) through arachnoid granulations.
+            4. CSF is found within the central nervous system (i.e. in ventricular cavities) and bathing the outside of the nervous system (i.e. subarachnoid space).
+
+
+    III. Cranial nerves:  (N 117, 113; M&D 7.42)
+
+	CNI – Olfactory				CN VII - Facial
+	CN II – Optic					CN VIII -Vestibulocochlear
+	CN III – Oculomotor			CN IX - Glossopharyngeal
+	CN IV – Trochlear				CN X - Vagus
+	CN V – Trigeminal				CN XI - Accessory
+	CN VI - Abducens 				CN XII-Hypoglossal
+	
+    IV. General Blood Supply to the Brain: (N137-141, 143; M&D 7.39-7.43 Table 7.7)
+
+        A. Brain supplied by to major (paired) arteries:
+		1. Internal carotid arteries.
+		2. Vertebral arteries.
+
+B. Basilar system:
+			1. Vertebral artery - From subclavial artery.			
+2. Anterior spinal artery - Branches of vertebral artery.
+			3. Posterior spinal artery - Branches of PICA (see below).
+			4. Posterior inferior cerebellar artery (PICA) - Branch of vertebral artery.
+			5. Basilar artery - Formed by joining of vertebral arteries.
+			6. Anterior inferior cerebellar artery (AICA) - Branch of basilar artery.
+7. Labyrinthine (auditory) artery - Branch of AICA (or basilar) that enters internal acoustic meatus.
+			8. Superior cerebellar artery - Branch of basilar artery.
+
+	C. Major arteries of the cerebellum (3):
+			1. Superior cerebellar artery.
+			2. PICA
+			3 AICA
+
+D.  Circle of Willis:
+		1. Anterior communicating artery.
+		2. Anterior cerebral artery.
+		3. Internal carotid artery (continuous with middle cerebral artery).
+		4. Posterior communicating artery.
+		5. Posterior cerebral artery (continuous with the basilar artery).
+
+E. Major Arteries of the cerebral cortex (3):
+		1. Anterior cerebral artery.
+		2. Middle cerebral artery.
+		3. Posterior cerebral artery.
+
+Regional Clinical Correlations
+	1. Stroke
+	2. Aneurysm (Circle of Willis)
+	3. Intracranial hemorrhage (epidural hematoma, subdural hematoma).
+4. Thrombophlebitis of facial vein (danger triangle of face and its association with cavernous sinus).	
+	
+

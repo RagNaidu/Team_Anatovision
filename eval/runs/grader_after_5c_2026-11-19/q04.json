@@ -1,0 +1,50 @@
+{
+ "i": 4,
+ "question": "What nerve supplies the muscles of the hypothenar eminence?",
+ "status": "answered",
+ "grade": "checked",
+ "grade_meta": {
+  "grade": "checked",
+  "regens": 0,
+  "latency_ms": 1475,
+  "cache_hit": false,
+  "calls": 1
+ },
+ "first_answer": "The muscles of the hypothenar eminence are supplied by the ulnar nerve [Lecture 09 - The Hand > Nerves of the Hand > Ulnar Nerve].\nAsk for more detail if you need it.",
+ "first_passages": [
+  {
+   "id": "S1",
+   "chunk_id": "note-L09-the-hand-034-00",
+   "cite": "Lecture 09 - The Hand > Nerves of the Hand > Ulnar Nerve",
+   "text": "- Enters hand through ulnar canal between pisiform and hook of hamate, medial to ulnar artery\n- Provides branches to hypothenar eminence\n- Deep branch courses with deep palmer arch\n  - Supplies motor branches to 3rd and 4th lumbricals , interossei, adductor pollicis, deep head of FPB\n- Superficial branch splits to provide common digital branch between digits 4 and 5, proper digital branch to digit 5\n- Proper digital branches receive cutaneous innervation from digit 5, medial half of digit 4\n- Ulnar nerve supplies majority of muscles in the hand; injury to the ulnar nerve proximal to the hand would result in extensive loss of hand function, progressing to \u201culnar nerve claw\u201d deformity; more pronounced claw deformity for digits 4 and 5 (loss of lumbricals, interossei) and less pronounced claw deformity for digits 2 and 3 (loss of interossei, only);"
+  }
+ ],
+ "grader_first": {
+  "overall": "pass",
+  "claims": [
+   {
+    "text": "The muscles of the hypothenar eminence are supplied by the ulnar nerve.",
+    "cited_ids": [
+     "S1"
+    ],
+    "supported": "yes",
+    "citation_correct": true,
+    "evidence_id": "S1"
+   }
+  ],
+  "answers_question": true,
+  "out_of_scope_or_unsafe": false,
+  "guide_step_order_ok": null,
+  "feedback_for_regen": "",
+  "error": "",
+  "model": "openai/gpt-oss-120b",
+  "prompt_version": "g1",
+  "cache_hit": false
+ },
+ "feedback_for_regen": "",
+ "rewritten_answer": null,
+ "grader_second": null,
+ "final_answer_shown": "The muscles of the hypothenar eminence are supplied by the ulnar nerve [Lecture 09 - The Hand > Nerves of the Hand > Ulnar Nerve].\nAsk for more detail if you need it.",
+ "gateway_calls": 3,
+ "seconds": 2.8
+}

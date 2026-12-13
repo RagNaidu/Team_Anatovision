@@ -1,0 +1,12 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+POST,POST /api/quiz/build,"ConnectionRefusedError(61, 'Connection refused')",1,2026-11-19T22:54:30Z,2026-11-19T22:54:30Z
+POST,POST /api/ask,CatchResponseError('http_0'),18,2026-11-19T22:54:27Z,2026-11-19T22:54:43Z
+GET,GET /api/ask/status/[id],"ConnectionRefusedError(61, 'Connection refused')",97,2026-11-19T22:54:26Z,2026-11-19T22:54:45Z
+GET,GET /api/guide-history,"ConnectionRefusedError(61, 'Connection refused')",3,2026-11-19T22:54:27Z,2026-11-19T22:54:44Z
+GET,GET /api/ask/status/[id],HTTPError('404 Client Error: Not Found for url: GET /api/ask/status/[id]'),8,2026-11-19T22:54:48Z,2026-11-19T22:54:51Z
+GET,GET /api/chats/[id],"ConnectionRefusedError(61, 'Connection refused')",20,2026-11-19T22:54:27Z,2026-11-19T22:54:46Z
+GET,GET /api/guides,"ConnectionRefusedError(61, 'Connection refused')",3,2026-11-19T22:54:27Z,2026-11-19T22:54:44Z
+POST,POST /api/quiz/build,HTTPError('422 Client Error: Unprocessable Entity for url: POST /api/quiz/build'),25,2026-11-19T22:51:31Z,2026-11-19T22:59:00Z
+ASK,ASK end-to-end,Exception('http_0'),18,2026-11-19T22:54:27Z,2026-11-19T22:54:43Z
+POST,POST /api/chats,"ConnectionRefusedError(61, 'Connection refused')",7,2026-11-19T22:54:26Z,2026-11-19T22:54:46Z
+GET,GET /api/chats,"ConnectionRefusedError(61, 'Connection refused')",15,2026-11-19T22:54:27Z,2026-11-19T22:54:46Z

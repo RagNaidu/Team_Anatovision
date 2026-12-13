@@ -1,0 +1,107 @@
+﻿
+I.   Nerves to the Face.
+
+    A. Trigeminal Nerve (Cranial Nerve V) (N35, 45, 122; M&D 7.19-7.22, 9.9, Table 7.4) – Divides into three major branches:  Ophthalmic, Maxillary and Mandibular Nerves.  The three branches in turn, divide into additional branches that exit skull to supply skin with somatic sensory fibers (pain temperature and touch fibers).
+1.  Ophthalmic Nerve - A sensory nerve which supplies upper face (frontal bone).   Divides into several branches:
+	a.  Lacrimal Nerve – Supplies skin over forehead.
+b.  Supraorbital Nerve – Supplies skin over forehead via supraorbital foramen (or supraoribital notch).
+	c.  Supratrochlear Nerve – Supplies skin over forehead.
+	d.  Infratrochlear Nerve – Supplies skin over nose.
+
+    2. Maxillary Nerve – A sensory nerve which supplies tissues associated with middle face (maxillary bone).  Divides into several branches:
+        a. Infraorbital Nerve – Exits maxillary bone through infraorbital foramen.  Supplies sensation to upper lip, lower lid and nose.
+
+    3. Mandibular Nerve – A sensory nerve to the lower face (mandible).  Divides into several branches:
+        a. Buccal Nerve (some call it the long buccal nerve) – Supplies sensation to skin over cheek over buccinator muscle.
+        b. Auriculotemporal Nerve – Supplies sensation to parts of the ear and skin over temporal region.
+        c. Mental Nerve – Exits mandible through the mental foramen to supply the chin and lower lip.	  
+
+    B. The Facial Nerve (Cranial Nerve VII)  (N24, 122; M&D 7.16b, 7.23) – A motor nerve to the muscles of facial expression.  These include the muscles directly over the facial skeleton but also the platysma, occipitofrontalis and auricular muscles.  The nerve emerges from the stylomastoid foramen and divides into 5 general branches that are purely motor:  (e.g., no sensory component).
+            1. Temporal
+            2. Zygomatic
+            3. Buccal
+            4. Marginal Mandibular
+            5. Cervical
+
+II. Major Arteries to the Face (N35, 69: M&D 7.24, 8.19, Table 7.5).
+	
+    A. Facial Artery – Main artery of the face.  It is a branch of the external carotid system.  Runs along the lateral part of nose and eventually to the medial angle of the eye.  Along the lateral part of the nose, it is called the angular artery.
+    B. Superficial Temporal Artery – One of the two terminal branches of the external carotid artery (the other is the maxillary).  Supplies temporal region (over squamous (smooth) part of temporal bone and scalp.
+    C. Supraorbital Artery.
+    D. Infraraorbital Artery.
+    E. Mental Artery.
+
+III. Major Veins of the Face (N70;  M&D 7.25, 8.12,  Table 7.6).
+	
+    A. Facial Vein – Empties into the internal jugular vein.  It often sends a communicating branch to the retromandibular vein.  It provides the major venous drainage of the face.
+    B. Superficial Temporal Vein – Drains temporal region and scalp.
+    C. Retromandibular Vein – Formed by union of superficial temporal vein and maxillary vein.  It joins facial vein and external jugular vein.
+    D. Supraorbital Vein.
+    E. Infraorbital Vein.
+    F. Mental Vien.
+
+    IV. Lymphatic Drainage of the Face.  In general, drains into parotid, submandibular and submental lymph nodes.  (N72; M&D 7.26).
+
+    A. The lymphatic vessels on the anterior facial region drain into the submental and submandibular lymph nodes.
+    B. The lymphatic vessels on the lateral region of the face drain into parotid lymph nodes.
+    C. Submandibular and parotid nodes then drain into the cervical lymph nodes.
+
+    V. Facial Muscles – all innervated by cranial nerve VII (facial nerve)  (N24, 25, 35; M&D 7.16a-c, 7.17, 7.18, Table 7.3).  Most muscles arise from bone and insert into skin.
+
+Neck (N25)
+
+    1. Platysma - Originates from fascia over the supraclavicular region and inserts into the skin above the lower mandible. 
+
+Mouth (N25)
+ 		
+    2. Depressor Anguli Oris  - Originates from the mandible and inserts on the corner of the mouth and skin.  Its function is to depress the corner of the mouth. 
+
+    3. Zygomaticus Major – Originates from the zygomatic bone and passes obliquely down to insert onto the skin over the corner of the mouth.
+
+    4. Levator Labai Superioris – Originates from the maxilla.  It attaches to the skin forming the upper region of the mouth.  Its action is to raise the angle of the mouth.
+
+    5. Orbicularis Oris – This muscle surrounds the orifice of the mouth.  It consists partly of fibers derived from the other facial muscles that pass into the lips, and partly of the fibers proper to them.  The orbicularis oris closes the lips, compresses the lip against the teeth. 
+
+    6. Buccinator – Originates from the lateral surface of the maxillary bone and mandible and from the pterygomandibular ligament.  It inserts into and becomes continuous with the orbicularis oris at the lateral angle of the mouth.  The parotid duct passes laterally and eventually pierces the buccinator muscle to enter the mouth.  The buccinator forms the substance of the cheek.  Its function is to hold the cheek against the teeth and to keep the cheeks close against the teeth when exhaling.
+
+Nose  (N25, 35)
+
+    7. Nasalis – Nasalis fibers arise from bone and proceed upward and medially into a thin aponeurosis, which is continuous on the bridge of the nose with that of the same muscle of the opposite side.  
+
+Eye/Orbital Margin  (N25)
+
+    8. Orbicularis Oculi – Is divided into 3 portions, an orbital portion (around the orbital rim), a palpebral portion (lining the eye lid) and a pars lacrimalis portion (fibers which form a slip of muscle that attaches to the lacrimal crest behind the lacrimal sac).  The orbital portion arises from the medial palebral ligament, frontal bone and maxilla.  It acts as a sphincter (orbital part, voluntary) and closing the eyelids (palpebral part, voluntary and reflexive).
+
+Ear 	(N25) (Extrinsic Muscles of the Ear)
+	
+    9. Anterior auricular muscle
+    10. Posterior auricular muscle
+    11. Superior auricular muscle
+
+Scalp	(N25)
+
+    12.  Occipitofrontalis Muscle – This is a broad muscle covering the dome of the skull.  It consists of 4 parts, 2 occipital bellies and 2 frontal bellies connected by the galea aponeurotica (or epicranial aponueurosis).  Posteriorly, the occipital part arises from the highest nuchal line of the occipital bone to the mastoid part of the temporal bone.  Anteriorly, the occipitofrontalis ends in the skin associated with the eyebrows.  Thus, the frontalis portion has no bony attachment.
+
+    13. Motor innervation of facial muscles – via regional distribution of facial nerve (CN VII) branches (temporal, zygomatic, buccal, marginal mandibular and cervical branches) and posterior auricular nerve (also a branch of CN VII).
+
+
+VI.	Parotid Gland
+
+1.  General Comments:
+		A.  Largest salivary gland in the head and neck.  It secretes thin watery saliva into the 			oral cavity via the parotid duct.
+		B.  Located anterior and inferior to the auricle.
+		C.  Roughly pyramidal in shape.
+D.  The parotid duct emerges anteriorly from the gland, continues horizontally and passes over the masseter muscle.  It then passes through the buccinators muscle to empty contents into oral cavity.
+
+2. Major contents of the parotid gland (major structures embedded in gland):
+	1.  Facial Nerve - (CN VII). (N24, 61)
+2.  Auriculotemporal Nerve – Sensory branch of V3 that innervates the skin over the auricle (ear), temporomandibular joint (TMJ) and temporal fossa. (N45)
+	3   Superficial Temporal Artery and Vein. (N69, M&D 7.24)
+	4.  Retromandibular Vein.  (N70, M&D 7.25)
+	5.  Parotid Lymph Nodes.  (M&D 7.26)
+
+3. Blood supply and neural innervation of the parotid gland:
+1.  The parotid receives blood supply from arteries traversing it (superficial temporal arteries).
+2.  Its sensory fibers (pain, temperature and touch) and secretory fibers (autonomic [involuntary] innervation of secretory units) are from the auriculotemporal nerve (branch of CN V3).  Note that sensory fibers originate from the trigeminal nerve (CN V) whose cells of origin are located in the trigeminal ganglion. However, the secretory fibers (autonomic, parasympathetic) originate from the glossopharyngeal nerve (CN IX). 
+
+Regional Clinical Correlations: 1, Bell’s Palsy (CN VII, motor component): 2, Trigeminal Neuralgia (CN V, sensory component): 3) cranial cervical dystonia (CNVII, motor component) 4) Parotidectomy.

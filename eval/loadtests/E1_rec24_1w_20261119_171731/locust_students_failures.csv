@@ -1,0 +1,2 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+POST,POST /api/quiz/build,HTTPError('422 Client Error: Unprocessable Entity for url: POST /api/quiz/build'),21,2026-11-19T22:18:34Z,2026-11-19T22:25:20Z

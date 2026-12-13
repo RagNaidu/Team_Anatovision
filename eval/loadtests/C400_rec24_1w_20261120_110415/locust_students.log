@@ -1,0 +1,62 @@
+[2026-11-20 11:04:30,605] Mac-3921/INFO/locust.main: Starting Locust 2.47.0
+[2026-11-20 11:04:30,606] Mac-3921/WARNING/locust.main: --run-time, --users or --spawn-rate have no impact on LoadShapes unless the shape class explicitly reads them. See: docs.locust.io/en/stable/custom-load-shape.html#use-common-options
+[2026-11-20 11:04:30,606] Mac-3921/WARNING/locust.main: The following option(s) will be ignored: --run-time
+[2026-11-20 11:04:30,607] Mac-3921/INFO/locust.runners: Shape test starting.
+[2026-11-20 11:04:30,607] Mac-3921/INFO/locust.runners: Shape worker starting
+[2026-11-20 11:04:30,607] Mac-3921/INFO/locust.runners: Shape test updating to 400 users at 1.67 spawn rate
+[2026-11-20 11:04:30,607] Mac-3921/INFO/locust.runners: Ramping to 400 users at a rate of 1.67 per second
+[2026-11-20 11:08:31,206] Mac-3921/INFO/locust.runners: Shape test updating to 400 users at 5.00 spawn rate
+[2026-11-20 11:08:31,206] Mac-3921/INFO/locust.runners: Ramping to 400 users at a rate of 5.00 per second
+[2026-11-20 11:08:31,207] Mac-3921/INFO/locust.runners: All users spawned: {"StudentUser": 400} (400 total users)
+[2026-11-20 11:13:31,164] Mac-3921/INFO/locust.runners: Shape test updating to 50 users at 5.00 spawn rate
+[2026-11-20 11:13:31,164] Mac-3921/INFO/locust.runners: Ramping to 50 users at a rate of 5.00 per second
+[2026-11-20 11:14:40,639] Mac-3921/INFO/locust.runners: All users spawned: {"StudentUser": 50} (50 total users)
+[2026-11-20 11:16:30,700] Mac-3921/INFO/locust.runners: Shape test stopping
+[2026-11-20 11:16:30,735] Mac-3921/INFO/locust.main: Shape test completed, shutting down
+[2026-11-20 11:16:30,735] Mac-3921/INFO/locust.main: Run time limit set to 720 seconds
+[2026-11-20 11:16:30,736] Mac-3921/INFO/locust.main: Shutting down (exit code 1)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+ASK      ASK end-to-end                                                                  1943  703(36.18%) |  33376     330   80741  40000 |    2.70        0.98
+GET      GET /api/ask/status/[id]                                                       43596     0(0.00%) |     19       1     184     13 |   60.58        0.00
+GET      GET /api/chats                                                                  1298     0(0.00%) |      5       1     156      3 |    1.80        0.00
+GET      GET /api/chats/[id]                                                             1331     0(0.00%) |      6       1     155      5 |    1.85        0.00
+GET      GET /api/guide-history                                                           245     0(0.00%) |      5       1     156      4 |    0.34        0.00
+GET      GET /api/guides                                                                  245     0(0.00%) |      5       1      52      4 |    0.34        0.00
+GET      GET /api/quiz/jobs/[id]                                                           61     0(0.00%) |      6       1      30      3 |    0.08        0.00
+GET      GET /api/scope                                                                   400     0(0.00%) |      5       2     142      4 |    0.56        0.00
+POST     POST /api/ask                                                                   3012     0(0.00%) |  18544     330   60005  15000 |    4.19        0.00
+POST     POST /api/auth/change-password                                                   400     0(0.00%) |     50      43      94     50 |    0.56        0.00
+POST     POST /api/auth/login                                                             400     0(0.00%) |     45      24      73     46 |    0.56        0.00
+POST     POST /api/chats                                                                 1263     0(0.00%) |      7       1     146      4 |    1.75        0.00
+POST     POST /api/messages/[id]/feedback                                                 483     0(0.00%) |      4       1      44      3 |    0.67        0.00
+POST     POST /api/quiz/build                                                              54     0(0.00%) |     10       4      28      9 |    0.08        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     54731   703(1.28%) |   2222       1   80741     14 |   76.05        0.98
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+ASK      ASK end-to-end                                                                      40000  40000  40000  40000  48000  53000  59000  61000  71000  81000  81000   1943
+GET      GET /api/ask/status/[id]                                                               13     19     25     29     41     53     67    130    180    180    180  43596
+GET      GET /api/chats                                                                          3      5      6      8     11     18     29     42    110    160    160   1298
+GET      GET /api/chats/[id]                                                                     5      7      8      9     11     13     19     23     50    160    160   1331
+GET      GET /api/guide-history                                                                  4      4      5      6      8     12     17     18    160    160    160    245
+GET      GET /api/guides                                                                         4      5      7      8     11     16     21     30     53     53     53    245
+GET      GET /api/quiz/jobs/[id]                                                                 3      6      7      9     19     25     29     31     31     31     31     61
+GET      GET /api/scope                                                                          4      5      5      6      8     10     14     16    140    140    140    400
+POST     POST /api/ask                                                                       15000  16000  22000  24000  29000  34000  38000  42000  50000  60000  60000   3012
+POST     POST /api/auth/change-password                                                         50     51     51     51     53     56     60     65     94     94     94    400
+POST     POST /api/auth/login                                                                   46     51     53     54     56     58     61     65     73     73     73    400
+POST     POST /api/chats                                                                         4      6      8     10     13     21     38     58    120    150    150   1263
+POST     POST /api/messages/[id]/feedback                                                        3      4      4      5      6      8     17     25     44     44     44    483
+POST     POST /api/quiz/build                                                                    9     11     12     12     18     22     24     29     29     29     29     54
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                             14     22     30     37    100  16000  38000  40000  57000  69000  81000  54731
+
+Error report
+# occurrences      Error                                                                                               
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+703                ASK ASK end-to-end: Exception('busy')                                                               
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+

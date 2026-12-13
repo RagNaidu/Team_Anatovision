@@ -1,0 +1,171 @@
+The Pulmonary System
+Pleural Cavity
+-   Bilateral regions of the thoracic cavity surrounding the lungs
+-   Pleural cavity considered the region between external surface of lung and internal surface of thoracic wall
+    -   Mostly a potential space
+        -   Contains small volume of serous fluid to limit friction
+-   Bordered by pleural sac
+    -   Double layer of serous pleural membrane, continuous at hilum of lung
+    -   Forms during embryonic period, with lung growing into pericardioperitoneal canals,
+        -   Formation resembles fist pushing into balloon
+            -   As lung grows into cavity, pushes in on serous membrane
+            -   Excess fluid in pleural cavity resorbed as lung expands
+    -   Results in 2 layers of pleura
+        -   Visceral pleura
+            -   Portion of serous membrane which adheres to surface of lung
+        -   Parietal pleura
+            -   Internal covering of pleural cavity
+            -   Anchored to wall through endothoracic fascia
+                -   Think: “wallpaper glue”
+            -   Divided into costal, cervical, mediastinal, diaphragmatic portions, according to respective locations
+                -   Cervical portion extends superior to clavicle, posterior to sternocleidomastoid muscle; susceptible to injury (breaks, subclavian lines)
+    -   Pleural Recesses
+        -   During expiration, diaphragm recedes superiorly
+        -   Portions of thoracic cavity fold upon itself
+        -   Costomediastinal recess
+            -   Located between sternum and pericardium
+        -   Costodiaphragmatic recess
+            -   Posteroinferior region, where costal parietal pleura is in contact with diaphragmatic parietal pleura
+            -   Costodiaphragmatic recess common site for sampling pleural fluid; minimal risk of puncturing lung
+            -   In disease, pleural effusions may accumulate in costodiaphragmatic recess; visible in medical imaging
+-   Pleural sac generates hydrostatic pressure necessary for expansion/compression of lungs during ventilation
+    -   Diaphragm, external intercostals contract to expand pleural cavity
+        -   Negative intrapleural pressure and pleural fluid surface tension results in pull on visceral pleura by parietal pleura
+    -   When diaphragm relaxes, elastic recoil of lung
+        -   Hydrostatic tension results in pull on parietal pleura by visceral pleura
+        -   Assisted by passive expansion of abdominal contents, following compression
+    -   Also allows surfaces to slide smoothly along one another
+-   Lung collapse
+    -   Hydrostatic pressure maintains lung distention (pressure in pleural space lower than atmospheric pressure)
+    -   When parietal pleura torn (stab wound, broken rib), lung recoils as air is sucked into the pleural space; results in pneumothorax (sucking chest wound, collapsed lung)
+    -   Can also occur with tearing of visceral pleura (rupture of pulmonary blebs)
+    -   If blood accumulates in pleural space (parietal tear, tearing of thoracic vessels), lung collapse due to hemothorax
+    -   Lungs reinflated through surgical placement of a chest tube in 5th/6th intercostal space (close to nipple level)
+-   Pleurisy
+    -   aka pleuritis
+    -   Inflammation of the visceral and/or parietal pleura surrounding lungs
+    -   Typically bacterial in origin
+    -   Can result in pleural friction rub
+        -   Can be identified on auscultation – “grating sound” or “stepping on fresh snow”
+-   Pleural effusions
+    -   Increased serous fluid accumulation in pleural space
+    -   Typically results from seepage of excess interstitial fluid from lung lobules
+        -   Greater volume of fluid entering interstitium surrounding alveolar sacs, ultimately into pleural cavity
+    -   Common in pneumonia, COPD, heart failure, other conditions
+    -   Medical imaging can identify fluid accumulation in the costodiaphragmatic recess
+    -   Infection of effusions results in empyema, development of lung abscesses
+Lungs
+-   Organs of gas exchange (air-blood interface)
+-   Highly pliable, elastic
+    -   Natural recoil sufficient to retract pleural cavity during passive ventilation
+    -   NB – in embalmed cadaver, lungs turn rigid; distinct impressions left on medial surface
+        -   Ridges from alternating ribs, intercostal spaces
+        -   Right lung – grooves for vena cava, esophagus
+        -   Left lung – cardiac notch for heart, groove for arch of aorta
+-   Concave mediastinal, diaphragmatic surfaces, convex costal surface
+-   Hilum – region of pleural reflection (transition from visceral to parietal)
+    -   Encapulates root of lung (passage of numerous structures into/out of lung
+        -   Pulmonary artery
+            -   Most superior portion of root
+            -   Carries deoxygenated blood to lung for gas exchange
+        -   Pulmonary vein
+            -   Lie anteroinferior in root
+            -   Paired vessels carrying reoxygenated blood back to heart for circulation throughout body
+        -   Primary bronchus
+            -   Lies posteroinferior in root
+            -   Bifurcation of trachea; allows atmospheric air into lungs for gas exchange
+                -   Right bronchus wider, shorter, more vertical
+                -   Due to this structural difference, most aspirated objects that pass into trachea tend to lodge into right main bronchus, instead of left
+            -   Splits almost immediately into secondary bronchi
+        -   Bronchial artery/vein
+            -   Small vessels lying on surface of bronchus
+            -   Arteries branch from thoracic aorta, delivers oxygen rich blood to regions of lung for nutrient, oxygen delivery
+            -   Veins drain into the azygos/hemiazygos system for return to the heart
+Divisions of the Lung
+-   Lung can be divided into lobes, separated by fissures
+    -   3 lobes on right
+        -   Superior lobe separated from middle by horizontal fissure
+        -   Inferior lobe separated from both superior, middle lobe by right oblique fissure
+    -   2 lobes on left
+        -   Smaller size due to asymmetric positioning of heart to the left of the body
+        -   Superior lobe separated from inferior lobe by left oblique fissure
+    -   Each lobe supplied by secondary (lobar) bronchi and vessels
+-   Lungs further subdivided into bronchopulmonary segments
+    -   10 in right lung
+        -   3 in superior lobe
+        -   2 in middle lobe
+        -   5 in inferior lobe
+    -   8 in left lung
+        -   4 in superior lobe
+        -   4 in inferior lobe
+    -   Each BP segment gives rise 20 to 25 smaller bronchi/bronchioles
+-   Lobules
+    -   Terminal bronchioles surrounded by fibrous septa, forming bag-like lobule
+    -   Within lobules, terminal bronchioles branch further into 20-30 respiratory bronchioles
+    -   Each respiratory bronchiole supplies one acinus (alveolar sac cluster)
+        -   Surrounded by small volume of interstitial fluid
+    -   Pulmonary arteriole branches follow terminal bronchioles, branching into capillary network surrounding acini
+    -   Capillary networks collect into pulmonary venules that enter interlobular septa, pass back towards hilum
+-   In adults, approximately 300 million alveoli present for gas exchange
+-   Lower respiratory tract infections
+    -   General term for an infection below the larynx
+-   Bronchitis
+    -   Inflammation of the upper divisions of the bronchial tree
+    -   Characterized by productive cough (mucus secretions)
+        -   Fever is not a consistent finding
+    -   Acute bronchitis (a.k.a chest cold)
+        -   Common condition (>10 million/year in US; >5% of population each year)
+        -   Typically viral in origin (>90% of cases)
+        -   Typically resolves within 3 weeks
+    -   Chronic bronchitis
+        -   Symptoms last >3 months for at least 2 years
+-   Pneumonia
+    -   Inflammation of the alveolar sacs, most commonly from bacterial, viral infection
+    -   Typically results from microaspiration of infectious agent, particularly during sleep; normally cleared through cilia, innate immune response
+    -   Precipitating factors may result in pneumonia
+        -   Age < 2, > 65, smoking, alcoholism, immunocompromised
+        -   Volume of aspirate, virulence of pathogen
+    -   Presents with coughing, fever, chills, labored breathing, and stabbing chest pain
+    -   Treated with antibiotics, corticosteroids
+    -   Inflammation leads to increased capillary permeability, pleural effusions
+Lymphatics
+-   2 major pulmonary lymph plexuses in lung
+    -   Superficial plexus – drains superficial structures in lung into bronchopulmonary lymph nodes
+    -   Deep plexus – drains internal structures branching from root of lung into intrinsic lymph nodes, which continue to bronchopulmonary lymph nodes
+-   Lymph drains into superior/inferior tracheobronchial nodes, up into bronchomediastinal trunks and ultimately into right/left subclavian veins either directly or indirectly through right lymphatic duct/thoracic duct, respectively
+    -   Bronchogenic carcinoma can metastasize to tracheobronchial nodes, resulting in deviation of terminal portion of bronchus; can be observed with bronchoscope
+Nerves of the Lung
+-   Derived from the pulmonary plexus
+    -   Run mainly posterior within root of lung
+-   Convey
+    -   Post-synaptic sympathetic fibers from sympathetic trunk
+    -   Presynaptic parasympathetic fibers from vagus nerve
+    -   Visceral afferents for pain detection
+Surface Anatomy
+-   Both lungs, pleural cavities have predictable boundaries related to surface anatomy through rib segments
+    -   NB: pleural boundaries extend past lung boundaries, creating pleural recesses
+-   Rule of 2’s
+    -   Anterior border of pleura, lung project to sternum at rib 2
+    -   Cardiac notch between rib segments 4 through 6 anteriorly
+    -   Inferior-most extent of lung – rib 6 anterior, rib 8 laterally, rib 10 posterior
+    -   Inferior-most extent of pleural cavity – rib 8 anterior, rib 10 laterally, rib 12 posterior
+    -   2 levels between lung, pleural cavity at each location
+-   Thoracentesis
+    -   Insertion of hypodermic needle through intercostal space
+        -   Obtain sample, drain fluid, air
+    -   In sitting position, fluid drains posteriorly into costodiaphragmatic recess
+    -   Ultrasound-guided thoracentesis commonly targets an appropriate fluid pocket around the 7th–9th intercostal space, depending on the effusion.
+        -   NB: from “rule of 2s”, costodiaphragmatic recess lies at midscapular line between ribs 10 and 12
+-   Chest tube placement
+    -   Used for removal of larger quantities of fluid, air
+        -   e.g. severe, unresolved hemo/pneumothorax
+    -   Standard placement for pleural drainage is generally around the 4th or 5th intercostal space, within the triangle of safety.
+    -   Standard placement for pleural drainage is generally around the 4th or 5th intercostal space, within the triangle of safety.
+        -   NB: from “rule of 2s”, costodiaphragmatic recess lies at midscapular line between ribs 10 and 12
+-   Percussion
+    -   Tapping on fingers pressed firmly on various regions of the thorax
+        -   Resonating sound – air
+        -   Dull sound – fluid
+        -   Flat sound - air
+
+

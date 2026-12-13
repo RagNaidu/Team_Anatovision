@@ -1,0 +1,59 @@
+[2026-11-19 16:03:45,939] dhcp-10-84-6-33/INFO/locust.main: Starting Locust 2.47.0
+[2026-11-19 16:03:45,941] dhcp-10-84-6-33/WARNING/locust.main: --run-time, --users or --spawn-rate have no impact on LoadShapes unless the shape class explicitly reads them. See: docs.locust.io/en/stable/custom-load-shape.html#use-common-options
+[2026-11-19 16:03:45,941] dhcp-10-84-6-33/WARNING/locust.main: The following option(s) will be ignored: --run-time
+[2026-11-19 16:03:45,941] dhcp-10-84-6-33/INFO/locust.runners: Shape test starting.
+[2026-11-19 16:03:45,941] dhcp-10-84-6-33/INFO/locust.runners: Shape worker starting
+[2026-11-19 16:03:45,941] dhcp-10-84-6-33/INFO/locust.runners: Shape test updating to 100 users at 0.56 spawn rate
+[2026-11-19 16:03:45,941] dhcp-10-84-6-33/INFO/locust.runners: Ramping to 100 users at a rate of 0.56 per second
+[2026-11-19 16:06:44,505] dhcp-10-84-6-33/INFO/locust.runners: All users spawned: {"StudentUser": 100} (100 total users)
+[2026-11-19 16:06:46,863] dhcp-10-84-6-33/INFO/locust.runners: Shape test updating to 100 users at 5.00 spawn rate
+[2026-11-19 16:06:46,863] dhcp-10-84-6-33/INFO/locust.runners: Ramping to 100 users at a rate of 5.00 per second
+[2026-11-19 16:06:46,864] dhcp-10-84-6-33/INFO/locust.runners: All users spawned: {"StudentUser": 100} (100 total users)
+[2026-11-19 16:21:46,637] dhcp-10-84-6-33/INFO/locust.runners: Shape test stopping
+[2026-11-19 16:21:46,665] dhcp-10-84-6-33/INFO/locust.main: Shape test completed, shutting down
+[2026-11-19 16:21:46,665] dhcp-10-84-6-33/INFO/locust.main: Run time limit set to 1080 seconds
+[2026-11-19 16:21:46,665] dhcp-10-84-6-33/INFO/locust.main: Shutting down (exit code 1)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+ASK      ASK end-to-end                                                                  1093    99(9.06%) |  26838     307   66186  23000 |    1.01        0.09
+GET      GET /api/ask/status/[id]                                                       19264     0(0.00%) |      9       1     198      9 |   17.83        0.00
+GET      GET /api/chats                                                                   600     0(0.00%) |      7       1      91      7 |    0.56        0.00
+GET      GET /api/chats/[id]                                                              886     0(0.00%) |      9       1     196      9 |    0.82        0.00
+GET      GET /api/guide-history                                                           139     0(0.00%) |      6       1      14      6 |    0.13        0.00
+GET      GET /api/guides                                                                  139     0(0.00%) |      7       1      22      8 |    0.13        0.00
+GET      GET /api/scope                                                                   100     0(0.00%) |      2       2      10      3 |    0.09        0.00
+POST     POST /api/ask                                                                   1397     0(0.00%) |  19089     307   49508  18000 |    1.29        0.00
+POST     POST /api/auth/change-password                                                   100     0(0.00%) |     51      46     115     51 |    0.09        0.00
+POST     POST /api/auth/login                                                             100     0(0.00%) |     49      26      95     53 |    0.09        0.00
+POST     POST /api/chats                                                                  614     0(0.00%) |      9       1      49      9 |    0.57        0.00
+POST     POST /api/messages/[id]/feedback                                                 404     0(0.00%) |      4       2      39      4 |    0.37        0.00
+POST     POST /api/quiz/build                                                              44  44(100.00%) |      7       1      16      7 |    0.04        0.04
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     24880   143(0.57%) |   2259       1   66186      9 |   23.02        0.13
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+ASK      ASK end-to-end                                                                      23000  29000  40000  40000  45000  49000  54000  56000  66000  66000  66000   1093
+GET      GET /api/ask/status/[id]                                                                9     11     12     13     16     20     24     28    140    200    200  19264
+GET      GET /api/chats                                                                          7     10     10     11     14     16     20     23     92     92     92    600
+GET      GET /api/chats/[id]                                                                     9     10     11     11     13     15     17     21    200    200    200    886
+GET      GET /api/guide-history                                                                  6      7      9      9     10     11     12     13     14     14     14    139
+GET      GET /api/guides                                                                         8      9      9     10     11     12     14     17     22     22     22    139
+GET      GET /api/scope                                                                          3      3      3      3      3      4      6     11     11     11     11    100
+POST     POST /api/ask                                                                       18000  20000  22000  23000  27000  31000  35000  37000  43000  50000  50000   1397
+POST     POST /api/auth/change-password                                                         51     52     52     53     55     57     72    120    120    120    120    100
+POST     POST /api/auth/login                                                                   53     55     56     57     58     59     67     96     96     96     96    100
+POST     POST /api/chats                                                                         9     12     13     14     17     20     24     32     49     49     49    614
+POST     POST /api/messages/[id]/feedback                                                        4      4      5      5      6      7      8     11     40     40     40    404
+POST     POST /api/quiz/build                                                                    7      8     10     10     11     13     16     16     16     16     16     44
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                              9     12     14     16    350  20000  29000  40000  53000  61000  66000  24880
+
+Error report
+# occurrences      Error                                                                                               
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+44                 POST POST /api/quiz/build: HTTPError('422 Client Error: Unprocessable Entity for url: POST /api/quiz/build')
+99                 ASK ASK end-to-end: Exception('busy')                                                               
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+

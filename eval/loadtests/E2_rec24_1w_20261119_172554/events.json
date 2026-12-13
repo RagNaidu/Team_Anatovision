@@ -1,0 +1,16 @@
+[
+ {
+  "t": 180.1,
+  "action": "fake",
+  "arg": {
+   "grader_down": true
+  }
+ },
+ {
+  "t": 300.1,
+  "action": "fake",
+  "arg": {
+   "grader_down": false
+  }
+ }
+]

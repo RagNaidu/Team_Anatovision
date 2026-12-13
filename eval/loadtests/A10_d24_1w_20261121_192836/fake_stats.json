@@ -1,0 +1,49 @@
+{
+ "uptime_s": 811.4,
+ "calls": {
+  "rerank": 736,
+  "answer": 826,
+  "helper": 444,
+  "grader": 907,
+  "rewrite": 124,
+  "other": 246
+ },
+ "status": {
+  "200": 3281,
+  "429": 2
+ },
+ "by_kind_status": {
+  "rerank": {
+   "200": 736
+  },
+  "helper": {
+   "200": 444
+  },
+  "answer": {
+   "200": 826
+  },
+  "grader": {
+   "200": 907
+  },
+  "rewrite": {
+   "200": 124
+  },
+  "other": {
+   "200": 244,
+   "429": 2
+  }
+ },
+ "peak_inflight": 24,
+ "peak_inflight_per_key": {
+  "loadtest-fake-key": 24
+ },
+ "cap_hits": 2,
+ "dropped": 0,
+ "hung": 0,
+ "grader_outcomes": {
+  "fix": 184,
+  "pass": 694,
+  "fail": 29
+ },
+ "inflight_now": 0
+}

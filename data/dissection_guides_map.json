@@ -1,0 +1,1167 @@
+{
+  "generated": "2026-11-02",
+  "zip": "Dissection Guide (Revised).zip",
+  "guides": [
+    {
+      "class_number": 2,
+      "title": "Superficial Back",
+      "display_name": "Class 2: Superficial Back",
+      "class_label": "Class 2",
+      "file": "Class 02 - Superficial Back.pptx",
+      "n_slides": 12,
+      "matched_lecture_id": "L02-muscles-of-the-back",
+      "matched_lecture": "Lecture 02 - Muscles of the Back",
+      "also_lecture_id": "",
+      "also_lecture": "",
+      "method": "content only: embeddings (top 3) + gpt-oss-120b judge",
+      "confidence": "medium",
+      "evidence": [
+        "slide text 0.99 the same as the earlier guide, which was matched to Lecture 02 - Muscles of the Back"
+      ],
+      "reason": "The only candidate, Lecture 02 - Muscles of the Back, does not cover this guide (Guide B details dissection of back muscles (trapezius, latissimus dorsi, rhomboids, levator scapulae) matching the lecture’s focus on extrinsic and intrinsic back musculature)",
+      "score": 0.66,
+      "candidates": [
+        {
+          "lecture": "Lecture 02 - Muscles of the Back",
+          "embedding_score": 0.663
+        },
+        {
+          "lecture": "Lecture 16 - Anterolateral Thoracoabdominal Wall",
+          "embedding_score": 0.648
+        },
+        {
+          "lecture": "Lecture 12 - Posterior Leg and Plantar Surface of Foot",
+          "embedding_score": 0.645
+        }
+      ],
+      "note": "kept from the earlier map: the guide text is 0.99 the same and the earlier map said Lecture 02 - Muscles of the Back",
+      "locked": false
+    },
+    {
+      "class_number": 3,
+      "title": "Muscles of the Back",
+      "display_name": "Class 3: Muscles of the Back",
+      "class_label": "Class 3",
+      "file": "Class 03 – Muscles of the Back.pptx",
+      "n_slides": 21,
+      "matched_lecture_id": "L02-muscles-of-the-back",
+      "matched_lecture": "Lecture 02 - Muscles of the Back",
+      "also_lecture_id": "",
+      "also_lecture": "",
+      "method": "content only: embeddings (top 3) + gpt-oss-120b judge",
+      "confidence": "high",
+      "evidence": [
+        "trapezius",
+        "latissimus dorsi",
+        "serratus posterior superior",
+        "erector spinae",
+        "semispinalis capitis",
+        "splenius capitis",
+        "transversospinalis (multifidus)",
+        "rhomboid major",
+        "iliocostalis",
+        "longissimus",
+        "semispinalis"
+      ],
+      "reason": "Candidate A covers the posterior back muscles and anatomical regions detailed in the dissection guide.; Candidate C covers the back muscle groups and deep posterior anatomy described in the dissection guide.",
+      "score": 0.72,
+      "candidates": [
+        {
+          "lecture": "Lecture 02 - Muscles of the Back",
+          "embedding_score": 0.725
+        },
+        {
+          "lecture": "Lecture 05 - The Axilla",
+          "embedding_score": 0.695
+        },
+        {
+          "lecture": "Lecture 04 - The Shoulder",
+          "embedding_score": 0.694
+        }
+      ],
+      "note": "",
+      "locked": false
+    },
+    {
+      "class_number": 4,
+      "title": "Laminectomy",
+      "display_name": "Class 4: Laminectomy",
+      "class_label": "Class 4",
+      "file": "Class 04 – Laminectomy.pptx",
+      "n_slides": 26,
+      "matched_lecture_id": "L03-nerves-spinal-cord-and-meninges",
+      "matched_lecture": "Lecture 03 - Nerves, Spinal Cord and Meninges",
+      "also_lecture_id": "",
+      "also_lecture": "",
+      "method": "content only: embeddings (top 3) + gpt-oss-120b judge",
+      "confidence": "high",
+      "evidence": [
+        "dura mater",
+        "arachnoid mater",
+        "spinal cord",
+        "conus medullaris",
+        "filum terminale",
+        "cauda equina",
+        "dorsal root ganglion",
+        "spinal nerves"
+      ],
+      "reason": "Candidate C covers the meninges, spinal cord structures, and nerve roots that the laminectomy guide exposes; Lecture B covers spinal cord, meninges and associated nerve structures that are dissected in the guide",
+      "score": 0.65,
+      "candidates": [
+        {
+          "lecture": "Lecture 03 - Nerves, Spinal Cord and Meninges",
+          "embedding_score": 0.654
+        },
+        {
+          "lecture": "Lecture 02 - Muscles of the Back",
+          "embedding_score": 0.651
+        },
+        {
+          "lecture": "Lecture 01 - The Vertebral Column",
+          "embedding_score": 0.65
+        }
+      ],
+      "note": "",
+      "locked": false
+    },
+    {
+      "class_number": 5,
+      "title": "Scapular and Deltoid Regions",
+      "display_name": "Class 5: Scapular and Deltoid Regions",
+      "class_label": "Class 5",
+      "file": "Class 05 - Scapular and Deltoid Regions.pptx",
+      "n_slides": 19,
+      "matched_lecture_id": "L04-the-shoulder",
+      "matched_lecture": "Lecture 04 - The Shoulder",
+      "also_lecture_id": "",
+      "also_lecture": "",
+      "method": "content only: embeddings (top 3) + gpt-oss-120b judge",
+      "confidence": "high",
+      "evidence": [
+        "deltoid",
+        "supraspinatus",
+        "infraspinatus",
+        "teres minor",
+        "axillary nerve",
+        "posterior circumflex humeral artery",
+        "quadrangular space",
+        "triangular interval",
+        "teres major",
+        "triangular space"
+      ],
+      "reason": "Candidate A covers the posterior shoulder region, deltoid and rotator cuff muscles, and the named neurovascular spaces described in the guide.; Candidate C covers the shoulder region, rotator cuff muscles, deltoid, and the named axillary spaces described in the guide.",
+      "score": 0.75,
+      "candidates": [
+        {
+          "lecture": "Lecture 04 - The Shoulder",
+          "embedding_score": 0.749
+        },
+        {
+          "lecture": "Lecture 06 - The Brachium",
+          "embedding_score": 0.723
+        },
+        {
+          "lecture": "Lecture 07 - The Antebrachium",
+          "embedding_score": 0.716
+        }
+      ],
+      "note": "",
+      "locked": false
+    },
+    {
+      "class_number": 6,
+      "title": "Axilla and Brachial Plexus",
+      "display_name": "Class 6: Axilla and Brachial Plexus",
+      "class_label": "Class 6",
+      "file": "Class 06 - Axilla and Brachial Plexus.pptx",
+      "n_slides": 20,
+      "matched_lecture_id": "L05-the-axilla",
+      "matched_lecture": "Lecture 05 - The Axilla",
+      "also_lecture_id": "",
+      "also_lecture": "",
+      "method": "content only: embeddings (top 3) + gpt-oss-120b judge",
+      "confidence": "high",
+      "evidence": [
+        "pectoral major",
+        "pectoral minor",
+        "subclavius",
+        "axillary artery",
+        "axillary vein",
+        "brachial plexus cords",
+        "long thoracic nerve",
+        "serratus anterior",
+        "latissimus dorsi",
+        "teres major",
+        "pectoralis minor"
+      ],
+      "reason": "Candidate C covers the axillary region, its walls, vessels, nerves and lymph nodes described in the guide, matching the dissection focus.; Candidate B covers the axillary region, vessels, cords, and associated muscles described in the dissection guide",
+      "score": 0.75,
+      "candidates": [
+        {
+          "lecture": "Lecture 05 - The Axilla",
+          "embedding_score": 0.75
+        },
+        {
+          "lecture": "Lecture 04 - The Shoulder",
+          "embedding_score": 0.722
+        },
+        {
+          "lecture": "Lecture 16 - Anterolateral Thoracoabdominal Wall",
+          "embedding_score": 0.715
+        }
+      ],
+      "note": "",
+      "locked": false
+    },
+    {
+      "class_number": 7,
+      "title": "Anterior Arm and Forearm",
+      "display_name": "Class 7: Anterior Arm and Forearm",
+      "class_label": "Class 7",
+      "file": "Class 07 - Anterior Arm and Forearm.pptx",
+      "n_slides": 19,
+      "matched_lecture_id": "L06-the-brachium",
+      "matched_lecture": "Lecture 06 - The Brachium",
+      "also_lecture_id": "L07-the-antebrachium",
+      "also_lecture": "Lecture 07 - The Antebrachium",
+      "method": "content only: embeddings (top 3) + gpt-oss-120b judge",
+      "confidence": "high",
+      "evidence": [
+        "basilic vein",
+        "cephalic vein",
+        "median cubital vein",
+        "musculocutaneous nerve",
+        "median nerve",
+        "brachial artery",
+        "profunda brachii",
+        "ulnar nerve",
+        "biceps brachii",
+        "pronator teres",
+        "flexor carpi radialis"
+      ],
+      "reason": "A covers the arm and cubital fossa details; C provides the forearm muscle and vascular anatomy needed for the guide; The guide covers both arm structures (veins, nerves, brachial artery, cubital fossa) matching Lecture C and forearm muscles and arteries matching Lecture B.",
+      "score": 0.78,
+      "candidates": [
+        {
+          "lecture": "Lecture 07 - The Antebrachium",
+          "embedding_score": 0.779
+        },
+        {
+          "lecture": "Lecture 06 - The Brachium",
+          "embedding_score": 0.764
+        },
+        {
+          "lecture": "Lecture 09 - The Hand",
+          "embedding_score": 0.729
+        }
+      ],
+      "note": "",
+      "locked": false
+    },
+    {
+      "class_number": 8,
+      "title": "Posterior Arm and Forearm",
+      "display_name": "Class 8: Posterior Arm and Forearm",
+      "class_label": "Class 8",
+      "file": "Class 08 - Posterior Arm and Forearm.pptx",
+      "n_slides": 17,
+      "matched_lecture_id": "L07-the-antebrachium",
+      "matched_lecture": "Lecture 07 - The Antebrachium",
+      "also_lecture_id": "L06-the-brachium",
+      "also_lecture": "Lecture 06 - The Brachium",
+      "method": "content only: embeddings (top 3) + gpt-oss-120b judge",
+      "confidence": "high",
+      "evidence": [
+        "triceps brachii",
+        "anconeus",
+        "radial nerve",
+        "supinator",
+        "extensor digitorum",
+        "extensor pollicis longus",
+        "brachioradialis",
+        "cubital fossa",
+        "biceps brachii",
+        "extensor retinaculum",
+        "radial artery"
+      ],
+      "reason": "Guide spans arm (triceps, anconeus, cubital fossa, radial nerve) matching lecture C and forearm extensor compartment (extensor muscles, supinator, brachioradialis) matching lecture B; The guide includes forearm extensor anatomy matching Lecture A and arm structures (triceps, biceps, cubital fossa, radial nerve) matching Lecture B",
+      "score": 0.77,
+      "candidates": [
+        {
+          "lecture": "Lecture 07 - The Antebrachium",
+          "embedding_score": 0.767
+        },
+        {
+          "lecture": "Lecture 06 - The Brachium",
+          "embedding_score": 0.739
+        },
+        {
+          "lecture": "Lecture 05 - The Axilla",
+          "embedding_score": 0.715
+        }
+      ],
+      "note": "",
+      "locked": false
+    },
+    {
+      "class_number": 10,
+      "title": "The Hand",
+      "display_name": "Class 10: The Hand",
+      "class_label": "Class 10",
+      "file": "Class 10 - The Hand.pptx",
+      "n_slides": 32,
+      "matched_lecture_id": "L09-the-hand",
+      "matched_lecture": "Lecture 09 - The Hand",
+      "also_lecture_id": "",
+      "also_lecture": "",
+      "method": "content only: embeddings (top 3) + gpt-oss-120b judge",
+      "confidence": "high",
+      "evidence": [
+        "palmar aponeurosis",
+        "flexor retinaculum",
+        "thenar muscles",
+        "hypothenar muscles",
+        "median nerve",
+        "superficial palmar arch",
+        "lumbricals",
+        "adductor pollicis",
+        "abductor pollicis brevis",
+        "flexor pollicis brevis",
+        "abductor digiti minimi",
+        "flexor digiti minimi brevis"
+      ],
+      "reason": "Candidate A covers hand compartments, palmar fascia, thenar/hypothenar muscles, median nerve and vascular arches matching the guide's dissection focus; Candidate C covers the hand compartments, muscles, nerves and vessels described in the dissection guide.",
+      "score": 0.77,
+      "candidates": [
+        {
+          "lecture": "Lecture 09 - The Hand",
+          "embedding_score": 0.771
+        },
+        {
+          "lecture": "Lecture 07 - The Antebrachium",
+          "embedding_score": 0.743
+        },
+        {
+          "lecture": "Lecture 12 - Posterior Leg and Plantar Surface of Foot",
+          "embedding_score": 0.708
+        }
+      ],
+      "note": "",
+      "locked": false
+    },
+    {
+      "class_number": 14,
+      "title": "The Gluteal Region",
+      "display_name": "Class 14: The Gluteal Region",
+      "class_label": "Class 14",
+      "file": "Class 14 - The Gluteal Region.pptx",
+      "n_slides": 11,
+      "matched_lecture_id": "L11-gluteal-region-and-posterior-thigh",
+      "matched_lecture": "Lecture 11 - Gluteal Region and Posterior Thigh",
+      "also_lecture_id": "",
+      "also_lecture": "",
+      "method": "content only: embeddings (top 3) + gpt-oss-120b judge",
+      "confidence": "high",
+      "evidence": [
+        "gluteus maximus",
+        "gluteus medius",
+        "gluteus minimus",
+        "piriformis",
+        "superior gluteal nerve",
+        "obturator internus",
+        "quadratus femoris",
+        "gemellus",
+        "sciatic nerve",
+        "superior gluteal vessels"
+      ],
+      "reason": "Candidate C covers the gluteal muscles, piriformis, sciatic and gluteal neurovascular structures, and the deeper obturator internus and gemelli muscles described in the guide.; Candidate B covers the gluteal muscles, piriformis, sciatic and pudendal nerves, and associated vessels that are the focus of the dissection guide.",
+      "score": 0.77,
+      "candidates": [
+        {
+          "lecture": "Lecture 11 - Gluteal Region and Posterior Thigh",
+          "embedding_score": 0.768
+        },
+        {
+          "lecture": "Lecture 08 - Anterior and Medial Thigh",
+          "embedding_score": 0.724
+        },
+        {
+          "lecture": "Lecture 12 - Posterior Leg and Plantar Surface of Foot",
+          "embedding_score": 0.715
+        }
+      ],
+      "note": "",
+      "locked": false
+    },
+    {
+      "class_number": 15,
+      "title": "The Anteromedial Thigh",
+      "display_name": "Class 15: The Anteromedial Thigh",
+      "class_label": "Class 15",
+      "file": "Class 15 - The Anteromedial Thigh.pptx",
+      "n_slides": 16,
+      "matched_lecture_id": "L08-anterior-and-medial-thigh",
+      "matched_lecture": "Lecture 08 - Anterior and Medial Thigh",
+      "also_lecture_id": "",
+      "also_lecture": "",
+      "method": "content only: embeddings (top 3) + gpt-oss-120b judge",
+      "confidence": "high",
+      "evidence": [
+        "great saphenous vein",
+        "fascia lata",
+        "tensor fasciae latae",
+        "quadriceps femoris",
+        "sartorius",
+        "femoral triangle",
+        "femoral artery",
+        "adductor longus",
+        "femoral nerve",
+        "profunda femoris artery"
+      ],
+      "reason": "Candidate C covers the anterior/medial thigh structures and femoral triangle detailed in the guide; Candidate B covers the thigh fascia, vessels, muscles and femoral triangle detailed in the guide.",
+      "score": 0.81,
+      "candidates": [
+        {
+          "lecture": "Lecture 08 - Anterior and Medial Thigh",
+          "embedding_score": 0.811
+        },
+        {
+          "lecture": "Lecture 11 - Gluteal Region and Posterior Thigh",
+          "embedding_score": 0.739
+        },
+        {
+          "lecture": "Lecture 12 - Posterior Leg and Plantar Surface of Foot",
+          "embedding_score": 0.729
+        }
+      ],
+      "note": "",
+      "locked": false
+    },
+    {
+      "class_number": 16,
+      "title": "Posterior Thigh and Popliteal Fossa",
+      "display_name": "Class 16: Posterior Thigh and Popliteal Fossa",
+      "class_label": "Class 16",
+      "file": "Class 16 - Posterior Thigh and Popliteal Fossa.pptx",
+      "n_slides": 10,
+      "matched_lecture_id": "L11-gluteal-region-and-posterior-thigh",
+      "matched_lecture": "Lecture 11 - Gluteal Region and Posterior Thigh",
+      "also_lecture_id": "",
+      "also_lecture": "",
+      "method": "content only: embeddings (top 3) + gpt-oss-120b judge",
+      "confidence": "high",
+      "evidence": [
+        "semimembranosus",
+        "semitendinosus",
+        "biceps femoris",
+        "popliteal fossa",
+        "sciatic nerve",
+        "tibial nerve",
+        "common fibular nerve",
+        "popliteal artery",
+        "semite ndinosus",
+        "biceps femoris long head",
+        "popliteal vein"
+      ],
+      "reason": "Candidate C covers hamstring muscles and detailed popliteal fossa anatomy matching the guide; Candidate B covers hamstring muscles, popliteal fossa boundaries, sciatic nerve division, and popliteal vessels matching the guide",
+      "score": 0.79,
+      "candidates": [
+        {
+          "lecture": "Lecture 11 - Gluteal Region and Posterior Thigh",
+          "embedding_score": 0.794
+        },
+        {
+          "lecture": "Lecture 12 - Posterior Leg and Plantar Surface of Foot",
+          "embedding_score": 0.783
+        },
+        {
+          "lecture": "Lecture 08 - Anterior and Medial Thigh",
+          "embedding_score": 0.781
+        }
+      ],
+      "note": "",
+      "locked": false
+    },
+    {
+      "class_number": 17,
+      "title": "The Hip and Knee",
+      "display_name": "Class 17: The Hip and Knee",
+      "class_label": "Class 17",
+      "file": "Class 17 - The Hip and Knee.pptx",
+      "n_slides": 25,
+      "matched_lecture_id": "L13-the-hip-and-knee-joints",
+      "matched_lecture": "Lecture 13 - The Hip and Knee Joints",
+      "also_lecture_id": "",
+      "also_lecture": "",
+      "method": "content only: embeddings (top 3) + gpt-oss-120b judge",
+      "confidence": "high",
+      "evidence": [
+        "quadriceps femoris tendon",
+        "patellar ligament",
+        "medial meniscus",
+        "posterior cruciate ligament",
+        "iliofemoral ligament",
+        "obturator externus muscle",
+        "ischiofemoral ligament",
+        "transverse acetabular ligament",
+        "femoral head",
+        "acetabulum",
+        "lunate surface",
+        "cruciate ligament",
+        "meniscus",
+        "tibial collateral ligament"
+      ],
+      "reason": "Candidate A covers both knee and hip joint structures detailed in the guide; Candidate C covers both hip and knee joint anatomy, matching the guide's major structures",
+      "score": 0.75,
+      "candidates": [
+        {
+          "lecture": "Lecture 13 - The Hip and Knee Joints",
+          "embedding_score": 0.75
+        },
+        {
+          "lecture": "Lecture 08 - Anterior and Medial Thigh",
+          "embedding_score": 0.726
+        },
+        {
+          "lecture": "Lecture 11 - Gluteal Region and Posterior Thigh",
+          "embedding_score": 0.702
+        }
+      ],
+      "note": "",
+      "locked": false
+    },
+    {
+      "class_number": 18,
+      "title": "The Posterior Leg",
+      "display_name": "Class 18: The Posterior Leg",
+      "class_label": "Class 18",
+      "file": "Class 18 - The Posterior Leg.pptx",
+      "n_slides": 9,
+      "matched_lecture_id": "L12-posterior-leg-and-plantar-surface-of-foot",
+      "matched_lecture": "Lecture 12 - Posterior Leg and Plantar Surface of Foot",
+      "also_lecture_id": "",
+      "also_lecture": "",
+      "method": "content only: embeddings (top 3) + gpt-oss-120b judge",
+      "confidence": "high",
+      "evidence": [
+        "gastrocnemius",
+        "soleus",
+        "plantaris",
+        "popliteal fossa",
+        "tibial nerve",
+        "posterior tibial artery",
+        "fibular artery",
+        "tibialis posterior muscle",
+        "popliteus",
+        "flexor hallucis longus"
+      ],
+      "reason": "Candidate B covers the posterior leg compartments, popliteal fossa, and the specific muscles, nerves, and vessels described in the guide.; Candidate A covers the popliteal fossa, posterior calf muscles and the posterior tibial neurovascular bundle described in the guide",
+      "score": 0.78,
+      "candidates": [
+        {
+          "lecture": "Lecture 12 - Posterior Leg and Plantar Surface of Foot",
+          "embedding_score": 0.78
+        },
+        {
+          "lecture": "Lecture 10 - Anterior and Lateral Leg",
+          "embedding_score": 0.737
+        },
+        {
+          "lecture": "Lecture 07 - The Antebrachium",
+          "embedding_score": 0.722
+        }
+      ],
+      "note": "",
+      "locked": false
+    },
+    {
+      "class_number": 19,
+      "title": "The Anterolateral Leg and Ankle",
+      "display_name": "Class 19: The Anterolateral Leg and Ankle",
+      "class_label": "Class 19",
+      "file": "Class 19 - The Anterolateral Leg and Ankle.pptx",
+      "n_slides": 15,
+      "matched_lecture_id": "L10-anterior-and-lateral-leg",
+      "matched_lecture": "Lecture 10 - Anterior and Lateral Leg",
+      "also_lecture_id": "",
+      "also_lecture": "",
+      "method": "content only: embeddings (top 3) + gpt-oss-120b judge",
+      "confidence": "high",
+      "evidence": [
+        "tibialis anterior",
+        "extensor digitorum longus",
+        "fibularis tertius",
+        "extensor hallucis longus",
+        "superficial fibular nerve",
+        "anterior compartment of leg",
+        "superior fibular retinaculum"
+      ],
+      "reason": "Candidate C covers the anterior leg compartment, its dorsiflexor muscles and nerves, and the ankle structures described in the guide; Candidate B covers the anterior leg compartment, extensor tendons, retinacula and nerves described in the guide.",
+      "score": 0.78,
+      "candidates": [
+        {
+          "lecture": "Lecture 10 - Anterior and Lateral Leg",
+          "embedding_score": 0.778
+        },
+        {
+          "lecture": "Lecture 12 - Posterior Leg and Plantar Surface of Foot",
+          "embedding_score": 0.774
+        },
+        {
+          "lecture": "Lecture 08 - Anterior and Medial Thigh",
+          "embedding_score": 0.738
+        }
+      ],
+      "note": "",
+      "locked": false
+    },
+    {
+      "class_number": 20,
+      "title": "The Foot",
+      "display_name": "Class 20: The Foot",
+      "class_label": "Class 20",
+      "file": "Class 20 - The Foot.pptx",
+      "n_slides": 9,
+      "matched_lecture_id": "L12-posterior-leg-and-plantar-surface-of-foot",
+      "matched_lecture": "Lecture 12 - Posterior Leg and Plantar Surface of Foot",
+      "also_lecture_id": "",
+      "also_lecture": "",
+      "method": "content only: embeddings (top 3) + gpt-oss-120b judge",
+      "confidence": "high",
+      "evidence": [
+        "Abductor Hallucis",
+        "Flexor Digitorum Brevis",
+        "Abductor Digiti Minimi",
+        "Quadratus Plantae",
+        "Plantar fascia",
+        "plantar aponeurosis",
+        "flexor digitorum brevis",
+        "abductor hallucis",
+        "abductor digiti minimi",
+        "quadratus plantae",
+        "lumbricals",
+        "flexor hallucis brevis",
+        "adductor hallucis"
+      ],
+      "reason": "Candidate B covers the plantar foot layers and lists the same muscles and fascia described in the dissection guide.; Candidate A includes detailed sections on the plantar foot muscles and structures directly listed in the guide, unlike the other candidates.",
+      "score": 0.77,
+      "candidates": [
+        {
+          "lecture": "Lecture 12 - Posterior Leg and Plantar Surface of Foot",
+          "embedding_score": 0.769
+        },
+        {
+          "lecture": "Lecture 09 - The Hand",
+          "embedding_score": 0.734
+        },
+        {
+          "lecture": "Lecture 10 - Anterior and Lateral Leg",
+          "embedding_score": 0.712
+        }
+      ],
+      "note": "",
+      "locked": false
+    },
+    {
+      "class_number": 24,
+      "title": "The Anterolateral Thoracoabdominal Wall",
+      "display_name": "Class 24: The Anterolateral Thoracoabdominal Wall",
+      "class_label": "Class 24",
+      "file": "Class 24 - The Anterolateral Thoracoabdominal Wall.pptx",
+      "n_slides": 17,
+      "matched_lecture_id": "L16-anterolateral-thoracoabdominal-wall",
+      "matched_lecture": "Lecture 16 - Anterolateral Thoracoabdominal Wall",
+      "also_lecture_id": "",
+      "also_lecture": "",
+      "method": "content only: embeddings (top 3) + gpt-oss-120b judge",
+      "confidence": "high",
+      "evidence": [
+        "external oblique muscle",
+        "rectus abdominis",
+        "rectus sheath",
+        "external intercostal muscle",
+        "ribs",
+        "sternum",
+        "superficial fascia (Camper’s and Scarpa’s)",
+        "linea alba",
+        "internal intercostal muscle",
+        "innermost intercostal muscle",
+        "neurovascular bundle",
+        "superficial fascia (Camper’s)",
+        "deep fascia (Scarpa’s)",
+        "rectus sheath/arcuate line"
+      ],
+      "reason": "Lecture C covers both thoracic wall (ribs, intercostals) and anterolateral abdominal wall (external oblique, rectus sheath, fascia) matching the guide’s dissection region.; Candidate B covers both thoracic wall (intercostal muscles, ribs, neurovascular bundle) and anterolateral abdominal wall (superficial/deep fascia, external oblique, rectus sheath) matching the guide’s dissection region.",
+      "score": 0.76,
+      "candidates": [
+        {
+          "lecture": "Lecture 16 - Anterolateral Thoracoabdominal Wall",
+          "embedding_score": 0.756
+        },
+        {
+          "lecture": "Lecture 21 - The Posterior Abdominal Wall",
+          "embedding_score": 0.704
+        },
+        {
+          "lecture": "Lecture 05 - The Axilla",
+          "embedding_score": 0.701
+        }
+      ],
+      "note": "",
+      "locked": false
+    },
+    {
+      "class_number": 25,
+      "title": "The Pleural Cavities and Lungs",
+      "display_name": "Class 25: The Pleural Cavities and Lungs",
+      "class_label": "Class 25",
+      "file": "Class 25 - The Pleural Cavities and Lungs.pptx",
+      "n_slides": 11,
+      "matched_lecture_id": "L18-pleural-cavity-and-lungs",
+      "matched_lecture": "Lecture 18 - Pleural Cavity and Lungs",
+      "also_lecture_id": "",
+      "also_lecture": "",
+      "method": "content only: embeddings (top 3) + gpt-oss-120b judge",
+      "confidence": "low",
+      "evidence": [
+        "pleural cavity",
+        "parietal pleura",
+        "visceral pleura",
+        "costodiaphragmatic recess",
+        "root of lung",
+        "pulmonary ligament",
+        "vagus nerve",
+        "lobes",
+        "lung lobes",
+        "fissures",
+        "hilum",
+        "primary bronchi",
+        "pulmonary artery"
+      ],
+      "reason": "Candidate A covers pleural anatomy, lung lobes, fissures, hilum structures and associated nerves, matching the dissection guide's content; ",
+      "score": 0.74,
+      "candidates": [
+        {
+          "lecture": "Lecture 18 - Pleural Cavity and Lungs",
+          "embedding_score": 0.741
+        },
+        {
+          "lecture": "Lecture 17 - Anterolateral Thoracoabdominal Wall",
+          "embedding_score": 0.74
+        },
+        {
+          "lecture": "Lecture 16 - Anterolateral Thoracoabdominal Wall",
+          "embedding_score": 0.699
+        }
+      ],
+      "note": "the two judge runs disagreed",
+      "locked": false
+    },
+    {
+      "class_number": 26,
+      "title": "The Mediastinum and Heart",
+      "display_name": "Class 26: The Mediastinum and Heart",
+      "class_label": "Class 26",
+      "file": "Class 26 - The Mediastinum and Heart.pptx",
+      "n_slides": 24,
+      "matched_lecture_id": "L19-the-heart",
+      "matched_lecture": "Lecture 19 - The Heart",
+      "also_lecture_id": "",
+      "also_lecture": "",
+      "method": "content only: embeddings (top 3) + gpt-oss-120b judge",
+      "confidence": "high",
+      "evidence": [
+        "superior vena cava",
+        "ascending aorta",
+        "aortic arch",
+        "pulmonary trunk",
+        "fibrous pericardium",
+        "coronary arteries",
+        "great cardiac vein",
+        "pulmonary valve",
+        "pericardium",
+        "right atrium",
+        "left ventricle",
+        "coronary artery"
+      ],
+      "reason": "Candidate B focuses on the heart and its mediastinal context, matching the majority of structures dissected in the guide; Candidate A covers the heart, pericardium, great vessels and coronary circulation that constitute the bulk of the guide’s dissection region.",
+      "score": 0.71,
+      "candidates": [
+        {
+          "lecture": "Lecture 19 - The Heart",
+          "embedding_score": 0.712
+        },
+        {
+          "lecture": "Lecture 16 - Anterolateral Thoracoabdominal Wall",
+          "embedding_score": 0.704
+        },
+        {
+          "lecture": "Lecture 07 - The Antebrachium",
+          "embedding_score": 0.684
+        }
+      ],
+      "note": "",
+      "locked": false
+    },
+    {
+      "class_number": 27,
+      "title": "The Digestive Tract",
+      "display_name": "Class 27: The Digestive Tract",
+      "class_label": "Class 27",
+      "file": "Class 27 - The Digestive Tract.pptx",
+      "n_slides": 31,
+      "matched_lecture_id": "L20-the-digestive-system",
+      "matched_lecture": "Lecture 20 - The Digestive System",
+      "also_lecture_id": "",
+      "also_lecture": "",
+      "method": "content only: embeddings (top 3) + gpt-oss-120b judge",
+      "confidence": "high",
+      "evidence": [
+        "liver",
+        "gallbladder",
+        "stomach",
+        "duodenum",
+        "jejunum",
+        "ileum",
+        "large intestine",
+        "portal vein"
+      ],
+      "reason": "Lecture C covers the peritoneum, liver, gallbladder, stomach, duodenum, small and large intestines, and portal vasculature, matching the guide's focus on the digestive tract.; Candidate B covers the gastrointestinal tract and its associated peritoneal and vascular structures that match the guide's dissection region",
+      "score": 0.76,
+      "candidates": [
+        {
+          "lecture": "Lecture 20 - The Digestive System",
+          "embedding_score": 0.758
+        },
+        {
+          "lecture": "Lecture 14 - The Pelvic Cavity",
+          "embedding_score": 0.699
+        },
+        {
+          "lecture": "Lecture 16 - Anterolateral Thoracoabdominal Wall",
+          "embedding_score": 0.691
+        }
+      ],
+      "note": "",
+      "locked": false
+    },
+    {
+      "class_number": 28,
+      "title": "The Posterior Abdominal Wall",
+      "display_name": "Class 28: The Posterior Abdominal Wall",
+      "class_label": "Class 28",
+      "file": "Class 28 - The Posterior Abdominal Wall.pptx",
+      "n_slides": 30,
+      "matched_lecture_id": "L21-the-posterior-abdominal-wall",
+      "matched_lecture": "Lecture 21 - The Posterior Abdominal Wall",
+      "also_lecture_id": "",
+      "also_lecture": "",
+      "method": "content only: embeddings (top 3) + gpt-oss-120b judge",
+      "confidence": "high",
+      "evidence": [
+        "kidneys",
+        "suprarenal glands",
+        "abdominal aorta",
+        "inferior vena cava",
+        "inferior mesenteric artery",
+        "diaphragm",
+        "lumbar vertebrae",
+        "sympathetic trunk",
+        "kidney",
+        "suprarenal gland",
+        "psoas major",
+        "quadratus lumborum",
+        "subcostal nerve"
+      ],
+      "reason": "Candidate B covers posterior abdominal wall muscles, retroperitoneal organs, renal vessels, diaphragm and associated nerves, matching the guide's dissection region; Candidate A covers the posterior abdominal wall, retroperitoneal kidneys and adrenal glands, major vessels, and lumbar muscles and nerves described in the guide",
+      "score": 0.75,
+      "candidates": [
+        {
+          "lecture": "Lecture 21 - The Posterior Abdominal Wall",
+          "embedding_score": 0.752
+        },
+        {
+          "lecture": "Lecture 16 - Anterolateral Thoracoabdominal Wall",
+          "embedding_score": 0.725
+        },
+        {
+          "lecture": "Lecture 14 - The Pelvic Cavity",
+          "embedding_score": 0.715
+        }
+      ],
+      "note": "",
+      "locked": false
+    },
+    {
+      "class_number": 29,
+      "title": "The Triangles of the Neck",
+      "display_name": "Class 29: The Triangles of the Neck",
+      "class_label": "Class 29",
+      "file": "Class 29 - The Triangles of the Neck.pptx",
+      "n_slides": 22,
+      "matched_lecture_id": "L22-anterior-triangle-of-the-neck",
+      "matched_lecture": "Lecture 22 - Anterior Triangle of the Neck",
+      "also_lecture_id": "",
+      "also_lecture": "",
+      "method": "content only: embeddings (top 3) + gpt-oss-120b judge",
+      "confidence": "high",
+      "evidence": [
+        "platysma",
+        "sternocleidomastoid",
+        "omohyoid",
+        "accessory nerve (CN XI)",
+        "cervical plexus",
+        "great auricular nerve",
+        "lesser occipital nerve",
+        "vagus nerve (CN X)",
+        "cervical plexus (great auricular nerve)",
+        "cervical plexus (lesser occipital nerve)",
+        "triangles of the neck"
+      ],
+      "reason": "Candidate B covers neck fascia, muscles, triangles, and the same nerves and muscles described in the dissection guide; Candidate A covers neck fascial planes, muscles, triangles, and the same cranial and cervical nerves that the guide describes.",
+      "score": 0.74,
+      "candidates": [
+        {
+          "lecture": "Lecture 22 - Anterior Triangle of the Neck",
+          "embedding_score": 0.742
+        },
+        {
+          "lecture": "ANA407 Class 34 - Nose, Mouth, Pharynx, and Larynx",
+          "embedding_score": 0.727
+        },
+        {
+          "lecture": "Lecture 16 - Anterolateral Thoracoabdominal Wall",
+          "embedding_score": 0.716
+        }
+      ],
+      "note": "",
+      "locked": false
+    },
+    {
+      "class_number": 30,
+      "title": "The Skull, Scalp, and Face",
+      "display_name": "Class 30: The Skull, Scalp, and Face",
+      "class_label": "Class 30",
+      "file": "Class 30 - The Skull, Scalp, and Face.pptx",
+      "n_slides": 12,
+      "matched_lecture_id": "L23-skull-scalp-and-face",
+      "matched_lecture": "Lecture 23 - Skull, Scalp, and Face",
+      "also_lecture_id": "",
+      "also_lecture": "",
+      "method": "content only: embeddings (top 3) + gpt-oss-120b judge",
+      "confidence": "high",
+      "evidence": [
+        "platysma",
+        "orbicularis oculi",
+        "orbicularis oris",
+        "buccinator",
+        "facial nerve",
+        "facial artery",
+        "superficial temporal artery",
+        "trigeminal nerve",
+        "zygomaticus major",
+        "galea aponeurotica"
+      ],
+      "reason": "Lecture B covers facial scalp muscles, facial and superficial temporal vessels, and trigeminal/facial nerves that correspond to the guide’s dissection targets; Candidate A covers the skull bones, scalp, facial expression muscles, facial nerve branches and facial/superficial temporal vessels that the guide requires",
+      "score": 0.77,
+      "candidates": [
+        {
+          "lecture": "Lecture 23 - Skull, Scalp, and Face",
+          "embedding_score": 0.769
+        },
+        {
+          "lecture": "Lecture 24 - Cranial Nerves",
+          "embedding_score": 0.726
+        },
+        {
+          "lecture": "Lecture 26 - The Infratemporal Fossa",
+          "embedding_score": 0.718
+        }
+      ],
+      "note": "",
+      "locked": false
+    },
+    {
+      "class_number": 31,
+      "title": "Craniectomy and Brain",
+      "display_name": "Class 31: Craniectomy and Brain",
+      "class_label": "Class 31",
+      "file": "Class 31 - Craniectomy and Brain.pptx",
+      "n_slides": 17,
+      "matched_lecture_id": "L17-cranial-fossa-dura-sinuses-and-meninges",
+      "matched_lecture": "Lecture 17 - Cranial Fossa, Dura, Sinuses and Meninges",
+      "also_lecture_id": "",
+      "also_lecture": "",
+      "method": "content only: embeddings (top 3) + gpt-oss-120b judge",
+      "confidence": "high",
+      "evidence": [
+        "slide text vs the earlier-version Lecture 17: tf-idf 0.37",
+        "vs revised Lecture 24: 0.16"
+      ],
+      "reason": "mapped to Lecture 17 - Cranial Fossa, Dura, Sinuses and Meninges (earlier version) (score 0.37, next 0.17)",
+      "score": 0.7,
+      "candidates": [
+        {
+          "lecture": "Lecture 17 - Cranial Fossa, Dura, Sinuses and Meninges",
+          "embedding_score": 0.695
+        },
+        {
+          "lecture": "Lecture 23 - Skull, Scalp, and Face",
+          "embedding_score": 0.689
+        },
+        {
+          "lecture": "Lecture 24 - Cranial Nerves",
+          "embedding_score": 0.668
+        }
+      ],
+      "note": "Class 31 is never mapped to Lecture 23 (Dr. Inglis). mapped to Lecture 17 - Cranial Fossa, Dura, Sinuses and Meninges (earlier version) (score 0.37, next 0.17)",
+      "locked": true
+    },
+    {
+      "class_number": 32,
+      "title": "Temporal and Infratemporal Regions",
+      "display_name": "Class 32: Temporal and Infratemporal Regions",
+      "class_label": "Class 32",
+      "file": "Class 32 - Temporal and Infratemporal Regions.pptx",
+      "n_slides": 14,
+      "matched_lecture_id": "L26-the-infratemporal-fossa",
+      "matched_lecture": "Lecture 26 - The Infratemporal Fossa",
+      "also_lecture_id": "",
+      "also_lecture": "",
+      "method": "content only: embeddings (top 3) + gpt-oss-120b judge",
+      "confidence": "medium",
+      "evidence": [
+        "temporalis muscle",
+        "lateral pterygoid muscle",
+        "medial pterygoid muscle",
+        "mandibular nerve (V3)",
+        "maxillary artery",
+        "middle meningeal artery",
+        "foramen ovale",
+        "infratemporal fossa",
+        "parotid gland",
+        "facial nerve (CN VII)",
+        "masseter muscle",
+        "inferior alveolar nerve",
+        "lingual nerve"
+      ],
+      "reason": "Candidate C covers the infratemporal fossa, its muscles of mastication and the associated neurovascular structures described in the dissection guide.; The guide spans oral cavity salivary/nerve anatomy (matched by Lecture A) and infratemporal fossa/musculature and mandibular neurovascular structures (matched by Lecture B)",
+      "score": 0.73,
+      "candidates": [
+        {
+          "lecture": "Lecture 26 - The Infratemporal Fossa",
+          "embedding_score": 0.727
+        },
+        {
+          "lecture": "Lecture 23 - Skull, Scalp, and Face",
+          "embedding_score": 0.703
+        },
+        {
+          "lecture": "ANA407 Class 34 - Nose, Mouth, Pharynx, and Larynx",
+          "embedding_score": 0.703
+        }
+      ],
+      "note": "the two judge runs differed on a second lecture",
+      "locked": false
+    },
+    {
+      "class_number": 33,
+      "title": "The Orbit",
+      "display_name": "Class 33: The Orbit",
+      "class_label": "Class 33",
+      "file": "Class 33 - The Orbit.pptx",
+      "n_slides": 14,
+      "matched_lecture_id": "ANA407-C33-the-orbit",
+      "matched_lecture": "ANA407 Class 33 - The Orbit",
+      "also_lecture_id": "",
+      "also_lecture": "",
+      "method": "content only: embeddings (top 3) + gpt-oss-120b judge",
+      "confidence": "high",
+      "evidence": [
+        "frontal nerve",
+        "lacrimal nerve",
+        "trochlear nerve (CN IV)",
+        "levator palpebrae superioris",
+        "lateral rectus muscle",
+        "abducens nerve (CN VI)",
+        "nasociliary nerve",
+        "ophthalmic artery",
+        "optic nerve (CNII)",
+        "oculomotor nerve (CNIII)",
+        "trochlear nerve (CNIV)",
+        "abducens nerve (CNVI)",
+        "frontal nerve (branch of CN V1)",
+        "levator palpebrae superioris muscle",
+        "superior rectus muscle"
+      ],
+      "reason": "Candidate A covers orbit anatomy and nerves/muscles described in the dissection guide; Candidate C covers orbital anatomy, extraocular muscles and cranial nerves detailed in the dissection guide",
+      "score": 0.77,
+      "candidates": [
+        {
+          "lecture": "ANA407 Class 33 - The Orbit",
+          "embedding_score": 0.766
+        },
+        {
+          "lecture": "Lecture 24 - Cranial Nerves",
+          "embedding_score": 0.71
+        },
+        {
+          "lecture": "Lecture 26 - The Infratemporal Fossa",
+          "embedding_score": 0.698
+        }
+      ],
+      "note": "",
+      "locked": false
+    },
+    {
+      "class_number": 34,
+      "title": "The Oronasal Cavities",
+      "display_name": "Class 34: The Oronasal Cavities",
+      "class_label": "Class 34",
+      "file": "Class 34 - The Oronasal Cavities.pptx",
+      "n_slides": 32,
+      "matched_lecture_id": "ANA407-C34-nose-mouth-pharynx-and-larynx",
+      "matched_lecture": "ANA407 Class 34 - Nose, Mouth, Pharynx, and Larynx",
+      "also_lecture_id": "",
+      "also_lecture": "",
+      "method": "content only: embeddings (top 3) + gpt-oss-120b judge",
+      "confidence": "high",
+      "evidence": [
+        "nasal septum",
+        "middle turbinate",
+        "frontal sinus",
+        "maxillary sinus",
+        "hard palate",
+        "soft palate",
+        "vagus nerve (CN X)",
+        "glossopharyngeal nerve (CN IX)",
+        "Nasal cavity",
+        "Hard palate",
+        "Soft palate",
+        "Maxillary sinus",
+        "Frontal sinus",
+        "Sphenoid sinus",
+        "Vagus nerve",
+        "Glossopharyngeal nerve"
+      ],
+      "reason": "Candidate A covers oral cavity, nasal cavity, palate, sinuses and cranial nerves matching the dissection guide; Candidate C covers the oral cavity, nasal cavity, sinuses, palate, pharyngeal muscles and related cranial nerves described in the guide",
+      "score": 0.75,
+      "candidates": [
+        {
+          "lecture": "ANA407 Class 34 - Nose, Mouth, Pharynx, and Larynx",
+          "embedding_score": 0.748
+        },
+        {
+          "lecture": "Lecture 23 - Skull, Scalp, and Face",
+          "embedding_score": 0.703
+        },
+        {
+          "lecture": "Lecture 26 - The Infratemporal Fossa",
+          "embedding_score": 0.702
+        }
+      ],
+      "note": "",
+      "locked": false
+    }
+  ]
+}

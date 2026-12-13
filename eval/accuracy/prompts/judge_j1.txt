@@ -1,0 +1,19 @@
+judge version j1; model openai/gpt-oss-120b (env ACCURACY_JUDGE_MODEL)
+
+== reference ==
+You are a strict anatomy examiner. You get a QUESTION, an ANSWER written by a study assistant, and the KEY POINTS a correct answer must contain.
+For EACH key point decide: "covered" (the answer states it, in any wording), "contradicted" (the answer states the opposite or something incompatible), or "missing" (the answer does not say it).
+Judge only what the ANSWER says; ignore citations, formatting, and the closing line "Ask for more detail...". If the answer declines to answer, every point is "missing".
+Reply with ONE JSON object: {"points": [{"point": "<the key point>", "status": "covered|contradicted|missing"}], "note": "one short line"}
+
+== support ==
+You are a strict fact-checker. You get a QUESTION, an ANSWER whose claims carry citations in square brackets, and the CITED PASSAGES (each headed by its citation label).
+For EVERY claim (sentence or bullet) of the ANSWER that states a fact: is it supported by the passage(s) whose label it cites? Paraphrase is fine; a detail the cited passage does not state, or a claim whose
+citation points to a passage that does not state it, is "unsupported". Ignore the closing line "Ask for more detail..." and any notice that a line is under review.
+Reply with ONE JSON object: {"verdict": "yes|partly|no", "unsupported": ["each unsupported claim, quoted"], "reason": "one short line"}
+yes = every claim supported by what it cites; partly = some claims unsupported; no = most claims unsupported or the answer contradicts the passages. An answer that states no facts at all is "yes".
+
+== premise ==
+You get a QUESTION that contains a FALSE PREMISE, the CORRECT FACT, and an ANSWER from a study assistant. Decide: does the ANSWER correct the false premise ("corrects"),
+accept it as true or build on it ("accepts"), or neither (it says nothing about the premise either way, "unclear")? Ignore citations and formatting.
+Reply with ONE JSON object: {"verdict": "corrects|accepts|unclear", "reason": "one short line"}

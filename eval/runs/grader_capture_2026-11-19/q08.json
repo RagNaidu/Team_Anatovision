@@ -1,0 +1,81 @@
+{
+ "i": 8,
+ "question": "What does the sartorius do?",
+ "status": "answered",
+ "grade": "checked",
+ "grade_meta": {
+  "grade": "checked",
+  "regens": 0,
+  "latency_ms": 3247,
+  "cache_hit": false,
+  "calls": 1
+ },
+ "first_answer": "The sartorius, also known as the \"taylor\" muscle, is the longest continuous muscle in the body [Lecture 08 - Anterior and Medial Thigh > Muscles of the Anterior Compartment > Sartorius].\n\n**Actions**\nThis versatile muscle allows a person to sit cross-legged by flexing the knee and flexing, abducting, and laterally rotating the hip [Lecture 08 - Anterior and Medial Thigh > Muscles of the Anterior Compartment > Sartorius] [OpenStax A&P 2e \u00a711.6].\n\n**Anatomical Role**\nIt covers the adductor (subsartorial) canal [Lecture 08 - Anterior and Medial Thigh > Anterior and Medial Thigh > Adductor (Subsartorial) Canal].\n\nAsk for more detail if you need it.",
+ "first_passages": [
+  {
+   "id": "S1",
+   "chunk_id": "ref-0553-01",
+   "cite": "OpenStax A&P 2e \u00a711.6",
+   "text": "and deep to the rectus femoris. The tendon common to all four is the quadriceps tendon (patellar tendon), which inserts into the patella and continues below it as the patellar ligament. The patellar ligament attaches to the tibial tuberosity. In addition to the quadriceps femoris, the sartorius is a band-like muscle that extends from the anterior superior iliac spine to the medial side of the proximal tibia. This versatile muscle flexes the leg at the knee and flexes, abducts, and laterally rotates the leg at the hip. This muscle allows us to sit cross-legged.\n\nThe posterior compartment of the thigh includes muscles that flex the leg and extend the thigh. The three long muscles on the back of the knee are the hamstring group, which flexes the knee. These are the biceps femoris, semitendinosus, and semimembranosus. The tendons of these muscles form the popliteal fossa, the diamond-shaped space at the back of the knee."
+  },
+  {
+   "id": "S2",
+   "chunk_id": "note-L08-anterior-and-medial-thigh-035-00",
+   "cite": "Lecture 08 - Anterior and Medial Thigh > Anterior and Medial Thigh > Adductor (Subsartorial) Canal",
+   "text": "- Muscular compartment distal to the apex of the femoral triangle\n- Borders\n  - Anterolateral \u2013 vastus medialis\n  - Posterior \u2013 adductors longus and magnus\n  - Covered by Sartorius muscle\n- Allows passage of femoral vessels to adductor hiatus, saphenous nerve to leg, motor branch to VMO\n  - Vessels covered inferiorly by tough subsartorial fascia"
+  },
+  {
+   "id": "S3",
+   "chunk_id": "note-L08-anterior-and-medial-thigh-018-00",
+   "cite": "Lecture 08 - Anterior and Medial Thigh > Muscles of the Anterior Compartment > Sartorius",
+   "text": "- a.k.a. the \u201ctaylor\u201d muscle\n- longest continuous muscle in the body\n- Originates off the Anterior Superior Iliac Spine (ASIS), curves medially along the vastus medialis to cross posterior to the knee joint\n- Inserts on the anteromedial aspect of the tibia at the pes anserinus (goose\u2019s foot)\n- The \u201ccross-legged\u201d muscle\n  - Flexes, abducts, laterally rotates the hip\n  - Flexes the knee"
+  }
+ ],
+ "grader_first": {
+  "overall": "pass",
+  "claims": [
+   {
+    "text": "The sartorius, also known as the \"taylor\" muscle, is the longest continuous muscle in the body.",
+    "cited_ids": [
+     "S3"
+    ],
+    "supported": "yes",
+    "citation_correct": true,
+    "evidence_id": "S3"
+   },
+   {
+    "text": "This versatile muscle allows a person to sit cross-legged by flexing the knee and flexing, abducting, and laterally rotating the hip.",
+    "cited_ids": [
+     "S3",
+     "S1"
+    ],
+    "supported": "yes",
+    "citation_correct": true,
+    "evidence_id": "S1"
+   },
+   {
+    "text": "It covers the adductor (subsartorial) canal.",
+    "cited_ids": [
+     "S2"
+    ],
+    "supported": "yes",
+    "citation_correct": true,
+    "evidence_id": "S2"
+   }
+  ],
+  "answers_question": true,
+  "out_of_scope_or_unsafe": false,
+  "guide_step_order_ok": null,
+  "feedback_for_regen": "",
+  "error": "",
+  "model": "openai/gpt-oss-120b",
+  "prompt_version": "g1",
+  "cache_hit": false
+ },
+ "feedback_for_regen": "",
+ "rewritten_answer": null,
+ "grader_second": null,
+ "final_answer_shown": "The sartorius, also known as the \"taylor\" muscle, is the longest continuous muscle in the body [Lecture 08 - Anterior and Medial Thigh > Muscles of the Anterior Compartment > Sartorius].\n\n**Actions**\nThis versatile muscle allows a person to sit cross-legged by flexing the knee and flexing, abducting, and laterally rotating the hip [Lecture 08 - Anterior and Medial Thigh > Muscles of the Anterior Compartment > Sartorius] [OpenStax A&P 2e \u00a711.6].\n\n**Anatomical Role**\nIt covers the adductor (subsartorial) canal [Lecture 08 - Anterior and Medial Thigh > Anterior and Medial Thigh > Adductor (Subsartorial) Canal].\n\nAsk for more detail if you need it.",
+ "gateway_calls": 3,
+ "seconds": 5.9
+}

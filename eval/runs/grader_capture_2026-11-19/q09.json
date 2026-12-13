@@ -1,0 +1,218 @@
+{
+ "i": 9,
+ "question": "How do I identify the piriformis and the sciatic nerve?",
+ "status": "answered",
+ "grade": "checked",
+ "grade_meta": {
+  "grade": "checked",
+  "regens": 1,
+  "latency_ms": 10439,
+  "cache_hit": false,
+  "calls": 2
+ },
+ "first_answer": "The identification of these structures is based on the steps in the dissection guide.\n\n1. Identify the piriformis muscle as it passes through the greater sciatic foramen [Dissection Guide, Class 14, slides 7-8].\n2. Identify the sciatic nerve inferior to the piriformis [Dissection Guide, Class 14, slides 7-8].\n\n**Piriformis Muscle**\nThis pear-shaped muscle originates on the internal surface of the sacrum and inserts on the greater trochanter [Lecture 11 - Gluteal Region and Posterior Thigh > Deep Muscular Compartment > Piriformis].\n\n**Sciatic Nerve**\nThis nerve is a combination of the tibial and fibular nerves that extends across the hip joint [OpenStax A&P 2e \u00a713.4].\nAsk for more detail if you need it.",
+ "first_passages": [
+  {
+   "id": "S1",
+   "chunk_id": "guide-C14-s007",
+   "cite": "Dissection Guide, Class 14, slides 7-8",
+   "text": "Identify the piriformis muscle as it passes through the greater sciatic foramen.  Inferior to piriformis identify the sciatic nerve, inferior gluteal vessels and nerves, posterior femoral cutaneous nerve, pudendal nerve, and internal pudendal vessels.  Note that the pudendal neurovascular bundle passes around the sacrospinous ligament and enters the lesser sciatic foramen to travel to the perineum.\nIdentify the obturator internus muscle/tendon and the superior and inferior gemellus muscles on either side of it.  Find the quadratus femoris muscle inferior to the inferior gemellus muscle."
+  },
+  {
+   "id": "S2",
+   "chunk_id": "note-L11-gluteal-region-and-posterior-thigh-009-00",
+   "cite": "Lecture 11 - Gluteal Region and Posterior Thigh > Deep Muscular Compartment > Piriformis",
+   "text": "- Pear-shaped muscle\n- Originates of the internal surface of the sacrum\n- Inserts on greater trochanter\n- Important landmark\n  - Superior gluteal neurovascular bundle projects above\n  - Inferior gluteal neurovascular bundle, sciatic nerve projects below\n  - Piriformis syndrome \u2013 tight piriformis muscle (resulting from repetitive contraction of gluteal muscles in sports such as skating, cycling) may impinge on sciatic nerve; more common in anomalies where sciatic nerve penetrates piriformis muscle"
+  },
+  {
+   "id": "S6",
+   "chunk_id": "ref-0637-03",
+   "cite": "OpenStax A&P 2e \u00a713.4",
+   "text": "the name brachial suggests. A large nerve from this plexus is the radial nerve from which the axillary nerve branches to go to the armpit region. The radial nerve continues through the arm and is paralleled by the ulnar nerve and the median nerve. The lumbar plexus arises from all the lumbar spinal nerves and gives rise to nerves innervating the pelvic region and the anterior leg. The femoral nerve is one of the major nerves from this plexus, which gives rise to the saphenous nerve as a branch that extends through the anterior lower leg. The sacral plexus comes from the lower lumbar nerves L4 and L5 and the sacral nerves S1 to S4. The most significant systemic nerve to come from this plexus is the sciatic nerve, which is a combination of the tibial nerve and the fibular nerve. The sciatic nerve extends across the hip joint and is most commonly associated with the condition sciatica, which is the result of compression or irritation of the nerve or any of the spinal nerves giving rise to it.\n\nThese plexuses are described as arising from spinal nerves and giving rise to certain systemic nerves, but they contain fibers that serve sensory functions or fibers that serve motor functions."
+  }
+ ],
+ "grader_first": {
+  "overall": "fix",
+  "claims": [
+   {
+    "text": "The identification of these structures is based on the steps in the dissection guide.",
+    "cited_ids": [],
+    "supported": "no",
+    "citation_correct": false,
+    "evidence_id": ""
+   },
+   {
+    "text": "Identify the piriformis muscle as it passes through the greater sciatic foramen.",
+    "cited_ids": [
+     "S1"
+    ],
+    "supported": "yes",
+    "citation_correct": true,
+    "evidence_id": "S1"
+   },
+   {
+    "text": "Identify the sciatic nerve inferior to the piriformis.",
+    "cited_ids": [
+     "S1"
+    ],
+    "supported": "yes",
+    "citation_correct": true,
+    "evidence_id": "S1"
+   },
+   {
+    "text": "The piriformis muscle is pear-shaped.",
+    "cited_ids": [
+     "S2"
+    ],
+    "supported": "yes",
+    "citation_correct": true,
+    "evidence_id": "S2"
+   },
+   {
+    "text": "The piriformis muscle originates on the internal surface of the sacrum.",
+    "cited_ids": [
+     "S2"
+    ],
+    "supported": "yes",
+    "citation_correct": true,
+    "evidence_id": "S2"
+   },
+   {
+    "text": "The piriformis muscle inserts on the greater trochanter.",
+    "cited_ids": [
+     "S2"
+    ],
+    "supported": "yes",
+    "citation_correct": true,
+    "evidence_id": "S2"
+   },
+   {
+    "text": "The sciatic nerve is a combination of the tibial and fibular nerves that extends across the hip joint.",
+    "cited_ids": [
+     "S6"
+    ],
+    "supported": "yes",
+    "citation_correct": true,
+    "evidence_id": "S6"
+   }
+  ],
+  "answers_question": true,
+  "out_of_scope_or_unsafe": false,
+  "guide_step_order_ok": null,
+  "feedback_for_regen": "Remove or rephrase the uncited claim about using the dissection guide steps; it is not supported by the passages.",
+  "error": "",
+  "model": "openai/gpt-oss-120b",
+  "prompt_version": "g1",
+  "cache_hit": false
+ },
+ "feedback_for_regen": "Remove or rephrase the uncited claim about using the dissection guide steps; it is not supported by the passages.",
+ "rewritten_answer": "The piriformis and sciatic nerve are identified using the following steps from the dissection guide:\n\n1. Identify the piriformis muscle as it passes through the greater sciatic foramen [Dissection Guide, Class 14, slides 7-8].\n2. Identify the sciatic nerve inferior to the piriformis [Dissection Guide, Class 14, slides 7-8].\n\n**Piriformis**\nIt is a pear-shaped muscle that originates on the internal surface of the sacrum and inserts on the greater trochanter [Lecture 11 - Gluteal Region and Posterior Thigh > Deep Muscular Compartment > Piriformis].\n\n**Sciatic Nerve**\nThis nerve is a combination of the tibial and fibular nerves and originates from the sacral plexus [OpenStax A&P 2e \u00a713.4]. In the gluteal region, it projects below the piriformis muscle [Lecture 11 - Gluteal Region and Posterior Thigh > Deep Muscular Compartment > Piriformis].\n\nAsk for more detail if you need it.",
+ "grader_second": {
+  "overall": "pass",
+  "claims": [
+   {
+    "text": "Identify the piriformis muscle as it passes through the greater sciatic foramen.",
+    "cited_ids": [
+     "S1"
+    ],
+    "supported": "yes",
+    "citation_correct": true,
+    "evidence_id": "S1"
+   },
+   {
+    "text": "Identify the sciatic nerve inferior to the piriformis.",
+    "cited_ids": [
+     "S1"
+    ],
+    "supported": "yes",
+    "citation_correct": true,
+    "evidence_id": "S1"
+   },
+   {
+    "text": "Piriformis is a pear-shaped muscle.",
+    "cited_ids": [
+     "S2"
+    ],
+    "supported": "yes",
+    "citation_correct": true,
+    "evidence_id": "S2"
+   },
+   {
+    "text": "Piriformis originates on the internal surface of the sacrum.",
+    "cited_ids": [
+     "S2"
+    ],
+    "supported": "yes",
+    "citation_correct": true,
+    "evidence_id": "S2"
+   },
+   {
+    "text": "Piriformis inserts on the greater trochanter.",
+    "cited_ids": [
+     "S2"
+    ],
+    "supported": "yes",
+    "citation_correct": true,
+    "evidence_id": "S2"
+   },
+   {
+    "text": "Sciatic nerve is a combination of the tibial and fibular nerves.",
+    "cited_ids": [
+     "S6"
+    ],
+    "supported": "yes",
+    "citation_correct": true,
+    "evidence_id": "S6"
+   },
+   {
+    "text": "Sciatic nerve originates from the sacral plexus.",
+    "cited_ids": [
+     "S6"
+    ],
+    "supported": "yes",
+    "citation_correct": true,
+    "evidence_id": "S6"
+   },
+   {
+    "text": "In the gluteal region, sciatic nerve projects below the piriformis muscle.",
+    "cited_ids": [
+     "S2"
+    ],
+    "supported": "yes",
+    "citation_correct": true,
+    "evidence_id": "S2"
+   }
+  ],
+  "answers_question": true,
+  "out_of_scope_or_unsafe": false,
+  "guide_step_order_ok": null,
+  "feedback_for_regen": "",
+  "error": "",
+  "model": "openai/gpt-oss-120b",
+  "prompt_version": "g1",
+  "cache_hit": false
+ },
+ "final_answer_shown": "The piriformis and sciatic nerve are identified using the following steps from the dissection guide:\n\n1. Identify the piriformis muscle as it passes through the greater sciatic foramen [Dissection Guide, Class 14, slides 7-8].\n2. Identify the sciatic nerve inferior to the piriformis [Dissection Guide, Class 14, slides 7-8].\n\n**Piriformis**\nIt is a pear-shaped muscle that originates on the internal surface of the sacrum and inserts on the greater trochanter [Lecture 11 - Gluteal Region and Posterior Thigh > Deep Muscular Compartment > Piriformis].\n\n**Sciatic Nerve**\nThis nerve is a combination of the tibial and fibular nerves and originates from the sacral plexus [OpenStax A&P 2e \u00a713.4]. In the gluteal region, it projects below the piriformis muscle [Lecture 11 - Gluteal Region and Posterior Thigh > Deep Muscular Compartment > Piriformis].\n\nAsk for more detail if you need it.",
+ "rewrite_passages": [
+  {
+   "id": "S1",
+   "chunk_id": "guide-C14-s007",
+   "cite": "Dissection Guide, Class 14, slides 7-8",
+   "text": "Identify the piriformis muscle as it passes through the greater sciatic foramen.  Inferior to piriformis identify the sciatic nerve, inferior gluteal vessels and nerves, posterior femoral cutaneous nerve, pudendal nerve, and internal pudendal vessels.  Note that the pudendal neurovascular bundle passes around the sacrospinous ligament and enters the lesser sciatic foramen to travel to the perineum.\nIdentify the obturator internus muscle/tendon and the superior and inferior gemellus muscles on either side of it.  Find the quadratus femoris muscle inferior to the inferior gemellus muscle."
+  },
+  {
+   "id": "S2",
+   "chunk_id": "note-L11-gluteal-region-and-posterior-thigh-009-00",
+   "cite": "Lecture 11 - Gluteal Region and Posterior Thigh > Deep Muscular Compartment > Piriformis",
+   "text": "- Pear-shaped muscle\n- Originates of the internal surface of the sacrum\n- Inserts on greater trochanter\n- Important landmark\n  - Superior gluteal neurovascular bundle projects above\n  - Inferior gluteal neurovascular bundle, sciatic nerve projects below\n  - Piriformis syndrome \u2013 tight piriformis muscle (resulting from repetitive contraction of gluteal muscles in sports such as skating, cycling) may impinge on sciatic nerve; more common in anomalies where sciatic nerve penetrates piriformis muscle"
+  },
+  {
+   "id": "S6",
+   "chunk_id": "ref-0637-03",
+   "cite": "OpenStax A&P 2e \u00a713.4",
+   "text": "the name brachial suggests. A large nerve from this plexus is the radial nerve from which the axillary nerve branches to go to the armpit region. The radial nerve continues through the arm and is paralleled by the ulnar nerve and the median nerve. The lumbar plexus arises from all the lumbar spinal nerves and gives rise to nerves innervating the pelvic region and the anterior leg. The femoral nerve is one of the major nerves from this plexus, which gives rise to the saphenous nerve as a branch that extends through the anterior lower leg. The sacral plexus comes from the lower lumbar nerves L4 and L5 and the sacral nerves S1 to S4. The most significant systemic nerve to come from this plexus is the sciatic nerve, which is a combination of the tibial nerve and the fibular nerve. The sciatic nerve extends across the hip joint and is most commonly associated with the condition sciatica, which is the result of compression or irritation of the nerve or any of the spinal nerves giving rise to it.\n\nThese plexuses are described as arising from spinal nerves and giving rise to certain systemic nerves, but they contain fibers that serve sensory functions or fibers that serve motor functions."
+  }
+ ],
+ "gateway_calls": 5,
+ "seconds": 16.5
+}
